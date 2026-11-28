@@ -27,20 +27,14 @@ RAIZ = os.environ.get('COBROS_RAIZ') or os.getcwd()
 F_LIBRO = os.path.join(RAIZ, 'data', 'cobros-libro.json')
 F_WEB = os.path.join(RAIZ, 'data', 'cobros.json')
 F_PUEBLOS = os.path.join(RAIZ, 'data', 'pueblos.json')
-PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000, 'PK3': 250, 'PKX': 750, 'CMB': 900}   # céntimos, IVA incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio)
+PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000}   # céntimos, IVA incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio)
 PRIMER = {'inicio': '2026-11-27', 'fin': '2026-12-31', 'cupo': 10, 'cierre_h': 14}   # primer plano: 10 por episodio; lo pagado antes de las 14:00 (Madrid) va al de ese día
 COSAS = ['gorro', 'luces', 'gafas', 'bigote', 'vaca', 'corona', 'boina', 'ciguena', 'paraguas', 'flotador', 'limon', 'nieve', 'arbol', 'estrella']   # el orden de la tienda
 NAVIDAD = ['luces', 'nieve', 'arbol', 'estrella']   # lo que lleva el pack Navidad (un voto de cada por pack)
-PACK_T = {'PK3': 3, 'PKT': 5, 'PKX': 10}          # packs de tuneos A ELEGIR (desde el 29-11): votos por pack. En la referencia, las cosas van separadas
-                                                   # por «_» y pueden repetirse (PK3-24057-vaca_gafas_vaca); «PKT-24057-vaca» = 5 votos de vaca, como siempre
-COMBO = {'ORO': 270, 'PNV': 270}                   # combo pueblo completo (9 €): oro + pack Navidad + 5 tuneos a elegir. Reparto del importe para
-                                                   # el cuadre: 2,70 + 2,70 + 3,60 € (lo mismo que por separado, con el 10 % menos en cada cosa)
-NOMBRE_PACK = {'PK3': 'PACK DE 3 TUNEOS', 'PKT': 'PACK DE 5 TUNEOS', 'PKX': 'PACK DE 10 TUNEOS', 'CMB': 'COMBO PUEBLO COMPLETO', 'PKO': 'PACK DE 3 OROS'}
 PRECIO_ID = {   # precio de Stripe → tipo (los precios se ven en la página de pago: no son secretos)
     'price_1UfpeN1p5e7gGFT3skohqbja': 'TUN', 'price_1Ufimc1p5e7gGFT3U79as1fQ': 'ORO', 'price_1Ufimg1p5e7gGFT3iGIFB8H7': 'VEC',
     'price_1UgB5f1p5e7gGFT3OTb4r2OM': 'PRI', 'price_1UgB5j1p5e7gGFT3y0CET0Lr': 'PKT', 'price_1UgB5l1p5e7gGFT39g5i9Psq': 'PKO',
-    'price_1UgCSz1p5e7gGFT3gTogCtth': 'PNV', 'price_1UgCT11p5e7gGFT3fqAtnh06': 'FLO', 'price_1UgE7m1p5e7gGFT3x2uRNCpX': 'NEG',
-    'price_1Ugubv1p5e7gGFT3uIPBTfBK': 'PK3', 'price_1UgufI1p5e7gGFT3nImaeHAg': 'PKX', 'price_1UgufL1p5e7gGFT34RHWVfNI': 'CMB'}
+    'price_1UgCSz1p5e7gGFT3gTogCtth': 'PNV', 'price_1UgCT11p5e7gGFT3fqAtnh06': 'FLO', 'price_1UgE7m1p5e7gGFT3x2uRNCpX': 'NEG'}
 GUIA = 'guia'   # las compras de la guía (su enlace de pago lleva metadata tipo «guia») no son del juego: no se apuntan
 VENTANA = 7 * 86400                                       # se miran los pagos de los últimos 7 días (una sesión de pago caduca a las 24 h)
 
@@ -195,58 +189,25 @@ def cosa_top(L, c):
     return max(COSAS, key=lambda k: (d.get(k, 0), -COSAS.index(k)))
 
 
-def elegidas(resto, votos):
-    """Las cosas de un pack a elegir: «vaca_gafas_boina» → ['vaca', 'gafas', 'boina'], con `votos` cosas en total (si faltan, se
-    repiten en orden; si sobran, se cortan). None si alguna no está en la tienda."""
-    ks = [norm(x).replace(' ', '') for x in (resto or '').split('_') if x.strip()]
-    if not ks or any(k not in COSAS for k in ks):
-        return None
-    return [ks[i % len(ks)] for i in range(votos)]
-
-
-def reparte(base, c, ks, cent, pack, con_base=True):
-    """Apuntes de tuneos de un pack a elegir: uno por cosa (con sus votos) y el importe repartido en céntimos exactos (lo que sobra, al
-    primero), para que el cuadre sume lo cobrado. El primero lleva la huella del pago (si con_base) y los demás «+PACK:cosa»."""
-    cuenta = {}
-    for k in ks:
-        cuenta[k] = cuenta.get(k, 0) + 1
-    V = len(ks); partes = {k: cent * v // V for k, v in cuenta.items()}
-    partes[ks[0]] += cent - sum(partes.values())
-    sal = []
-    for i, (k, v) in enumerate(cuenta.items()):
-        h = base['h'] if (i == 0 and con_base) else base['h'] + '+' + pack + ':' + k
-        a = {x: y for x, y in base.items() if x not in ('h', 'cent')}
-        sal.append(dict(a, h=h, t='TUN', c=c, k=k, n=v, pack=pack, cent=partes[k]))
-    return sal
-
-
 def uno(base, t, c, resto, n):
-    """Los apuntes del libro de n unidades de la cosa t para el pueblo c (una lista: un pack a elegir o un combo da varios)."""
-    if t in PACK_T:                                  # pack de tuneos a elegir (3, 5 o 10 votos por pack)
-        ks = elegidas(resto, PACK_T[t])
-        if ks is None:
-            return [dict(base, t='RARO', c=c, nota=f'pack de tuneos «{resto}» con algo que no está en la tienda: revisar a mano')]
-        return reparte(base, c, ks * n, int(base.get('cent') or n * PRECIO[t]), t)
-    if t == 'CMB':                                   # combo pueblo completo: oro + pack Navidad + 5 tuneos a elegir
-        ks = elegidas(resto, 5)
-        if ks is None:
-            return [dict(base, t='RARO', c=c, nota=f'combo con tuneos «{resto}» que no están en la tienda: revisar a mano')]
-        cent = int(base.get('cent') or n * PRECIO['CMB']); co = cent * COMBO['ORO'] // PRECIO['CMB']; cn = cent * COMBO['PNV'] // PRECIO['CMB']
-        a = {x: y for x, y in base.items() if x != 'cent'}
-        return [dict(a, t='ORO', c=c, n=n, pack='CMB', cent=co), dict(a, h=base['h'] + '+CMB:PNV', t='PNV', c=c, n=n, pack='CMB', cent=cn)] \
-            + reparte(base, c, ks * n, cent - co - cn, 'CMB', con_base=False)
+    """Un apunte del libro: n unidades de la cosa t para el pueblo c."""
+    if t == 'PKT':                                   # pack de 5 tuneos: 5 votos por pack
+        k = norm(resto).replace(' ', '')
+        if k not in COSAS:
+            return dict(base, t='RARO', c=c, nota=f'pack de tuneos «{k}» que no está en la tienda: revisar a mano')
+        return dict(base, t='TUN', c=c, k=k, n=5 * n, pack='PKT')
     if t == 'PKO':                                   # pack de 3 oros
-        return [dict(base, t='ORO', c=c, n=3 * n, pack='PKO')]
+        return dict(base, t='ORO', c=c, n=3 * n, pack='PKO')
     if t in ('PRI', 'PNV', 'FLO', 'ORO'):            # primer plano · pack Navidad · flores para un pueblo caído · oro
-        return [dict(base, t=t, c=c, n=n)]
+        return dict(base, t=t, c=c, n=n)
     if t == 'NEG':                                   # apoyo de negocio (50 € cada uno): el nombre del cartel espera a que alguien lo revise
-        return [dict(base, t='NEG', c=c, n=n, revisar=True)]
+        return dict(base, t='NEG', c=c, n=n, revisar=True)
     if t == 'TUN':
         k = norm(resto).replace(' ', '')
         if k not in COSAS:
-            return [dict(base, t='RARO', c=c, nota=f'tuneo «{k}» que no está en la tienda: revisar a mano')]
-        return [dict(base, t='TUN', c=c, k=k, n=n)]
-    return [dict(base, t='VEC', c=c, n=n, revisar=True)]
+            return dict(base, t='RARO', c=c, nota=f'tuneo «{k}» que no está en la tienda: revisar a mano')
+        return dict(base, t='TUN', c=c, k=k, n=n)
+    return dict(base, t='VEC', c=c, n=n, revisar=True)
 
 
 def apuntes(s, P, lineas=None, L=None):
@@ -255,7 +216,7 @@ def apuntes(s, P, lineas=None, L=None):
     ref = (s.get('client_reference_id') or '').strip()
     h = huella(s['id'])
     base = {'h': h, 'creado': int(s.get('created') or 0)}
-    m = re.match(r'^(TUN|ORO|VEC|PRI|PKT|PKO|PNV|FLO|NEG|PK3|PKX|CMB)-(\d{11}|\d{5})(?:-([A-Za-z0-9_]+))?$', ref)      # 5 cifras: municipio · 11: aldea, pedanía, parroquia…
+    m = re.match(r'^(TUN|ORO|VEC|PRI|PKT|PKO|PNV|FLO|NEG)-(\d{11}|\d{5})(?:-([A-Za-z0-9_]+))?$', ref)      # 5 cifras: municipio · 11: aldea, pedanía, parroquia…
     if not m or m[2] not in P:
         return [dict(base, t='RARO', nota='referencia sin pueblo: revisar a mano en Stripe')]
     t, c, resto = m[1], m[2], m[3] or ''
@@ -272,12 +233,10 @@ def apuntes(s, P, lineas=None, L=None):
         base['cent'] = cent
     elif extra:
         base['cent'] = n * PRECIO[t]
-    sal = uno(base, t, c, resto, n)
+    sal = [uno(base, t, c, resto, n)]
     for k, q in sorted(extra.items(), key=lambda kv: list(PRECIO).index(kv[0])):
-        r = resto.split('_')[0] if t in ('TUN', 'CMB') or t in PACK_T else cosa_top(L, c)   # un tuneo añadido: el de la referencia, o lo que más se pida
-        if k in PACK_T or k == 'CMB':
-            r = resto if t in ('TUN', 'CMB') or t in PACK_T else cosa_top(L, c)
-        sal += uno({'h': h + '+' + k, 'creado': base['creado'], 'cent': q * PRECIO[k], 'anadido': True}, k, c, r, q)
+        r = resto if t in ('TUN', 'PKT') else cosa_top(L, c)            # un tuneo añadido: el de la referencia, o lo que más se pida en ese pueblo
+        sal.append(uno({'h': h + '+' + k, 'creado': base['creado'], 'cent': q * PRECIO[k], 'anadido': True}, k, c, r, q))
     return sal
 
 
@@ -339,13 +298,13 @@ def describe(a, P):
         return f'RARO {a["h"][:8]} · {a.get("nota", "")}'
     pueblo = f'{P.get(a["c"], "?")} ({a["c"]})'
     if a['t'] == 'TUN':
-        return f'{NOMBRE_PACK.get(a.get("pack"), "PACK") if a.get("pack") else "TUNEO"} {a["k"]} x{a["n"]} → {pueblo}'
+        return f'{"PACK DE 5 TUNEOS" if a.get("pack") else "TUNEO"} {a["k"]} x{a["n"]} → {pueblo}'
     if a['t'] == 'ORO':
-        return f'{"COMBO PUEBLO COMPLETO: ORO" if a.get("pack") == "CMB" else "PACK DE 3 OROS" if a.get("pack") else "ORO"} x{a["n"]} → {pueblo}'
+        return f'{"PACK DE 3 OROS" if a.get("pack") else "ORO"} x{a["n"]} → {pueblo}'
     if a['t'] == 'PRI':
         return f'PRIMER PLANO x{a["n"]} → {pueblo}'
     if a['t'] == 'PNV':
-        return f'{"COMBO PUEBLO COMPLETO: " if a.get("pack") == "CMB" else ""}PACK NAVIDAD x{a["n"]} (luces, nieve, árbol y estrella) → {pueblo}'
+        return f'PACK NAVIDAD x{a["n"]} (luces, nieve, árbol y estrella) → {pueblo}'
     if a['t'] == 'FLO':
         return f'FLORES x{a["n"]} → {pueblo}'
     if a['t'] == 'NEG':

@@ -415,6 +415,7 @@ html.eventos [data-sin-eventos]{display:none!important}
 .boton.largo{padding:9px 18px;line-height:1.2;text-align:center}
 .boton.dorado{background:var(--brillo)}
 .boton.navidad{background:#3ddc84}
+.cta-apoya{margin-top:14px;max-width:420px}
 .disco.combo{border-color:var(--oro)}
 .boton.flores{background:#ff9cc2}.boton.negocio{background:var(--autovia);color:#fff}.boton.negocio .precio{color:var(--tinta)}
 .disco.navidad{border-color:#1f9d55}
@@ -565,6 +566,7 @@ html.eventos [data-sin-eventos]{display:none!important}
     <div class="h-titulo">
       <h1 class="titulo"><span class="t1">El último</span> <span class="t2">pueblo en pie</span></h1>
       <p class="entrada" id="entrada">Comenta tu pueblo y tu provincia. Cada día caen catástrofes sobre España y el último pueblo que quede en pie gana.</p>
+      <a class="boton cta-apoya" href="#apoya"><span>Ayuda a tu pueblo: tunéalo o hazlo de oro</span><span class="precio">desde 1 €</span></a>
     </div>
 
     <div class="panel" id="panel">
@@ -624,6 +626,65 @@ html.eventos [data-sin-eventos]{display:none!important}
   <noscript><p class="entrada" style="margin:20px auto 0">El mapa y el buscador necesitan JavaScript. Actívalo y recarga la página.</p></noscript>
 </section>
 
+<section class="sec apoya" id="apoya">
+  <div class="sec-in apoya-in">
+    <div>
+      <h2>Tunea tu pueblo o hazlo de oro</h2>
+      <p class="sub">Apoyas el canal y tu pueblo luce en el mapa. Nada de esto le salva: si cae, cae con estilo.</p>
+      <p class="plazo" id="ap-plazo" hidden></p>
+      <ul class="niveles">
+        <li><span class="disco">1<small>€</small></span><div><h3>Tunea tu pueblo</h3><p>Gorro de Papá Noel, nieve en el tejado, un árbol de Navidad, gafas de sol, una vaca… para la casita de tu pueblo. 1 € cada cosa, o en packs con las que tú elijas (distintas o repetidas): <b>3 por 2,50 €, 5 por 4 € y 10 por 7,50 €</b>. Cada tuneo es un voto y 1 punto en el ranking, y la casita lleva lo que más se pida.</p>
+          <button type="button" class="chip ir-pago" data-m="tuneo" hidden>Tunea tu pueblo</button><p class="pronto mini" data-m="tuneo">Muy pronto</p></div></li>
+        <li><span class="disco">3<small>€</small></span><div><h3>Pueblo de oro</h3><p>3 € cada apoyo, 3 puntos en el ranking. Su casita brilla en el mapa y los apoyos se suman: un pueblo puede llevar uno o cuarenta.</p>
+          <button type="button" class="chip ir-pago" data-m="oro" hidden>Haz de oro a tu pueblo</button><p class="pronto mini" data-m="oro">Muy pronto</p></div></li>
+        <li><span class="disco">10<small>€</small></span><div><h3>Vecino de honor</h3><p>Tu nombre y tu pueblo salen en los agradecimientos de un episodio, y tu pueblo suma un apoyo de oro y 10 puntos en el ranking.</p>
+          <button type="button" class="chip ir-pago" data-m="vecino" hidden>Hazte vecino de honor</button><p class="pronto mini" data-m="vecino">Muy pronto</p></div></li>
+        <li class="nuevo"><span class="disco combo">9<small>€</small></span><div><h3>Combo pueblo completo <span class="etiqueta">Nuevo</span></h3><p>Tu pueblo se vuelve de oro, lleva la Navidad completa (luces, nieve, árbol y estrella) y 5 tuneos que eliges tú, en un solo pago. 12 puntos en el ranking. Por separado serían 10 €.</p>
+          <button type="button" class="chip ir-pago" data-m="combo" hidden>Combo para tu pueblo</button><p class="pronto mini" data-m="combo">Muy pronto</p></div></li>
+        <li class="nuevo"><span class="disco navidad">3<small>€</small></span><div><h3>Pack Navidad <span class="etiqueta">Nuevo</span></h3><p>Luces, nieve en el tejado, árbol de Navidad y estrella para la casita de tu pueblo: 4 tuneos por 3 €. Suma 4 puntos en el ranking.</p>
+          <button type="button" class="chip ir-pago" data-m="packNavidad" hidden>Ponle la Navidad a tu pueblo</button><p class="pronto mini" data-m="packNavidad">Muy pronto</p></div></li>
+        <li class="nuevo"><span class="disco flores">1<small>€</small></span><div><h3>Flores para los caídos <span class="etiqueta">Nuevo</span></h3><p>Si tu pueblo cae, no se acaba: déjale flores. Se ven junto a sus ruinas en el mapa y suman 1 punto para él y para su provincia.</p>
+          <button type="button" class="chip ir-pago" data-m="flores" hidden>Busca tu pueblo</button><p class="pronto mini" data-m="flores">Muy pronto</p></div></li>
+        <li class="nuevo"><span class="disco metas" aria-hidden="true">★</span><div><h3>Metas por provincia <span class="etiqueta">Nuevas</span></h3><p>Todo lo que compras suma también para tu provincia. Con los puntos de todos sus pueblos llegan la bandera, el saludo, la portada, su nombre en letras gigantes, fuegos artificiales, un vuelo por la provincia, una estatua de oro y hasta un episodio especial.</p>
+          <img class="metas-img" src="media/metas.webp" alt="Así se ven las metas en el tablero de los episodios: el nombre de la provincia en letras gigantes, su bandera, la estatua de oro y fuegos artificiales" width="1080" height="600" loading="lazy"><p class="mini ap-metas" id="ap-metas" hidden></p><a class="chip" href="#rk-esc-t">Ver todas las metas</a></div></li>
+        <li><span class="disco azul">50<small>€ cada uno</small></span><div><h3>Negocios y ayuntamientos</h3><p>«Episodio con el apoyo de…», un cartel con vuestro nombre sobre vuestro pueblo en el mapa y en el tablero de los episodios, y 50 puntos en el ranking por cada apoyo. El nombre lo revisamos antes de publicarlo.</p>
+          <button type="button" class="chip ir-pago" data-m="negocio" hidden>Busca tu pueblo</button>
+          <a class="chip blanco" id="negocio-escribe" href="https://www.instagram.com/loquepasahoy.es">Escríbeme</a></div></li>
+      </ul>
+      <p class="junto" id="ap-junto"><b>Todo en un solo pago.</b> En la página de pago puedes subir la cantidad (tres vecinos de honor, cuatro apoyos de negocio…) y añadir más cosas para el mismo pueblo: oro, primer plano, el pack Navidad… Pagas una vez, y al canal le llega más, porque cada pago por separado se lleva su comisión.</p>
+      <p class="regla">Jugar es gratis: todos los pueblos de España ya juegan. Apoyar es opcional y no cambia el sorteo: los pueblos caen al azar, también el tuyo.</p>
+      <p class="letra">Los apoyos aparecen en el mapa en menos de 24 horas. Solo para mayores de 18 años.</p>
+      <details class="condiciones" id="condiciones">
+        <summary>Condiciones de los apoyos</summary>
+        <ul>
+          <li><b>Qué compras.</b> Todos los precios llevan el IVA incluido. Tuneo: 1 € cada uno, IVA incluido. Es un adorno para la casita de un pueblo en este mapa (gorro, gafas, luces, una vaca…). Pueblo de oro: 3 € por apoyo, IVA incluido. La casita de tu pueblo se ve dorada en este mapa. Vecino de honor: 10 €, IVA incluido. Tu nombre y tu pueblo salen en los agradecimientos de un episodio del juego, y tu pueblo suma un apoyo de oro.</li>
+          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; combo pueblo completo, 12). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios.</li>
+          <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
+          <li data-eventos><b>Eventos y piques.</b> Son gratis y no se compran. Las catástrofes caen igual para todos con el sorteo. Los eventos buenos (milagro, escudo y fiesta) se sortean con la misma semilla pública entre los pueblos con papeletas, que salen de los likes de los comentarios, y los piques los decide el comentario con más likes. Ningún apoyo da papeletas, eventos ni piques, y los eventos no dan puntos.</li>
+          <li><b>Tuneos.</b> Cada tuneo es un voto. En la cabeza, la casita lleva lo más votado: gorro, corona, boina, cigüeña, paraguas, limón o estrella (si empatan, el que va antes en la tienda). Gafas, bigote, luces, flotador, vaca, nieve y árbol los lleva en cuanto tienen un voto. Cualquiera puede tunear cualquier pueblo.</li>
+          <li><b>Packs y primer plano.</b> Packs de tuneos: 3 por 2,50 €, 5 por 4 € y 10 por 7,50 €. Cada tuneo es un voto para la cosa que elijas; en un mismo pack puedes elegir cosas distintas o repetirlas, y si eliges menos de las que trae, se repiten en el orden en que las elegiste (cada pack da tantos puntos como tuneos). Combo pueblo completo: 9 €, es un apoyo de oro, el pack Navidad y 5 tuneos a elegir para el mismo pueblo (12 puntos; por separado, 10 €). Pack de 3 oros: 8 €, son 3 apoyos de oro (9 puntos). Pack Navidad: 3 €, son 4 tuneos, un voto para cada uno: luces, nieve en el tejado, árbol de Navidad y estrella (4 puntos). Primer plano: 5 €, tu pueblo sale de cerca y con su nombre en un episodio (5 puntos); hay 10 huecos por episodio, lo pagado antes de las 14:00 va al de ese día y, si está lleno, al siguiente con hueco. Si tu pueblo cae antes, su primer plano es su caída. Nada de esto cambia el sorteo.</li>
+          <li><b>Varias cosas en un pago.</b> En la página de pago puedes cambiar la cantidad y añadir otras cosas de la tienda para el mismo pueblo. Cada una cuenta igual que si la compraras por separado: tres vecinos de honor son 30 puntos y el nombre sale «×3»; varios primeros planos, en episodios seguidos. Si añades un vecino de honor, pon el nombre en la casilla «nombre para los créditos».</li>
+          <li><b>Negocios y ayuntamientos.</b> 50 € cada apoyo, IVA incluido: el cartel con vuestro nombre sobre vuestro pueblo en este mapa y en el tablero de los episodios, «con el apoyo de…» en el siguiente episodio con hueco (es un patrocinio y se dice así) y 50 puntos por cada apoyo, para el pueblo y su provincia. El nombre lo revisamos antes de publicarlo: el de vuestro negocio o ayuntamiento, sí; marcas de otros o nombres ofensivos, no (si no se puede publicar, os escribimos o os devolvemos el dinero). Para algo más grande, escribidnos.</li>
+          <li><b>Flores.</b> 1 € cada ramo, para los pueblos que ya han caído. Se ven junto a sus ruinas en este mapa y en el tablero de los episodios, y suman 1 punto para el pueblo y para su provincia. No lo devuelven al juego.</li>
+          <li><b>Metas por provincia.</b> Los puntos de todos los pueblos de una provincia suman para ella. A los 25 puntos, su bandera ondea en el mapa de los episodios; a los 50, saludo a toda la provincia en la voz de un episodio; a los 100, sale en la portada de un episodio; a los 200, su nombre en letras gigantes, como el cartel de Hollywood, en el tablero de todos los episodios; a los 300, fuegos artificiales sobre la provincia en un episodio; a los 500, la cámara sobrevuela la provincia en un episodio, con los nombres de sus pueblos con más puntos; a los 750, una estatua de oro gigante en la provincia, en todos los episodios; a los 1.000, un episodio especial dedicado a la provincia, y desde ahí, cada 500 puntos más, otra ronda de fuegos artificiales y otro saludo en la voz. Se cumplen en el episodio siguiente a llegar (lo conseguido antes de las 14:00, hora de Madrid, en el de ese mismo día); el episodio especial, en los días siguientes. Las metas no protegen a nadie: si una catástrofe pasa por encima de las letras o de la estatua, caen como todo lo demás, y el sorteo no cambia.</li>
+          <li><b>Plazos.</b> El oro y los tuneos aparecen en menos de 24 horas. El nombre sale en el siguiente episodio que tenga sitio en los agradecimientos.</li>
+          <li><b>Nombres.</b> Hasta 30 caracteres. No se publican nombres ofensivos ni nombres o marcas de otras personas sin su permiso (el de tu propio negocio, sí). Si el tuyo no se puede publicar, te escribimos para cambiarlo o te devolvemos el dinero.</li>
+          <li><b>Pago.</b> Se hace en Stripe, que actúa como vendedor y te envía el justificante. Esta web no ve ni guarda tus datos de pago.</li>
+          <li><b>Devoluciones.</b> Si cambias de idea antes de que tu apoyo salga en la web o en un vídeo, escríbenos y te devolvemos el dinero.</li>
+          <li><b>Contacto.</b> Por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="ap-rk">
+      <div class="ap-rk-cartel">
+        <h3>¿Cómo va tu pueblo?</h3>
+        <p id="ap-rk-txt">Cada euro es un punto en el ranking de los pueblos.</p>
+        <a class="chip" href="#ranking">Ver el ranking</a>
+      </div>
+      <div class="cartel-patas" aria-hidden="true"><i></i><i></i></div>
+    </div>
+  </div>
+</section>
 <section class="sec rk" id="ranking" aria-labelledby="rk-t">
   <div class="sec-in rk-in">
     <div class="rk-cab">
@@ -792,65 +853,7 @@ html.eventos [data-sin-eventos]{display:none!important}
   </div>
 </section>
 
-<section class="sec apoya" id="apoya">
-  <div class="sec-in apoya-in">
-    <div>
-      <h2>Tunea tu pueblo o hazlo de oro</h2>
-      <p class="sub">Apoyas el canal y tu pueblo luce en el mapa. Nada de esto le salva: si cae, cae con estilo.</p>
-      <p class="plazo" id="ap-plazo" hidden></p>
-      <ul class="niveles">
-        <li><span class="disco">1<small>€</small></span><div><h3>Tunea tu pueblo</h3><p>Gorro de Papá Noel, nieve en el tejado, un árbol de Navidad, gafas de sol, una vaca… para la casita de tu pueblo. 1 € cada cosa, o en packs con las que tú elijas (distintas o repetidas): <b>3 por 2,50 €, 5 por 4 € y 10 por 7,50 €</b>. Cada tuneo es un voto y 1 punto en el ranking, y la casita lleva lo que más se pida.</p>
-          <button type="button" class="chip ir-pago" data-m="tuneo" hidden>Tunea tu pueblo</button><p class="pronto mini" data-m="tuneo">Muy pronto</p></div></li>
-        <li><span class="disco">3<small>€</small></span><div><h3>Pueblo de oro</h3><p>3 € cada apoyo, 3 puntos en el ranking. Su casita brilla en el mapa y los apoyos se suman: un pueblo puede llevar uno o cuarenta.</p>
-          <button type="button" class="chip ir-pago" data-m="oro" hidden>Haz de oro a tu pueblo</button><p class="pronto mini" data-m="oro">Muy pronto</p></div></li>
-        <li><span class="disco">10<small>€</small></span><div><h3>Vecino de honor</h3><p>Tu nombre y tu pueblo salen en los agradecimientos de un episodio, y tu pueblo suma un apoyo de oro y 10 puntos en el ranking.</p>
-          <button type="button" class="chip ir-pago" data-m="vecino" hidden>Hazte vecino de honor</button><p class="pronto mini" data-m="vecino">Muy pronto</p></div></li>
-        <li class="nuevo"><span class="disco combo">9<small>€</small></span><div><h3>Combo pueblo completo <span class="etiqueta">Nuevo</span></h3><p>Tu pueblo se vuelve de oro, lleva la Navidad completa (luces, nieve, árbol y estrella) y 5 tuneos que eliges tú, en un solo pago. 12 puntos en el ranking. Por separado serían 10 €.</p>
-          <button type="button" class="chip ir-pago" data-m="combo" hidden>Combo para tu pueblo</button><p class="pronto mini" data-m="combo">Muy pronto</p></div></li>
-        <li class="nuevo"><span class="disco navidad">3<small>€</small></span><div><h3>Pack Navidad <span class="etiqueta">Nuevo</span></h3><p>Luces, nieve en el tejado, árbol de Navidad y estrella para la casita de tu pueblo: 4 tuneos por 3 €. Suma 4 puntos en el ranking.</p>
-          <button type="button" class="chip ir-pago" data-m="packNavidad" hidden>Ponle la Navidad a tu pueblo</button><p class="pronto mini" data-m="packNavidad">Muy pronto</p></div></li>
-        <li class="nuevo"><span class="disco flores">1<small>€</small></span><div><h3>Flores para los caídos <span class="etiqueta">Nuevo</span></h3><p>Si tu pueblo cae, no se acaba: déjale flores. Se ven junto a sus ruinas en el mapa y suman 1 punto para él y para su provincia.</p>
-          <button type="button" class="chip ir-pago" data-m="flores" hidden>Busca tu pueblo</button><p class="pronto mini" data-m="flores">Muy pronto</p></div></li>
-        <li class="nuevo"><span class="disco metas" aria-hidden="true">★</span><div><h3>Metas por provincia <span class="etiqueta">Nuevas</span></h3><p>Todo lo que compras suma también para tu provincia. Con los puntos de todos sus pueblos llegan la bandera, el saludo, la portada, su nombre en letras gigantes, fuegos artificiales, un vuelo por la provincia, una estatua de oro y hasta un episodio especial.</p>
-          <img class="metas-img" src="media/metas.webp" alt="Así se ven las metas en el tablero de los episodios: el nombre de la provincia en letras gigantes, su bandera, la estatua de oro y fuegos artificiales" width="1080" height="600" loading="lazy"><p class="mini ap-metas" id="ap-metas" hidden></p><a class="chip" href="#rk-esc-t">Ver todas las metas</a></div></li>
-        <li><span class="disco azul">50<small>€ cada uno</small></span><div><h3>Negocios y ayuntamientos</h3><p>«Episodio con el apoyo de…», un cartel con vuestro nombre sobre vuestro pueblo en el mapa y en el tablero de los episodios, y 50 puntos en el ranking por cada apoyo. El nombre lo revisamos antes de publicarlo.</p>
-          <button type="button" class="chip ir-pago" data-m="negocio" hidden>Busca tu pueblo</button>
-          <a class="chip blanco" id="negocio-escribe" href="https://www.instagram.com/loquepasahoy.es">Escríbeme</a></div></li>
-      </ul>
-      <p class="junto" id="ap-junto"><b>Todo en un solo pago.</b> En la página de pago puedes subir la cantidad (tres vecinos de honor, cuatro apoyos de negocio…) y añadir más cosas para el mismo pueblo: oro, primer plano, el pack Navidad… Pagas una vez, y al canal le llega más, porque cada pago por separado se lleva su comisión.</p>
-      <p class="regla">Jugar es gratis: todos los pueblos de España ya juegan. Apoyar es opcional y no cambia el sorteo: los pueblos caen al azar, también el tuyo.</p>
-      <p class="letra">Los apoyos aparecen en el mapa en menos de 24 horas. Solo para mayores de 18 años.</p>
-      <details class="condiciones" id="condiciones">
-        <summary>Condiciones de los apoyos</summary>
-        <ul>
-          <li><b>Qué compras.</b> Todos los precios llevan el IVA incluido. Tuneo: 1 € cada uno, IVA incluido. Es un adorno para la casita de un pueblo en este mapa (gorro, gafas, luces, una vaca…). Pueblo de oro: 3 € por apoyo, IVA incluido. La casita de tu pueblo se ve dorada en este mapa. Vecino de honor: 10 €, IVA incluido. Tu nombre y tu pueblo salen en los agradecimientos de un episodio del juego, y tu pueblo suma un apoyo de oro.</li>
-          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; combo pueblo completo, 12). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios.</li>
-          <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
-          <li data-eventos><b>Eventos y piques.</b> Son gratis y no se compran. Las catástrofes caen igual para todos con el sorteo. Los eventos buenos (milagro, escudo y fiesta) se sortean con la misma semilla pública entre los pueblos con papeletas, que salen de los likes de los comentarios, y los piques los decide el comentario con más likes. Ningún apoyo da papeletas, eventos ni piques, y los eventos no dan puntos.</li>
-          <li><b>Tuneos.</b> Cada tuneo es un voto. En la cabeza, la casita lleva lo más votado: gorro, corona, boina, cigüeña, paraguas, limón o estrella (si empatan, el que va antes en la tienda). Gafas, bigote, luces, flotador, vaca, nieve y árbol los lleva en cuanto tienen un voto. Cualquiera puede tunear cualquier pueblo.</li>
-          <li><b>Packs y primer plano.</b> Packs de tuneos: 3 por 2,50 €, 5 por 4 € y 10 por 7,50 €. Cada tuneo es un voto para la cosa que elijas; en un mismo pack puedes elegir cosas distintas o repetirlas, y si eliges menos de las que trae, se repiten en el orden en que las elegiste (cada pack da tantos puntos como tuneos). Combo pueblo completo: 9 €, es un apoyo de oro, el pack Navidad y 5 tuneos a elegir para el mismo pueblo (12 puntos; por separado, 10 €). Pack de 3 oros: 8 €, son 3 apoyos de oro (9 puntos). Pack Navidad: 3 €, son 4 tuneos, un voto para cada uno: luces, nieve en el tejado, árbol de Navidad y estrella (4 puntos). Primer plano: 5 €, tu pueblo sale de cerca y con su nombre en un episodio (5 puntos); hay 10 huecos por episodio, lo pagado antes de las 14:00 va al de ese día y, si está lleno, al siguiente con hueco. Si tu pueblo cae antes, su primer plano es su caída. Nada de esto cambia el sorteo.</li>
-          <li><b>Varias cosas en un pago.</b> En la página de pago puedes cambiar la cantidad y añadir otras cosas de la tienda para el mismo pueblo. Cada una cuenta igual que si la compraras por separado: tres vecinos de honor son 30 puntos y el nombre sale «×3»; varios primeros planos, en episodios seguidos. Si añades un vecino de honor, pon el nombre en la casilla «nombre para los créditos».</li>
-          <li><b>Negocios y ayuntamientos.</b> 50 € cada apoyo, IVA incluido: el cartel con vuestro nombre sobre vuestro pueblo en este mapa y en el tablero de los episodios, «con el apoyo de…» en el siguiente episodio con hueco (es un patrocinio y se dice así) y 50 puntos por cada apoyo, para el pueblo y su provincia. El nombre lo revisamos antes de publicarlo: el de vuestro negocio o ayuntamiento, sí; marcas de otros o nombres ofensivos, no (si no se puede publicar, os escribimos o os devolvemos el dinero). Para algo más grande, escribidnos.</li>
-          <li><b>Flores.</b> 1 € cada ramo, para los pueblos que ya han caído. Se ven junto a sus ruinas en este mapa y en el tablero de los episodios, y suman 1 punto para el pueblo y para su provincia. No lo devuelven al juego.</li>
-          <li><b>Metas por provincia.</b> Los puntos de todos los pueblos de una provincia suman para ella. A los 25 puntos, su bandera ondea en el mapa de los episodios; a los 50, saludo a toda la provincia en la voz de un episodio; a los 100, sale en la portada de un episodio; a los 200, su nombre en letras gigantes, como el cartel de Hollywood, en el tablero de todos los episodios; a los 300, fuegos artificiales sobre la provincia en un episodio; a los 500, la cámara sobrevuela la provincia en un episodio, con los nombres de sus pueblos con más puntos; a los 750, una estatua de oro gigante en la provincia, en todos los episodios; a los 1.000, un episodio especial dedicado a la provincia, y desde ahí, cada 500 puntos más, otra ronda de fuegos artificiales y otro saludo en la voz. Se cumplen en el episodio siguiente a llegar (lo conseguido antes de las 14:00, hora de Madrid, en el de ese mismo día); el episodio especial, en los días siguientes. Las metas no protegen a nadie: si una catástrofe pasa por encima de las letras o de la estatua, caen como todo lo demás, y el sorteo no cambia.</li>
-          <li><b>Plazos.</b> El oro y los tuneos aparecen en menos de 24 horas. El nombre sale en el siguiente episodio que tenga sitio en los agradecimientos.</li>
-          <li><b>Nombres.</b> Hasta 30 caracteres. No se publican nombres ofensivos ni nombres o marcas de otras personas sin su permiso (el de tu propio negocio, sí). Si el tuyo no se puede publicar, te escribimos para cambiarlo o te devolvemos el dinero.</li>
-          <li><b>Pago.</b> Se hace en Stripe, que actúa como vendedor y te envía el justificante. Esta web no ve ni guarda tus datos de pago.</li>
-          <li><b>Devoluciones.</b> Si cambias de idea antes de que tu apoyo salga en la web o en un vídeo, escríbenos y te devolvemos el dinero.</li>
-          <li><b>Contacto.</b> Por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</li>
-        </ul>
-      </details>
-    </div>
-    <div class="ap-rk">
-      <div class="ap-rk-cartel">
-        <h3>¿Cómo va tu pueblo?</h3>
-        <p id="ap-rk-txt">Cada euro es un punto en el ranking de los pueblos.</p>
-        <a class="chip" href="#ranking">Ver el ranking</a>
-      </div>
-      <div class="cartel-patas" aria-hidden="true"><i></i><i></i></div>
-    </div>
-  </div>
-</section>
+
 </main>
 
 <footer class="pie">

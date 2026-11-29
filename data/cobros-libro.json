@@ -1022,10 +1022,34 @@
    "n": 1
   },
   {
-   "h": "59d0f505c37a5d2e7551d902",
    "creado": 1795957315,
-   "t": "RARO",
-   "nota": "referencia sin pueblo: revisar a mano en Stripe"
+   "h": "59d0f505c37a5d2e7551d902",
+   "t": "TUN",
+   "c": "47205",
+   "k": "vaca",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 84
+  },
+  {
+   "creado": 1795957315,
+   "h": "59d0f505c37a5d2e7551d902+PK3:gafas",
+   "t": "TUN",
+   "c": "47205",
+   "k": "gafas",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 83
+  },
+  {
+   "creado": 1795957315,
+   "h": "59d0f505c37a5d2e7551d902+PK3:flotador",
+   "t": "TUN",
+   "c": "47205",
+   "k": "flotador",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 83
   }
  ]
 }

@@ -1067,6 +1067,26 @@
    "c": "33036",
    "n": 3,
    "pack": "PKO"
+  },
+  {
+   "creado": 1795977230,
+   "h": "d83666ec05dcb98a8a6388fb",
+   "t": "TUN",
+   "c": "33036",
+   "k": "vaca",
+   "n": 2,
+   "pack": "PK3",
+   "cent": 167
+  },
+  {
+   "creado": 1795977230,
+   "h": "d83666ec05dcb98a8a6388fb+PK3:paraguas",
+   "t": "TUN",
+   "c": "33036",
+   "k": "paraguas",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 83
   }
  ]
 }

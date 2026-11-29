@@ -1020,6 +1020,12 @@
    "t": "PNV",
    "c": "47205",
    "n": 1
+  },
+  {
+   "h": "59d0f505c37a5d2e7551d902",
+   "creado": 1795957315,
+   "t": "RARO",
+   "nota": "referencia sin pueblo: revisar a mano en Stripe"
   }
  ]
 }

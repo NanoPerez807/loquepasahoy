@@ -1087,6 +1087,53 @@
    "n": 1,
    "pack": "PK3",
    "cent": 83
+  },
+  {
+   "h": "ca79bf51650b3f583c38deab",
+   "creado": 1795981065,
+   "cent": 100,
+   "t": "TUN",
+   "c": "24057",
+   "k": "flotador",
+   "n": 1
+  },
+  {
+   "h": "ca79bf51650b3f583c38deab+ORO",
+   "creado": 1795981065,
+   "cent": 300,
+   "anadido": true,
+   "t": "ORO",
+   "c": "24057",
+   "n": 1
+  },
+  {
+   "h": "ca79bf51650b3f583c38deab+VEC",
+   "creado": 1795981065,
+   "cent": 1000,
+   "anadido": true,
+   "t": "VEC",
+   "c": "24057",
+   "n": 1,
+   "revisar": true
+  },
+  {
+   "h": "ca79bf51650b3f583c38deab+PRI",
+   "creado": 1795981065,
+   "cent": 500,
+   "anadido": true,
+   "t": "PRI",
+   "c": "24057",
+   "n": 1
+  },
+  {
+   "h": "ca79bf51650b3f583c38deab+PKO",
+   "creado": 1795981065,
+   "cent": 800,
+   "anadido": true,
+   "t": "ORO",
+   "c": "24057",
+   "n": 3,
+   "pack": "PKO"
   }
  ]
 }

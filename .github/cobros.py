@@ -42,6 +42,9 @@ PRECIO_ID = {   # precio de Stripe → tipo (los precios se ven en la página de
     'price_1UgCSz1p5e7gGFT3gTogCtth': 'PNV', 'price_1UgCT11p5e7gGFT3fqAtnh06': 'FLO', 'price_1UgE7m1p5e7gGFT3x2uRNCpX': 'NEG',
     'price_1Ugubv1p5e7gGFT3uIPBTfBK': 'PK3', 'price_1UgufI1p5e7gGFT3nImaeHAg': 'PKX', 'price_1UgufL1p5e7gGFT34RHWVfNI': 'CMB'}
 GUIA = 'guia'   # las compras de la guía (su enlace de pago lleva metadata tipo «guia») no son del juego: no se apuntan
+GUIA_CUENTA = ('oferta19', 'normal40')   # desde el 30-11: de las guías a 19 € (las 3 primeras) y a 40 € se guarda SOLO la huella, en el libro
+                                         # aparte («guia»), para que la web diga cuántas quedan a 19 € y para el cuadre (19 y 40 € también
+                                         # pueden ser pedidos del juego)
 VENTANA = 7 * 86400                                       # se miran los pagos de los últimos 7 días (una sesión de pago caduca a las 24 h)
 
 
@@ -128,7 +131,8 @@ def suma(L):
             else:
                 apoyos[c] = apoyos.get(c, 0) + n
     tuneos = {c: {k: d[k] for k in COSAS if k in d} for c, d in sorted(tuneos.items())}
-    return {'apoyos': dict(sorted(apoyos.items())), 'vecinos': dict(sorted(vecinos.items())), 'tuneos': tuneos, 'flores': dict(sorted(flores.items())), 'negocios': negocios, 'primeros': primeros(L)}
+    extra = {'guia': {k: len(v) for k, v in sorted(L['guia'].items())}} if L.get('guia') else {}   # guías vendidas a 19 y 40 € (la web: «quedan N»)
+    return {**extra, 'apoyos': dict(sorted(apoyos.items())), 'vecinos': dict(sorted(vecinos.items())), 'tuneos': tuneos, 'flores': dict(sorted(flores.items())), 'negocios': negocios, 'primeros': primeros(L)}
 
 
 def primeros(L):
@@ -317,6 +321,11 @@ def nuevos(sesiones, L, P, clave=None):
         if huella(s['id']) in hechas:
             continue
         if (s.get('metadata') or {}).get('tipo') == GUIA:   # la guía: se vende aparte, no es del juego
+            pr = (s.get('metadata') or {}).get('precio')
+            if pr in GUIA_CUENTA:
+                lista = L.setdefault('guia', {}).setdefault(pr, [])
+                if huella(s['id']) not in lista:
+                    lista.append(huella(s['id'])); n += 1; dichos.append(f'guía vendida ({pr}): ya van {len(lista)}')
             continue
         lineas = None
         if clave:                                    # de cada línea solo se usa el precio y la cantidad

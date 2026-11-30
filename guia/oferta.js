@@ -1,63 +1,54 @@
-/* La oferta de la guía: precio de lanzamiento hasta el domingo 29-11-2026 a las 23:59 (hora de Madrid = 22:59 UTC) y,
-   después, el precio normal. Lo usan la página de la guía (guia/) y la portada de la web: precios y enlaces, solo aquí.
+/* La oferta de la guía (desde el 30-11-2026; el usuario: «19 €, quedan 3, después a 40 €»): 19 € para las 3 primeras compras y, después,
+   40 €. Es DE VERDAD: el enlace de Stripe de 19 € se cierra solo al completarse 3 compras, y las que quedan salen de data/cobros.json
+   («guia»: las cuenta el robot de cobros cada 5 minutos por la metadata «precio» del enlace). Nada de precios tachados.
+   Lo usan la página de la guía (guia/) y la portada de la web: precios y enlaces, solo aquí.
 
    En la página:
-     [data-precio]        el precio de ahora («25 €»)
-     [data-comprar]       botón de compra: texto «Comprar la guía por 25 €» y enlace de Stripe
-     [data-que]           «Lanzamiento por Black Friday…» / «Precio de la guía»
-     [data-luego]         «El lunes sube a 39 €» / «Impuestos incluidos»
-     [data-cuenta]        cuenta atrás en cajas: [data-d] [data-h] [data-m] [data-s] [data-ms]
-     [data-cuenta-linea]  cuenta atrás en una línea («2 d 13:39:12.345»)
-     [data-solo-oferta]   solo se ve mientras dura el lanzamiento
-     [data-sin-oferta]    solo se ve cuando ya ha acabado
+     [data-precio]        el precio de ahora («19 €»)
+     [data-comprar]       botón de compra: texto «Comprar la guía por 19 €» y enlace de Stripe
+     [data-que]           «Quedan 3 a este precio» / «Precio de la guía»
+     [data-luego]         «Después, 40 €» / «Impuestos incluidos»
+     [data-quedan]        cuántas quedan a 19 € («3»)
+     [data-solo-oferta]   solo se ve mientras quedan a 19 €
+     [data-sin-oferta]    solo se ve cuando ya no quedan
    La barra de abajo (.barra-oferta) sale sola; en la página de la guía, solo cuando el botón grande no se ve. */
 (() => {
 'use strict';
 const OFERTA = {
-  fin: Date.UTC(2026, 10, 29, 22, 59, 0),
-  lanzamiento: { precio: 25, enlace: 'https://buy.stripe.com/00w7sD7mB3GZ0f11lfdnW0b' },   // plink_1UgLOx1p5e7gGFT3H4nMmkj1
-  normal: { precio: 39, enlace: 'https://buy.stripe.com/fZubITeP3fpH1j59RLdnW0d' },        // plink_1UgLRv1p5e7gGFT3CNXyfsXt
+  plazas: 3,                                                                        // las 3 primeras compras desde el 30-11-2026
+  oferta: { precio: 19, enlace: 'https://buy.stripe.com/8x2eV57mBelD2n97JDdnW0h' },   // plink_1UhXud1p5e7gGFT3KdJc96xp (metadata precio «oferta19»; se cierra solo a las 3)
+  normal: { precio: 40, enlace: 'https://buy.stripe.com/8x26ozcGVcdv2n9e81dnW0i' },   // plink_1UhXuj1p5e7gGFT38eRud9cU (metadata precio «normal40»)
 };
-const NB = ' ';
+const NB = ' ';
 const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = s => document.querySelectorAll(s);
-const dos = n => String(n).padStart(2, '0');
-const tres = n => String(n).padStart(3, '0');
 const euros = n => n + NB + '€';
-let estado = null;
+let vendidas = 0;
+const quedan = () => Math.max(0, OFERTA.plazas - vendidas);
+const quedanTxt = q => (q === 1 ? 'Queda 1' : 'Quedan ' + q) + ' a este precio';
 
-function textos(lanz) {
-  const p = lanz ? OFERTA.lanzamiento : OFERTA.normal;
+function textos() {
+  const q = quedan(), lanz = q > 0, p = lanz ? OFERTA.oferta : OFERTA.normal;
   $$('[data-precio]').forEach(e => { e.textContent = euros(p.precio); });
   $$('[data-comprar]').forEach(e => { e.textContent = 'Comprar la guía por ' + euros(p.precio); e.href = p.enlace; });
   $$('[data-comprar-enlace]').forEach(e => { e.href = p.enlace; });
-  $$('[data-que]').forEach(e => { e.textContent = lanz ? 'Lanzamiento por Black Friday: solo este fin de semana' : 'Precio de la guía'; });
-  $$('[data-luego]').forEach(e => { e.textContent = lanz ? 'El lunes sube a ' + euros(OFERTA.normal.precio) : 'Impuestos incluidos'; });
+  $$('[data-que]').forEach(e => { e.textContent = lanz ? quedanTxt(q) : 'Precio de la guía'; });
+  $$('[data-luego]').forEach(e => { e.textContent = lanz ? 'Después, ' + euros(OFERTA.normal.precio) : 'Impuestos incluidos'; });
+  $$('[data-quedan]').forEach(e => { e.textContent = q; });
+  $$('[data-quedan-linea]').forEach(e => { e.textContent = quedanTxt(q) + ' · después, ' + euros(OFERTA.normal.precio); });
   $$('[data-solo-oferta]').forEach(e => { e.hidden = !lanz; });
   $$('[data-sin-oferta]').forEach(e => { e.hidden = lanz; });
   document.documentElement.classList.toggle('con-oferta', lanz);
 }
-
-function cuenta() {
-  const queda = OFERTA.fin - Date.now();
-  const lanz = queda > 0;
-  if (lanz !== estado) { estado = lanz; textos(lanz); }
-  if (!lanz) return false;
-  const ms = queda % 1000, s = Math.floor(queda / 1000);
-  const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, sg = s % 60;
-  $$('[data-cuenta]').forEach(c => {
-    const pon = (k, v) => { const e = c.querySelector(k); if (e) e.textContent = v; };
-    pon('[data-d]', d); pon('[data-h]', dos(h)); pon('[data-m]', dos(m)); pon('[data-s]', dos(sg)); pon('[data-ms]', tres(ms));
-  });
-  const linea = d + NB + 'd ' + dos(h) + ':' + dos(m) + ':' + dos(sg) + (quieto ? '' : '.' + tres(ms));
-  $$('[data-cuenta-linea]').forEach(e => { e.textContent = linea; });
-  return true;
-}
-
-function bucle() { if (cuenta() && !quieto) requestAnimationFrame(bucle); }
-if (quieto) { $$('[data-ms]').forEach(e => { const caja = e.parentElement; if (caja) caja.hidden = true; }); setInterval(cuenta, 1000); }
-cuenta();
-if (!quieto) requestAnimationFrame(bucle);
+textos();
+// las vendidas a 19 €: data/cobros.json, «guia» (lo apunta el robot de cobros; si no se puede leer, se queda en lo de arriba)
+try {
+  const src = (document.currentScript && document.currentScript.src) || location.href;
+  fetch(new URL('../data/cobros.json', src), { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(j => {
+    const v = j && j.guia ? Number(j.guia.oferta19 || 0) : 0;
+    if (Number.isFinite(v) && v !== vendidas) { vendidas = v; textos(); }
+  }).catch(() => {});
+} catch (e) { /* sin fetch: se queda como está */ }
 
 /* ---- barra de abajo ---- */
 const css = document.createElement('style');
@@ -83,10 +74,10 @@ barra.className = 'barra-oferta';
 barra.setAttribute('data-solo-oferta', '');
 barra.setAttribute('role', 'region');
 barra.setAttribute('aria-label', 'Oferta de la guía');
-barra.innerHTML = '<div class="bo-t"><b>La guía a <i data-precio></i></b><span>Acaba en <i data-cuenta-linea></i></span></div>' +
+barra.innerHTML = '<div class="bo-t"><b>La guía a <i data-precio></i></b><span data-quedan-linea></span></div>' +
   (enGuia ? '<a data-comprar-enlace href="#">Comprar</a>' : '<a href="guia/">Ver la guía</a>');
 document.body.appendChild(barra);
-estado = null; cuenta();
+textos();
 
 /* que no tape lo importante: en la página de la guía sale cuando ya has pasado el botón grande (y se esconde mientras
    se ve el de abajo); en la portada, siempre, salvo mientras se ve la sección de la guía */

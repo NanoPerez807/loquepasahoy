@@ -35,7 +35,7 @@ function textos() {
   $$('[data-que]').forEach(e => { e.textContent = lanz ? quedanTxt(q) : 'Precio de la guía'; });
   $$('[data-luego]').forEach(e => { e.textContent = lanz ? 'Después, ' + euros(OFERTA.normal.precio) : 'Impuestos incluidos'; });
   $$('[data-quedan]').forEach(e => { e.textContent = q; });
-  $$('[data-quedan-linea]').forEach(e => { e.textContent = quedanTxt(q) + ' · después, ' + euros(OFERTA.normal.precio); });
+  $$('[data-quedan-linea]').forEach(e => { e.textContent = (q === 1 ? 'Queda 1' : 'Quedan ' + q) + ' · después, ' + euros(OFERTA.normal.precio); });   // corto: la barra no cabe en el móvil
   $$('[data-solo-oferta]').forEach(e => { e.hidden = !lanz; });
   $$('[data-sin-oferta]').forEach(e => { e.hidden = lanz; });
   document.documentElement.classList.toggle('con-oferta', lanz);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Robot de cobros de loquepasahoy.es: apunta en la web los pagos de Stripe (tuneos, pueblos de oro y vecinos de honor).
+"""Robot de cobros de loquepasahoy.es: apunta en la web los pagos de Stripe (tuneos, pueblos de oro y de diamante, colores del tejado y vecinos de honor).
 
 Lo usa el robot de GitHub (.github/workflows/cobros.yml) cada 10 minutos y también se puede usar a mano. Escribe dos archivos:
   data/cobros-libro.json   el libro: un apunte por pago, con la huella del pago (no el pago: un resumen sha256) y lo que se compró.
@@ -27,10 +27,11 @@ RAIZ = os.environ.get('COBROS_RAIZ') or os.getcwd()
 F_LIBRO = os.path.join(RAIZ, 'data', 'cobros-libro.json')
 F_WEB = os.path.join(RAIZ, 'data', 'cobros.json')
 F_PUEBLOS = os.path.join(RAIZ, 'data', 'pueblos.json')
-PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000, 'PK3': 250, 'PKX': 750, 'CMB': 900}   # céntimos, IVA incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio)
+PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000, 'PK3': 250, 'PKX': 750, 'CMB': 900, 'DIA': 1000, 'COL': 100}   # céntimos, IVA incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio)
 PRIMER = {'inicio': '2026-11-27', 'fin': '2026-12-31', 'cupo': 10, 'cierre_h': 14}   # primer plano: 10 por episodio; lo pagado antes de las 14:00 (Madrid) va al de ese día
 COSAS = ['gorro', 'luces', 'gafas', 'bigote', 'vaca', 'corona', 'boina', 'ciguena', 'paraguas', 'flotador', 'limon', 'nieve', 'arbol', 'estrella']   # el orden de la tienda
 NAVIDAD = ['luces', 'nieve', 'arbol', 'estrella']   # lo que lleva el pack Navidad (un voto de cada por pack)
+COLORES = ['azul', 'verde', 'morado', 'rosa', 'negro']   # colores del tejado (desde el 01-12, 1 € cada voto: lleva el más votado). DIA: pueblo de diamante (10 €)
 PACK_T = {'PK3': 3, 'PKT': 5, 'PKX': 10}          # packs de tuneos A ELEGIR (desde el 29-11): votos por pack. En la referencia, las cosas van separadas
                                                    # por «_» y pueden repetirse (PK3-24057-vaca_gafas_vaca); «PKT-24057-vaca» = 5 votos de vaca, como siempre
 COMBO = {'ORO': 270, 'PNV': 270}                   # combo pueblo completo (9 €): oro + pack Navidad + 5 tuneos a elegir. Reparto del importe para
@@ -40,7 +41,8 @@ PRECIO_ID = {   # precio de Stripe → tipo (los precios se ven en la página de
     'price_1UfpeN1p5e7gGFT3skohqbja': 'TUN', 'price_1Ufimc1p5e7gGFT3U79as1fQ': 'ORO', 'price_1Ufimg1p5e7gGFT3iGIFB8H7': 'VEC',
     'price_1UgB5f1p5e7gGFT3OTb4r2OM': 'PRI', 'price_1UgB5j1p5e7gGFT3y0CET0Lr': 'PKT', 'price_1UgB5l1p5e7gGFT39g5i9Psq': 'PKO',
     'price_1UgCSz1p5e7gGFT3gTogCtth': 'PNV', 'price_1UgCT11p5e7gGFT3fqAtnh06': 'FLO', 'price_1UgE7m1p5e7gGFT3x2uRNCpX': 'NEG',
-    'price_1Ugubv1p5e7gGFT3uIPBTfBK': 'PK3', 'price_1UgufI1p5e7gGFT3nImaeHAg': 'PKX', 'price_1UgufL1p5e7gGFT34RHWVfNI': 'CMB'}
+    'price_1Ugubv1p5e7gGFT3uIPBTfBK': 'PK3', 'price_1UgufI1p5e7gGFT3nImaeHAg': 'PKX', 'price_1UgufL1p5e7gGFT34RHWVfNI': 'CMB',
+    'price_1UhxWp1p5e7gGFT3yhPvbvvq': 'DIA', 'price_1UhxWs1p5e7gGFT3IZKMyTwU': 'COL'}
 GUIA = 'guia'   # las compras de la guía (su enlace de pago lleva metadata tipo «guia») no son del juego: no se apuntan
 GUIA_CUENTA = ('oferta19', 'normal40')   # desde el 30-11: de las guías a 19 € (las 3 primeras) y a 40 € se guarda SOLO la huella, en el libro
                                          # aparte («guia»), para que la web diga cuántas quedan a 19 € y para el cuadre (19 y 40 € también
@@ -106,7 +108,7 @@ def escribe(L):
 
 
 def suma(L):
-    apoyos, vecinos, tuneos, flores, negocios = {}, {}, {}, {}, []
+    apoyos, vecinos, tuneos, flores, negocios, diamantes, colores = {}, {}, {}, {}, [], {}, {}
     for p in L['pagos']:
         if p.get('devuelto') or p['t'] in ('YA', 'RARO'):
             continue
@@ -122,6 +124,11 @@ def suma(L):
             flores[c] = flores.get(c, 0) + n
         elif p['t'] == 'ORO':
             apoyos[c] = apoyos.get(c, 0) + n
+        elif p['t'] == 'DIA':                       # pueblo de diamante
+            diamantes[c] = diamantes.get(c, 0) + n
+        elif p['t'] == 'COL':                       # votos para el color del tejado
+            d = colores.setdefault(c, {})
+            d[p['k']] = d.get(p['k'], 0) + n
         elif p['t'] == 'NEG':                       # apoyo de negocio: sus puntos los suma la web desde el libro; el cartel, cuando el nombre esté revisado
             if p.get('nombre'):
                 negocios.append({'c': c, 'n': p['nombre'], 'k': n})
@@ -131,8 +138,10 @@ def suma(L):
             else:
                 apoyos[c] = apoyos.get(c, 0) + n
     tuneos = {c: {k: d[k] for k in COSAS if k in d} for c, d in sorted(tuneos.items())}
+    colores = {c: {k: d[k] for k in COLORES if k in d} for c, d in sorted(colores.items())}
     extra = {'guia': {k: len(v) for k, v in sorted(L['guia'].items())}} if L.get('guia') else {}   # guías vendidas a 19 y 40 € (la web: «quedan N»)
-    return {**extra, 'apoyos': dict(sorted(apoyos.items())), 'vecinos': dict(sorted(vecinos.items())), 'tuneos': tuneos, 'flores': dict(sorted(flores.items())), 'negocios': negocios, 'primeros': primeros(L)}
+    return {**extra, 'apoyos': dict(sorted(apoyos.items())), 'vecinos': dict(sorted(vecinos.items())), 'tuneos': tuneos, 'flores': dict(sorted(flores.items())), 'negocios': negocios, 'primeros': primeros(L),
+            'diamantes': dict(sorted(diamantes.items())), 'colores': colores}
 
 
 def primeros(L):
@@ -199,6 +208,15 @@ def cosa_top(L, c):
     return max(COSAS, key=lambda k: (d.get(k, 0), -COSAS.index(k)))
 
 
+def color_top(L, c):
+    """El color de tejado más votado de un pueblo (para un color añadido en la página de pago sin decir cuál)."""
+    d = {}
+    for p in (L or {}).get('pagos', []):
+        if p.get('t') == 'COL' and p.get('c') == c and not p.get('devuelto'):
+            d[p['k']] = d.get(p['k'], 0) + int(p.get('n', 1))
+    return max(COLORES, key=lambda k: (d.get(k, 0), -COLORES.index(k)))
+
+
 def elegidas(resto, votos):
     """Las cosas de un pack a elegir: «vaca_gafas_boina» → ['vaca', 'gafas', 'boina'], con `votos` cosas en total (si faltan, se
     repiten en orden; si sobran, se cortan). None si alguna no está en la tienda."""
@@ -241,8 +259,13 @@ def uno(base, t, c, resto, n):
             + reparte(base, c, ks * n, cent - co - cn, 'CMB', con_base=False)
     if t == 'PKO':                                   # pack de 3 oros
         return [dict(base, t='ORO', c=c, n=3 * n, pack='PKO')]
-    if t in ('PRI', 'PNV', 'FLO', 'ORO'):            # primer plano · pack Navidad · flores para un pueblo caído · oro
+    if t in ('PRI', 'PNV', 'FLO', 'ORO', 'DIA'):     # primer plano · pack Navidad · flores para un pueblo caído · oro · diamante
         return [dict(base, t=t, c=c, n=n)]
+    if t == 'COL':                                   # color del tejado (COL-24057-azul)
+        k = norm(resto).replace(' ', '')
+        if k not in COLORES:
+            return [dict(base, t='RARO', c=c, nota=f'color «{k}» que no está en la tienda: revisar a mano')]
+        return [dict(base, t='COL', c=c, k=k, n=n)]
     if t == 'NEG':                                   # apoyo de negocio (50 € cada uno): el nombre del cartel espera a que alguien lo revise
         return [dict(base, t='NEG', c=c, n=n, revisar=True)]
     if t == 'TUN':
@@ -259,7 +282,7 @@ def apuntes(s, P, lineas=None, L=None):
     ref = (s.get('client_reference_id') or '').strip()
     h = huella(s['id'])
     base = {'h': h, 'creado': int(s.get('created') or 0)}
-    m = re.match(r'^(TUN|ORO|VEC|PRI|PKT|PKO|PNV|FLO|NEG|PK3|PKX|CMB)-(\d{11}|\d{5})(?:-([A-Za-z0-9_]+))?$', ref)      # 5 cifras: municipio · 11: aldea, pedanía, parroquia…
+    m = re.match(r'^(TUN|ORO|VEC|PRI|PKT|PKO|PNV|FLO|NEG|PK3|PKX|CMB|DIA|COL)-(\d{11}|\d{5})(?:-([A-Za-z0-9_]+))?$', ref)      # 5 cifras: municipio · 11: aldea, pedanía, parroquia…
     if not m or m[2] not in P:
         return [dict(base, t='RARO', nota='referencia sin pueblo: revisar a mano en Stripe')]
     t, c, resto = m[1], m[2], m[3] or ''
@@ -281,6 +304,8 @@ def apuntes(s, P, lineas=None, L=None):
         r = resto.split('_')[0] if t in ('TUN', 'CMB') or t in PACK_T else cosa_top(L, c)   # un tuneo añadido: el de la referencia, o lo que más se pida
         if k in PACK_T or k == 'CMB':
             r = resto if t in ('TUN', 'CMB') or t in PACK_T else cosa_top(L, c)
+        if k == 'COL':                               # un color añadido en la página de pago: el más votado del pueblo
+            r = color_top(L, c)
         sal += uno({'h': h + '+' + k, 'creado': base['creado'], 'cent': q * PRECIO[k], 'anadido': True}, k, c, r, q)
     return sal
 
@@ -357,6 +382,10 @@ def describe(a, P):
         return f'{"COMBO PUEBLO COMPLETO: " if a.get("pack") == "CMB" else ""}PACK NAVIDAD x{a["n"]} (luces, nieve, árbol y estrella) → {pueblo}'
     if a['t'] == 'FLO':
         return f'FLORES x{a["n"]} → {pueblo}'
+    if a['t'] == 'DIA':
+        return f'DIAMANTE x{a["n"]} → {pueblo}'
+    if a['t'] == 'COL':
+        return f'COLOR DEL TEJADO {a["k"]} x{a["n"]} → {pueblo}'
     if a['t'] == 'NEG':
         return f'APOYO DE NEGOCIO x{a["n"]} ({a["n"] * 50} €) → {pueblo} · sus puntos ya cuentan; el cartel, cuando se revise el nombre (huella {corta(a["h"])})'
     return f'VECINO DE HONOR{" x" + str(a["n"]) if int(a.get("n", 1)) > 1 else ""} → {pueblo} · su apoyo de oro ya cuenta; el nombre, cuando se revise (huella {corta(a["h"])})'

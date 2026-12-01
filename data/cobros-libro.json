@@ -1195,6 +1195,36 @@
    "c": "16113",
    "k": "corona",
    "n": 1
+  },
+  {
+   "creado": 1796144214,
+   "h": "abda28269f3fb451e6267e65",
+   "t": "TUN",
+   "c": "19099",
+   "k": "vaca",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 84
+  },
+  {
+   "creado": 1796144214,
+   "h": "abda28269f3fb451e6267e65+PK3:bigote",
+   "t": "TUN",
+   "c": "19099",
+   "k": "bigote",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 83
+  },
+  {
+   "creado": 1796144214,
+   "h": "abda28269f3fb451e6267e65+PK3:estrella",
+   "t": "TUN",
+   "c": "19099",
+   "k": "estrella",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 83
   }
  ]
 }

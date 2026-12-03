@@ -254,20 +254,13 @@ html.eventos [data-sin-eventos]{display:none!important}
 .guia-mono{justify-self:end;height:236px;width:auto;margin:-6px 6px -92px 0}
 
 /* ---------- marcas */
-/* ---------- tienda (merch): lo vende, cobra y envía laTostadora; aquí solo el escaparate. Lo lleva el chat «LQP · merch» */
+/* ---------- tienda (merch): aquí solo el aviso; la tienda entera está en tienda/ (la hace merch/web/gen_tienda_web.py). La lleva el chat «LQP · merch» */
 .tienda{background:var(--carton)}
-.tienda-intro{margin-top:14px;font-size:17.5px;font-weight:600;max-width:32em}
-.tienda-lista{display:grid;gap:20px;margin-top:26px;grid-template-columns:minmax(0,1fr)}
-.prenda{background:#fff;border:var(--borde);border-radius:var(--r);box-shadow:0 5px 0 var(--tinta);overflow:hidden}
-.prenda img{width:100%;height:auto;border-bottom:var(--borde)}
-.prenda-txt{padding:16px 16px 20px}
-.prenda h3{font-weight:900;font-size:21px;line-height:1.15}
-.prenda-precio{margin-top:6px;font-size:15px;font-weight:600}
-.prenda-precio b{font-weight:900;font-size:26px;margin-right:6px}
-.prenda .fila{margin-top:14px}
-.prenda .boton{min-height:48px;font-size:15.5px}
-.tienda .nota{margin-top:22px;font-weight:600;font-size:14.5px;max-width:46em}
-@media (min-width:760px){.tienda-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tienda-in{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:center}
+.tienda p{margin-top:14px;font-size:17.5px;font-weight:600;max-width:30em}
+.tienda .boton{margin-top:20px;min-height:54px;padding:0 26px;font-size:17px}
+.tienda-foto img{width:100%;height:auto;background:#eceafc;border:var(--borde);border-radius:var(--r);box-shadow:0 5px 0 var(--tinta)}
+@media (min-width:860px){.tienda-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px}}
 @media (max-width:479px){.cab nav a.nav-tienda{display:none}}
 
 .marcas{background:var(--mar)}
@@ -528,6 +521,42 @@ html.eventos [data-sin-eventos]{display:none!important}
   .precio{padding:4px 8px 3px;font-size:14px}
 }
 
+/* ---------- postal de Navidad (gratis, desde el 03-12: la imagen se hace en el dispositivo y no se sube a ningún sitio) */
+.postal-cta{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;min-height:56px;padding:8px 12px 8px 9px;border:var(--borde);border-radius:var(--r);background:#fff;color:var(--tinta);font-weight:800;font-size:16px;line-height:1.2;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--suelo-2);-webkit-tap-highlight-color:transparent;transition:transform .08s,box-shadow .08s}
+.postal-cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--suelo-2)}
+@media (hover:hover){.postal-cta:hover{background:#fff6cf}}
+.pc-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#d90f1e;border:2px solid var(--tinta)}
+.pc-t{flex:1;min-width:0}
+.pc-t small{display:block;margin-top:2px;font-weight:600;font-size:13.5px;color:#3f4768}
+.postal-cta .etiqueta{flex:none;padding:3px 8px 2px;border-radius:999px;background:var(--tinta);color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.postal-pista{margin-top:10px;color:#fff;font-weight:700;font-size:15px;line-height:1.35}
+.postal{display:grid;gap:12px;justify-items:start;width:100%;max-width:520px;min-width:0;border:var(--borde);border-radius:14px;padding:22px 14px 16px;background:repeating-linear-gradient(135deg,#d90f1e 0 11px,#fff 11px 22px) top/100% 9px no-repeat,#fff}
+.postal:focus{outline:0}
+.postal h3{font-weight:900;font-size:20px;line-height:1.15;text-wrap:balance}
+.postal-cab{display:flex;align-items:center;gap:14px;width:100%}
+.postal-mini{flex:none;width:84px;height:105px;border:2px solid var(--tinta);border-radius:6px;background:#2b2794;transform:rotate(-4deg);box-shadow:0 3px 0 var(--tinta)}
+.postal-cab>div{flex:1;min-width:0}
+.ficha .postal-cab p{margin-top:5px;font-size:14.5px;line-height:1.4}
+.boton.postal-abre{justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 12px 8px 16px;font-size:15.5px;background:#d90f1e;color:#fff;text-align:left}
+.boton.postal-abre .precio{color:var(--tinta)}
+.postal-img{width:100%;max-width:420px;height:auto;aspect-ratio:1080/1350;border:3px solid var(--tinta);border-radius:12px;background:#2b2794;box-shadow:0 4px 0 var(--tinta);-webkit-touch-callout:default}
+.postal-img.alta{max-width:300px;aspect-ratio:1080/1920}
+.popc{display:grid;gap:7px;justify-items:start;width:100%}
+.ficha .popc-t{font-weight:900;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#3f4768}
+.popc-f{display:flex;flex-wrap:wrap;gap:8px}
+.postal .chip{min-height:42px;font-size:14.5px}
+.postal .chip[aria-pressed="true"]{background:var(--sol);box-shadow:0 0 0 2px var(--tinta),0 3px 0 2px var(--tinta)}
+.ficha .popc-frase{font-weight:800;font-size:15.5px;line-height:1.35;color:#c10d1b}
+.ficha .popc-ayuda{font-size:13.5px;line-height:1.4;color:#3f4768}
+.postal-bot{width:100%}
+.postal-bot .boton{flex:1 1 130px}
+.ficha .postal-letra{font-size:13.5px;line-height:1.45;color:#2f3759}
+.postal-navi{display:grid;gap:10px;width:100%;padding:12px;border:2px dashed #9aa2bd;border-radius:12px}
+.ficha .postal-navi p{font-size:14.5px;line-height:1.45}
+.postal-navi .boton.largo{width:100%;min-height:52px;justify-content:space-between;gap:12px;padding:8px 12px 8px 16px}
+.postal .aviso:empty{display:none}
+@media (max-width:359px){.postal-cta .etiqueta{display:none}.postal{padding:20px 10px 14px}.postal-mini{width:70px;height:88px}}
+
 /* ---------- pantallas anchas */
 @media (min-width:560px){
   .escena{margin:0;--H:290px;padding-top:128px}
@@ -588,7 +617,7 @@ html.eventos [data-sin-eventos]{display:none!important}
     <a href="#videos">Vídeos</a>
     <a href="#marcas">Marcas</a>
     <a href="#apoya">Apoyar</a>
-    <a class="nav-tienda" href="#tienda" hidden>Tienda</a>
+    <a class="nav-tienda" href="tienda/" hidden>Tienda</a>
   </nav>
 </header>
 
@@ -629,6 +658,8 @@ html.eventos [data-sin-eventos]{display:none!important}
         <ul class="lista" id="q-lista" role="listbox" aria-label="Pueblos" hidden></ul>
       </div>
       <p class="oculto" id="q-estado" role="status" aria-live="polite"></p>
+      <button type="button" class="postal-cta" id="postal-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3.5 5.2 12.6h3.3L4 19.5h16l-4.5-6.9h3.3z" fill="#19c592" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.6 19.5h2.8v3h-2.8z" fill="#c48a43" stroke="#0b1736" stroke-width="1.4"/><circle cx="12" cy="3.4" r="2.1" fill="#ffd43b" stroke="#0b1736" stroke-width="1.2"/></svg></span><span class="pc-t">Haz la postal de Navidad de tu pueblo<small>Gratis, con su casita tal y como está en el mapa.</small></span><span class="etiqueta">Nuevo</span></button>
+      <p class="postal-pista" id="postal-pista" hidden>Escribe tu pueblo y elígelo en la lista: se abre su postal.</p>
     </form>
 
     <div class="escena" id="escena">
@@ -864,30 +895,15 @@ html.eventos [data-sin-eventos]{display:none!important}
   </div>
 </section>
 
-<!-- TIENDA (merch): OCULTA con «hidden» (aquí y en el enlace «Tienda» del menú) hasta el lanzamiento entero; lo decidió el usuario el 02-12-2026. NO quitar el «hidden» sin que él lo diga. La lleva el chat «LQP · merch». Los precios tienen que ser los mismos que en laTostadora (merch/IDEA.md). -->
+<!-- TIENDA (merch): aviso que lleva a tienda/. OCULTO con «hidden» (aquí y en el enlace «Tienda» del menú) hasta el lanzamiento entero; lo decidió el usuario el 02-12-2026. NO quitar el «hidden» sin que él lo diga. La carpeta tienda/ se copia desde merch/web/tienda/ ese día. -->
 <section class="sec tienda" id="tienda" aria-labelledby="tienda-t" hidden>
-  <div class="sec-in">
-    <h2 id="tienda-t">La tienda</h2>
-    <p class="tienda-intro">Las frases de los vídeos, para llevarlas puestas: el arranque delante y el remate detrás.</p>
-    <div class="tienda-lista">
-      <article class="prenda">
-        <img src="media/tienda-ojos-verdes-2caras-oscura.webp" width="1000" height="580" loading="lazy" alt="Camiseta negra. Delante: «Si tienes los ojos verdes…». Detrás: «…y te atropella un avión de 89 toneladas despegando a 277 km/h por la pista 36R de Barajas, lo más probable es que te mueras».">
-        <div class="prenda-txt">
-          <h3>Ojos verdes · delante y detrás</h3>
-          <p class="prenda-precio"><b>24,90&nbsp;€</b>IVA incluido</p>
-          <div class="fila"><a class="boton" href="https://www.latostadora.com/web/si-tienes-los-ojos-verdes-delante-y-detras-camiseta-oscura/20224521?shop_trk" rel="noopener">Para camiseta oscura</a><a class="boton blanco" href="https://www.latostadora.com/web/si-tienes-los-ojos-verdes-delante-y-detras-camiseta-clara/20224554?shop_trk" rel="noopener">Para camiseta clara</a></div>
-        </div>
-      </article>
-      <article class="prenda">
-        <img src="media/tienda-ojos-verdes-1cara.webp" width="1000" height="580" loading="lazy" alt="La misma frase entera en el pecho, en camiseta negra y en camiseta blanca.">
-        <div class="prenda-txt">
-          <h3>Ojos verdes · a una cara</h3>
-          <p class="prenda-precio"><b>19,90&nbsp;€</b>IVA incluido</p>
-          <div class="fila"><a class="boton" href="https://www.latostadora.com/web/si-tienes-los-ojos-verdes-a-una-cara-camiseta-oscura/20224528?shop_trk" rel="noopener">Para camiseta oscura</a><a class="boton blanco" href="https://www.latostadora.com/web/si-tienes-los-ojos-verdes-a-una-cara-camiseta-clara/20224560?shop_trk" rel="noopener">Para camiseta clara</a></div>
-        </div>
-      </article>
+  <div class="sec-in tienda-in">
+    <div>
+      <h2 id="tienda-t">Ya hay tienda</h2>
+      <p>Las frases de los vídeos y el muñeco que las cuenta, para llevarlos puestos: camisetas, sudaderas, tazas y un montón de cosas más.</p>
+      <a class="boton" href="tienda/">Ver la tienda</a>
     </div>
-    <p class="nota">Las fabrica, las cobra y las envía laTostadora: al pulsar vas a su web, donde eliges modelo, color y talla, y ves los gastos de envío antes de pagar. Tienes 90 días para cambios o devoluciones. Pronto, más frases.</p>
+    <a class="tienda-foto" href="tienda/" tabindex="-1" aria-hidden="true"><img src="tienda/img/te-mueras-cam-osc.webp" width="1000" height="580" loading="lazy" alt=""></a>
   </div>
 </section>
 
@@ -924,7 +940,7 @@ html.eventos [data-sin-eventos]{display:none!important}
       <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>
       <a href="https://www.youtube.com/@loquepasa-hoy">YouTube</a>
     </nav>
-    <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador. El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viaja el pueblo que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
+    <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad también se hace en tu dispositivo y no se sube a ningún sitio. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador. El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viaja el pueblo que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
     <p><b>Apoyos.</b> <a href="#condiciones">Condiciones de los apoyos</a>. Contacto por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</p>
     <p><b>Mapa.</b> Obra derivada de Equipamiento Geográfico de Referencia Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> <a href="https://www.ign.es">ign.es</a>, a través del paquete es-atlas. Pueblos, aldeas y parroquias: Nomenclátor Geográfico de Municipios y Entidades de Población (2026), © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
   </div>
@@ -1297,7 +1313,7 @@ function sumaAldeas(A) {                    // data/aldeas.json (lo escribe web-
   EST = new Uint8Array(PUEBLOS.length); ORO = new Uint16Array(PUEBLOS.length); VX = new Float32Array(PUEBLOS.length); VY = new Float32Array(PUEBLOS.length); VIS = new Int32Array(PUEBLOS.length);
   for (const e of document.querySelectorAll('[data-total]')) e.textContent = miles(TOTAL);
   refresca();
-  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; elige(g, 'hash'); } }
+  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; elige(g, 'hash'); } }
   ESPERA = null;
   if (!lista.hidden && document.activeElement === q && norm(q.value)) abreLista(busca(q.value));
 }
@@ -1994,6 +2010,181 @@ function repintaTuneo(k, pk) {               // al elegir una cosa solo cambia e
   const b = document.querySelector(pk ? '#f-tuneo .tpack[data-p="' + pk + '"]' : '#f-tuneo .cosa[data-k="' + k + '"]') || document.querySelector('#f-tuneo .cosa'); if (b) b.focus({ preventScroll: true });
   const p = $('f-tpagar'); if (p) { const r = p.getBoundingClientRect(); if (r.bottom > innerHeight - 8) scrollBy({ top: r.bottom - innerHeight + 20, behavior: CALMA ? 'auto' : 'smooth' }); }
 }
+/* ---------- postal de Navidad (gratis, desde el 03-12): una imagen con la casita del pueblo TAL Y COMO ESTÁ en el mapa (nada que no se haya pagado)
+   y la web en el pie, para mandarla por WhatsApp o subirla a historias. Se hace aquí, en el dispositivo: no se sube a ningún sitio. Enlace directo: #postal-13082 (o #postal) */
+const POSTAL_FEL = ['¡Feliz Navidad!', '¡Felices fiestas!', '¡Feliz 2027!'];
+const POSTAL_FRASES = ['Que en 2027 lo único que caiga sea la nieve.', 'Que el único tsunami de estas fiestas sea de polvorones.', 'Este año, ni volcanes ni meteoritos: solo turrón.',
+  'Que la próxima catástrofe caiga en el pueblo de al lado.', 'Que los Reyes te traigan un paraguas: no para meteoritos, pero queda mono.'];
+const POSTAL_FMT = { p: { H: 1350, n: 'Postal' }, h: { H: 1920, n: 'Historia' } };   // postal (4:5, para mandar por chat) · historia (9:16, a pantalla completa)
+const PUEDE_FOTO = (() => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'postal.jpg', { type: 'image/jpeg' })] })); } catch (e) { return false; } })();
+let postal = false, postalFel = 0, postalFra = 0, postalFmt = 'p', postalURL = '', postalDe = '', postalFile = null, postalVez = 0, postalLetra = false, POSTAL_CV = null;   // POSTAL_CV: un solo lienzo para la imagen grande (en el iPhone, cada lienzo nuevo gasta memoria)
+const postalNombre = (t) => 'postal-navidad-' + (t.n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || t.c) + '.jpg';
+function postalEstado(t, e) {                 // cómo va el pueblo (lo mismo que dice la ficha)
+  const J = JUEGO;
+  if (e === 'eliminado') { const d = J.caidos.get(t.c); return (d ? 'Cayó el día ' + d.dia + (d.titulo ? ' (' + minus(d.titulo) + ')' : '') : 'Ha caído') + ', pero la Navidad no se la quita nadie.'; }
+  if (e === 'ganador') return '¡El último pueblo en pie de España!';
+  if (e === 'enpie') return J.dia ? 'Sigue en pie después de ' + (J.dia === 1 ? 'un día' : J.dia + ' días') + ' de catástrofes.' : 'Sigue en pie.';
+  return e === 'apuntado' ? 'Juega en El último pueblo en pie.' : '';
+}
+const postalRk = (i) => (PUN[i] && PPOS.has(i) ? 'N.º ' + miles(PPOS.get(i) + 1) + ' del ranking de pueblos (' + puntosT(PUN[i]) + ').' : '');   // tras «N.º» y «día» va un espacio que no se parte
+function pT(txt, x, y, px, peso, color, alin, borde, sombra) {   // texto de la postal; borde: contorno de tinta; sombra: la tinta, un poco más abajo
+  const g = cx; g.font = peso + ' ' + px + 'px Montserrat, sans-serif'; g.textAlign = alin || 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  if (sombra) { g.fillStyle = TINTA; g.strokeStyle = TINTA; g.lineWidth = borde || 1; if (borde) g.strokeText(txt, x, y + sombra); g.fillText(txt, x, y + sombra); }
+  if (borde) { g.lineWidth = borde; g.strokeStyle = TINTA; g.strokeText(txt, x, y); }
+  g.fillStyle = color; g.fillText(txt, x, y);
+}
+const pMide = (txt, px, peso) => { cx.font = peso + ' ' + px + 'px Montserrat, sans-serif'; return cx.measureText(txt).width; };
+function pLineas(txt, max, px, peso) { const L = []; let l = ''; for (const p of String(txt).split(' ')) { const n = l ? l + ' ' + p : p; if (l && pMide(n, px, peso) > max) { L.push(l); l = p; } else l = n; } if (l) L.push(l); return L; }
+function balancea(txt, n, px, peso) {         // un texto en n líneas lo más parejas posible (cortando por palabras; un nombre, también tras la barra)
+  px = px || 100; peso = peso || 900;
+  const P = txt.replace(/\//g, '/ ').split(/ +/).filter(Boolean); if (P.length < n) return null; let mejor = null, mw = Infinity;   // solo espacios normales: el que no se parte se respeta
+  const prueba = (cortes) => { const L = []; let a = 0; for (const b of cortes.concat(P.length)) { L.push(P.slice(a, b).join(' ').replace(/\/ /g, '/')); a = b; } const w = Math.max(...L.map((l) => pMide(l, px, peso))); if (w < mw) { mw = w; mejor = L; } };
+  if (n === 2) for (let a = 1; a < P.length; a++) prueba([a]); else for (let a = 1; a < P.length - 1; a++) for (let b = a + 1; b < P.length; b++) prueba([a, b]);
+  return mejor;
+}
+function reparte(txt, max, px, peso) {        // en líneas que quepan, y parejas (sin una palabra sola en la última)
+  const L = pLineas(txt, max, px, peso); if (L.length < 2 || L.length > 3) return L;
+  const B = balancea(txt, L.length, px, peso); return B && Math.max(...B.map((l) => pMide(l, px, peso))) <= max ? B : L;
+}
+function dibujaPostal(c, i, ancho, fmt) {     // pinta la postal en el lienzo c (ancho en píxeles del lienzo: 1080 es la imagen de verdad)
+  const t = PUEBLOS[i], e = estado(t.c), es = EST[i], W = 1080, H = POSTAL_FMT[fmt].H, alta = fmt === 'h', sc = ancho / W;
+  c.width = Math.round(W * sc); c.height = Math.round(H * sc);
+  const g = c.getContext('2d'), antes = cx; cx = g;
+  try {
+    g.setTransform(sc, 0, 0, sc, 0, 0);
+    let s = (+String(t.c).slice(-9) % 2147483646) + 1; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;   // la misma nieve para el mismo pueblo
+    const M = 56, AN = W - 2 * M, demo = !!JUEGO.demo, k = alta ? 1.5 : 1;   // k: los huecos, más anchos en la historia
+    // medidas: de arriba abajo, cabecera, felicitación, «desde», cartel y provincia; de abajo arriba, pie, frase y cómo va. La casita, en el hueco de en medio.
+    // En la historia (9:16) se dejan libres 230 px arriba y abajo, donde Instagram y WhatsApp ponen sus botones: lo que sobra es para la casita.
+    let y = (alta ? 230 : 38) + (demo ? 58 : 0);
+    const logoY = y + 44; y = logoY + 44 + 24 * k;
+    const fel = POSTAL_FEL[postalFel].toLocaleUpperCase('es'), fs = Math.min(118, Math.floor((AN - 40) * 100 / pMide(fel, 100, 900)));
+    const felY = y + fs * 0.76; y = felY + fs * 0.1 + 14 * k;
+    const ds = 44, desY = y + ds * 0.76; y = desY + 54 * k;
+    const NOM = t.n.toLocaleUpperCase('es'), maxN = AN - 110;
+    let ns = Math.min(108, Math.floor(maxN * 100 / pMide(NOM, 100, 900))), lin = [NOM];
+    const barra = NOM.indexOf('/'), dos = barra > 0 ? [NOM.slice(0, barra + 1), NOM.slice(barra + 1)] : null, fDos = dos ? Math.floor(maxN * 100 / Math.max(...dos.map((l) => pMide(l, 100, 900)))) : 0;
+    if (ns < 70 && dos && fDos >= 46) { ns = Math.min(90, fDos); lin = dos; }          // «Sant Vicent del Raspeig/San Vicente del Raspeig»: un nombre en cada línea
+    else if (ns < 70) for (const n of [2, 3]) { const L = balancea(NOM, n); if (!L) break; const f = Math.min(90, Math.floor(maxN * 100 / Math.max(...L.map((l) => pMide(l, 100, 900))))); if (f > ns) { ns = f; lin = L; } if (ns >= 64) break; }
+    ns = Math.max(26, ns);
+    const lh = ns * 1.06, sw = Math.min(AN, Math.max(540, Math.max(...lin.map((l) => pMide(l, ns, 900))) + 110)), sh = lin.length * lh + 62, sx = (W - sw) / 2, sy = y;
+    y = sy + sh + 20;
+    const pv = donde(t), ps = 33, pvs = Math.min(ps, Math.floor(ps * (AN - 70) / pMide(pv, ps, 700))), pw = pMide(pv, pvs, 700) + 50, ph = Math.round(ps * 1.6);
+    const ins = DIAM[i] ? 'PUEBLO DE DIAMANTE' : ORO[i] ? 'PUEBLO DE ORO' : '', iS = Math.round(pvs * 0.8), iw = ins ? pMide(ins, iS, 900) + 74 : 0, juntos = !!ins && pw + 16 + iw <= AN;
+    const filaP = y; y += ph + (ins && !juntos ? ph + 14 : 0) + 22 * k;
+    const hueco = y;
+    const pieH = 128, pieT = H - (alta ? 230 : 42) - pieH;
+    const frS = 36, frL = reparte(POSTAL_FRASES[postalFra], AN - 20, frS, 800), frT = pieT - 26 * k - frL.length * frS * 1.24;
+    const stS = 31, st = postalEstado(t, e), rk = postalRk(i); let stL = reparte([st, rk].filter(Boolean).join(' '), AN, stS, 700); if (stL.length > 3) stL = reparte(st, AN, stS, 700);
+    const stT = frT - 16 * k - stL.length * stS * 1.3, suelo = stT - 44 * k;
+    // cielo de noche, estrellas y nieve
+    const cie = g.createLinearGradient(0, 0, 0, suelo); cie.addColorStop(0, '#0b1736'); cie.addColorStop(0.62, '#2b2794'); cie.addColorStop(1, '#5f4fe0');
+    g.fillStyle = cie; g.fillRect(0, 0, W, H);
+    for (let n = 0; n < 50; n++) { const x = rnd() * W, yy = rnd() * suelo * 0.8, r = 1.4 + rnd() * 2.6; g.globalAlpha = 0.5 + rnd() * 0.5; g.fillStyle = rnd() < 0.3 ? '#ffd43b' : '#ffffff'; g.beginPath(); g.arc(x, yy, r, 0, 6.3); g.fill(); }
+    const copos = (n, y0, y1, r0, r1) => { for (let k = 0; k < n; k++) { const x = rnd() * W, yy = y0 + rnd() * (y1 - y0), r = r0 + rnd() * (r1 - r0); g.globalAlpha = 0.45 + rnd() * 0.5; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, yy, r, 0, 6.3); g.fill(); } g.globalAlpha = 1; };
+    copos(80, 0, suelo, 2, 6);
+    // el suelo nevado
+    const loma = () => { g.beginPath(); g.moveTo(-20, suelo + 48); g.quadraticCurveTo(W / 2, suelo - 56, W + 20, suelo + 48); };
+    const sue = g.createLinearGradient(0, suelo - 50, 0, H); sue.addColorStop(0, '#ffffff'); sue.addColorStop(1, '#d3e2fa');
+    loma(); g.lineTo(W + 20, H + 20); g.lineTo(-20, H + 20); g.closePath(); g.fillStyle = sue; g.fill();
+    loma(); g.lineWidth = 6; g.strokeStyle = TINTA; g.stroke();
+    // la casita, como en el mapa: nivel, oro o diamante, color del tejado y tuneos (o su tumba, o sus ruinas)
+    const L = LOOK[i], o = ORO[i], nv = NIV[i];
+    const E = encuadre(L, o, AN, Math.max(80, suelo - hueco + 8), alta ? 290 : 236, es !== 2 ? nv : -1), h = E.h, hx = M + E.x, hy = suelo - h * 0.5;
+    if (L) adorno(hx, hy, h, es, L, false, nv); casa(hx, hy, h, es, o, TUMBA[i], i); if (L) adorno(hx, hy, h, es, L, true, nv);
+    copos(24, hueco - 30, suelo - 10, 3, 7);
+    // cabecera: el logo y el juego
+    if (demo) { g.fillStyle = '#d90f1e'; g.fillRect(0, logoY - 44 - 58, W, 50); pT('VISTA DE PRUEBA · DATOS INVENTADOS', W / 2, logoY - 44 - 23, 26, 900, '#ffffff'); }
+    g.beginPath(); g.arc(M + 44, logoY, 44, 0, 6.3); g.fillStyle = '#ffd43b'; g.fill();
+    g.beginPath(); g.arc(M + 71, logoY - 15.5, 7.8, 0, 6.3); g.fillStyle = '#ff2e4d'; g.fill();
+    pT('LQP', M + 41, logoY + 12, 32, 900, TINTA);
+    pT('LO QUE PASA', M + 104, logoY + 12, 34, 900, '#ffffff', 'left');
+    pT('EL ÚLTIMO PUEBLO EN PIE', W - M, logoY + 10, 24, 800, '#ffd43b', 'right');
+    // felicitación
+    pT(fel, W / 2, felY, fs, 900, '#ffffff', 'center', fs * 0.17, fs * 0.08);
+    pT('desde', W / 2, desY, ds, 800, '#ffd43b', 'center', ds * 0.24);
+    // el cartel de entrada al pueblo, con nieve encima (y tachado si ha caído, como en la ficha)
+    const gan = e === 'ganador';
+    g.fillStyle = TINTA; caja(sx - 7, sy + 5, sw + 14, sh + 14, 28); g.fill();
+    g.fillStyle = '#ffffff'; caja(sx - 7, sy - 7, sw + 14, sh + 14, 28); g.fill();
+    g.fillStyle = gan ? TINTA : '#d90f1e'; caja(sx, sy, sw, sh, 22); g.fill();
+    g.fillStyle = gan ? '#ffd43b' : '#ffffff'; caja(sx + 16, sy + 16, sw - 32, sh - 32, 10); g.fill();
+    if (e === 'eliminado') { g.save(); caja(sx + 16, sy + 16, sw - 32, sh - 32, 10); g.clip(); g.strokeStyle = '#d90f1e'; g.lineWidth = 20; g.beginPath(); g.moveTo(sx, sy + sh); g.lineTo(sx + sw, sy); g.stroke(); g.restore(); }   // tachado por debajo del nombre, que se lea
+    const ty = sy + (sh - lin.length * lh) / 2;
+    lin.forEach((l, k) => { const ly = ty + k * lh + ns * 0.88; if (e === 'eliminado') { g.font = '900 ' + ns + 'px Montserrat, sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = ns * 0.16; g.strokeStyle = '#ffffff'; g.strokeText(l, W / 2, ly); } pT(l, W / 2, ly, ns, 900, '#101014'); });
+    const bolas = [], gotas = [], banda = () => caja(sx - 3, sy - 13, sw + 6, 27, 13);
+    for (let x = sx + 16; x <= sx + sw - 16; x += 30 + rnd() * 12) bolas.push([x, sy - 7 - rnd() * 6, 17 + rnd() * 7]);
+    for (let k = 0; k < 3; k++) gotas.push([sx + 60 + rnd() * (sw - 120), 30 + rnd() * 16]);
+    g.lineWidth = 8; g.strokeStyle = TINTA; banda(); g.stroke(); for (const [x, yy, r] of bolas) { g.beginPath(); g.arc(x, yy, r, 0, 6.3); g.stroke(); } for (const [x, l] of gotas) { caja(x - 7, sy, 14, l, 7); g.stroke(); }
+    g.fillStyle = '#ffffff'; banda(); g.fill(); for (const [x, yy, r] of bolas) { g.beginPath(); g.arc(x, yy, r, 0, 6.3); g.fill(); } for (const [x, l] of gotas) { caja(x - 7, sy, 14, l, 7); g.fill(); }
+    // la provincia (cartel azul) y, si es de oro o de diamante, su insignia
+    const px = (W - (juntos ? pw + 16 + iw : pw)) / 2;
+    g.fillStyle = '#ffffff'; caja(px - 5, filaP - 5, pw + 10, ph + 10, 14); g.fill();
+    g.fillStyle = '#0a56b0'; caja(px, filaP, pw, ph, 10); g.fill();
+    pT(pv, px + pw / 2, filaP + ph * 0.66, pvs, 700, '#ffffff');
+    if (ins) { const ix = juntos ? px + pw + 16 : (W - iw) / 2, iy = juntos ? filaP : filaP + ph + 14, dia = DIAM[i] > 0;
+      g.fillStyle = TINTA; caja(ix, iy + 5, iw, ph, 10); g.fill();
+      g.fillStyle = dia ? '#c6f3ff' : '#ffc526'; caja(ix, iy, iw, ph, 10); g.fill(); g.lineWidth = 4; g.strokeStyle = TINTA; g.stroke();
+      destello(ix + 32, iy + ph / 2, ph * 0.3, 50, dia ? '#ffffff' : '#fff6c4');
+      pT(ins, ix + 56 + (iw - 74) / 2, iy + ph * 0.5 + iS * 0.36, iS, 900, TINTA); }
+    // cómo va, la frase y el pie con la web
+    stL.forEach((l, k) => pT(l, W / 2, stT + k * stS * 1.3 + stS * 0.95, stS, 700, TINTA));
+    frL.forEach((l, k) => pT(l, W / 2, frT + k * frS * 1.24 + frS * 0.95, frS, 800, '#c10d1b'));
+    g.fillStyle = TINTA; caja(M, pieT + 9, AN, pieH, 26); g.fill();
+    g.fillStyle = '#ffd43b'; caja(M, pieT, AN, pieH, 26); g.fill(); g.lineWidth = 6; g.strokeStyle = TINTA; g.stroke();
+    pT('¿Sobrevivirá tu pueblo? Búscalo en', W / 2, pieT + pieH * 0.38, 30, 800, TINTA);
+    pT('loquepasahoy.es', W / 2, pieT + pieH * 0.8, 60, 900, TINTA);
+  } finally { cx = antes; }
+}
+function postalAlt(t, e) { return 'La postal: ' + POSTAL_FEL[postalFel] + ' desde ' + t.n + ' (' + donde(t) + '), con su casita en la nieve. ' + postalEstado(t, e) + ' ' + POSTAL_FRASES[postalFra] + ' Al pie: ¿Sobrevivirá tu pueblo? Búscalo en loquepasahoy.es.'; }
+function postalFicha(t, e) {                  // el bloque de la postal en la ficha: cerrado, una miniatura y el botón; abierto, la postal, las opciones y compartir
+  if (e === 'nojuega') return '';
+  const T = parte(t.n);
+  if (!postal) return `<div class="postal" id="f-postal-caja"><div class="postal-cab"><canvas class="postal-mini" id="f-pmini" width="84" height="105" aria-hidden="true"></canvas><div><h3>Postal de Navidad de ${T}</h3><p>Gratis, con su casita tal y como está en el mapa, para WhatsApp o tus historias.</p></div></div>`
+    + `<button type="button" class="boton postal-abre" id="f-postal"><span>Hacer la postal</span><span class="precio">Gratis</span></button></div>`;
+  const J = JUEGO, L = LOOK[sel], navi = !!(L && L.luces && L.nieve && L.arbol), src = postalDe === t.c && postalURL ? ` src="${esc(postalURL)}"` : '';
+  let h = `<div class="postal" id="f-postal-caja" tabindex="-1" role="group" aria-labelledby="f-postal-t"><h3 id="f-postal-t">Postal de Navidad de ${T}</h3>`
+    + `<img class="postal-img${postalFmt === 'h' ? ' alta' : ''}" id="f-pimg" width="1080" height="${POSTAL_FMT[postalFmt].H}"${src} alt="${esc(postalAlt(t, e))}">`
+    + `<div class="fila postal-bot">${PUEDE_FOTO ? '<button type="button" class="boton" id="f-pcompartir">Compartir</button>' : ''}<button type="button" class="boton${PUEDE_FOTO ? ' blanco' : ''}" id="f-pdescargar">Descargar</button></div>`
+    + `<p class="aviso" id="f-postal-aviso" role="status"></p>`
+    + `<div class="popc"><p class="popc-t" id="f-pfel-t">Felicitación</p><div class="popc-f" role="group" aria-labelledby="f-pfel-t">${POSTAL_FEL.map((f, k) => `<button type="button" class="chip pfel" data-v="${k}" aria-pressed="${k === postalFel}">${f}</button>`).join('')}</div></div>`
+    + `<div class="popc"><p class="popc-t">Frase</p><p class="popc-frase">${esc(POSTAL_FRASES[postalFra])}</p><button type="button" class="chip" id="f-pfrase">Otra frase</button></div>`
+    + `<div class="popc"><p class="popc-t" id="f-pfmt-t">Tamaño</p><div class="popc-f" role="group" aria-labelledby="f-pfmt-t">${Object.keys(POSTAL_FMT).map((k) => `<button type="button" class="chip pfmt" data-v="${k}" aria-pressed="${k === postalFmt}">${POSTAL_FMT[k].n}</button>`).join('')}</div><p class="popc-ayuda">Postal, para mandarla por chat. Historia, a pantalla completa, para estados e historias.</p></div>`
+    + `<p class="postal-letra">Se hace aquí, en tu móvil u ordenador, y no se sube a ningún sitio. Sale con la casita tal y como está ahora en el mapa: si la tuneas, sale tuneada.</p>`;
+  const v = J.tuneos.get(t.c) || {}, cab = L && L.cabeza, est = !cab || cab === 'estrella' || (v.estrella || 0) + 1 > (v[cab] || 0);   // la estrella va en la cabeza: solo sale si queda como lo más votado
+  if (J.pago.packNavidad && e !== 'eliminado' && !navi) h += `<div class="postal-navi"><p><b>¿Más navideña?</b> Con el pack Navidad, su casita lleva luces, nieve en el tejado${est ? ', árbol y estrella' : ' y árbol'} en el mapa y en la postal, en unos minutos${est ? '' : ' (y suma un voto para la estrella)'}.</p>`
+    + `<a class="boton navidad largo" id="f-pnpagar" target="_blank" rel="noopener" href="${esc(J.demo ? '#juego' : J.pago.packNavidad.split('{ref}').join('PNV-' + t.c))}"><span>Pack Navidad</span><span class="precio">${PRECIO.packNavidad} €</span></a>`
+    + `<p class="postal-letra">${eur(PRECIO.packNavidad)}, IVA incluido. Como mucho, en 24 horas. Solo decorativo: no cambia el sorteo. Solo para mayores de 18 años.</p></div>`;
+  return h + '<button type="button" class="chip" id="f-postal-cerrar">Cerrar</button></div>';
+}
+function pintaPostal() {                      // la miniatura (cerrada) o la postal entera (abierta), y el archivo para compartirla o descargarla
+  if (sel < 0) return; const i = sel, t = PUEBLOS[i];
+  if (!postalLetra && document.fonts && document.fonts.check && !document.fonts.check('900 40px Montserrat')) { postalLetra = true; document.fonts.load('900 40px Montserrat').then(() => { if (sel === i) pintaPostal(); }, () => {}); }
+  const m = $('f-pmini'); if (m) { dibujaPostal(m, i, Math.round(84 * Math.min(3, window.devicePixelRatio || 1)), 'p'); return; }
+  const im = $('f-pimg'); if (!im) return;
+  const c = POSTAL_CV || (POSTAL_CV = document.createElement('canvas')), vez = ++postalVez; dibujaPostal(c, i, 1080, postalFmt); postalFile = null;
+  if (!c.toBlob) { postalURL = c.toDataURL('image/jpeg', 0.92); postalDe = t.c; im.src = postalURL; return; }
+  c.toBlob((b) => { if (vez !== postalVez || !b) return;
+    if (postalURL && postalURL.slice(0, 5) === 'blob:') URL.revokeObjectURL(postalURL);
+    postalURL = URL.createObjectURL(b); postalDe = t.c;
+    try { postalFile = new File([b], postalNombre(t), { type: 'image/jpeg' }); } catch (e) { postalFile = null; }
+    const x = $('f-pimg'); if (x) x.src = postalURL; }, 'image/jpeg', 0.92);
+}
+function abrePostal() {                       // lleva la vista y el foco a la postal recién abierta
+  const p = $('f-postal-caja'); if (!p || !postal) return; p.focus({ preventScroll: true });
+  const r = p.getBoundingClientRect(); if (r.top < 8 || r.top > innerHeight * 0.45) scrollTo({ top: Math.max(0, r.top + scrollY - 14), behavior: CALMA ? 'auto' : 'smooth' });
+}
+function repintaPostal(foco) {                // al cambiar una opción solo cambia el bloque de la postal: el foco se queda en el botón tocado
+  const v = $('f-postal-caja'); if (!v || sel < 0) return; const t = PUEBLOS[sel];
+  v.outerHTML = postalFicha(t, estado(t.c)); pintaPostal(); const b = foco && document.querySelector(foco); if (b) b.focus({ preventScroll: true });
+}
+function pidePostal(enfoca) {                  // «Haz la postal» sin pueblo elegido: el de la ficha, el guardado o, si no hay, al buscador
+  pendiente = 'postal'; const g = IDX.get(guardado.lee());
+  if (g != null) { elige(g, 'mio'); return; }
+  $('postal-pista').hidden = false;
+  scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
+}
+
 function pintaFicha(conGolpe) {
   const F = $('ficha'), S = $('sello');
   pintaApoya();
@@ -2030,11 +2221,11 @@ function pintaFicha(conGolpe) {
   }
   const mio = guardado.lee() === t.c;
   F.innerHTML = `<div class="senal" data-e="${e}"><div class="senal-cartel"${t.n.length > 22 ? ' style="font-size:19px"' : ''}>${T.replace(/\//g, '/<wbr>')}</div><div class="senal-prov">${esc(pv)}</div>${ORO[sel] ? `<div class="senal-oro">${DESTELLO}Pueblo de oro</div>` : ''}<div class="senal-patas"><i></i><i></i></div></div>
-    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${tuneoFicha(t, e)}${oroFicha(t, e)}<hr class="sep">
+    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${tuneoFicha(t, e)}${oroFicha(t, e)}${postalFicha(t, e)}<hr class="sep">
     <div class="fila"><button type="button" class="boton blanco" id="f-guardar">${mio ? 'Dejar de guardarlo' : 'Guardar como mi pueblo'}</button>
     <button type="button" class="boton blanco" id="f-compartir">${navigator.share ? 'Compartir' : 'Copiar enlace'}</button>${e !== 'nojuega' && !JUEGO.demo ? `<a class="boton wa" href="${esc(waHref(sel))}" target="_blank" rel="noopener">Pide apoyo por WhatsApp</a>` : ''}</div>
     <p class="aviso" id="f-aviso" role="status"></p>`;
-  F.hidden = false; pintaTuneos();
+  F.hidden = false; pintaTuneos(); pintaPostal();
   S.textContent = SELLO[e]; S.dataset.e = e; S.hidden = false;
   if (conGolpe) { S.classList.remove('pum'); void S.offsetWidth; S.classList.add('pum'); }
   mono(POSTURA[e]);
@@ -2077,6 +2268,21 @@ $('ficha').addEventListener('click', async (ev) => {
     if (!guardado.pon(mio ? null : t.c)) { aviso('Este navegador no deja guardar datos. Usa «' + $('f-compartir').textContent + '» y guarda el enlace.'); return; }
     b.textContent = mio ? 'Guardar como mi pueblo' : 'Dejar de guardarlo';
     aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles();
+  } else if (b.id === 'f-postal') { postal = true; pintaFicha(false); abrePostal(); }
+  else if (b.id === 'f-postal-cerrar') { postal = false; pintaFicha(false); if ($('f-postal')) $('f-postal').focus({ preventScroll: true }); }
+  else if (b.classList.contains('pfel')) { postalFel = Math.min(POSTAL_FEL.length - 1, Math.max(0, +b.dataset.v || 0)); repintaPostal('#f-postal-caja .pfel[data-v="' + postalFel + '"]'); }
+  else if (b.classList.contains('pfmt')) { postalFmt = b.dataset.v === 'h' ? 'h' : 'p'; repintaPostal('#f-postal-caja .pfmt[data-v="' + postalFmt + '"]'); }
+  else if (b.id === 'f-pfrase') { postalFra = (postalFra + 1) % POSTAL_FRASES.length; repintaPostal('#f-pfrase'); }
+  else if (b.id === 'f-pcompartir') {
+    const av = $('f-postal-aviso');
+    if (!postalFile || postalDe !== t.c) { av.textContent = 'Un momento, que la postal se está haciendo. Vuelve a tocar «Compartir».'; return; }
+    const url = location.href.split('#')[0] + '#pueblo-' + t.c;
+    try { await navigator.share({ files: [postalFile], text: POSTAL_FEL[postalFel].replace(/!$/, '') + ' desde ' + t.n + '! ¿Sobrevivirá tu pueblo? ' + url }); av.textContent = ''; }
+    catch (err) { if (!err || err.name !== 'AbortError') av.textContent = 'No se ha podido compartir. Descárgala y mándala tú, o mantén el dedo sobre la postal para guardarla.'; }
+  } else if (b.id === 'f-pdescargar') {
+    let u = postalFile && postalDe === t.c ? postalURL : ''; if (!u) { const c = POSTAL_CV || (POSTAL_CV = document.createElement('canvas')); dibujaPostal(c, sel, 1080, postalFmt); u = c.toDataURL('image/jpeg', 0.92); }
+    const a = document.createElement('a'); a.href = u; a.download = postalNombre(t); document.body.appendChild(a); a.click(); a.remove();
+    $('f-postal-aviso').textContent = 'Descargada. Si no la encuentras en tus descargas, mantén el dedo (o haz clic derecho) sobre la postal y guárdala.';
   } else if (b.id === 'f-compartir') {
     const url = location.href.split('#')[0] + '#pueblo-' + t.c, e = estado(t.c);
     const texto = e === 'enpie' ? t.n + ' sigue en pie.' : e === 'eliminado' ? t.n + ' ha caído.' : e === 'ganador' ? t.n + ' ha ganado.' : e === 'puede' ? '¿Está apuntado ' + t.n + '? Con un comentario entra.' : t.n + ' en El último pueblo en pie.';
@@ -2098,6 +2304,11 @@ for (const b of document.querySelectorAll('.ir-pago')) b.addEventListener('click
   if (sel >= 0) abreLista(busca(q.value));                                                       // el que se estaba mirando sale el primero: un toque si es el suyo, o escribe otro
 });
 const vaBuscar = () => { scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); q.focus({ preventScroll: true }); };
+$('postal-cta').addEventListener('click', () => {              // «Haz la postal de Navidad»: la del pueblo que se mira, la del guardado o, si no hay, al buscador
+  if (!JUEGO) return;
+  if (sel >= 0 && estado(PUEBLOS[sel].c) !== 'nojuega') { if (!postal) { postal = true; pintaFicha(false); } abrePostal(); return; }
+  pidePostal(true);
+});
 $('ranking').addEventListener('click', (ev) => {
   const tab = ev.target.closest('[role="tab"]'); if (tab) { if (rkVista !== tab.dataset.v) { rkVista = tab.dataset.v; rkMas = false; pintaRanking(); } return; }
   if (ev.target.closest('#rk-mas')) { rkMas = !rkMas; pintaRanking(); if (!rkMas) $('rk-panel').scrollIntoView({ block: 'nearest', behavior: CALMA ? 'auto' : 'smooth' }); return; }
@@ -2116,6 +2327,7 @@ function elige(i, desde) {
   pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'color' && JUEGO.pago[quiere] && vale ? quiere : '';
   tunea = (quiere === 'tuneo' || quiere === 'packNavidad' || quiere === 'combo' || quiere === 'color') && !!JUEGO.pago.tuneo && vale; tuneoCosa = ''; cesta = [];
   tuneoPack = quiere === 'combo' && JUEGO.pago.combo && estado(t.c) !== 'eliminado' ? 'combo' : '1';
+  postal = quiere === 'postal' && vale; $('postal-pista').hidden = true;
   q.value = t.n; $('q-borrar').hidden = false; cierraLista();
   const medio = Math.max(t.a ? 7 : 12, Math.min(250, radioVecinos(i) * 1.75));      // con las aldeas hay sitios con casitas a 200 m: se acerca más
   vuela(t.x, t.y, Math.min(W, H * 1.15) / base / 2 / medio);
@@ -2123,11 +2335,12 @@ function elige(i, desde) {
   if (location.hash !== '#pueblo-' + t.c) location.hash = 'pueblo-' + t.c;
   if (pagoModo) { q.blur(); abrePago(); }
   else if (tunea) { q.blur(); abreTuneo(); }
+  else if (postal) { q.blur(); abrePostal(); }
   else if (desde === 'ranking') { const d = matchMedia('(max-width: 939px)').matches ? $('buscar') : $('juego'); scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); $('ficha').focus({ preventScroll: true }); }
   else if (desde === 'busca' && matchMedia('(max-width: 939px)').matches) { q.blur(); scrollTo({ top: $('buscar').getBoundingClientRect().top + scrollY - 10, behavior: CALMA ? 'auto' : 'smooth' }); }
 }
 function suelta() {
-  sel = -1; pagoModo = pendiente = ''; tunea = false; tuneoCosa = ''; cesta = []; q.value = ''; $('q-borrar').hidden = true; cierraLista(); pintaFicha(false); vuela(MAPA.w / 2, MAPA.h / 2, 1);
+  sel = -1; pagoModo = pendiente = ''; tunea = false; postal = false; tuneoCosa = ''; cesta = []; q.value = ''; $('q-borrar').hidden = true; cierraLista(); pintaFicha(false); vuela(MAPA.w / 2, MAPA.h / 2, 1);
   if (/^#pueblo-/.test(location.hash)) { try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { location.hash = ''; } }
 }
 $('ver-todo').addEventListener('click', () => vuela(MAPA.w / 2, MAPA.h / 2, 1));
@@ -2303,13 +2516,15 @@ function demo(f) {
   j.flores = { 13019: 6, 13061: 1 };
   j.recientes = [['13082', 'vecino', 1, '', 0.3], ['13028', 'navidad', 1, '', 0.5], ['13019', 'flores', 3, '', 0.9], ['27051', 'tuneo', 1, 'ciguena', 1.2], ['13005', 'oro', 2, '', 3], ['41095', 'tuneo', 1, 'paraguas', 5.5], ['03031', 'oro', 1, '', 27], ['22130', 'tuneo', 2, 'boina', 51]]
     .map(([c, t, n, k, h]) => ({ c, t, n, k, s: Math.round(ya - h * 3600) }));
-  JUEGO = prepara(j); pagoModo = pendiente = ''; tunea = false; tuneoCosa = ''; cesta = []; $('demo').hidden = false; refresca();
+  JUEGO = prepara(j); pagoModo = pendiente = ''; tunea = false; postal = false; tuneoCosa = ''; cesta = []; $('demo').hidden = false; refresca();
 }
-$('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendiente = ''; tunea = false; tuneoCosa = ''; cesta = []; $('demo').hidden = true; refresca(); });
+$('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendiente = ''; tunea = false; postal = false; tuneoCosa = ''; cesta = []; $('demo').hidden = true; refresca(); });
 function leeHash() {
   const h = location.hash.slice(1); let m;
   if ((m = /^pueblo-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { if (i !== sel) elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1] }; }
   else if ((m = /^tunea-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tuneo'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tunea: true }; }     // enlace directo a la tienda de un pueblo
+  else if ((m = /^postal-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'postal'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], postal: true }; }   // enlace directo a la postal de un pueblo
+  else if (h === 'postal' && sel < 0) pidePostal(false);
   else if ((m = /^demo-(inscripcion|cerrado|listo|jugando|final)$/.exec(h))) demo(m[1]);
 }
 

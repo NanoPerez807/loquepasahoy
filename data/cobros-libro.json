@@ -1574,6 +1574,24 @@
    "c": "48054",
    "k": "verde",
    "n": 1
+  },
+  {
+   "h": "fc201eba1b225ff89cc2fabe",
+   "creado": 1796385918,
+   "cent": 300,
+   "t": "ORO",
+   "c": "02027",
+   "n": 1
+  },
+  {
+   "h": "fc201eba1b225ff89cc2fabe+VEC",
+   "creado": 1796385918,
+   "cent": 1000,
+   "anadido": true,
+   "t": "VEC",
+   "c": "02027",
+   "n": 1,
+   "revisar": true
   }
  ],
  "guia": {

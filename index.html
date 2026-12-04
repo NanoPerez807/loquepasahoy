@@ -299,6 +299,15 @@ html.eventos [data-sin-eventos]{display:none!important}
 @media (hover:hover){.rk-tabs button[aria-selected="false"]:hover{background:rgba(255,255,255,.16)}}
 .rk-tabs .corto{display:none}
 @media (max-width:359px){.rk-tabs button{padding:0 7px;font-size:12.5px}.rk-tabs .largo{display:none}.rk-tabs .corto{display:inline}}
+/* ranking de cada provincia (desde el 04-12): el desplegable va bajo las pestañas, solo en «Pueblos» */
+.rk-filtro{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin:-10px auto 22px;font-weight:800;font-size:15.5px}
+.rk-filtro select{min-width:0;max-width:100%;min-height:44px;padding:0 42px 0 16px;border:var(--borde);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%230b1736' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center/14px 14px;color:var(--tinta);font:800 15.5px/1.2 var(--letra);box-shadow:0 3px 0 var(--tinta);-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis}
+.rk-filtro select:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 3px 0 var(--tinta)}
+.rk-nota{max-width:560px;margin:14px auto 0;text-align:center;font-weight:700;font-size:15px;line-height:1.42;color:#ebe8ff;text-wrap:balance}
+.rk-nota b{color:#fff;font-weight:900}
+.med{display:inline-block;width:19px;height:19px;margin:0 4px -4px 0}
+.senal-n1 .med{margin:0}
+a.rkp{font-weight:800;text-underline-offset:3px}
 .podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(6px,2.4vw,16px);max-width:540px;margin:0 auto}
 .podio>li:nth-child(1){order:2}.podio>li:nth-child(3){order:3}
 .podio .vacio{grid-column:1/-1;padding:30px 0;text-align:center;font-weight:700}
@@ -310,7 +319,7 @@ html.eventos [data-sin-eventos]{display:none!important}
 .hito-cuerpo{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;min-height:var(--alto);padding:10px clamp(3px,1.5vw,10px) 12px;background:#fff;border:3px solid var(--tinta);border-top:0;border-radius:0 0 5px 5px;text-align:center;box-shadow:0 7px 0 rgba(11,23,54,.4)}
 .hito[data-pos="1"]{--alto:clamp(136px,40vw,170px)}.hito[data-pos="2"]{--alto:clamp(104px,30vw,128px)}.hito[data-pos="3"]{--alto:clamp(86px,24vw,104px)}
 .hito-nom{max-width:100%;font-weight:900;font-size:clamp(12.5px,3.8vw,17px);line-height:1.12;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
-.hito-sub{max-width:100%;font-weight:600;font-size:clamp(10.5px,3.1vw,13px);line-height:1.2;color:#3a4366;overflow-wrap:anywhere}
+.hito-sub{max-width:100%;font-weight:600;font-size:clamp(10.5px,3.1vw,13px);line-height:1.2;color:#3a4366;overflow-wrap:anywhere;hyphens:auto}
 .hito-pts{margin-top:auto;padding-top:6px;font-weight:700;font-size:clamp(10.5px,3vw,12.5px);line-height:1.1}
 .hito-pts b{display:block;font-weight:900;font-size:clamp(23px,7vw,34px);line-height:1;font-variant-numeric:tabular-nums}
 .hito.libre .hito-cap{background:#d4d7e6;color:#5c6480}
@@ -414,6 +423,7 @@ html.eventos [data-sin-eventos]{display:none!important}
 .marcas .botones{display:flex;flex-wrap:wrap;gap:0 12px}
 .senal-oro{display:inline-flex;align-items:center;gap:6px;margin-top:7px;background:var(--oro);border:2px solid var(--tinta);border-radius:7px;padding:3px 11px 2px 8px;font-weight:800;font-size:13.5px;line-height:1.3}
 .senal-oro svg{flex:none}
+.senal-n1{background:#fff}
 .ficha>*{min-width:0}
 .oro{display:grid;gap:12px;justify-items:start;width:100%;max-width:520px;min-width:0;background:#fff;border:var(--borde);border-radius:14px;padding:14px 14px 16px}
 .oro-estado{font-weight:600}
@@ -438,6 +448,7 @@ html.eventos [data-sin-eventos]{display:none!important}
 .disco.diamante{border-color:#1ea7dc;background:linear-gradient(135deg,#ecfcff,#a4e9ff)}
 .disco.paleta{border-color:#8a4dff;background:radial-gradient(circle,#fff 0 54%,transparent 55%),conic-gradient(#2f7bff 0 20%,#22b35e 0 40%,#8a4dff 0 60%,#ff5fa2 0 80%,#2a2d36 0)}
 .disco.niveles{border-color:var(--tinta)}
+.disco.medalla{border-color:#ff2e4d;background:radial-gradient(circle at 36% 32%,#fff6c4 0 16%,var(--sol) 17% 100%);color:var(--tinta)}
 .boton.diamante{background:linear-gradient(135deg,#dff8ff,#86ddff)}
 .colores{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .colores .color{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px 6px 8px;border:2.5px solid var(--tinta);border-radius:999px;background:#fff;color:var(--tinta);font-weight:800;font-size:14px;text-decoration:none}
@@ -706,6 +717,8 @@ html.eventos [data-sin-eventos]{display:none!important}
           <button type="button" class="chip ir-pago" data-m="color" hidden>Pinta el tejado de tu pueblo</button><p class="pronto mini" data-m="color">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco niveles" aria-hidden="true">▲</span><div><h3>Niveles de casita <span class="etiqueta">Nuevo</span></h3><p>Cada euro es un punto, y con los puntos la casita de tu pueblo crece en el mapa: huerto (3), piscina (10), chalet (25), mansión (50), palacio (100), castillo (250), rascacielos (500), catedral (750) y, a los 1.000 puntos, su propio cohete.</p>
           <a class="chip" href="#rk-niv-t">Ver los niveles</a></div></li>
+        <li class="nuevo"><span class="disco medalla" aria-hidden="true">1</span><div><h3>N.º 1 de tu provincia <span class="etiqueta">Nuevo</span></h3><p>Cada provincia tiene su propio ranking de pueblos. El que más puntos tiene lleva en su casita la medalla del n.º 1 de la provincia, en el mapa, hasta que otro de su provincia le pase.</p>
+          <a class="chip" href="#ranking" id="ap-prov">Ver el ranking de tu provincia</a></div></li>
         <li><span class="disco">10<small>€</small></span><div><h3>Vecino de honor</h3><p>Tu nombre y tu pueblo salen en los agradecimientos de un episodio, y tu pueblo suma un apoyo de oro y 10 puntos en el ranking.</p>
           <button type="button" class="chip ir-pago" data-m="vecino" hidden>Hazte vecino de honor</button><p class="pronto mini" data-m="vecino">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco combo">9<small>€</small></span><div><h3>Combo pueblo completo <span class="etiqueta">Nuevo</span></h3><p>Tu pueblo se vuelve de oro, lleva la Navidad completa (luces, nieve, árbol y estrella) y 5 tuneos que eliges tú, en un solo pago. 12 puntos en el ranking. Por separado serían 10 €.</p>
@@ -727,7 +740,7 @@ html.eventos [data-sin-eventos]{display:none!important}
         <summary>Condiciones de los apoyos</summary>
         <ul>
           <li><b>Qué compras.</b> Todos los precios llevan el IVA incluido. Tuneo: 1 € cada uno, IVA incluido. Es un adorno para la casita de un pueblo en este mapa (gorro, gafas, luces, una vaca…). Pueblo de oro: 3 € por apoyo, IVA incluido. La casita de tu pueblo se ve dorada en este mapa. Vecino de honor: 10 €, IVA incluido. Tu nombre y tu pueblo salen en los agradecimientos de un episodio del juego, y tu pueblo suma un apoyo de oro.</li>
-          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; combo pueblo completo, 12). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios.</li>
+          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; combo pueblo completo, 12). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
           <li><b>Diamante y color del tejado.</b> Pueblo de diamante: 10 € cada uno, IVA incluido; la casita de tu pueblo se ve de diamante en este mapa y en el tablero de los episodios (10 puntos). Color del tejado: 1 € cada voto, IVA incluido; el tejado lleva el color más votado (si empatan, el que va antes: azul, verde, morado, rosa, negro) y cada voto es 1 punto. Si el pueblo cae, su tumba es de diamante y se queda con todo lo demás.</li>
           <li><b>Niveles de casita.</b> Con los puntos del ranking, la casita de cada pueblo crece en este mapa y en el tablero de los episodios: casa con huerto a los 3 puntos, piscina a los 10, chalet a los 25, mansión a los 50, palacio a los 100, castillo a los 250, rascacielos a los 500, catedral a los 750 y cohete a los 1.000. Es solo decorativo y no cambia el sorteo: el cohete no despega.</li>
           <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
@@ -760,15 +773,17 @@ html.eventos [data-sin-eventos]{display:none!important}
   <div class="sec-in rk-in">
     <div class="rk-cab">
       <h2 id="rk-t">El ranking de los pueblos</h2>
-      <p class="sub">Cada euro es un punto: un tuneo suma 1, un apoyo de oro 3 y un vecino de honor 10. El n.º 1 sale con corona en los episodios.</p>
+      <p class="sub">Cada euro es un punto: un tuneo suma 1, un apoyo de oro 3 y un vecino de honor 10. El n.º 1 sale con corona en los episodios, y el n.º 1 de cada provincia lleva medalla en el mapa.</p>
     </div>
     <div class="rk-tabla">
       <div class="rk-tabs" role="tablist" aria-label="Ranking de">
         <button type="button" role="tab" id="rk-t-pueblos" data-v="pueblos" aria-selected="true" aria-controls="rk-panel">Pueblos</button><button type="button" role="tab" id="rk-t-provincias" data-v="provincias" aria-selected="false" aria-controls="rk-panel" tabindex="-1">Provincias</button><button type="button" role="tab" id="rk-t-comunidades" data-v="comunidades" aria-selected="false" aria-controls="rk-panel" tabindex="-1" aria-label="Comunidades"><span class="largo">Comunidades</span><span class="corto" aria-hidden="true">CC. AA.</span></button>
       </div>
       <div class="rk-panel" id="rk-panel" role="tabpanel" aria-labelledby="rk-t-pueblos">
+        <div class="rk-filtro" id="rk-filtro"><label for="rk-prov">Pueblos de</label><select id="rk-prov"><option value="-1">toda España</option></select></div>
         <ol class="podio" id="podio"><li class="vacio">Cargando el ranking…</li></ol>
         <div class="podio-suelo" aria-hidden="true"></div>
+        <p class="rk-nota" id="rk-nota" aria-live="polite" hidden></p>
         <ol class="ranking" id="rk-lista" hidden></ol>
         <button type="button" class="chip" id="rk-mas" aria-controls="rk-lista" aria-expanded="false" hidden>Ver más</button>
       </div>
@@ -1024,6 +1039,8 @@ let sel = -1, faseVista = '';
 let ORO = null, OROS = [], NEG = new Map(), TUMBA = new Uint8Array(0);
 let DIAM = new Uint16Array(0), DIAS = [], TECHO = [], NIV = new Int8Array(0);               // diamantes por pueblo · índices de los de diamante · color del tejado · nivel de casita               // apoyos de oro por pueblo · índices de los dorados · negocios por pueblo
 let PUN = new Uint32Array(0), PRANK = [], PPOS = new Map(), RPROV = [], RCCAA = [], rkVista = 'pueblos', rkMas = false;   // puntos · ranking de pueblos y su puesto · provincias · comunidades
+let PROVR = new Map(), LIDER = new Set(), rkProv = -1;   // ranking de cada provincia (índice de PROV → sus pueblos con puntos, en orden) · el n.º 1 de cada una (lleva la medalla en el mapa) · la provincia que se ve en el ranking (-1: toda España)
+const PROV_MAX = 25;   // hasta cuántos euros se dice lo que le falta para ser el n.º 1 de su provincia (si es más, solo el puesto: nada de empujar a gastar mucho)
 let tunea = false, tuneoCosa = '', LOOK = [], N_TUN = 0, tuneoPack = '1', cesta = [];   // … · la cesta: cuántos (PACKS_T) y las cosas elegidas  // tienda de tuneos abierta · cosa elegida · lo que lleva cada casita · cuántas van tuneadas
 let pagoModo = '', pagoNombre = '', pendiente = '';       // panel de pago abierto ('oro' | 'vecino') · nombre del vecino · modo elegido antes de tener pueblo
 
@@ -1165,6 +1182,8 @@ function ranking() {                    // puntos de cada casita, su puesto y lo
   for (const i of PRANK) { const t = PUEBLOS[i], r = PROV[t.p].r; mete(pv, t.p, PROV[t.p].n, i); mete(ca, r, COMUN[r] || PROV[t.p].n, i); }   // en orden: el primero de cada una es su mejor pueblo
   const orden = (a, b) => b.pts - a.pts || PPOS.get(a.mejor) - PPOS.get(b.mejor);
   RPROV = [...pv.values()].sort(orden); RCCAA = [...ca.values()].sort(orden);
+  PROVR = new Map(); LIDER = new Set();                                   // el ranking de cada provincia sale del de España, en el mismo orden (a igualdad de puntos, el que llegó antes)
+  for (const i of PRANK) { const p = PUEBLOS[i].p; let L = PROVR.get(p); if (!L) { PROVR.set(p, L = []); LIDER.add(i); } L.push(i); }
   // Las metas conseguidas, con su hora, para «Últimos apoyos»: lo apuntado a mano (sin hora) es la base de cada provincia y los pagos del libro se suman en orden.
   const base = new Map(RPROV.map((o) => [o.k, o.pts])), H = (JUEGO.hist || []).filter((h) => IDX.has(h[0])).sort((a, b) => a[2] - b[2]);
   for (const [c, n] of H) { const p = PUEBLOS[IDX.get(c)].p; base.set(p, (base.get(p) || 0) - n); }
@@ -1234,7 +1253,7 @@ function refresca() {
   ranking();
   if (pagoModo && !JUEGO.pago[pagoModo]) pagoModo = '';
   if (tunea && !JUEGO.pago.tuneo) { tunea = false; tuneoCosa = ''; cesta = []; }
-  cv.setAttribute('aria-label', 'Mapa de España con una casita por cada pueblo, aldea, pedanía o parroquia.' + (OROS.length ? ' Las doradas son pueblos de oro.' : '') + (DIAS.length ? ' Las azules brillantes son de diamante.' : '') + ' Con los puntos, las casitas crecen: piscina, chalet, palacio, castillo…' + (N_TUN ? ' Algunas van tuneadas, con gorro, gafas o hasta una vaca.' : '') + ' Usa el buscador para encontrar el tuyo.');
+  cv.setAttribute('aria-label', 'Mapa de España con una casita por cada pueblo, aldea, pedanía o parroquia.' + (OROS.length ? ' Las doradas son pueblos de oro.' : '') + (DIAS.length ? ' Las azules brillantes son de diamante.' : '') + ' Con los puntos, las casitas crecen: piscina, chalet, palacio, castillo…' + (LIDER.size ? ' El n.º 1 de cada provincia lleva una medalla.' : '') + (N_TUN ? ' Algunas van tuneadas, con gorro, gafas o hasta una vaca.' : '') + ' Usa el buscador para encontrar el tuyo.');
   document.documentElement.classList.toggle('eventos', !!JUEGO.eventos);
   pintaPanel(); pintaPique(); pintaFicha(false); tic(); pide();
 }
@@ -1448,6 +1467,15 @@ function insignia(x, y, h, n) {             // cuántos apoyos de oro lleva (de 
   const r = Math.max(7.5, Math.min(11, h * 0.44)), bx = x + h * 0.56, by = y + h * 0.4, t = n > 99 ? '99+' : String(n);
   cx.beginPath(); cx.arc(bx, by, r, 0, 6.3); cx.fillStyle = '#0b1736'; cx.fill(); cx.lineWidth = 1.5; cx.strokeStyle = '#ffd43b'; cx.stroke();
   rotulo(t, bx, by + 0.5, '800 ' + (r * (t.length > 2 ? 0.82 : t.length > 1 ? 1 : 1.2)).toFixed(1) + 'px Montserrat, sans-serif', '#ffd43b');
+}
+function medalla(x, y, h) {                 // el n.º 1 de su provincia (LIDER): medalla de oro con su cinta, abajo a la izquierda de la casita (los apoyos de oro van a la derecha)
+  const r = Math.max(6, h * 0.3), mx = x - h * 0.56, my = y + h * 0.4;
+  cx.lineJoin = 'round'; cx.lineWidth = Math.max(1, r * 0.16); cx.strokeStyle = TINTA;
+  for (const [sg, col] of [[-1, '#ff2e4d'], [1, '#2d7ff9']]) {   // la cinta: dos tiras en V por detrás
+    cx.fillStyle = col; cx.beginPath(); cx.moveTo(mx + sg * r * 0.05, my - r * 0.55); cx.lineTo(mx + sg * r * 0.78, my - r * 1.72); cx.lineTo(mx + sg * r * 0.12, my - r * 1.96); cx.lineTo(mx - sg * r * 0.52, my - r * 0.8); cx.closePath(); cx.fill(); cx.stroke(); }
+  cx.beginPath(); cx.arc(mx, my, r, 0, 6.3); cx.fillStyle = '#ffd43b'; cx.fill(); cx.stroke();
+  if (r >= 9) { cx.beginPath(); cx.arc(mx, my, r * 0.74, 0, 6.3); cx.lineWidth = Math.max(0.8, r * 0.08); cx.strokeStyle = '#e58a00'; cx.stroke(); cx.strokeStyle = TINTA; }
+  rotulo('1', mx, my + r * 0.07, '900 ' + (r * 1.22).toFixed(1) + 'px Montserrat, sans-serif', TINTA);
 }
 // ----- tuneos. Medidas en alturas de casita (h), con el centro de la casita en (x, y): paredes de y-0,04h a y+0,5h, tejado hasta y-0,52h, puerta desde y+0,2h.
 const TINTA = '#0b1736';
@@ -1681,7 +1709,7 @@ function pinta(ahora) {
     vis.sort((a, b) => a[0] - b[0]);
     for (const v of vis) { const o = ORO[v[2]], h = hs * crece(v[2]) * (o || DIAM[v[2]] ? 1.18 : PUEBLOS[v[2]].a ? 0.84 : 1); if (!h) continue; const L = h >= 7.5 ? LOOK[v[2]] : null;
       if (L) adorno(v[1], v[0], h, EST[v[2]], L, false, NIV[v[2]]); casa(v[1], v[0], h, EST[v[2]], o, TUMBA[v[2]], v[2]); if (L) adorno(v[1], v[0], h, EST[v[2]], L, true, NIV[v[2]]); }
-    if (hs >= 7.5 && !entrando) for (const v of vis) if (ORO[v[2]]) insignia(v[1], v[0], hs * 1.18, ORO[v[2]]);
+    if (hs >= 7.5 && !entrando) for (const v of vis) { const i = v[2]; if (ORO[i]) insignia(v[1], v[0], hs * 1.18, ORO[i]); if (LIDER.has(i)) medalla(v[1], v[0], hs * (ORO[i] || DIAM[i] ? 1.18 : PUEBLOS[i].a ? 0.84 : 1)); }
     if (vista.k >= 5 && !anim) {                                                     // nombres de los vecinos, sin pisarse
       const cxm = W / 2, cym = H / 2, puestos = [[0, H - 58, 172, H], [W * 0.36, 0, W, 50]]; if (senalSel) { puestos.push([senalSel.x - 4, senalSel.y - 4, senalSel.x + senalSel.w + 4, senalSel.y + senalSel.h + 4], senalSel.casa); const g = senalSel.neg; if (g) puestos.push([g.x - 3, g.y - 9, g.x + g.w + 3, g.y + 24]); }
       const casas = vis.map((v) => [v[1] - hs * (LOOK[v[2]] && LOOK[v[2]].vaca ? 1.3 : 0.62), v[0] - hs * 0.58 - sobre(v[2], hs), v[1] + hs * (LOOK[v[2]] && LOOK[v[2]].arbol ? 1.2 : 0.62), v[0] + hs * 0.56, v[2]]);                     // tampoco encima de otra casita
@@ -1705,7 +1733,7 @@ function pinta(ahora) {
     if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
     cx.beginPath(); cx.arc(x, y + h * 0.08, h * 1.12, 0, 6.3); cx.fillStyle = 'rgba(255,212,59,.5)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = '#fff'; cx.stroke();
     cx.beginPath(); cx.arc(x, y + h * 0.08, h * 1.12 + 2.5, 0, 6.3); cx.lineWidth = 1.5; cx.strokeStyle = '#0b1736'; cx.stroke();
-    const L = LOOK[m]; if (L) adorno(x, y, h, EST[m], L, false, NIV[m]); casa(x, y, h, EST[m], ORO[m], TUMBA[m], m); if (L) adorno(x, y, h, EST[m], L, true, NIV[m]); if (ORO[m]) insignia(x, y, h, ORO[m]);
+    const L = LOOK[m]; if (L) adorno(x, y, h, EST[m], L, false, NIV[m]); casa(x, y, h, EST[m], ORO[m], TUMBA[m], m); if (L) adorno(x, y, h, EST[m], L, true, NIV[m]); if (ORO[m]) insignia(x, y, h, ORO[m]); if (LIDER.has(m)) medalla(x, y, h);
     if (m !== sel) continue;
     const py = y - h * 0.52 - sobre(m, h);
     cx.strokeStyle = '#0b1736'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(x, py); cx.lineTo(x, py - 15); cx.stroke();
@@ -1748,6 +1776,7 @@ function encajaPista() { const e = $('escena'), p = $('pista'); e.style.paddingT
 // ----- pueblos de oro. La página no cobra: lleva a la página de pago. Si el enlace de juego.json tiene {ref} (Stripe: client_reference_id),
 // el pueblo viaja en el enlace (ORO-13082, VEC-13082-Marta_G); si no, se enseña el texto que hay que pegar en el mensaje del pago.
 const DESTELLO = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7-2.7 7.8-2.7-7.8L1.5 12l7.8-2.7z" fill="#fff" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/></svg>';
+const MEDALLA = '<svg class="med" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 11.6 5.4 2.7 8.9 1.4l3.6 8.9z" fill="#ff2e4d" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.7 11.6l3.9-8.9-3.5-1.3-3.6 8.9z" fill="#2d7ff9" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="15.6" r="6.6" fill="#ffd43b" stroke="#0b1736" stroke-width="1.8"/><path d="M10.8 13.4l1.9-1.2v7" fill="none" stroke="#0b1736" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';   // la medalla del n.º 1 de cada provincia (la del mapa la pinta medalla())
 const limpiaNombre = (v) => String(v).replace(/[\u0000-\u001f<>{}]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30).trim();
 const refNombre = (v) => v.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40).replace(/_+$/, '');   // solo letras, cifras y guiones bajos
 const conRef = (m) => JUEGO.pago[m].indexOf('{ref}') >= 0;
@@ -1795,6 +1824,7 @@ function oroFicha(t, e) {                    // el bloque dorado de la ficha: cu
     h += `<p class="oro-estado"><b>${puntosT(pt)} en el ranking</b> (${minus(NIVELES[kn][1])}). ${pos === 0 ? (PRANK.length > 1 ? 'Va el n.º 1 de España: si nadie le pasa, sale con corona en los episodios.' : 'Es el único con puntos: de momento, el n.º 1 de España.')
       : 'Va el ' + (pos + 1) + '.º de España' + (ofrece ? ': con ' + miles(PUN[a] - pt + 1) + ' € adelanta a ' + esc(PUEBLOS[a].n) : '') + '.'}${n ? ' Lleva ' + apoyosT(n) + ' de oro.' : ''}${DIAM[sel] ? ' Es de diamante' + (DIAM[sel] > 1 ? ' (×' + DIAM[sel] + ')' : '') + '.' : ''}${e === 'eliminado' && n ? ' Cayó, pero con estilo: sus ruinas son doradas.' : ''}</p>`; }
   else if (ofrece && (J.pago.oro || J.pago.tuneo || J.pago.vecino)) h += `<p class="oro-estado"><b>Sin puntos todavía.</b> Con 1 € entra en el ranking${PRANK.length ? ', en el puesto ' + miles(PRANK.length + 1) : ' y se pone el n.º 1 de España'}.</p>`;
+  { const pr = (pt || ofrece) && (J.pago.oro || J.pago.tuneo || J.pago.vecino || pt) ? provTexto(sel, ofrece) : ''; if (pr) h += `<p class="oro-linea">${MEDALLA}${pr}${rkLink(t.p)}</p>`; }   // y en su provincia
   { const fl = J.flores.get(t.c); if (fl) h += `<p class="oro-linea">${fl === 1 ? 'Le han dejado un ramo de flores.' : 'Le han dejado ' + miles(fl) + ' ramos de flores.'}</p>`; }
   if (PROV[t.p]) h += `<p class="oro-linea">${metaTexto(t.p)}</p>`;
   if (vec) { const vu = [...vec.reduce((m, v) => m.set(v, (m.get(v) || 0) + 1), new Map())].map(([v, x]) => x > 1 ? v + ' (×' + x + ')' : v), L = vu.slice(0, 8).map((v) => [v, esc(v)]);   // el mismo nombre dos veces sale una, con «×2»
@@ -1820,6 +1850,8 @@ function pintaApoya() {                      // la sección «Haz de oro a tu pu
   const J = JUEGO;
   for (const b of document.querySelectorAll('.ir-pago')) { const m = b.dataset.m; b.hidden = !J.pago[m]; b.textContent = m === 'oro' ? 'Haz de oro a tu pueblo' : m === 'diamante' ? 'Haz de diamante a tu pueblo' : m === 'color' ? 'Pinta el tejado de tu pueblo' : m === 'vecino' ? 'Hazte vecino de honor' : m === 'packNavidad' ? 'Ponle la Navidad a tu pueblo' : m === 'combo' ? 'Combo para tu pueblo' : m === 'flores' || m === 'negocio' ? 'Busca tu pueblo' : 'Tunea tu pueblo'; }   // generales: no nombran el pueblo que se esté mirando
   for (const s of document.querySelectorAll('#apoya .pronto')) s.hidden = !!J.pago[s.dataset.m];
+  { const A = $('ap-prov'), g = IDX.get(guardado.lee()), i = g != null ? g : sel, p = i != null && i >= 0 && PROV[PUEBLOS[i].p] ? PUEBLOS[i].p : -1;   // «N.º 1 de tu provincia»: la del pueblo guardado o la del que se mira
+    A.textContent = p >= 0 ? 'Ver el ranking de ' + PROV[p].n : 'Ver el ranking de tu provincia'; A.dataset.rkprov = p; A.href = p >= 0 ? '#ranking-' + PROV[p].id : '#ranking'; }
   const p1 = PRANK[0];
   $('ap-rk-txt').textContent = p1 == null ? 'Cada euro es un punto en el ranking de los pueblos. Todavía no hay ninguno: el primero se pone el n.º 1.'
     : PUEBLOS[p1].n + ' va el n.º 1 de España con ' + puntosT(PUN[p1]) + '. Cada euro es un punto: ¿lo alcanza el tuyo?';
@@ -1834,8 +1866,12 @@ function waTexto(i) {                         // lo que se manda por WhatsApp pa
   const o = RPROV.find((x) => x.k === t.p), pp = o ? o.pts : 0, sg = metaN(metasDe(pp));
   const meta = PROV[t.p] ? ' Y a la provincia de ' + PROV[t.p].n + ' le faltan ' + puntosT(sg[0] - pp) + ' para su siguiente meta: ' + sg[2] + '.' : '';
   let frase, cierre = 'Súmale puntos aquí: ';
-  if (!pt) frase = '¿Metemos a ' + t.n + ' en el ranking de El último pueblo en pie? Con 1 € ya entra' + (PRANK.length ? ' en el puesto ' + miles(PRANK.length + 1) : ' y se pone el n.º 1') + '.';
+  const PN = deProv(t), L = PROVR.get(t.p) || [], kp = L.indexOf(i), u = L[0], falta = u != null ? PUN[u] - pt + 1 : 1;   // su provincia: el n.º 1 lleva la medalla
+  if (!pt) frase = PN && falta <= PROV_MAX ? '¿Ponemos a ' + t.n + ' el n.º 1 de ' + PN + ' en El último pueblo en pie? ' + (u == null ? 'Ningún pueblo de la provincia tiene puntos: con 1 € ya lo es.' : 'Con ' + miles(falta) + ' € se pone el primero de la provincia y se lleva la medalla del mapa.')
+    : '¿Metemos a ' + t.n + ' en el ranking de El último pueblo en pie? Con 1 € ya entra' + (PRANK.length ? ' en el puesto ' + miles(PRANK.length + 1) : ' y se pone el n.º 1') + '.';
   else if (pos === 0) { frase = '¡' + t.n + ' va el n.º 1 de España en El último pueblo en pie, con ' + puntosT(pt) + '! Si nadie le pasa, sale con corona en los episodios.'; cierre = 'Que no nos adelanten: '; }
+  else if (PN && kp === 0) { frase = '¡' + t.n + ' va el n.º 1 de ' + PN + ' en El último pueblo en pie, con ' + puntosT(pt) + ', y lleva la medalla en el mapa!'; cierre = 'Que no nos la quiten: '; }
+  else if (PN && kp > 0 && falta <= PROV_MAX) frase = '¡Vamos, ' + t.n + '! Va el ' + (kp + 1) + '.º de ' + PN + ' en El último pueblo en pie, con ' + puntosT(pt) + ', y con ' + miles(falta) + ' € se pone el n.º 1 de la provincia.';
   else { const a2 = PRANK[pos - 1]; frase = '¡Vamos, ' + t.n + '! Va el ' + (pos + 1) + '.º de España en El último pueblo en pie, con ' + puntosT(pt) + ', y con ' + miles(PUN[a2] - pt + 1) + ' € adelanta a ' + PUEBLOS[a2].n + '.'; }
   return frase + meta + ' ' + cierre + url;
 }
@@ -1843,28 +1879,39 @@ const waHref = (i) => 'https://wa.me/?text=' + encodeURIComponent(waTexto(i));
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 function hace(s) { const d = Math.max(0, Date.now() / 1000 - s), h = Math.round(d / 3600), f = new Date(s * 1000);
   return d < 90 ? 'ahora mismo' : d < 3570 ? 'hace ' + Math.round(d / 60) + ' min' : d < 84600 ? 'hace ' + h + (h === 1 ? ' hora' : ' horas') : d < 172800 ? 'ayer' : 'el ' + f.getDate() + ' de ' + MESES[f.getMonth()]; }
-function casitaRk(c, i, corona) {             // la casita de un pueblo como está en el mapa (el n.º 1, con corona en la cabeza)
-  const M = corona ? conCosa(LOOK[i], 'corona') : LOOK[i], e = EST[i], o = ORO[i];
-  dibujaEn(c, 118, 92, () => { const { x, y, h } = encuadre(M, o, 118, 92, 46, e !== 2 ? NIV[i] : -1); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, TUMBA[i], i); if (M) adorno(x, y, h, e, M, true, NIV[i]); });
+function casitaRk(c, i, corona) {             // la casita de un pueblo como está en el mapa (el n.º 1, con corona en la cabeza; el n.º 1 de su provincia, con su medalla)
+  const M = corona ? conCosa(LOOK[i], 'corona') : LOOK[i], e = EST[i], o = ORO[i], md = LIDER.has(i);
+  dibujaEn(c, 118, 92, () => { const { x, y, h } = encuadre(M, o, 118, 92, 46, e !== 2 ? NIV[i] : -1, md); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, TUMBA[i], i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (md) medalla(x, y, h); });
 }
 function pintaRanking() {
-  const V = rkVista, pue = V === 'pueblos', fem = !pue, o_ = fem ? '.ª' : '.º';
+  const V = rkVista, pue = V === 'pueblos', fem = !pue, o_ = fem ? '.ª' : '.º', pv = pue && rkProv >= 0 && rkProv < PROV.length ? rkProv : -1, PN = pv >= 0 ? PROV[pv].n : '';
   for (const b of document.querySelectorAll('.rk-tabs [role="tab"]')) { const s = b.dataset.v === V; b.setAttribute('aria-selected', String(s)); b.tabIndex = s ? 0 : -1; if (s) $('rk-panel').setAttribute('aria-labelledby', b.id); }
-  const filas = pue ? PRANK.map((i) => ({ i, n: PUEBLOS[i].n, sub: donde(PUEBLOS[i]), pts: PUN[i], niv: nivelDe(PUN[i]) }))
-    : (V === 'provincias' ? RPROV : RCCAA).map((o) => { const m = V === 'provincias' ? metasDe(o.pts) : 0;
-      return { i: o.mejor, n: o.n, sub: (o.pue === 1 ? PUEBLOS[o.mejor].n : pueblos(o.pue)) + (m ? ' · ' + (m === 1 ? '1 meta' : m + ' metas') : ''), pts: o.pts, mejor: PUEBLOS[o.mejor].n }; });
-  const etiqueta = (f, k) => `${k + 1}${o_}: ${esc(f.n)}${pue ? ' (' + esc(f.sub) + ')' : ''}, ${puntosT(f.pts)}. ${pue ? 'Ver en el mapa' : 'Ver su mejor pueblo, ' + esc(f.mejor)}`;
+  const S = $('rk-prov');                                                  // el desplegable de provincias (solo en «Pueblos»), por orden alfabético
+  if (S.options.length < 2 && PROV.length) S.insertAdjacentHTML('beforeend', PROV.map((p, k) => [p.n, k]).sort((a, b) => a[0].localeCompare(b[0], 'es')).map(([n, k]) => `<option value="${k}">${esc(n)}</option>`).join(''));
+  S.value = String(pv); $('rk-filtro').hidden = !pue;
+  const nv = (i) => (NIV[i] >= 0 ? minus(NIVELES[NIV[i]][1]) : ''), cae = (i) => (EST[i] === 2 ? 'caído con estilo' : '');
+  const filas = pue ? (pv >= 0 ? PROVR.get(pv) || [] : PRANK).map((i) => { const t = PUEBLOS[i], mu = t.a ? PUEBLOS[t.m].n : '';   // en una provincia no se repite su nombre: el municipio (si es aldea) y el nivel
+      return pv >= 0 ? { i, n: t.n, sub: mu || nv(i), lin: [mu, nv(i), cae(i)].filter(Boolean).join(' · '), pts: PUN[i] } : { i, n: t.n, sub: donde(t), lin: [donde(t), nv(i), cae(i)].filter(Boolean).join(' · '), pts: PUN[i] }; })
+    : (V === 'provincias' ? RPROV : RCCAA).map((o) => { const m = V === 'provincias' ? metasDe(o.pts) : 0, sub = (o.pue === 1 ? PUEBLOS[o.mejor].n : pueblos(o.pue)) + (m ? ' · ' + (m === 1 ? '1 meta' : m + ' metas') : '');
+      return { i: o.mejor, p: V === 'provincias' ? o.k : -1, n: o.n, sub, lin: sub, pts: o.pts, mejor: PUEBLOS[o.mejor].n }; });
+  const etiqueta = (f, k) => `${k + 1}${o_}${pv >= 0 ? ' de ' + esc(PN) : ''}: ${esc(f.n)}${pue && f.sub ? ' (' + esc(f.sub) + ')' : ''}, ${puntosT(f.pts)}. ${pue ? 'Ver en el mapa' : f.p >= 0 ? 'Ver el ranking de sus pueblos' : 'Ver su mejor pueblo, ' + esc(f.mejor)}`;
+  const ir = (f) => (f.p >= 0 ? `data-prov="${f.p}"` : `data-i="${f.i}"`);      // provincias: su ranking de pueblos · pueblos y comunidades: al mapa
   let h = '';
   for (let k = 0; k < 3; k++) { const f = filas[k];
-    h += f ? `<li class="hito" data-pos="${k + 1}"><button type="button" data-i="${f.i}" aria-label="${etiqueta(f, k)}"><canvas width="118" height="92" aria-hidden="true"></canvas><span class="hito-cap" aria-hidden="true">${k + 1}</span>`
+    h += f ? `<li class="hito" data-pos="${k + 1}"><button type="button" ${ir(f)} data-casa="${f.i}" aria-label="${etiqueta(f, k)}"><canvas width="118" height="92" aria-hidden="true"></canvas><span class="hito-cap" aria-hidden="true">${k + 1}</span>`
       + `<span class="hito-cuerpo" aria-hidden="true"><span class="hito-nom">${parte(f.n)}</span><span class="hito-sub">${parte(f.sub)}</span><span class="hito-pts"><b>${miles(f.pts)}</b>${f.pts === 1 ? 'punto' : 'puntos'}</span></span></button></li>`
-      : `<li class="hito libre" data-pos="${k + 1}"><a href="#buscar" class="rk-buscar" aria-label="Puesto ${k + 1}, libre. Busca tu pueblo"><span class="sin-casa" aria-hidden="true">?</span><span class="hito-cap" aria-hidden="true">${k + 1}</span>`
+      : `<li class="hito libre" data-pos="${k + 1}"><a href="#buscar" class="rk-buscar" aria-label="Puesto ${k + 1}${pv >= 0 ? ' de ' + esc(PN) : ''}, libre. Busca tu pueblo"><span class="sin-casa" aria-hidden="true">?</span><span class="hito-cap" aria-hidden="true">${k + 1}</span>`
       + `<span class="hito-cuerpo" aria-hidden="true"><span class="hito-nom">Libre</span><span class="hito-sub">${pue ? '¿El tuyo?' : '¿La tuya?'}</span></span></a></li>`; }
   $('podio').innerHTML = h;
-  for (const b of document.querySelectorAll('#podio button[data-i]')) casitaRk(b.querySelector('canvas'), +b.dataset.i, pue && b.parentNode.dataset.pos === '1');
+  for (const b of document.querySelectorAll('#podio button[data-casa]')) casitaRk(b.querySelector('canvas'), +b.dataset.casa, pue && +b.dataset.casa === PRANK[0]);   // la corona, solo el n.º 1 de España
+  const N = $('rk-nota'); N.hidden = !pue;                                   // debajo del podio: la medalla del n.º 1 de cada provincia
+  if (pue) { const L = pv >= 0 ? PROVR.get(pv) || [] : null;
+    N.innerHTML = !L ? `${MEDALLA}El n.º 1 de cada provincia lleva esta medalla en su casita, en el mapa. Elige arriba una provincia para ver su ranking.`
+      : L.length ? `${MEDALLA}<b>${esc(PUEBLOS[L[0]].n)}</b> es el n.º 1 de ${esc(PN)} y lleva la medalla en el mapa.${L.length > 1 ? ' En la provincia hay ' + pueblos(L.length) + ' con puntos.' : ''}`
+      : `Ningún pueblo de ${esc(PN)} tiene puntos todavía: el primero que sume uno se pone el n.º 1 de la provincia y se lleva la medalla.`; }
   const resto = filas.slice(3, rkMas ? 50 : 10), L = $('rk-lista');
   L.hidden = !resto.length; L.setAttribute('start', '4');
-  L.innerHTML = resto.map((f, k) => `<li><button type="button" data-i="${f.i}" aria-label="${etiqueta(f, k + 3)}"><span class="r-n" aria-hidden="true">${k + 4}</span><span class="r-p" aria-hidden="true">${parte(f.n)}<small>${parte(f.sub)}${pue && f.niv >= 0 ? ' · ' + minus(NIVELES[f.niv][1]) : ''}${pue && EST[f.i] === 2 ? ' · caído con estilo' : ''}</small></span><b aria-hidden="true">${miles(f.pts)}</b></button></li>`).join('');
+  L.innerHTML = resto.map((f, k) => `<li><button type="button" ${ir(f)} aria-label="${etiqueta(f, k + 3)}"><span class="r-n" aria-hidden="true">${k + 4}</span><span class="r-p" aria-hidden="true">${parte(f.n)}${f.lin ? `<small>${parte(f.lin)}</small>` : ''}</span><b aria-hidden="true">${miles(f.pts)}</b></button></li>`).join('');
   const M = $('rk-mas'); M.hidden = filas.length <= 10; M.textContent = rkMas ? 'Ver menos' : 'Ver los ' + Math.min(50, filas.length) + ' primeros'; M.setAttribute('aria-expanded', String(rkMas));
   pintaTu(); pintaVecinos(); pintaMetas(); pintaFeed(); pintaNiveles();
 }
@@ -1888,6 +1935,20 @@ function metaTexto(p) {                        // una línea para la ficha y la 
   const o = RPROV.find((x) => x.k === p), pts = o ? o.pts : 0, sig = metaN(metasDe(pts)), N = esc(PROV[p].n);
   return pts ? `La provincia de ${N} suma ${puntosT(pts)}: con ${puntosT(sig[0] - pts)} más, ${sig[2]}.` : `Si los pueblos de ${N} suman ${puntosT(sig[0])}, ${sig[2]}.`;
 }
+const deProv = (t) => { const P = PROV[t.p]; return !P ? '' : t.n.split('/').map(norm).some((x) => P.k.includes(x)) ? 'la provincia de ' + P.n : P.n; };   // «Zamora» o, si el pueblo se llama como ella, «la provincia de Zamora»
+function provTexto(i, ofrece) {                // cómo va en el ranking de su provincia (el n.º 1 lleva la medalla en el mapa) y, si se le puede apoyar, cuánto le falta para ser el n.º 1
+  const t = PUEBLOS[i]; if (!PROV[t.p]) return '';
+  const N = esc(deProv(t)), L = PROVR.get(t.p) || [], k = L.indexOf(i), u = L[0];
+  if (k === 0) { if (L.length === 1) return `Es el n.º 1 de ${N} y lleva la medalla en el mapa.`;
+    const d = PUN[i] - PUN[L[1]], o = esc(PUEBLOS[L[1]].n); return `Es el n.º 1 de ${N} y lleva la medalla en el mapa: ${d ? 'le saca ' + puntosT(d) + ' a ' + o : 'empata a puntos con ' + o + ', pero llegó antes'}.`; }
+  const pos = k > 0 ? `Va el ${k + 1}.º de ${N}` : '';
+  if (!ofrece) return pos ? pos + '.' : '';
+  if (u == null) return `Ningún pueblo de ${N} tiene puntos todavía: con 1 € se pone el n.º 1 de la provincia y se lleva la medalla del mapa.`;
+  const falta = PUN[u] - PUN[i] + 1, U = esc(PUEBLOS[u].n);
+  if (falta <= PROV_MAX) return `${pos ? pos + ': con' : 'Con'} ${miles(falta)} € se pone el n.º 1 de ${pos ? 'la provincia' : N} y se lleva la medalla, que ahora es de ${U}.`;
+  return pos ? `${pos}. El n.º 1 de la provincia, con la medalla, es ${U}.` : `El n.º 1 de ${N}, con la medalla del mapa, es ${U}.`;
+}
+const rkLink = (p) => (PROV[p] ? ` <a class="rkp" href="#ranking-${PROV[p].id}" data-rkprov="${p}">Ver el ranking de ${esc(PROV[p].n)}</a>` : '');   // enlace al ranking de la provincia
 function pintaTu() {                           // la tarjeta de tu pueblo (el guardado o, si no hay, el que estás mirando): puesto, cuánto le falta, nivel y WhatsApp
   const g = IDX.get(guardado.lee()), i = g != null ? g : sel, T = $('tu');
   if (i == null || i < 0) { T.innerHTML = '<h3>¿Y tu pueblo?</h3><p>Búscalo en el mapa y guárdalo como tu pueblo: aquí verás en qué puesto va y cuánto le falta para adelantar al de delante.</p><div class="fila"><a class="boton" href="#buscar">Buscar mi pueblo</a></div>'; return; }
@@ -1897,6 +1958,7 @@ function pintaTu() {                           // la tarjeta de tu pueblo (el gu
     if (pos === 0) h += `<p>${n > 1 ? 'Le saca ' + puntosT(pt - PUN[PRANK[1]]) + ' a ' + esc(PUEBLOS[PRANK[1]].n) + '. ' : ''}Si nadie le pasa, sale con corona en los episodios.</p>`;
     else { const a = PRANK[pos - 1]; h += `<p>Con <b>${miles(PUN[a] - pt + 1)} €</b> adelanta a ${esc(PUEBLOS[a].n)}${pos === 1 ? ' y se pone el n.º 1' : ''}.</p>`; } }
   else h += `<p>Sin puntos todavía. Con <b>1 €</b> entra en el ranking${n ? ', en el puesto ' + miles(n + 1) : ' y se pone el n.º 1 de España'}.</p>`;
+  { const pr = provTexto(i, ofrece); if (pr) h += `<p class="tu-prov">${MEDALLA}${pr}${rkLink(t.p)}</p>`; }
   h += `<div class="tu-niv"><p>${kn >= 0 ? 'Su casita es <b>' + minus(NIVELES[kn][1]) + '</b>. ' : ''}${sig ? 'Con ' + puntosT(sig[0] - pt) + ' más, ' + minus(sig[1]) + '.' : 'Ya tiene su cohete: el nivel más alto.'}</p>`
     + `<div class="barra" aria-hidden="true"><i style="width:${sig ? Math.round(100 * pt / sig[0]) : 100}%"></i></div></div>`;
   const pp = RPROV.findIndex((o) => o.k === t.p), r = PROV[t.p].r, pc = RCCAA.findIndex((o) => o.k === r);
@@ -1988,15 +2050,16 @@ function tuneoFicha(t, e) {                  // el bloque de los tuneos: la casi
   return h + `<p class="oro-letra">En la página de pago puedes subir la cantidad (cada pack más suma sus votos) y añadir oro, primer plano o el pack Navidad en el mismo pago. Solo decorativo: no cambia el sorteo. Aparece en el mapa en menos de 24 horas. Solo para mayores de 18 años.</p>
     <p class="aviso" id="f-tuneo-aviso" role="status"></p><button type="button" class="chip" id="f-tuneo-cerrar">Ahora no</button></div>`;
 }
-function encuadre(L, o, w, alto, max, nv) { // tamaño y sitio de una casita para que quepa entera con lo que lleva y con su nivel (en px del lienzo)
-  const X = extNivel(nv == null ? -1 : nv), a = L && L.cabeza ? COSAS[L.cabeza].alto : 0, arriba = Math.max(X.arriba, 0.56 + Math.max(a, o ? 0.15 : 0) + (X.arriba > 0.56 && X.arriba < 1.5 ? X.arriba - 0.56 : 0)), izq = Math.max(X.izq, L && L.vaca ? 1.44 : L && L.flotador ? 0.74 : 0.62);
-  const der = Math.max(X.der, o ? 0.84 : L && L.flotador ? 0.74 : 0.62, L && L.arbol ? 1.22 : 0), abajo = L && L.flotador ? 0.72 : 0.6, h = Math.min(max, (w - 10) / (izq + der), (alto - 8) / (arriba + abajo));
+function encuadre(L, o, w, alto, max, nv, med) { // tamaño y sitio de una casita para que quepa entera con lo que lleva y con su nivel (en px del lienzo); med: lleva la medalla de n.º 1 de su provincia
+  const X = extNivel(nv == null ? -1 : nv), a = L && L.cabeza ? COSAS[L.cabeza].alto : 0, arriba = Math.max(X.arriba, 0.56 + Math.max(a, o ? 0.15 : 0) + (X.arriba > 0.56 && X.arriba < 1.5 ? X.arriba - 0.56 : 0)), izq = Math.max(X.izq, L && L.vaca ? 1.44 : L && L.flotador ? 0.74 : 0.62, med ? 0.9 : 0);
+  const der = Math.max(X.der, o ? 0.84 : L && L.flotador ? 0.74 : 0.62, L && L.arbol ? 1.22 : 0), abajo = Math.max(L && L.flotador ? 0.72 : 0.6, med ? 0.74 : 0), h = Math.min(max, (w - 10) / (izq + der), (alto - 8) / (arriba + abajo));
   return { h, x: 5 + izq * h + (w - 10 - (izq + der) * h) / 2, y: 4 + arriba * h + (alto - 8 - (arriba + abajo) * h) / 2 };
 }
 function pintaTuneos() {                     // pinta la casita del pueblo (con lo elegido puesto, si se está eligiendo) y la de cada cosa de la tienda
   const c = $('f-tcasa'); if (!c || sel < 0) return;
   const t = PUEBLOS[sel], puede = estado(t.c) !== 'nojuega' && !!JUEGO.pago.tuneo, L = tunea && puede ? lookCesta(LOOK[sel]) : LOOK[sel], e = EST[sel], o = tunea && puede && tuneoPack === 'combo' ? Math.max(ORO[sel] || 0, 1) : ORO[sel];
-  dibujaEn(c, 132, 102, () => { const { x, y, h } = encuadre(L, o, 132, 102, 54, e !== 2 ? NIV[sel] : -1); if (L) adorno(x, y, h, e, L, false, NIV[sel]); casa(x, y, h, e, o, TUMBA[sel], sel); if (L) adorno(x, y, h, e, L, true, NIV[sel]); });
+  const md = LIDER.has(sel);
+  dibujaEn(c, 132, 102, () => { const { x, y, h } = encuadre(L, o, 132, 102, 54, e !== 2 ? NIV[sel] : -1, md); if (L) adorno(x, y, h, e, L, false, NIV[sel]); casa(x, y, h, e, o, TUMBA[sel], sel); if (L) adorno(x, y, h, e, L, true, NIV[sel]); if (md) medalla(x, y, h); });
   for (const b of document.querySelectorAll('#f-tuneo .cosa')) { const k = b.dataset.k, M = conCosa(null, k);
     dibujaEn(b.querySelector('canvas'), 56, 46, () => { const { x, y, h } = encuadre(M, 0, 56, 46, 30); adorno(x, y, h, 0, M, false); casa(x, y, h, 0, 0); adorno(x, y, h, 0, M, true); }); }
 }
@@ -2026,7 +2089,8 @@ function postalEstado(t, e) {                 // cómo va el pueblo (lo mismo qu
   if (e === 'enpie') return J.dia ? 'Sigue en pie después de ' + (J.dia === 1 ? 'un día' : J.dia + ' días') + ' de catástrofes.' : 'Sigue en pie.';
   return e === 'apuntado' ? 'Juega en El último pueblo en pie.' : '';
 }
-const postalRk = (i) => (PUN[i] && PPOS.has(i) ? 'N.º ' + miles(PPOS.get(i) + 1) + ' del ranking de pueblos (' + puntosT(PUN[i]) + ').' : '');   // tras «N.º» y «día» va un espacio que no se parte
+const postalRk = (i) => (!PUN[i] || !PPOS.has(i) ? '' : PPOS.get(i) && LIDER.has(i) && PROV[PUEBLOS[i].p] ? 'N.º 1 de ' + deProv(PUEBLOS[i]) + ' en el ranking de pueblos (' + puntosT(PUN[i]) + ').'
+  : 'N.º ' + miles(PPOS.get(i) + 1) + ' del ranking de pueblos (' + puntosT(PUN[i]) + ').');   // el n.º 1 de su provincia lo dice (y lleva la medalla en la casita); tras «N.º» y «día» va un espacio que no se parte
 function pT(txt, x, y, px, peso, color, alin, borde, sombra) {   // texto de la postal; borde: contorno de tinta; sombra: la tinta, un poco más abajo
   const g = cx; g.font = peso + ' ' + px + 'px Montserrat, sans-serif'; g.textAlign = alin || 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
   if (sombra) { g.fillStyle = TINTA; g.strokeStyle = TINTA; g.lineWidth = borde || 1; if (borde) g.strokeText(txt, x, y + sombra); g.fillText(txt, x, y + sombra); }
@@ -2090,8 +2154,8 @@ function dibujaPostal(c, i, ancho, fmt) {     // pinta la postal en el lienzo c 
     loma(); g.lineWidth = 6; g.strokeStyle = TINTA; g.stroke();
     // la casita, como en el mapa: nivel, oro o diamante, color del tejado y tuneos (o su tumba, o sus ruinas)
     const L = LOOK[i], o = ORO[i], nv = NIV[i];
-    const E = encuadre(L, o, AN, Math.max(80, suelo - hueco + 8), alta ? 290 : 236, es !== 2 ? nv : -1), h = E.h, hx = M + E.x, hy = suelo - h * 0.5;
-    if (L) adorno(hx, hy, h, es, L, false, nv); casa(hx, hy, h, es, o, TUMBA[i], i); if (L) adorno(hx, hy, h, es, L, true, nv);
+    const md = LIDER.has(i), E = encuadre(L, o, AN, Math.max(80, suelo - hueco + 8), alta ? 290 : 236, es !== 2 ? nv : -1, md), h = E.h, hx = M + E.x, hy = suelo - h * 0.5;
+    if (L) adorno(hx, hy, h, es, L, false, nv); casa(hx, hy, h, es, o, TUMBA[i], i); if (L) adorno(hx, hy, h, es, L, true, nv); if (md) medalla(hx, hy, h);
     copos(24, hueco - 30, suelo - 10, 3, 7);
     // cabecera: el logo y el juego
     if (demo) { g.fillStyle = '#d90f1e'; g.fillRect(0, logoY - 44 - 58, W, 50); pT('VISTA DE PRUEBA · DATOS INVENTADOS', W / 2, logoY - 44 - 23, 26, 900, '#ffffff'); }
@@ -2220,7 +2284,7 @@ function pintaFicha(conGolpe) {
     cuerpo = `<p>Es el último pueblo en pie de los ${miles(N)} que jugaban. El vídeo del premio sale en las tres redes.</p>${chips(false)}`;
   }
   const mio = guardado.lee() === t.c;
-  F.innerHTML = `<div class="senal" data-e="${e}"><div class="senal-cartel"${t.n.length > 22 ? ' style="font-size:19px"' : ''}>${T.replace(/\//g, '/<wbr>')}</div><div class="senal-prov">${esc(pv)}</div>${ORO[sel] ? `<div class="senal-oro">${DESTELLO}Pueblo de oro</div>` : ''}<div class="senal-patas"><i></i><i></i></div></div>
+  F.innerHTML = `<div class="senal" data-e="${e}"><div class="senal-cartel"${t.n.length > 22 ? ' style="font-size:19px"' : ''}>${T.replace(/\//g, '/<wbr>')}</div><div class="senal-prov">${esc(pv)}</div>${ORO[sel] ? `<div class="senal-oro">${DESTELLO}Pueblo de oro</div>` : ''}${LIDER.has(sel) && PROV[t.p] ? `<div class="senal-oro senal-n1">${MEDALLA}N.º 1 de ${esc(PROV[t.p].n)}</div>` : ''}<div class="senal-patas"><i></i><i></i></div></div>
     <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${tuneoFicha(t, e)}${oroFicha(t, e)}${postalFicha(t, e)}<hr class="sep">
     <div class="fila"><button type="button" class="boton blanco" id="f-guardar">${mio ? 'Dejar de guardarlo' : 'Guardar como mi pueblo'}</button>
     <button type="button" class="boton blanco" id="f-compartir">${navigator.share ? 'Compartir' : 'Copiar enlace'}</button>${e !== 'nojuega' && !JUEGO.demo ? `<a class="boton wa" href="${esc(waHref(sel))}" target="_blank" rel="noopener">Pide apoyo por WhatsApp</a>` : ''}</div>
@@ -2312,6 +2376,7 @@ $('postal-cta').addEventListener('click', () => {              // «Haz la posta
 $('ranking').addEventListener('click', (ev) => {
   const tab = ev.target.closest('[role="tab"]'); if (tab) { if (rkVista !== tab.dataset.v) { rkVista = tab.dataset.v; rkMas = false; pintaRanking(); } return; }
   if (ev.target.closest('#rk-mas')) { rkMas = !rkMas; pintaRanking(); if (!rkMas) $('rk-panel').scrollIntoView({ block: 'nearest', behavior: CALMA ? 'auto' : 'smooth' }); return; }
+  const pv = ev.target.closest('button[data-prov]'); if (pv) { verProv(+pv.dataset.prov); return; }      // una provincia: el ranking de sus pueblos
   const b = ev.target.closest('button[data-i]'); if (b) { elige(+b.dataset.i, 'ranking'); return; }
   if (ev.target.closest('a[href="#buscar"]')) { ev.preventDefault(); vaBuscar(); }
 });
@@ -2320,6 +2385,14 @@ $('ranking').addEventListener('keydown', (ev) => {              // pestañas: fl
   ev.preventDefault(); const T = [...document.querySelectorAll('.rk-tabs [role="tab"]')], i = T.indexOf(tab);
   const n = ev.key === 'Home' ? 0 : ev.key === 'End' ? T.length - 1 : (i + (ev.key === 'ArrowRight' ? 1 : -1) + T.length) % T.length;
   rkVista = T[n].dataset.v; rkMas = false; pintaRanking(); T[n].focus();
+});
+$('rk-prov').addEventListener('change', (ev) => { const k = +ev.target.value; rkProv = k >= 0 && k < PROV.length ? k : -1; rkMas = false; pintaRanking(); });
+function verProv(k) {                       // el ranking de los pueblos de una provincia (k: índice de PROV; -1, toda España), con la vista en el desplegable
+  rkVista = 'pueblos'; rkProv = k >= 0 && k < PROV.length ? k : -1; rkMas = false; pintaRanking();
+  scrollTo({ top: Math.max(0, $('rk-filtro').getBoundingClientRect().top + scrollY - 12), behavior: CALMA ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', (ev) => {   // «Ver el ranking de Zamora» (ficha, tarjeta de tu pueblo y tienda): sin tocar la dirección
+  const a = ev.target.closest('a[data-rkprov]'); if (!a || !PROV.length) return; ev.preventDefault(); verProv(+a.dataset.rkprov);
 });
 
 function elige(i, desde) {
@@ -2525,6 +2598,7 @@ function leeHash() {
   else if ((m = /^tunea-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tuneo'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tunea: true }; }     // enlace directo a la tienda de un pueblo
   else if ((m = /^postal-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'postal'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], postal: true }; }   // enlace directo a la postal de un pueblo
   else if (h === 'postal' && sel < 0) pidePostal(false);
+  else if ((m = /^ranking-(\d{2})$/.exec(h))) { const k = PROV.findIndex((p) => p.id === m[1]); if (k >= 0) verProv(k); }   // enlace directo al ranking de una provincia (código INE: #ranking-49 es Zamora)
   else if ((m = /^demo-(inscripcion|cerrado|listo|jugando|final)$/.exec(h))) demo(m[1]);
 }
 

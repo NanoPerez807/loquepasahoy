@@ -568,6 +568,41 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 .postal .aviso:empty{display:none}
 @media (max-width:359px){.postal-cta .etiqueta{display:none}.postal{padding:20px 10px 14px}.postal-mini{width:70px;height:88px}}
 
+/* ---------- minijuego «¡Defiende tu pueblo!» (gratis, desde el 05-12-2026): botón bajo el buscador, bloque en la ficha y la partida a pantalla completa */
+.mj-cta{margin-top:10px}
+.mj-cta .pc-ico{background:#2b2794}
+.mjf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;width:100%;max-width:520px;min-width:0;border:var(--borde);border-radius:14px;padding:14px;background:linear-gradient(160deg,#2b2794,#5f4fe0);color:#fff;box-shadow:0 4px 0 var(--tinta)}
+.mjf-mini{width:96px;height:84px;border:2px solid var(--tinta);border-radius:10px;background:#2b2794;box-shadow:0 0 0 2px #fff}
+.mjf h3{font-weight:900;font-size:19px;line-height:1.15;color:var(--sol);text-wrap:balance}
+.ficha .mjf p{margin-top:5px;font-size:14.5px;line-height:1.4;color:#fff}
+.boton.mjf-abre{grid-column:1/-1;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 12px 8px 16px;font-size:15.5px;text-align:left}
+html.mj-abierto,html.mj-abierto body{overflow:hidden}
+.mj{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(11,23,54,.94)}
+.mj-caja{position:relative;width:100%;height:100%;max-width:600px;overflow:hidden;background:#2b2794}
+@media (min-width:640px) and (min-height:640px){.mj-caja{height:calc(100% - 32px);max-height:920px;border:var(--borde);border-radius:22px;box-shadow:0 8px 0 #05091c}}
+.mj-cv{position:absolute;inset:0;width:100%;height:100%;max-width:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:crosshair}
+.mj-cv:focus{outline:0}
+.mj-cv:focus-visible{outline:0;box-shadow:none}
+.mj-x{position:absolute;top:8px;right:8px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:var(--borde);border-radius:50%;background:#fff;color:var(--tinta);cursor:pointer;box-shadow:0 3px 0 var(--tinta)}
+.mj-x:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tinta)}
+.mj-panel{position:absolute;left:50%;top:62px;z-index:2;width:calc(100% - 24px);max-width:420px;max-height:calc(100% - 62px - 26%);overflow:auto;overscroll-behavior:contain;transform:translateX(-50%);display:grid;gap:10px;justify-items:center;text-align:center;background:var(--carton);border:var(--borde);border-radius:18px;padding:18px 16px 16px;box-shadow:0 6px 0 var(--tinta)}
+.mj-panel h2{font-weight:900;font-size:25px;line-height:1.1;text-wrap:balance}
+.mj-panel p{font-size:15.5px;line-height:1.42}
+.mj-panel>.boton{min-width:210px}
+.mj-panel .fila{justify-content:center;gap:8px;width:100%}
+.mj-panel .fila .boton{flex:1 1 100px;min-width:0;padding:0 14px}
+.mj-panel .fila .mj-reta{flex:2 1 170px}
+.mj-pts{font-weight:800;font-size:17px;line-height:1.2}
+.mj-pts b{display:block;font-weight:900;font-size:56px;line-height:1;color:var(--senal)}
+.mj-reto{width:100%;background:#fff3c4;border:2px dashed var(--oro-2);border-radius:12px;padding:8px 10px;font-weight:700}
+.mj-panel .mj-rec,.mj-panel .mj-nota{font-weight:700;font-size:14.5px}
+.mj-nuevo{color:#0d8a63}
+.mj-panel .mj-letra{font-size:13px;line-height:1.45;color:#3f4768}
+.mj-panel .aviso{font-size:14px;font-weight:600;color:#2f3759}
+.mj-panel .aviso:empty{display:none}
+@media (max-width:359px){.mj-panel{padding:14px 12px 12px}.mj-panel h2{font-size:22px}.mj-pts b{font-size:46px}.mjf{grid-template-columns:1fr}.mjf-mini{display:none}}
+@media (max-height:640px){.mj-panel{top:58px;gap:7px;padding:13px 12px 12px}.mj-panel h2{font-size:21px}.mj-panel p{font-size:14px;line-height:1.36}.mj-panel .mj-letra{font-size:12px}.mj-pts b{font-size:42px}.mj-reto{padding:6px 8px}}
+
 /* ---------- pantallas anchas */
 @media (min-width:560px){
   .escena{margin:0;--H:290px;padding-top:128px}
@@ -669,8 +704,10 @@ a.rkp{font-weight:800;text-underline-offset:3px}
         <ul class="lista" id="q-lista" role="listbox" aria-label="Pueblos" hidden></ul>
       </div>
       <p class="oculto" id="q-estado" role="status" aria-live="polite"></p>
-      <button type="button" class="postal-cta" id="postal-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3.5 5.2 12.6h3.3L4 19.5h16l-4.5-6.9h3.3z" fill="#19c592" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.6 19.5h2.8v3h-2.8z" fill="#c48a43" stroke="#0b1736" stroke-width="1.4"/><circle cx="12" cy="3.4" r="2.1" fill="#ffd43b" stroke="#0b1736" stroke-width="1.2"/></svg></span><span class="pc-t">Haz la postal de Navidad de tu pueblo<small>Gratis, con su casita tal y como está en el mapa.</small></span><span class="etiqueta">Nuevo</span></button>
+      <button type="button" class="postal-cta" id="postal-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3.5 5.2 12.6h3.3L4 19.5h16l-4.5-6.9h3.3z" fill="#19c592" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.6 19.5h2.8v3h-2.8z" fill="#c48a43" stroke="#0b1736" stroke-width="1.4"/><circle cx="12" cy="3.4" r="2.1" fill="#ffd43b" stroke="#0b1736" stroke-width="1.2"/></svg></span><span class="pc-t">Haz la postal de Navidad de tu pueblo<small>Gratis, con su casita tal y como está en el mapa.</small></span></button>
       <p class="postal-pista" id="postal-pista" hidden>Escribe tu pueblo y elígelo en la lista: se abre su postal.</p>
+      <button type="button" class="postal-cta mj-cta" id="mj-cta"><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M13.6 1.8 4.8 13.4h5.7L8.9 22.2l10.2-12.6h-5.9z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="pc-t">Minijuego: ¡defiende tu pueblo!<small>Gratis. Para las catástrofes de los episodios.</small></span><span class="etiqueta">Nuevo</span></button>
+      <p class="postal-pista" id="mj-pista" hidden>Escribe tu pueblo y elígelo en la lista: empieza el minijuego.</p>
     </form>
 
     <div class="escena" id="escena">
@@ -947,6 +984,15 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 
 </main>
 
+<div class="mj" id="mj" role="dialog" aria-modal="true" aria-label="Minijuego: defiende tu pueblo" hidden>
+  <div class="mj-caja">
+    <canvas class="mj-cv" id="mj-cv" tabindex="0" role="img" aria-label="La casita de tu pueblo en una colina y las catástrofes que caen. Tócalas antes de que lleguen. Con el teclado, espacio o Intro paran la que va a llegar antes, y la P pone la pausa."></canvas>
+    <button type="button" class="mj-x" id="mj-x" aria-label="Cerrar el minijuego"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <div class="mj-panel" id="mj-panel" hidden></div>
+    <p class="oculto" id="mj-vivo" aria-live="polite"></p>
+  </div>
+</div>
+
 <footer class="pie">
   <div class="pie-in">
     <a class="logo" href="#juego" aria-label="LO QUE PASA: ir al principio"><i aria-hidden="true">LQP</i><span>LO QUE PASA</span></a>
@@ -955,7 +1001,7 @@ a.rkp{font-weight:800;text-underline-offset:3px}
       <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>
       <a href="https://www.youtube.com/@loquepasa-hoy">YouTube</a>
     </nav>
-    <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad también se hace en tu dispositivo y no se sube a ningún sitio. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador. El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viaja el pueblo que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
+    <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad también se hace en tu dispositivo y no se sube a ningún sitio, y el minijuego guarda tu récord solo en este navegador. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador. El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viaja el pueblo que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
     <p><b>Apoyos.</b> <a href="#condiciones">Condiciones de los apoyos</a>. Contacto por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</p>
     <p><b>Mapa.</b> Obra derivada de Equipamiento Geográfico de Referencia Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> <a href="https://www.ign.es">ign.es</a>, a través del paquete es-atlas. Pueblos, aldeas y parroquias: Nomenclátor Geográfico de Municipios y Entidades de Población (2026), © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
   </div>
@@ -1332,7 +1378,7 @@ function sumaAldeas(A) {                    // data/aldeas.json (lo escribe web-
   EST = new Uint8Array(PUEBLOS.length); ORO = new Uint16Array(PUEBLOS.length); VX = new Float32Array(PUEBLOS.length); VY = new Float32Array(PUEBLOS.length); VIS = new Int32Array(PUEBLOS.length);
   for (const e of document.querySelectorAll('[data-total]')) e.textContent = miles(TOTAL);
   refresca();
-  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; elige(g, 'hash'); } }
+  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } elige(g, 'hash'); } }
   ESPERA = null;
   if (!lista.hidden && document.activeElement === q && norm(q.value)) abreLista(busca(q.value));
 }
@@ -2285,11 +2331,11 @@ function pintaFicha(conGolpe) {
   }
   const mio = guardado.lee() === t.c;
   F.innerHTML = `<div class="senal" data-e="${e}"><div class="senal-cartel"${t.n.length > 22 ? ' style="font-size:19px"' : ''}>${T.replace(/\//g, '/<wbr>')}</div><div class="senal-prov">${esc(pv)}</div>${ORO[sel] ? `<div class="senal-oro">${DESTELLO}Pueblo de oro</div>` : ''}${LIDER.has(sel) && PROV[t.p] ? `<div class="senal-oro senal-n1">${MEDALLA}N.º 1 de ${esc(PROV[t.p].n)}</div>` : ''}<div class="senal-patas"><i></i><i></i></div></div>
-    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${tuneoFicha(t, e)}${oroFicha(t, e)}${postalFicha(t, e)}<hr class="sep">
+    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${tuneoFicha(t, e)}${oroFicha(t, e)}${postalFicha(t, e)}${mjFicha(t)}<hr class="sep">
     <div class="fila"><button type="button" class="boton blanco" id="f-guardar">${mio ? 'Dejar de guardarlo' : 'Guardar como mi pueblo'}</button>
     <button type="button" class="boton blanco" id="f-compartir">${navigator.share ? 'Compartir' : 'Copiar enlace'}</button>${e !== 'nojuega' && !JUEGO.demo ? `<a class="boton wa" href="${esc(waHref(sel))}" target="_blank" rel="noopener">Pide apoyo por WhatsApp</a>` : ''}</div>
     <p class="aviso" id="f-aviso" role="status"></p>`;
-  F.hidden = false; pintaTuneos(); pintaPostal();
+  F.hidden = false; pintaTuneos(); pintaPostal(); mjMini();
   S.textContent = SELLO[e]; S.dataset.e = e; S.hidden = false;
   if (conGolpe) { S.classList.remove('pum'); void S.offsetWidth; S.classList.add('pum'); }
   mono(POSTURA[e]);
@@ -2332,7 +2378,8 @@ $('ficha').addEventListener('click', async (ev) => {
     if (!guardado.pon(mio ? null : t.c)) { aviso('Este navegador no deja guardar datos. Usa «' + $('f-compartir').textContent + '» y guarda el enlace.'); return; }
     b.textContent = mio ? 'Guardar como mi pueblo' : 'Dejar de guardarlo';
     aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles();
-  } else if (b.id === 'f-postal') { postal = true; pintaFicha(false); abrePostal(); }
+  } else if (b.id === 'f-mj') mjAbre(sel, 0);
+  else if (b.id === 'f-postal') { postal = true; pintaFicha(false); abrePostal(); }
   else if (b.id === 'f-postal-cerrar') { postal = false; pintaFicha(false); if ($('f-postal')) $('f-postal').focus({ preventScroll: true }); }
   else if (b.classList.contains('pfel')) { postalFel = Math.min(POSTAL_FEL.length - 1, Math.max(0, +b.dataset.v || 0)); repintaPostal('#f-postal-caja .pfel[data-v="' + postalFel + '"]'); }
   else if (b.classList.contains('pfmt')) { postalFmt = b.dataset.v === 'h' ? 'h' : 'p'; repintaPostal('#f-postal-caja .pfmt[data-v="' + postalFmt + '"]'); }
@@ -2400,13 +2447,14 @@ function elige(i, desde) {
   pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'color' && JUEGO.pago[quiere] && vale ? quiere : '';
   tunea = (quiere === 'tuneo' || quiere === 'packNavidad' || quiere === 'combo' || quiere === 'color') && !!JUEGO.pago.tuneo && vale; tuneoCosa = ''; cesta = [];
   tuneoPack = quiere === 'combo' && JUEGO.pago.combo && estado(t.c) !== 'eliminado' ? 'combo' : '1';
-  postal = quiere === 'postal' && vale; $('postal-pista').hidden = true;
+  postal = quiere === 'postal' && vale; $('postal-pista').hidden = true; $('mj-pista').hidden = true;
   q.value = t.n; $('q-borrar').hidden = false; cierraLista();
   const medio = Math.max(t.a ? 7 : 12, Math.min(250, radioVecinos(i) * 1.75));      // con las aldeas hay sitios con casitas a 200 m: se acerca más
   vuela(t.x, t.y, Math.min(W, H * 1.15) / base / 2 / medio);
   pintaFicha(true);
-  if (location.hash !== '#pueblo-' + t.c) location.hash = 'pueblo-' + t.c;
-  if (pagoModo) { q.blur(); abrePago(); }
+  if (location.hash !== '#pueblo-' + t.c && !(quiere === 'minijuego' && mjHash(location.hash, t.c))) location.hash = 'pueblo-' + t.c;
+  if (quiere === 'minijuego') { q.blur(); const r = mjPend; mjPend = 0; mjAbre(i, r); }      // el minijuego con este pueblo (r: el reto, si viene de un enlace de reto)
+  else if (pagoModo) { q.blur(); abrePago(); }
   else if (tunea) { q.blur(); abreTuneo(); }
   else if (postal) { q.blur(); abrePostal(); }
   else if (desde === 'ranking') { const d = matchMedia('(max-width: 939px)').matches ? $('buscar') : $('juego'); scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); $('ficha').focus({ preventScroll: true }); }
@@ -2565,6 +2613,561 @@ lista.addEventListener('click', (ev) => { const li = ev.target.closest('[role=op
 $('buscar').addEventListener('submit', (ev) => ev.preventDefault());
 $('q-borrar').addEventListener('click', () => { suelta(); q.focus(); });
 
+/* ---------- minijuego «¡Defiende tu pueblo!» (gratis, desde el 05-12-2026)
+   Caen las catástrofes de los episodios, una nueva cada «día» de 10 segundos (el 1, los calcetines; el 8, los rayos; desde el 9, todas y cada vez más
+   deprisa), y se paran tocándolas antes de que lleguen a la casita: a los tres golpes, cae. La casita es la del mapa (nivel, oro o diamante, tejado,
+   tuneos y medalla) y, si cae, se queda en tumba o en ruinas, como en el mapa. Es solo un juego: gratis, sin nada de pago dentro, no cambia el sorteo ni
+   salva a nadie en el juego de verdad, y el récord se guarda solo en este navegador. Al acabar, una imagen y un enlace para retar a los amigos.
+   Enlaces: #minijuego (el pueblo guardado o, si no hay, al buscador) · #minijuego-13082 · #reto-13082-25 (alguien paró 25 con ese pueblo: ¿lo superas?) */
+const MJ_DIAS = [   // k: la catástrofe · n: su nombre (el del episodio; sin nombres de personas reales) · p: cómo se para
+  { k: 'calcetin', n: 'La rebelión de los calcetines impares', p: 'Llegan andando: tócalos' },
+  { k: 'gigante', n: 'Se activa el retumbar', p: 'Tres toques al pie del gigante' },
+  { k: 'albondiga', n: 'Lluvia de albóndigas', p: 'Toca cada albóndiga' },
+  { k: 'lagrima', n: 'Lluvia de lágrimas argentinas', p: 'Caen de tres en tres' },
+  { k: 'escano', n: 'Lluvia de escaños', p: 'Dos toques a cada escaño' },
+  { k: 'cerveza', n: 'Tsunami de cerveza', p: 'Tres toques a la ola' },
+  { k: 'bogavante', n: 'Lluvia de bogavantes', p: 'Llegan volando: tócalos' },
+  { k: 'rayo', n: 'Tormenta de rayos', p: 'Toca la nube antes de que caiga el rayo' }];
+const MJ_DIA_S = 10, MJ_VIDAS = 3;
+const MJ_PUM = { calcetin: ['¡ZAS!', '#ffd43b'], gigante: ['¡FUERA!', '#ffffff'], albondiga: ['¡PLAF!', '#ffb27a'], lagrima: ['¡PLIC!', '#a9dcff'], escano: ['¡CRAC!', '#ff8a99'],
+  cerveza: ['¡CHOF!', '#ffe27a'], bogavante: ['¡PUM!', '#ff8a6e'], rayo: ['¡PFFF!', '#dfe3f5'] };
+const MJ_CHISPA = { gigante: ['#3a6fd8', '#ffffff', '#ff2e4d'], albondiga: ['#a0592f', '#e2381f', '#3fbf55'], lagrima: ['#74c7f7', '#ffffff', '#ffc526'], escano: ['#d6223f', '#8a5a2b', '#5c6480'],
+  cerveza: ['#ffd23f', '#fffdf3', '#e98a0c'], bogavante: ['#e8402a', '#2f7bff', '#ff5a3c'], rayo: ['#5d6480', '#9aa2c4', '#ffd43b'] };
+const mjRec = {   // el récord de cada pueblo, solo en este navegador: { "13082": [catástrofes paradas, día] }
+  todo() { try { const o = JSON.parse(localStorage.getItem('lqp-minijuego') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } },
+  lee(c) { const r = this.todo()[c]; return Array.isArray(r) && +r[0] > 0 ? [Math.floor(+r[0]), Math.max(1, Math.floor(+r[1]) || 1)] : null; },
+  pon(c, n, d) { try { const o = this.todo(); delete o[c]; o[c] = [n, d]; const k = Object.keys(o); if (k.length > 60) delete o[k[0]]; localStorage.setItem('lqp-minijuego', JSON.stringify(o)); } catch (e) { /* sin almacenamiento: sin récord */ } } };
+const catT = (n) => miles(n) + (n === 1 ? ' catástrofe' : ' catástrofes');
+const vivo = (m) => { const v = $('mj-vivo'); if (v) v.textContent = m; };   // lo que oye quien usa lector de pantalla
+const mjHash = (h, c) => h === '#minijuego-' + c || h.indexOf('#reto-' + c + '-') === 0;
+const mjNombre = (t) => 'minijuego-' + (t.n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || t.c) + '.jpg';
+let MJ = null, MJ_CV = null, mjPend = 0, mjVuelve = null;   // la partida · el lienzo de la imagen para compartir · el reto que espera a que se elija el pueblo · a dónde vuelve el foco
+
+function mjAbre(i, reto) {                     // abre el minijuego con un pueblo (reto: las catástrofes que hay que superar, si viene de un enlace de reto)
+  if (i == null || i < 0 || !PUEBLOS[i]) return;
+  if (MJ) mjCierra(false);
+  const t = PUEBLOS[i];
+  mjVuelve = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+  MJ = { i, c: t.c, estado: 'inicio', reto: reto > 0 ? Math.min(99999, Math.floor(reto)) : 0, rec: mjRec.lee(t.c), nuevo: false, empuja: false, img: null,
+    ents: [], parts: [], txts: [], rayos: [], t: 0, dia: 1, banner: 0, sig: 0, pts: 0, vidas: MJ_VIDAS, escudo: 0, ultEscudo: 0, golpe: 0, flash: 0, blanco: 0, cae: 0, ult: 0, raf: 0, W: 0, H: 0 };
+  $('mj').hidden = false; document.documentElement.classList.add('mj-abierto');
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = true;
+  if (!mjHash(location.hash, t.c)) { location.hash = 'minijuego-' + t.c; MJ.empuja = true; }   // «atrás» lo cierra
+  mjMide(); mjPanel();
+  if (document.fonts && document.fonts.load) document.fonts.load('900 20px Montserrat').then(() => { if (MJ && MJ.W) { mjFondo(); mjPinta(); } }, () => {});
+}
+function mjCierra(conHash) {                   // conHash: quita el #minijuego de la dirección (al cerrar con la ✕ o con Escape)
+  const M = MJ; if (!M) return; MJ = null; if (M.raf) cancelAnimationFrame(M.raf);
+  $('mj').hidden = true; $('mj-panel').innerHTML = ''; vivo(''); document.documentElement.classList.remove('mj-abierto');
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = false;
+  if (conHash && mjHash(location.hash, M.c)) { if (M.empuja) history.back(); else try { history.replaceState(null, '', location.href.split('#')[0] + '#pueblo-' + M.c); } catch (e) { /* nada */ } }
+  const v = $('f-mj-caja'); if (v && sel >= 0) { v.outerHTML = mjFicha(PUEBLOS[sel]); mjMini(); }
+  const f = mjVuelve && document.contains(mjVuelve) ? mjVuelve : $('f-mj'); mjVuelve = null; if (f) f.focus({ preventScroll: true });
+}
+function pideJuego(enfoca) {                    // «Juega» sin pueblo elegido: el que se mira, el guardado o, si no hay, al buscador
+  if (sel >= 0) { mjAbre(sel, 0); return; }
+  const g = IDX.get(guardado.lee()); pendiente = 'minijuego'; mjPend = 0;
+  if (g != null) { elige(g, 'mio'); return; }
+  $('mj-pista').hidden = false;
+  scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
+}
+function mjMide() {                            // tamaño del lienzo y sitio de la casita (S: la escala; con 390 px de ancho, 1)
+  const M = MJ, c = $('mj-cv'); if (!M) return false; const r = c.getBoundingClientRect(); if (!r.width || !r.height) return false;
+  if (M.W === r.width && M.H === r.height) return true;
+  const W = r.width, H = r.height, S = Math.max(0.78, Math.min(1.3, W / 390, H / 760)), otra = !!M.W;
+  M.W = W; M.H = H; M.S = S; M.dpr = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(W * M.dpr); c.height = Math.round(H * M.dpr);
+  M.h = Math.round(78 * S); M.piso = H - Math.max(70, H * 0.15); M.hx = W / 2; M.hy = M.piso - M.h * 0.5; M.techo = M.hy - M.h * (0.52 + (NIV[M.i] >= 4 ? 0.3 : 0));
+  if (otra && M.estado === 'jugando') { M.ents = []; M.rayos = []; }   // si gira la pantalla a mitad de partida, se despeja el cielo (sin castigo)
+  mjFondo(); mjPinta(); return true;
+}
+function mjAjusta(txt, max, f0, fmin, peso) {   // un nombre en una línea o en dos, con la letra más grande que quepa en max
+  const una = [txt], dos = balancea(txt, 2, 100, peso), ancho = (L, f) => Math.max(...L.map((l) => pMide(l, f, peso)));
+  if (ancho(una, f0) <= max) return [una, f0];
+  if (dos && ancho(dos, f0) <= max) return [dos, f0];
+  const L = dos && ancho(dos, f0) < ancho(una, f0) ? dos : una; return [L, Math.max(fmin, Math.floor(f0 * max / ancho(L, f0)))];
+}
+function mjFondo() {                           // cielo de noche con estrellas (las mismas para el mismo pueblo), la luna, los montes, la colina y el cartel del pueblo
+  const M = MJ; if (!M || !M.W) return; const c = M.fondo || (M.fondo = document.createElement('canvas'));
+  c.width = Math.round(M.W * M.dpr); c.height = Math.round(M.H * M.dpr);
+  const g = c.getContext('2d'), antes = cx; cx = g;
+  try {
+    g.setTransform(M.dpr, 0, 0, M.dpr, 0, 0); const W = M.W, H = M.H, S = M.S, p = M.piso, t = PUEBLOS[M.i];
+    const cielo = g.createLinearGradient(0, 0, 0, p); cielo.addColorStop(0, '#16124f'); cielo.addColorStop(0.6, '#2b2794'); cielo.addColorStop(1, '#5f4fe0'); g.fillStyle = cielo; g.fillRect(0, 0, W, H);
+    let s = (+String(t.c).slice(-9) % 2147483646) + 1; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = '#ffffff'; for (let k = 0; k < 64; k++) { g.globalAlpha = 0.3 + rnd() * 0.7; g.beginPath(); g.arc(rnd() * W, rnd() * p * 0.82, (0.6 + rnd() * 1.2) * S, 0, 6.3); g.fill(); }
+    g.globalAlpha = 1; g.lineJoin = 'round'; g.strokeStyle = TINTA;
+    const lx = W * 0.82, ly = Math.max(96 * S, H * 0.14), lr = 17 * S;   // la luna
+    g.fillStyle = '#fff6c4'; g.beginPath(); g.arc(lx, ly, lr, 0, 6.3); g.fill(); g.lineWidth = 2 * S; g.stroke();
+    g.fillStyle = '#f0df9a'; for (const [a, b, r] of [[-0.35, -0.2, 0.22], [0.3, 0.25, 0.17], [0.15, -0.42, 0.12]]) { g.beginPath(); g.arc(lx + a * lr, ly + b * lr, r * lr, 0, 6.3); g.fill(); }
+    g.fillStyle = '#3d31b8'; g.beginPath(); g.moveTo(-10, p + 10);   // los montes, al fondo
+    for (let k = 0; k <= 6; k++) { const x = -10 + k * (W + 20) / 6; g.quadraticCurveTo(x - (W + 20) / 12, p - (44 + 30 * ((k * 37) % 5) / 4) * S, x, p - 8 * S); }
+    g.lineTo(W + 10, p + 10); g.closePath(); g.fill();
+    const colina = () => { g.beginPath(); g.moveTo(-10, p + 26 * S); g.quadraticCurveTo(W / 2, p - 26 * S, W + 10, p + 26 * S); };
+    colina(); g.lineTo(W + 10, H + 10); g.lineTo(-10, H + 10); g.closePath();
+    const verde = g.createLinearGradient(0, p - 26 * S, 0, H); verde.addColorStop(0, '#22d39d'); verde.addColorStop(1, '#0f9a70'); g.fillStyle = verde; g.fill();
+    colina(); g.lineWidth = 3 * S; g.stroke();
+    g.strokeStyle = 'rgba(11,23,54,.25)'; g.lineWidth = 2 * S; g.lineCap = 'round';   // matas de hierba
+    for (let k = 0; k < 14; k++) { const x = rnd() * W, y = p + 30 * S + rnd() * (H - p - 40 * S); g.beginPath(); g.moveTo(x - 4 * S, y); g.lineTo(x - 2 * S, y - 6 * S); g.moveTo(x, y); g.lineTo(x, y - 8 * S); g.moveTo(x + 4 * S, y); g.lineTo(x + 2 * S, y - 6 * S); g.stroke(); }
+    // el cartel de entrada al pueblo, a la izquierda (blanco con el borde rojo, como en la ficha)
+    const [L, f] = mjAjusta(t.n.toLocaleUpperCase('es'), Math.min(W * 0.27, 118 * S) - 14 * S, 13 * S, 7, 800), lh = f * 1.12;
+    const sw = Math.max(...L.map((l) => pMide(l, f, 800))) + 16 * S, sh = L.length * lh + 11 * S, sx = Math.max(6 * S, W * 0.15 - sw / 2), sb = p - M.h * 0.38, sy = sb - sh;
+    g.strokeStyle = TINTA; g.lineWidth = 1.5 * S; g.fillStyle = '#8d94a8';
+    for (const px of [sx + sw * 0.25, sx + sw * 0.75]) { g.beginPath(); g.rect(px - 2.5 * S, sb - 2, 5 * S, p + 14 * S - sb); g.fill(); g.stroke(); }
+    g.fillStyle = '#ffffff'; caja(sx, sy, sw, sh, 5 * S); g.fill(); g.lineWidth = 3 * S; g.strokeStyle = '#d90f1e'; g.stroke();
+    caja(sx - 2 * S, sy - 2 * S, sw + 4 * S, sh + 4 * S, 6 * S); g.lineWidth = 1.4 * S; g.strokeStyle = TINTA; g.stroke();
+    L.forEach((l, k) => pT(l, sx + sw / 2, sy + 6 * S + k * lh + f * 0.92, f, 800, '#101014'));
+  } finally { cx = antes; }
+}
+
+// ----- las catástrofes (dibujadas con el mismo trazo que las casitas)
+function mjCalcetin(e) {                       // calcetín impar que viene andando (d: hacia dónde va)
+  const g = cx, r = e.r, d = e.d || 1, s = Math.sin((e.t || 0) * 9);
+  g.save(); g.translate(e.x, e.y - Math.abs(s) * r * 0.5); g.rotate(s * 0.12 * d); g.scale(d, 1);
+  g.lineJoin = 'round'; g.lineWidth = Math.max(1.5, r * 0.15); g.strokeStyle = TINTA;
+  const forma = () => { g.beginPath(); g.moveTo(-0.45 * r, -1.5 * r); g.lineTo(0.45 * r, -1.5 * r); g.lineTo(0.45 * r, -0.2 * r); g.lineTo(0.95 * r, -0.2 * r);
+    g.arc(0.95 * r, 0.12 * r, 0.32 * r, -Math.PI / 2, Math.PI / 2); g.lineTo(-0.2 * r, 0.44 * r); g.arc(-0.2 * r, 0.06 * r, 0.38 * r, Math.PI / 2, Math.PI); g.closePath(); };
+  forma(); g.fillStyle = e.c1; g.fill();
+  g.save(); forma(); g.clip(); g.fillStyle = e.c2; g.fillRect(-r, -1.1 * r, 2.6 * r, 0.24 * r); g.fillRect(-r, -0.68 * r, 2.6 * r, 0.24 * r); g.fillRect(0.8 * r, -0.4 * r, r, r);
+  g.fillStyle = '#ffffff'; g.fillRect(-r, -1.6 * r, 2.6 * r, 0.34 * r); g.restore();
+  forma(); g.stroke(); g.restore();
+}
+function mjGigante(e) {                        // el retumbar: la pierna de un gigante de juguete (vaquero y zapatilla) que baja a pisar la casita; e.y es la suela
+  const g = cx, w = e.w, x = e.x, y = e.y, lw = Math.max(2, w * 0.028);
+  g.lineJoin = 'round'; g.strokeStyle = TINTA; g.lineWidth = lw;
+  g.fillStyle = '#3a6fd8'; g.beginPath(); g.rect(x - w * 0.27, -60, w * 0.44, y - w * 0.44 + 60); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = Math.max(1, w * 0.012); g.setLineDash([w * 0.03, w * 0.025]); g.beginPath(); g.moveTo(x + w * 0.09, -60); g.lineTo(x + w * 0.09, y - w * 0.5); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = TINTA; g.lineWidth = lw; g.fillStyle = '#2c58b5'; g.beginPath(); g.rect(x - w * 0.3, y - w * 0.52, w * 0.5, w * 0.12); g.fill(); g.stroke();
+  g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(x - w * 0.32, y - w * 0.4); g.lineTo(x + w * 0.12, y - w * 0.4); g.quadraticCurveTo(x + w * 0.2, y - w * 0.26, x + w * 0.42, y - w * 0.22);
+  g.quadraticCurveTo(x + w * 0.58, y - w * 0.19, x + w * 0.58, y - w * 0.08); g.lineTo(x - w * 0.36, y - w * 0.08); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#ff2e4d'; g.beginPath(); g.moveTo(x - w * 0.24, y - w * 0.1); g.quadraticCurveTo(x - w * 0.06, y - w * 0.34, x + w * 0.22, y - w * 0.14); g.lineTo(x + w * 0.1, y - w * 0.1); g.closePath(); g.fill(); g.stroke();
+  g.lineCap = 'round'; g.lineWidth = Math.max(1.2, w * 0.016); g.beginPath(); for (let k = 0; k < 3; k++) { g.moveTo(x + w * (0.02 + k * 0.07), y - w * (0.36 - k * 0.03)); g.lineTo(x + w * (0.08 + k * 0.07), y - w * (0.3 - k * 0.03)); } g.stroke();
+  g.lineWidth = lw; g.fillStyle = '#9aa3b8'; caja(x - w * 0.38, y - w * 0.1, w * 0.98, w * 0.1, w * 0.04); g.fill(); g.stroke();
+}
+function mjAlbondiga(e) {
+  const g = cx, r = e.r; g.save(); g.translate(e.x, e.y); g.rotate(e.rot || 0);
+  g.lineJoin = 'round'; g.lineWidth = Math.max(1.5, r * 0.14); g.strokeStyle = TINTA;
+  g.fillStyle = '#a0592f'; g.beginPath(); g.arc(0, 0, r, 0, 6.3); g.fill(); g.stroke();
+  g.fillStyle = '#74391b'; for (const [a, b, s] of [[-0.45, 0.15, 0.17], [0.4, 0.34, 0.15], [0.02, 0.6, 0.12], [-0.1, 0.05, 0.1]]) { g.beginPath(); g.arc(a * r, b * r, s * r, 0, 6.3); g.fill(); }
+  g.fillStyle = '#e2381f'; g.beginPath(); g.moveTo(-0.86 * r, -0.2 * r); g.quadraticCurveTo(-0.7 * r, -1.08 * r, 0, -1.08 * r); g.quadraticCurveTo(0.7 * r, -1.08 * r, 0.86 * r, -0.2 * r);   // la salsa de tomate
+  g.quadraticCurveTo(0.66 * r, 0.06 * r, 0.48 * r, -0.2 * r); g.quadraticCurveTo(0.3 * r, 0.2 * r, 0.12 * r, -0.18 * r); g.quadraticCurveTo(-0.14 * r, 0.08 * r, -0.36 * r, -0.2 * r); g.quadraticCurveTo(-0.6 * r, 0.02 * r, -0.86 * r, -0.2 * r); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#3fbf55'; for (const [a, b] of [[-0.3, -0.62], [0.18, -0.74], [0.46, -0.5]]) { g.beginPath(); g.arc(a * r, b * r, 0.1 * r, 0, 6.3); g.fill(); }
+  g.restore();
+}
+function mjLagrima(e) {                        // lágrima con los colores de la bandera argentina y su sol
+  const g = cx, r = e.r; g.save(); g.translate(e.x, e.y);
+  g.lineJoin = 'round'; g.lineWidth = Math.max(1.2, r * 0.16); g.strokeStyle = TINTA;
+  const forma = () => { g.beginPath(); g.moveTo(0, -1.75 * r); g.bezierCurveTo(0.3 * r, -1.1 * r, r, -0.45 * r, r, 0.05 * r); g.arc(0, 0.05 * r, r, 0, Math.PI); g.bezierCurveTo(-r, -0.45 * r, -0.3 * r, -1.1 * r, 0, -1.75 * r); g.closePath(); };
+  forma(); g.fillStyle = '#74c7f7'; g.fill();
+  g.save(); forma(); g.clip(); g.fillStyle = '#ffffff'; g.fillRect(-1.2 * r, -0.4 * r, 2.4 * r, 0.52 * r); g.fillStyle = '#ffc526'; g.beginPath(); g.arc(0, -0.14 * r, 0.16 * r, 0, 6.3); g.fill(); g.restore();
+  forma(); g.stroke(); g.restore();
+}
+function mjEscano(e) {                         // escaño rojo, como los del Congreso; con dos toques (al primero se agrieta)
+  const g = cx, r = e.r; g.save(); g.translate(e.x, e.y); g.rotate(e.rot || 0);
+  g.lineJoin = 'round'; g.lineWidth = Math.max(1.5, r * 0.11); g.strokeStyle = TINTA;
+  const rojo = e.vida < 2 ? '#a5162f' : '#d6223f';
+  g.fillStyle = '#5c6480'; g.beginPath(); g.rect(-0.1 * r, 0.36 * r, 0.2 * r, 0.48 * r); g.fill(); g.stroke(); caja(-0.5 * r, 0.8 * r, r, 0.16 * r, 0.06 * r); g.fill(); g.stroke();
+  g.fillStyle = rojo; caja(-0.72 * r, -1.05 * r, 1.44 * r, 1.0 * r, 0.32 * r); g.fill(); g.stroke(); caja(-0.92 * r, -0.12 * r, 1.84 * r, 0.52 * r, 0.2 * r); g.fill(); g.stroke();
+  g.fillStyle = '#8a5a2b'; caja(-1.06 * r, -0.42 * r, 0.28 * r, 0.7 * r, 0.1 * r); g.fill(); g.stroke(); caja(0.78 * r, -0.42 * r, 0.28 * r, 0.7 * r, 0.1 * r); g.fill(); g.stroke();
+  if (e.vida < 2) { g.lineCap = 'round'; g.beginPath(); g.moveTo(-0.25 * r, -1.0 * r); g.lineTo(0.02 * r, -0.66 * r); g.lineTo(-0.12 * r, -0.42 * r); g.lineTo(0.14 * r, -0.14 * r); g.stroke(); }
+  g.restore();
+}
+const mjAltoOla = (e) => e.alto * (0.42 + 0.58 * Math.max(0, e.vida) / 3);
+function mjCerveza(e) {                        // la ola de cerveza con su espuma; e.x es el frente, e.d hacia dónde va, e.b el suelo
+  const g = cx, d = e.d, a = mjAltoOla(e), w = e.ancho, t = e.t || 0, lw = Math.max(2, w * 0.035);
+  g.save(); g.translate(e.x, e.b); g.scale(d, 1); g.lineJoin = 'round'; g.strokeStyle = TINTA; g.lineWidth = lw;
+  g.beginPath(); g.moveTo(-w * 4, 0); g.lineTo(-w * 4, -a * 0.58); g.quadraticCurveTo(-w * 1.2, -a * 0.62, -w * 0.45, -a); g.quadraticCurveTo(w * 0.12, -a * 1.05, w * 0.16, -a * 0.66);
+  g.quadraticCurveTo(w * 0.06, -a * 0.45, -w * 0.12, -a * 0.56); g.quadraticCurveTo(-w * 0.02, -a * 0.24, w * 0.1, 0); g.closePath();
+  const gr = g.createLinearGradient(0, -a, 0, 0); gr.addColorStop(0, '#ffd23f'); gr.addColorStop(1, '#e98a0c'); g.fillStyle = gr; g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.6)'; for (let k = 0; k < 6; k++) { const u = (k * 0.29 + t * 0.35) % 1; g.beginPath(); g.arc(-w * (0.25 + 1.1 * ((k * 0.37) % 1)), -a * (0.08 + 0.42 * u), w * (0.025 + 0.012 * (k % 3)), 0, 6.3); g.fill(); }   // burbujas
+  const P = (u, A) => [(1 - u) * (1 - u) * A[0][0] + 2 * (1 - u) * u * A[1][0] + u * u * A[2][0], (1 - u) * (1 - u) * A[0][1] + 2 * (1 - u) * u * A[1][1] + u * u * A[2][1]];
+  const A = [[-w * 4, -a * 0.58], [-w * 1.2, -a * 0.62], [-w * 0.45, -a]], B = [[-w * 0.45, -a], [w * 0.12, -a * 1.05], [w * 0.16, -a * 0.66]];
+  const cresta = () => { g.beginPath(); for (let k = 0; k <= 10; k++) { const p = P(0.62 + 0.038 * k, A); if (k) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); } for (let k = 1; k <= 6; k++) { const p = P(k * 0.1, B); g.lineTo(p[0], p[1]); } };
+  g.lineCap = 'round'; cresta(); g.lineWidth = w * 0.18 + 2 * lw; g.strokeStyle = TINTA; g.stroke(); cresta(); g.lineWidth = w * 0.18; g.strokeStyle = '#fffdf3'; g.stroke();   // la espuma
+  g.restore();
+}
+function mjBogavante(e) {                      // bogavante con las gomas azules en las pinzas, dando vueltas
+  const g = cx, r = e.r, rojo = '#e8402a', lw = Math.max(1.4, r * 0.11); g.save(); g.translate(e.x, e.y); g.rotate(e.rot || 0);
+  g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = TINTA; g.lineWidth = lw;
+  g.beginPath(); g.moveTo(-0.12 * r, -0.75 * r); g.quadraticCurveTo(-0.45 * r, -1.6 * r, -1.05 * r, -1.85 * r); g.moveTo(0.12 * r, -0.75 * r); g.quadraticCurveTo(0.45 * r, -1.6 * r, 1.05 * r, -1.85 * r); g.stroke();
+  g.beginPath(); for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { g.moveTo(s * 0.45 * r, (0.05 + k * 0.22) * r); g.lineTo(s * 0.85 * r, (0.25 + k * 0.25) * r); } g.stroke();
+  g.fillStyle = rojo; for (let k = 0; k < 3; k++) { caja((-0.4 + k * 0.05) * r, (0.5 + k * 0.3) * r, (0.8 - k * 0.1) * r, 0.36 * r, 0.14 * r); g.fill(); g.stroke(); }
+  g.beginPath(); g.moveTo(-0.5 * r, 1.62 * r); g.lineTo(0, 1.32 * r); g.lineTo(0.5 * r, 1.62 * r); g.lineTo(0, 1.84 * r); g.closePath(); g.fill(); g.stroke();
+  for (const s of [-1, 1]) {
+    g.lineWidth = r * 0.26; g.strokeStyle = TINTA; g.beginPath(); g.moveTo(s * 0.32 * r, -0.35 * r); g.lineTo(s * 0.8 * r, -0.92 * r); g.stroke(); g.lineWidth = r * 0.12; g.strokeStyle = rojo; g.stroke();
+    g.strokeStyle = TINTA; g.lineWidth = lw; g.fillStyle = rojo; g.beginPath(); g.ellipse(s * 0.98 * r, -1.24 * r, 0.34 * r, 0.56 * r, s * 0.45, 0, 6.3); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(s * 0.98 * r, -1.24 * r); g.lineTo(s * 1.18 * r, -1.68 * r); g.stroke();
+    g.fillStyle = '#2f7bff'; g.beginPath(); g.ellipse(s * 0.88 * r, -1.02 * r, 0.36 * r, 0.11 * r, s * 0.45, 0, 6.3); g.fill(); g.stroke(); }
+  g.fillStyle = '#ff5a3c'; g.beginPath(); g.ellipse(0, 0, 0.55 * r, 0.8 * r, 0, 0, 6.3); g.fill(); g.stroke();
+  for (const s of [-1, 1]) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(s * 0.22 * r, -0.58 * r, 0.17 * r, 0, 6.3); g.fill(); g.stroke(); g.fillStyle = TINTA; g.beginPath(); g.arc(s * 0.22 * r, -0.55 * r, 0.07 * r, 0, 6.3); g.fill(); }
+  g.restore();
+}
+function mjNube(e) {                           // nube de tormenta: se pone encima de la casita, se carga (parpadea) y suelta el rayo
+  const g = cx, r = e.r, x = e.x, y = e.y, carga = e.lista ? e.carga / e.cargaMax : 0, lw = Math.max(2, r * 0.08), t = e.t || 0;
+  const B = [[-0.62, 0.12, 0.42], [-0.26, -0.16, 0.52], [0.22, -0.2, 0.48], [0.62, 0.1, 0.4], [0, 0.18, 0.5]];
+  g.fillStyle = TINTA; for (const [a, b, s] of B) { g.beginPath(); g.arc(x + a * r, y + b * r, s * r + lw, 0, 6.3); g.fill(); }
+  g.fillStyle = carga > 0 && Math.floor(t * (8 + 16 * carga)) % 2 ? '#a3aacb' : '#5d6480'; for (const [a, b, s] of B) { g.beginPath(); g.arc(x + a * r, y + b * r, s * r, 0, 6.3); g.fill(); }
+  g.fillStyle = 'rgba(255,255,255,.2)'; g.beginPath(); g.arc(x - 0.3 * r, y - 0.34 * r, 0.24 * r, 0, 6.3); g.fill();
+  if (carga > 0) { g.strokeStyle = '#ffd43b'; g.lineWidth = Math.max(1.5, r * 0.07); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const s of [-1, 0, 1]) { if ((Math.floor(t * 14) + s + 2) % 2) continue; const bx = x + s * r * 0.42, by = y + r * 0.52, k = 0.5 + carga;
+      g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + r * 0.1, by + r * 0.16 * k); g.lineTo(bx - r * 0.06, by + r * 0.27 * k); g.lineTo(bx + r * 0.05, by + r * 0.42 * k); g.stroke(); } }
+}
+function mjRayoPinta(b) {                      // el rayo que cae (dura un momento)
+  const g = cx; g.save(); g.globalAlpha = Math.max(0, 1 - b.t / 0.24); g.lineJoin = 'round'; g.lineCap = 'round';
+  const camino = () => { g.beginPath(); b.p.forEach((p, k) => (k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); };
+  camino(); g.strokeStyle = TINTA; g.lineWidth = b.w + 4; g.stroke(); camino(); g.strokeStyle = '#ffd43b'; g.lineWidth = b.w; g.stroke(); camino(); g.strokeStyle = '#ffffff'; g.lineWidth = b.w * 0.35; g.stroke();
+  g.restore();
+}
+function mjCorazon(x, y, r, lleno) {
+  const g = cx; g.save(); g.translate(x, y); g.lineJoin = 'round'; g.lineWidth = Math.max(1.5, r * 0.2); g.strokeStyle = TINTA;
+  g.beginPath(); g.moveTo(0, 0.95 * r); g.bezierCurveTo(-1.5 * r, -0.05 * r, -0.95 * r, -1.15 * r, 0, -0.42 * r); g.bezierCurveTo(0.95 * r, -1.15 * r, 1.5 * r, -0.05 * r, 0, 0.95 * r); g.closePath();
+  g.fillStyle = lleno ? '#ff2e4d' : 'rgba(255,255,255,.25)'; g.fill(); g.stroke();
+  if (lleno) { g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.ellipse(-0.45 * r, -0.38 * r, 0.18 * r, 0.12 * r, -0.6, 0, 6.3); g.fill(); }
+  g.restore();
+}
+function mjEscudoIco(x, y, r) {
+  const g = cx; g.save(); g.translate(x, y); g.lineJoin = 'round'; g.lineWidth = Math.max(1.5, r * 0.14); g.strokeStyle = TINTA;
+  g.beginPath(); g.moveTo(0, -r); g.lineTo(0.86 * r, -0.66 * r); g.lineTo(0.78 * r, 0.2 * r); g.quadraticCurveTo(0.5 * r, 0.82 * r, 0, 1.05 * r); g.quadraticCurveTo(-0.5 * r, 0.82 * r, -0.78 * r, 0.2 * r); g.lineTo(-0.86 * r, -0.66 * r); g.closePath();
+  g.fillStyle = '#45c8f5'; g.fill(); g.stroke();
+  g.fillStyle = '#ffffff'; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, d = k % 2 ? 0.2 * r : 0.48 * r; g.lineTo(Math.cos(a) * d, Math.sin(a) * d + 0.04 * r); } g.closePath(); g.fill(); g.lineWidth = Math.max(1, r * 0.07); g.stroke();
+  g.restore();
+}
+function mjEstalla(x, y, r, col) {             // estrella de cómic detrás de un «¡PUM!» (en la imagen para compartir)
+  const g = cx; g.beginPath(); for (let k = 0; k < 22; k++) { const a = k * Math.PI / 11, d = k % 2 ? r * 0.62 : r; g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8); } g.closePath();
+  g.fillStyle = col; g.fill(); g.lineJoin = 'round'; g.lineWidth = Math.max(2, r * 0.06); g.strokeStyle = TINTA; g.stroke();
+}
+function mjDibuja(e) {
+  switch (e.k) {
+    case 'calcetin': mjCalcetin(e); break; case 'gigante': mjGigante(e); break; case 'albondiga': mjAlbondiga(e); break; case 'lagrima': mjLagrima(e); break;
+    case 'escano': mjEscano(e); break; case 'cerveza': mjCerveza(e); break; case 'bogavante': mjBogavante(e); break; case 'rayo': mjNube(e); break;
+    case 'corazon': case 'escudo': { const g = cx, a = 0.22 + 0.12 * Math.sin(e.t * 6); g.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')'; g.beginPath(); g.arc(e.x, e.y, e.r * 1.55, 0, 6.3); g.fill();
+      if (e.k === 'corazon') mjCorazon(e.x, e.y, e.r, true); else mjEscudoIco(e.x, e.y, e.r); break; }
+  }
+}
+
+// ----- la partida
+function mjCrea(k) {                           // nace una catástrofe (o una ayuda: corazón o escudo)
+  const M = MJ, S = M.S, h = M.h, W = M.W, H = M.H, dif = Math.min(2.1, 1 + 0.075 * (M.dia - 1)), R = Math.random, E = M.ents;
+  let lado = R() < 0.5 ? -1 : 1;
+  const cae = (r, v, extra) => {               // cae en línea recta desde arriba hasta un punto de la casita
+    const x = W * (0.08 + 0.84 * R()), y = -r * 2, tx = M.hx + (R() - 0.5) * h * 0.8, ty = M.hy - h * 0.12, dd = Math.hypot(tx - x, ty - y), sp = v * S * dif;
+    return Object.assign({ k, x, y, tx, ty, vx: (tx - x) / dd * sp, vy: (ty - y) / dd * sp, r, t: 0, vida: 1, rot: R() * 6.3, vr: (R() - 0.5) * 6 }, extra || {});
+  };
+  if (k === 'calcetin') { const r = 17 * S, C = [['#ff5fa2', '#ffd43b'], ['#2f7bff', '#ffffff'], ['#22b35e', '#ff9a1f'], ['#8a4dff', '#7cc8ff'], ['#ff2e4d', '#ffffff'], ['#ffd43b', '#2a2d36']][Math.floor(R() * 6)];
+    E.push({ k, d: -lado, x: lado < 0 ? -r * 2 : W + r * 2, y: M.piso - r * 0.44, vx: -lado * (52 + 14 * R()) * S * dif, r, c1: C[0], c2: C[1], t: R() * 3, vida: 1 }); }
+  else if (k === 'gigante') E.push({ k, x: M.hx + (R() - 0.5) * h * 0.3, y: -h * 0.1, w: h * 1.7, v: (M.techo + h * 0.1) / (5.8 / dif), vida: 3, t: 0 });
+  else if (k === 'albondiga') E.push(cae(16 * S, 128 + 30 * R()));
+  else if (k === 'lagrima') { const x0 = W * (0.18 + 0.64 * R()), v = 150 + 25 * R();
+    for (let j = -1; j <= 1; j++) { const e = cae(11.5 * S, v), x = Math.max(12 * S, Math.min(W - 12 * S, x0 + j * 32 * S)), y = -18 * S - Math.abs(j) * 22 * S, tx = M.hx + j * h * 0.28, dd = Math.hypot(tx - x, e.ty - y), sp = v * S * dif;
+      Object.assign(e, { x, y, tx, vx: (tx - x) / dd * sp, vy: (e.ty - y) / dd * sp, rot: 0, vr: 0 }); E.push(e); } }
+  else if (k === 'escano') E.push(cae(20 * S, 88 + 18 * R(), { vida: 2, vr: (R() - 0.5) * 3 }));
+  else if (k === 'cerveza') { const ya = E.filter((e) => e.k === 'cerveza').map((e) => -e.d); if (ya.includes(lado)) lado = -lado; if (ya.includes(lado)) return false;
+    const ancho = h * 0.95; E.push({ k, d: -lado, x: lado < 0 ? -ancho * 0.15 : W + ancho * 0.15, b: M.piso + 6 * S, alto: h * 1.3, ancho, vx: -lado * (36 + 10 * R()) * S * dif, vida: 3, t: 0 }); }
+  else if (k === 'bogavante') { const r = 19 * S, x0 = lado < 0 ? -r * 2 : W + r * 2, y0 = H * (0.3 + 0.25 * R()), T = (2.15 - 0.3 * R()) / Math.sqrt(dif), tx = M.hx + (R() - 0.5) * h * 0.5, ty = M.hy - h * 0.15, gr = 640 * S;
+    E.push({ k, x: x0, y: y0, x0, y0, T, u: 0, gr, vx: (tx - x0) / T, vy: (ty - y0 - 0.5 * gr * T * T) / T, r, rot: R() * 6.3, vr: -lado * (5 + 3 * R()), vida: 1, t: 0 }); }
+  else if (k === 'rayo') { const r = 34 * S; E.push({ k, x: lado < 0 ? -r * 1.3 : W + r * 1.3, y: Math.max(80 * S + r * 0.5, H * (0.17 + 0.07 * R())), r, vx: -lado * (82 + 22 * R()) * S * Math.sqrt(dif), off: (R() - 0.5) * h * 0.5,
+    lista: false, carga: 0, cargaMax: Math.max(0.75, 1.2 / Math.sqrt(dif)), vida: 1, t: 0 }); }
+  else if (k === 'corazon' || k === 'escudo') { const r = (k === 'corazon' ? 17 : 19) * S, y0 = H * (0.3 + 0.18 * R()); E.push({ k, x: lado < 0 ? -r * 2 : W + r * 2, y: y0, y0, vx: -lado * 74 * S, r, vida: 1, t: 0 }); }
+  return true;
+}
+function mjNace() {                            // qué nace ahora: la catástrofe del día sale más (peso 2,5) y, con las de días anteriores, de vez en cuando una ayuda
+  const M = MJ, d = M.dia, n = Math.min(d, MJ_DIAS.length), malos = M.ents.filter((e) => e.k !== 'corazon' && e.k !== 'escudo' && !e.sube).length, r = Math.random();
+  if (malos >= 3 + Math.floor(d / 2)) return false;
+  if (d >= 2 && M.vidas < MJ_VIDAS && r < 0.07 && !M.ents.some((e) => e.k === 'corazon')) return mjCrea('corazon');
+  if (d >= 4 && M.t - M.ultEscudo > 24 && r > 0.95) { M.ultEscudo = M.t; return mjCrea('escudo'); }
+  const P = []; let s = 0;
+  for (let k = 0; k < n; k++) { const tipo = MJ_DIAS[k].k; let w = k === n - 1 && d <= MJ_DIAS.length ? 2.5 : 1;
+    if (tipo === 'gigante' && M.ents.some((e) => e.k === 'gigante' && !e.sube)) w = 0;
+    if (tipo === 'rayo' && M.ents.filter((e) => e.k === 'rayo').length >= 2) w = 0;
+    if (tipo === 'cerveza' && M.ents.filter((e) => e.k === 'cerveza').length >= 2) w = 0;
+    if (w) { P.push([tipo, w]); s += w; } }
+  s *= Math.random(); for (const [tipo, w] of P) if ((s -= w) <= 0) return mjCrea(tipo);
+  return false;
+}
+function mjCentro(e) {                         // dónde se toca cada cosa: [x, y, radio]
+  switch (e.k) {
+    case 'calcetin': return [e.x + e.d * 0.15 * e.r, e.y - 0.6 * e.r, e.r * 1.15];
+    case 'gigante': return [e.x + e.w * 0.1, e.y - e.w * 0.26, e.w * 0.42];
+    case 'cerveza': { const a = mjAltoOla(e); return [e.x - e.d * e.ancho * 0.4, e.b - a * 0.5, Math.max(e.ancho * 0.6, a * 0.5)]; }
+    case 'lagrima': return [e.x, e.y - 0.45 * e.r, e.r * 1.25];
+    case 'bogavante': return [e.x, e.y, e.r * 1.3];
+    case 'escano': return [e.x, e.y - 0.2 * e.r, e.r * 1.1];
+    default: return [e.x, e.y, e.r];
+  }
+}
+function mjPunta(e) {                          // la parte que llega antes a la casita (para el escudo y para apuntar con el teclado)
+  switch (e.k) {
+    case 'calcetin': return [e.x + e.d * 0.9 * e.r, e.y];
+    case 'cerveza': return [e.x, e.b - mjAltoOla(e) * 0.3];
+    case 'gigante': return [e.x, e.y];
+    case 'rayo': return [e.x, MJ.techo];
+    default: return [e.x, e.y + e.r * 0.5];
+  }
+}
+function mjBusca(x, y, tol) {                  // lo que hay bajo el dedo (lo más cercano; la pierna del gigante y la ola se tocan por cualquier parte)
+  let mejor = null, md = Infinity;
+  for (const e of MJ.ents) { if (e.fuera || e.sube) continue; let d;
+    if (e.k === 'gigante' && x > e.x - e.w * 0.42 - tol && x < e.x + e.w * 0.62 + tol && y < e.y + tol) d = -20;
+    else if (e.k === 'cerveza' && y > e.b - mjAltoOla(e) - tol && (e.d > 0 ? x < e.x + tol && x > e.x - e.ancho * 1.8 : x > e.x - tol && x < e.x + e.ancho * 1.8)) d = -15;
+    else { const [a, b, r] = mjCentro(e); d = Math.hypot(x - a, y - b) - r; if (d > tol) continue; }
+    if (d < md) { md = d; mejor = e; } }
+  return mejor;
+}
+function mjUrgente() {                         // con el teclado (espacio o Intro): la que antes va a llegar
+  const M = MJ, cy = M.hy - M.h * 0.1; let mejor = null, md = Infinity;
+  for (const e of M.ents) { if (e.fuera || e.sube) continue; const [a, b] = mjPunta(e), d = e.k === 'corazon' || e.k === 'escudo' ? 1e5 : e.k === 'rayo' && e.lista ? 0 : Math.hypot(a - M.hx, b - cy); if (d < md) { md = d; mejor = e; } }
+  return mejor;
+}
+function mjChispas(x, y, cols, n) { const M = MJ, S = M.S; for (let k = 0; k < n; k++) { const a = Math.random() * 6.3, v = (110 + Math.random() * 170) * S;
+  M.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90 * S, r: (2 + Math.random() * 2.6) * S, col: cols[k % cols.length], t: 0, max: 0.45 + Math.random() * 0.35 }); } }
+function mjTexto(x, y, txt, col, big) { const M = MJ, S = M.S; M.txts.push({ x: Math.max(48 * S, Math.min(M.W - 48 * S, x)), y: Math.max(70 * S, y), txt, col, big: !!big, t: 0, max: big ? 1.2 : 0.75 }); }
+function mjToca(e) {                           // un toque: las ayudas se cogen; lo demás pierde una vida (escaño 2, gigante y ola 3) y, al llegar a 0, se para (+1)
+  const M = MJ, S = M.S, [x, y] = mjCentro(e);
+  if (e.k === 'corazon') { e.fuera = true; if (M.vidas < MJ_VIDAS) M.vidas++; mjTexto(x, y - 16 * S, '¡+1 VIDA!', '#ff9db4'); mjChispas(x, y, ['#ff2e4d', '#ffb3c1', '#ffffff'], 12); vivo('Una vida más.'); return; }
+  if (e.k === 'escudo') { e.fuera = true; M.escudo = 6; mjTexto(x, y - 16 * S, '¡ESCUDO!', '#9fe6ff'); mjChispas(x, y, ['#45c8f5', '#ffffff'], 12); vivo('Escudo durante seis segundos.'); return; }
+  e.vida--;
+  if (e.vida > 0) {
+    if (e.k === 'gigante') { e.y = Math.max(-M.h * 0.1, e.y - M.H * 0.13); mjTexto(x, y, '¡TOC!', '#ffffff'); }
+    else if (e.k === 'escano') { e.vx *= 0.7; e.vy *= 0.7; mjTexto(x, y - e.r, '¡CRAC!', '#ffd43b'); }
+    else if (e.k === 'cerveza') { e.x -= e.d * 24 * S; mjTexto(x, y - 20 * S, '¡CHOF!', '#fff4c2'); }
+    mjChispas(x, y, MJ_CHISPA[e.k] || ['#ffffff'], 7); return;
+  }
+  M.pts++; if (e.k === 'gigante') e.sube = true; else e.fuera = true;
+  const [w, col] = MJ_PUM[e.k] || ['¡PUM!', '#ffffff']; mjTexto(x, y - 8 * S, w, col); mjChispas(x, y, e.k === 'calcetin' ? [e.c1, e.c2, '#ffffff'] : MJ_CHISPA[e.k] || ['#ffffff'], 14);
+}
+function mjRayo(e) {                           // el rayo de la nube, hasta el tejado (o hasta el escudo)
+  const M = MJ, S = M.S, x1 = M.hx + e.off * 0.3, y1 = M.escudo > 0 ? M.hy - M.h * 1.35 : M.techo + 3 * S, p = [[e.x, e.y + e.r * 0.5]];
+  for (let k = 1; k < 6; k++) { const u = k / 6; p.push([e.x + (x1 - e.x) * u + (Math.random() - 0.5) * e.r * 0.55, e.y + e.r * 0.5 + (y1 - e.y - e.r * 0.5) * u]); }
+  p.push([x1, y1]); M.rayos.push({ p, t: 0, w: 7 * S }); M.blanco = 0.12;
+}
+function mjGolpe(e) {                          // algo ha llegado a la casita (o al escudo)
+  const M = MJ, S = M.S; if (e.k === 'gigante') e.sube = true; else e.fuera = true;
+  if (M.estado !== 'jugando') return;
+  const lado = e.k === 'calcetin' || e.k === 'cerveza', x = lado ? M.hx - e.d * M.h * 0.55 : e.k === 'rayo' ? M.hx + e.off * 0.3 : e.x, y = lado ? M.piso - M.h * 0.3 : e.k === 'rayo' || e.k === 'gigante' ? M.techo : e.y;
+  if (M.escudo > 0) { M.pts++; const [a, b] = e.k === 'rayo' ? [x, M.hy - M.h * 1.35] : mjPunta(e); mjTexto(a, b - 12 * S, '¡BOING!', '#9fe6ff'); mjChispas(a, b, ['#8fe3ff', '#ffffff'], 12); return; }
+  M.vidas--; M.golpe = e.k === 'gigante' ? 0.55 : 0.32; M.flash = 0.24; mjChispas(x, y, ['#8a5a2b', '#c9ced9', '#ff2e4d', '#ffffff'], 16);
+  if (navigator.vibrate && !CALMA) try { navigator.vibrate(M.vidas ? 40 : [60, 40, 90]); } catch (er) { /* nada */ }
+  M.txts = M.txts.filter((x) => x.txt !== '¡AY!');   // un «¡AY!» encima de otro se lee mal
+  if (M.vidas > 0) { mjTexto(M.hx, M.techo - 18 * S, '¡AY!', '#ff4d68', true); vivo('¡Le han dado! ' + (M.vidas === 1 ? 'Queda una vida.' : 'Quedan ' + M.vidas + ' vidas.')); return; }
+  M.estado = 'cae'; M.cae = 0;                 // cae: lo que queda en el aire se deshace (no cuenta), sale el polvo y, al rato, el resultado
+  for (const o of M.ents) { if (o.fuera || o.sube) continue; const [a, b] = mjCentro(o); mjChispas(a, b, ['#c9ced9', '#ffffff'], 6); if (o.k === 'gigante') o.sube = true; else o.fuera = true; }
+  for (let k = 0; k < 26; k++) { const a = Math.PI + Math.random() * Math.PI, v = (40 + Math.random() * 90) * S;
+    M.parts.push({ x: M.hx + (Math.random() - 0.5) * M.h, y: M.piso - Math.random() * M.h * 0.4, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.5, g: -0.06, r: (6 + Math.random() * 9) * S, col: 'rgba(225,228,238,.85)', t: 0, max: 1.1 + Math.random() * 0.5 }); }
+  mjTexto(M.hx, M.techo - 26 * S, '¡NOOO, MI CASA!', '#ff4d68', true);
+}
+function mjMueve(e, dt) {
+  const M = MJ, S = M.S; e.t += dt;
+  if (e.k === 'calcetin') { e.x += e.vx * dt; if (e.d > 0 ? e.x >= M.hx - M.h * 0.6 : e.x <= M.hx + M.h * 0.6) mjGolpe(e); }
+  else if (e.k === 'gigante') { if (e.sube) { e.y -= 1100 * S * dt; if (e.y < -40 * S) e.fuera = true; } else { e.y += e.v * dt; if (e.y >= M.techo) mjGolpe(e); } }
+  else if (e.k === 'cerveza') { e.x += e.vx * dt; if (e.d > 0 ? e.x >= M.hx - M.h * 0.62 : e.x <= M.hx + M.h * 0.62) mjGolpe(e); }
+  else if (e.k === 'bogavante') { e.u += dt; e.x = e.x0 + e.vx * e.u; e.y = e.y0 + e.vy * e.u + 0.5 * e.gr * e.u * e.u; e.rot += e.vr * dt; if (e.u >= e.T) mjGolpe(e); }
+  else if (e.k === 'rayo') { if (!e.lista) { e.x += e.vx * dt; const fin = M.hx + e.off; if (e.vx > 0 ? e.x >= fin : e.x <= fin) { e.x = fin; e.lista = true; } }
+    else { e.carga += dt; if (e.carga >= e.cargaMax) { mjRayo(e); mjGolpe(e); } } }
+  else if (e.k === 'corazon' || e.k === 'escudo') { e.x += e.vx * dt; e.y = e.y0 + Math.sin(e.t * 3.2) * 9 * S; if (e.x < -50 * S || e.x > M.W + 50 * S) e.fuera = true; return; }
+  else { e.x += e.vx * dt; e.y += e.vy * dt; e.rot += (e.vr || 0) * dt; if ((e.tx - e.x) * e.vx + (e.ty - e.y) * e.vy <= 0) mjGolpe(e); }   // albóndigas, lágrimas y escaños, en línea recta
+  if (M.escudo > 0 && !e.fuera && !e.sube && M.estado === 'jugando' && e.k !== 'rayo') { const [a, b] = mjPunta(e); if (Math.hypot(a - M.hx, b - (M.hy - M.h * 0.1)) < M.h * 1.3) mjGolpe(e); }   // choca con la burbuja
+}
+function mjAvanza(dt) {
+  const M = MJ, S = M.S;
+  M.golpe = Math.max(0, M.golpe - dt); M.flash = Math.max(0, M.flash - dt); M.blanco = Math.max(0, M.blanco - dt); M.escudo = Math.max(0, M.escudo - dt);
+  if (M.estado === 'jugando') {
+    M.t += dt; M.banner += dt;
+    const d = 1 + Math.floor(M.t / MJ_DIA_S);
+    if (d !== M.dia) { M.dia = d; M.banner = 0; M.sig = Math.max(M.sig, M.t + 1.0); const D = MJ_DIAS[d - 1]; vivo('Día ' + d + (D ? ': ' + D.n + '. ' + D.p + '.' : '. Todas las catástrofes, cada vez más deprisa.')); }
+    if (M.t >= M.sig) M.sig = M.t + (mjNace() ? Math.max(0.42, 1.3 * Math.pow(0.915, Math.min(M.dia, 14) - 1)) * (0.7 + Math.random() * 0.6) : 0.25);
+  } else if (M.estado === 'cae') { M.cae += dt; if (M.cae >= 1.5) { mjFin(); return; } }
+  for (const e of M.ents) mjMueve(e, dt);
+  if (M.ents.some((e) => e.fuera)) M.ents = M.ents.filter((e) => !e.fuera);
+  const gr = 620 * S;
+  for (const p of M.parts) { p.t += dt; p.vy += gr * dt * (p.g == null ? 1 : p.g); p.x += p.vx * dt; p.y += p.vy * dt; }
+  if (M.parts.some((p) => p.t >= p.max)) M.parts = M.parts.filter((p) => p.t < p.max);
+  for (const x of M.txts) { x.t += dt; x.y -= 34 * S * dt; } if (M.txts.some((x) => x.t >= x.max)) M.txts = M.txts.filter((x) => x.t < x.max);
+  for (const b of M.rayos) b.t += dt; if (M.rayos.some((b) => b.t >= 0.24)) M.rayos = M.rayos.filter((b) => b.t < 0.24);
+}
+function mjCasa() {                            // la casita del pueblo, como en el mapa (y, si ha caído en la partida, su tumba o sus ruinas)
+  const M = MJ, i = M.i, L = LOOK[i], o = ORO[i] || 0, x = M.hx, y = M.hy, h = M.h;
+  if (M.estado === 'cae' || M.estado === 'fin') { const tb = ORO[i] || DIAM[i] || TECHO[i] || LOOK[i] || NEG.has(i) || JUEGO.priDe.has(M.c) ? 1 : 0;
+    if (L) adorno(x, y, h, 2, L, false, -1); casa(x, y, h, 2, o, tb, i); if (L) adorno(x, y, h, 2, L, true, -1); return; }
+  const e = EST[i] === 3 ? 3 : 0, nv = NIV[i];
+  if (L) adorno(x, y, h, e, L, false, nv); casa(x, y, h, e, o, 0, i); if (L) adorno(x, y, h, e, L, true, nv); if (LIDER.has(i)) medalla(x, y, h);
+}
+function mjPinta() {
+  const M = MJ, c = $('mj-cv'); if (!M || !M.W || !M.fondo) return;
+  const g = c.getContext('2d'), antes = cx; cx = g;
+  try {
+    const W = M.W, H = M.H, S = M.S; g.setTransform(M.dpr, 0, 0, M.dpr, 0, 0); g.drawImage(M.fondo, 0, 0, W, H);
+    let sx = 0, sy = 0; if (M.golpe > 0 && !CALMA) { const a = M.golpe * 26 * S; sx = (Math.random() - 0.5) * a; sy = (Math.random() - 0.5) * a * 0.6; }
+    g.save(); g.translate(sx, sy);
+    for (const e of M.ents) if (e.k === 'gigante' && !e.sube) { const u = Math.max(0, Math.min(1, e.y / M.techo)); g.fillStyle = 'rgba(11,23,54,' + (0.12 + 0.3 * u).toFixed(3) + ')'; g.beginPath(); g.ellipse(e.x + e.w * 0.1, M.piso + 2 * S, e.w * (0.3 + 0.25 * u), e.w * (0.06 + 0.05 * u), 0, 0, 6.3); g.fill(); }
+    mjCasa();
+    if (M.escudo > 0 && M.estado === 'jugando') { const R = M.h * 1.3, cy = M.hy - M.h * 0.1; g.save(); g.globalAlpha = M.escudo < 1.5 && Math.floor(M.escudo * 8) % 2 ? 0.35 : 1;
+      g.beginPath(); g.arc(M.hx, cy, R, Math.PI, 0); g.lineTo(M.hx + R, M.piso); g.lineTo(M.hx - R, M.piso); g.closePath(); g.fillStyle = 'rgba(143,227,255,.18)'; g.fill(); g.lineWidth = 3 * S; g.strokeStyle = '#bff0ff'; g.stroke(); g.restore(); }
+    for (const e of M.ents) if (e.k === 'cerveza') mjDibuja(e);
+    for (const e of M.ents) if (e.k !== 'cerveza') mjDibuja(e);
+    for (const b of M.rayos) mjRayoPinta(b);
+    for (const p of M.parts) { g.globalAlpha = Math.max(0, 1 - p.t / p.max); g.fillStyle = p.col; g.beginPath(); g.arc(p.x, p.y, p.g != null ? p.r * (1 + p.t) : p.r * (1 - 0.4 * p.t / p.max), 0, 6.3); g.fill(); }
+    g.globalAlpha = 1;
+    for (const x of M.txts) { const u = x.t / x.max, s = x.t < 0.12 ? 0.55 + x.t / 0.12 * 0.6 : 1.15 - Math.min(0.15, (x.t - 0.12) * 0.6); g.save(); g.globalAlpha = u > 0.7 ? (1 - u) / 0.3 : 1; g.translate(x.x, x.y); g.rotate(-0.07); g.scale(s, s);
+      pT(x.txt, 0, 0, Math.round((x.big ? 27 : 22) * S), 900, x.col, 'center', 5 * S); g.restore(); }
+    g.restore();
+    // marcador: vidas, día y catástrofes paradas (a la derecha queda sitio para la ✕)
+    const top = 10 * S; for (let k = 0; k < MJ_VIDAS; k++) mjCorazon(22 * S + k * 27 * S, top + 17 * S, 10.5 * S, k < M.vidas);
+    if (M.escudo > 0) { mjEscudoIco(22 * S + MJ_VIDAS * 27 * S + 4 * S, top + 17 * S, 10 * S); }
+    if (M.estado !== 'inicio') { pT('DÍA ' + M.dia, W / 2, top + 25 * S, Math.round(19 * S), 900, '#ffffff', 'center', 4.5 * S);
+      pT(miles(M.pts), W - 62, top + 26 * S, Math.round(25 * S), 900, '#ffd43b', 'right', 5 * S);
+      pT(M.reto ? (M.pts > M.reto ? 'RETO SUPERADO' : 'RETO: ' + miles(M.reto)) : 'PARADAS', W - 62, top + 40 * S, Math.round(9.5 * S), 800, M.reto && M.pts > M.reto ? '#7dffc4' : '#ffffff', 'right', 3 * S); }
+    if (M.estado === 'jugando' && M.banner < 2.6) {   // el cartel de cada día
+      const b = M.banner, a = Math.max(0, Math.min(1, b / 0.25, (2.6 - b) / 0.45)), D = MJ_DIAS[M.dia - 1], y = H * 0.34;
+      const nom = (D ? D.n : M.dia === MJ_DIAS.length + 1 ? '¡Todas a la vez!' : '¡Más deprisa!').toLocaleUpperCase('es'), pista = D ? D.p : 'Aguanta todo lo que puedas';
+      g.save(); g.globalAlpha = a;
+      pT('DÍA ' + M.dia, W / 2, y, Math.round(46 * S), 900, '#ffd43b', 'center', 7 * S, 4 * S);
+      const [NL, fs] = mjAjusta(nom, W - 30, Math.round(21 * S), Math.round(13 * S), 900), lh = fs * 1.14;
+      NL.forEach((l, k) => pT(l, W / 2, y + 32 * S + k * lh, fs, 900, '#ffffff', 'center', 5 * S));
+      const py = y + 32 * S + (NL.length - 1) * lh + 13 * S, ps = Math.round(13.5 * S), pw = Math.min(W - 16, pMide(pista, ps, 700) + 26 * S);
+      g.fillStyle = 'rgba(11,23,54,.75)'; caja(W / 2 - pw / 2, py, pw, 27 * S, 13.5 * S); g.fill(); pT(pista, W / 2, py + 18.5 * S, ps, 700, '#ffffff'); g.restore(); }
+    if (!CALMA && M.flash > 0) { g.fillStyle = 'rgba(255,46,77,' + (M.flash / 0.24 * 0.3).toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
+    if (!CALMA && M.blanco > 0) { g.fillStyle = 'rgba(255,255,255,' + (M.blanco / 0.12 * 0.35).toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
+  } finally { cx = antes; }
+}
+function mjBucle(ts) {
+  const M = MJ; if (!M) return; M.raf = 0;
+  const dt = M.ult ? Math.min(0.05, (ts - M.ult) / 1000) : 0; M.ult = ts;
+  if (M.estado === 'jugando' || M.estado === 'cae') mjAvanza(dt);
+  if (MJ !== M) return;
+  mjPinta();
+  if (M.estado === 'jugando' || M.estado === 'cae') M.raf = requestAnimationFrame(mjBucle); else M.ult = 0;
+}
+const mjAnda = () => { const M = MJ; if (M && !M.raf) { M.ult = 0; M.raf = requestAnimationFrame(mjBucle); } };
+function mjEmpieza() {
+  const M = MJ; if (!M) return; if (M.raf) { cancelAnimationFrame(M.raf); M.raf = 0; }
+  Object.assign(M, { estado: 'jugando', ents: [], parts: [], txts: [], rayos: [], t: 0, dia: 1, banner: 0, sig: 1.1, pts: 0, vidas: MJ_VIDAS, escudo: 0, ultEscudo: 0, golpe: 0, flash: 0, blanco: 0, cae: 0, img: null, nuevo: false });
+  mjPanel(); $('mj-cv').focus({ preventScroll: true }); vivo('Día 1: ' + MJ_DIAS[0].n + '. ' + MJ_DIAS[0].p + '.'); mjAnda();
+}
+function mjPausa() { const M = MJ; if (!M || M.estado !== 'jugando') return; M.estado = 'pausa'; if (M.raf) { cancelAnimationFrame(M.raf); M.raf = 0; } M.ult = 0; mjPanel(); mjPinta(); }
+function mjFin() {                             // el resultado: récord (solo en este navegador), panel e imagen para retar
+  const M = MJ; M.estado = 'fin'; M.parts = []; M.txts = [];
+  const r = mjRec.lee(M.c); M.nuevo = M.pts > 0 && (!r || M.pts > r[0]); if (M.nuevo) mjRec.pon(M.c, M.pts, M.dia); M.rec = mjRec.lee(M.c);
+  vivo('Ha caído ' + PUEBLOS[M.i].n + '. ' + catT(M.pts) + ' paradas; aguantó hasta el día ' + M.dia + '.');
+  mjPanel(); mjPinta(); mjImagen();
+}
+const mjTunea = (t, e) => (JUEGO.pago.tuneo && !JUEGO.demo && e !== 'nojuega' && !LOOK[MJ.i] && !ORO[MJ.i] && !DIAM[MJ.i]
+  ? `<p class="mj-letra">Su casita sale aquí tal y como está en el mapa. <a href="#tunea-${t.c}">Tunear ${parte(t.n)}</a>, desde 1 €: solo decorativo (aquí tampoco protege). Solo para mayores de 18 años.</p>` : '');
+function mjPanel() {                           // el cartel de encima: antes de jugar, en pausa y al acabar
+  const M = MJ, P = $('mj-panel'); if (!M) return;
+  if (M.estado === 'jugando' || M.estado === 'cae') { P.hidden = true; P.innerHTML = ''; return; }
+  const t = PUEBLOS[M.i], T = parte(t.n), e = estado(t.c); let h;
+  if (M.estado === 'inicio') {
+    const d = e === 'eliminado' ? JUEGO.caidos.get(t.c) : null;
+    h = `<h2 id="mj-t">¡Defiende ${T}!</h2><p>Caen las catástrofes de los episodios. Tócalas antes de que lleguen a su casita: a los tres golpes, cae.</p>`
+      + (d ? `<p class="mj-nota">En el juego de verdad cayó el día ${esc(d.dia)}. Aquí tiene revancha.</p>` : '')
+      + (M.reto ? `<p class="mj-reto">Te han retado: con ${T} han parado <b>${catT(M.reto)}</b>. ¿Lo superas?</p>` : '')
+      + (M.rec ? `<p class="mj-rec">Tu récord con ${T}: <b>${catT(M.rec[0])}</b> (día ${M.rec[1]}).</p>` : '')
+      + `<button type="button" class="boton mj-ya" id="mj-ya">¡A jugar!</button><p class="mj-letra">Gratis. Es solo un minijuego: no cambia el sorteo ni salva a ${T} en el juego de verdad.</p>`;
+  } else if (M.estado === 'pausa') {
+    h = `<h2 id="mj-t">Pausa</h2><p>Vas por el día ${M.dia}, con ${catT(M.pts)} ${M.pts === 1 ? 'parada' : 'paradas'}.</p><button type="button" class="boton mj-ya" id="mj-sigue">Seguir</button>`;
+  } else {
+    const r = M.reto;
+    h = `<h2 id="mj-t">¡Ha caído ${T}!</h2><p class="mj-pts"><b>${miles(M.pts)}</b>${M.pts === 1 ? 'catástrofe parada' : 'catástrofes paradas'}</p>`
+      + `<p>Aguantó hasta el día ${M.dia}.${M.nuevo ? ' <b class="mj-nuevo">¡Nuevo récord!</b>' : M.rec ? ' Tu récord: ' + miles(M.rec[0]) + '.' : ''}</p>`
+      + (r ? `<p class="mj-reto">${M.pts > r ? '¡Reto superado! Te retaron con ' + catT(r) + '.' : M.pts === r ? 'Empate con el reto: ' + catT(r) + '. ¡A por una más!' : 'Te han faltado ' + miles(r + 1 - M.pts) + ' para superar el reto (' + catT(r) + ').'}</p>` : '')
+      + `<div class="fila"><button type="button" class="boton mj-reta" id="mj-reta">Reta a tus amigos</button><button type="button" class="boton blanco" id="mj-otra">Otra vez</button></div>`
+      + `<p class="aviso" id="mj-aviso" role="status"></p>` + mjTunea(t, e);
+  }
+  P.innerHTML = h; P.hidden = false; P.scrollTop = 0;
+  const b = P.querySelector('#mj-ya, #mj-sigue, #mj-reta'); if (b) b.focus({ preventScroll: true });
+}
+async function mjReta() {                      // comparte el reto: con la imagen si el móvil deja; si no, el texto con el enlace (o WhatsApp en el ordenador)
+  const M = MJ; if (!M) return; const t = PUEBLOS[M.i], av = $('mj-aviso'), url = location.href.split('#')[0] + '#reto-' + M.c + '-' + M.pts;
+  const txt = '¡Con ' + t.n + ' he parado ' + catT(M.pts) + ' y he aguantado hasta el día ' + M.dia + ' en el minijuego de El último pueblo en pie! ¿Lo superas? ' + url;
+  if (!navigator.share) { window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener'); av.textContent = 'Se abre WhatsApp con el reto. Si no, este es el enlace: ' + url; return; }
+  try { if (M.img && PUEDE_FOTO) await navigator.share({ files: [M.img], text: txt }); else await navigator.share({ text: txt }); av.textContent = ''; }
+  catch (err) { if (err && err.name === 'AbortError') return; av.textContent = await copia(txt) ? 'Reto copiado. Pégalo en WhatsApp o donde quieras.' : 'No se ha podido compartir. El enlace es ' + url; }
+}
+function mjImagen() {                          // la imagen del reto (1080 × 1350, como la postal): el pueblo, lo que ha parado y su casita en pie, defendiéndose
+  const M = MJ; if (!M) return; const i = M.i, t = PUEBLOS[i], c = MJ_CV || (MJ_CV = document.createElement('canvas')), W = 1080, H = 1350, AN = W - 112;
+  c.width = W; c.height = H; const g = c.getContext('2d'), antes = cx; cx = g;
+  try {
+    const demo = !!JUEGO.demo;
+    const cielo = g.createLinearGradient(0, 0, 0, H); cielo.addColorStop(0, '#16124f'); cielo.addColorStop(0.55, '#2b2794'); cielo.addColorStop(1, '#5f4fe0'); g.fillStyle = cielo; g.fillRect(0, 0, W, H);
+    let s = (+String(t.c).slice(-9) % 2147483646) + 1; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = '#ffffff'; for (let k = 0; k < 90; k++) { g.globalAlpha = 0.3 + rnd() * 0.7; g.beginPath(); g.arc(rnd() * W, rnd() * H * 0.72, 1.2 + rnd() * 2.4, 0, 6.3); g.fill(); } g.globalAlpha = 1;
+    const logoY = 38 + (demo ? 58 : 0) + 44;
+    if (demo) { g.fillStyle = '#d90f1e'; g.fillRect(0, logoY - 102, W, 50); pT('VISTA DE PRUEBA · DATOS INVENTADOS', W / 2, logoY - 67, 26, 900, '#ffffff'); }
+    g.beginPath(); g.arc(100, logoY, 44, 0, 6.3); g.fillStyle = '#ffd43b'; g.fill(); g.beginPath(); g.arc(127, logoY - 15.5, 7.8, 0, 6.3); g.fillStyle = '#ff2e4d'; g.fill();
+    pT('LQP', 97, logoY + 12, 32, 900, TINTA); pT('LO QUE PASA', 160, logoY + 12, 34, 900, '#ffffff', 'left'); pT('EL ÚLTIMO PUEBLO EN PIE', W - 56, logoY + 10, 24, 800, '#ffd43b', 'right');
+    let y = logoY + 44 + 30;
+    pT('MINIJUEGO', W / 2, y + 30, 32, 800, '#ffffff', 'center', 7); y += 46;
+    const tit = '¡DEFIENDE TU PUEBLO!', ts = Math.min(104, Math.floor((AN - 10) * 100 / pMide(tit, 100, 900)));
+    pT(tit, W / 2, y + ts * 0.8, ts, 900, '#ffd43b', 'center', ts * 0.17, ts * 0.08); y += ts + 32;
+    const [lin, ns] = mjAjusta(t.n.toLocaleUpperCase('es'), AN - 150, 92, 38, 900), lh = ns * 1.08;   // el cartel de entrada al pueblo
+    const sw = Math.min(AN, Math.max(...lin.map((l) => pMide(l, ns, 900))) + 110), sh = lin.length * lh + 50, sx = (W - sw) / 2, sy = y;
+    g.fillStyle = TINTA; caja(sx - 7, sy + 5, sw + 14, sh + 14, 28); g.fill(); g.fillStyle = '#ffffff'; caja(sx - 7, sy - 7, sw + 14, sh + 14, 28); g.fill();
+    g.fillStyle = '#d90f1e'; caja(sx, sy, sw, sh, 22); g.fill(); g.fillStyle = '#ffffff'; caja(sx + 16, sy + 16, sw - 32, sh - 32, 10); g.fill();
+    lin.forEach((l, k) => pT(l, W / 2, sy + 25 + k * lh + ns * 0.88, ns, 900, '#101014')); y = sy + sh + 46;
+    pT('HA PARADO', W / 2, y + 32, 36, 800, '#ffffff', 'center', 7); y += 44;
+    const num = catT(M.pts).toLocaleUpperCase('es'), nz = Math.min(104, Math.floor((AN - 10) * 100 / pMide(num, 100, 900)));
+    pT(num, W / 2, y + nz * 0.82, nz, 900, '#ffd43b', 'center', nz * 0.16, nz * 0.07); y += nz + 14;
+    pT('y ha aguantado hasta el día ' + M.dia, W / 2, y + 34, 38, 800, '#ffffff', 'center', 7); y += 50;
+    const pieH = 150, pieT = H - 56 - pieH, suelo = pieT - 64;   // abajo, el pie; en medio, la colina con la casita
+    const loma = () => { g.beginPath(); g.moveTo(-20, suelo + 48); g.quadraticCurveTo(W / 2, suelo - 56, W + 20, suelo + 48); };
+    loma(); g.lineTo(W + 20, H + 20); g.lineTo(-20, H + 20); g.closePath(); const verde = g.createLinearGradient(0, suelo - 50, 0, H); verde.addColorStop(0, '#22d39d'); verde.addColorStop(1, '#0f9a70'); g.fillStyle = verde; g.fill();
+    loma(); g.lineWidth = 6; g.strokeStyle = TINTA; g.stroke();
+    const L = LOOK[i], o = ORO[i], nv = NIV[i], md = LIDER.has(i), E = encuadre(L, o, AN * 0.62, Math.max(90, suelo - y - 10), 220, nv, md), h = E.h, hx = W / 2, hy = suelo - h * 0.5, es = EST[i] === 3 ? 3 : 0;
+    if (L) adorno(hx, hy, h, es, L, false, nv); casa(hx, hy, h, es, o, 0, i); if (L) adorno(hx, hy, h, es, L, true, nv); if (md) medalla(hx, hy, h);
+    const k = Math.max(0.7, Math.min(1.25, (suelo - y) / 330));   // catástrofes paradas alrededor, con su «¡PUM!»
+    mjEstalla(W * 0.15, suelo - 205 * k, 92 * k, '#ffd43b'); mjBogavante({ x: W * 0.15, y: suelo - 200 * k, r: 46 * k, rot: -0.5 }); pT('¡PUM!', W * 0.15 + 70 * k, suelo - 268 * k, Math.round(40 * k), 900, '#ff4d68', 'center', 8 * k);
+    mjEstalla(W * 0.85, suelo - 240 * k, 76 * k, '#ffffff'); mjAlbondiga({ x: W * 0.85, y: suelo - 236 * k, r: 36 * k, rot: 0.2 }); pT('¡PLAF!', W * 0.85 - 52 * k, suelo - 300 * k, Math.round(36 * k), 900, '#ffd43b', 'center', 8 * k);
+    mjLagrima({ x: W * 0.74, y: suelo - 150 * k, r: 22 * k }); mjCalcetin({ x: W * 0.88, y: suelo + 16, r: 30 * k, d: -1, c1: '#2f7bff', c2: '#ffffff', t: 0 });
+    g.fillStyle = TINTA; caja(56, pieT + 9, AN, pieH, 26); g.fill(); g.fillStyle = '#ffd43b'; caja(56, pieT, AN, pieH, 26); g.fill(); g.lineWidth = 6; g.strokeStyle = TINTA; g.stroke();
+    pT('¿Lo superas? Juega gratis en', W / 2, pieT + pieH * 0.38, 32, 800, TINTA); pT('loquepasahoy.es', W / 2, pieT + pieH * 0.8, 60, 900, TINTA);
+  } finally { cx = antes; }
+  if (!c.toBlob) return; const yo = M;
+  c.toBlob((b) => { if (MJ !== yo || !b) return; try { yo.img = new File([b], mjNombre(t), { type: 'image/jpeg' }); } catch (e) { yo.img = null; } }, 'image/jpeg', 0.9);
+}
+function mjFicha(t) {                          // el bloque del minijuego en la ficha de cada pueblo
+  const r = mjRec.lee(t.c), T = parte(t.n);
+  return `<div class="mjf" id="f-mj-caja"><canvas class="mjf-mini" id="f-mjmini" width="96" height="84" aria-hidden="true"></canvas><div><h3>Minijuego: defiende ${T}</h3>`
+    + `<p>Para las catástrofes de los episodios antes de que tiren su casita.${r ? ' Tu récord: <b>' + catT(r[0]) + '</b>.' : ' ¿Cuántos días aguanta?'}</p></div>`
+    + `<button type="button" class="boton mjf-abre" id="f-mj"><span>${r ? 'Jugar otra vez' : 'Jugar'}</span><span class="precio">Gratis</span></button></div>`;
+}
+function mjMini() {                            // la miniatura del bloque: su casita en la colina y dos catástrofes cayendo
+  const c = $('f-mjmini'); if (!c || sel < 0) return; const i = sel, L = LOOK[i], o = ORO[i], nv = NIV[i], es = EST[i] === 3 ? 3 : 0;
+  dibujaEn(c, 96, 84, () => {
+    const g = cx, cielo = g.createLinearGradient(0, 0, 0, 84); cielo.addColorStop(0, '#16124f'); cielo.addColorStop(1, '#5f4fe0'); g.fillStyle = cielo; g.fillRect(0, 0, 96, 84);
+    g.fillStyle = '#ffffff'; for (const [x, y] of [[10, 9], [33, 6], [62, 12], [88, 7], [79, 30], [6, 34]]) { g.beginPath(); g.arc(x, y, 0.9, 0, 6.3); g.fill(); }
+    g.fillStyle = '#22d39d'; g.beginPath(); g.moveTo(-4, 84); g.quadraticCurveTo(48, 62, 100, 84); g.lineTo(100, 90); g.lineTo(-4, 90); g.closePath(); g.fill(); g.lineWidth = 1.5; g.strokeStyle = TINTA; g.stroke();
+    const E = encuadre(L, o, 60, 52, 30, nv, false), x = 48, y = 74 - E.h * 0.5;
+    if (L) adorno(x, y, E.h, es, L, false, nv); casa(x, y, E.h, es, o, 0, i); if (L) adorno(x, y, E.h, es, L, true, nv);
+    mjBogavante({ x: 17, y: 22, r: 7.5, rot: 0.6 }); mjAlbondiga({ x: 80, y: 46, r: 6.5, rot: 0 });
+  });
+}
+$('mj-cta').addEventListener('click', () => { if (JUEGO) pideJuego(true); });
+$('mj-cv').addEventListener('pointerdown', (ev) => {
+  const M = MJ; if (!M || M.estado !== 'jugando') return; ev.preventDefault();
+  const r = ev.currentTarget.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, e = mjBusca(x, y, (ev.pointerType === 'mouse' ? 8 : 20) * M.S);
+  if (e) mjToca(e); else M.parts.push({ x, y, vx: 0, vy: 0, g: 0, r: 5 * M.S, col: 'rgba(255,255,255,.5)', t: 0, max: 0.25 });   // fallo: solo un circulito
+});
+$('mj').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b || !MJ) return;
+  if (b.id === 'mj-x') mjCierra(true);
+  else if (b.id === 'mj-ya' || b.id === 'mj-otra') mjEmpieza();
+  else if (b.id === 'mj-sigue') { MJ.estado = 'jugando'; mjPanel(); $('mj-cv').focus({ preventScroll: true }); mjAnda(); }
+  else if (b.id === 'mj-reta') mjReta();
+});
+document.addEventListener('keydown', (ev) => {
+  const M = MJ; if (!M) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); mjCierra(true); return; }
+  if (ev.key === 'Tab') {                      // el foco no sale del minijuego mientras está abierto
+    const F = [...$('mj').querySelectorAll('button, a[href], canvas[tabindex]')].filter((el) => !el.closest('[hidden]')); if (!F.length) return;
+    const a = F[0], z = F[F.length - 1], f = document.activeElement;
+    if (!$('mj').contains(f)) { ev.preventDefault(); a.focus(); } else if (ev.shiftKey && f === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && f === z) { ev.preventDefault(); a.focus(); }
+    return; }
+  if (M.estado === 'jugando' && ev.target === $('mj-cv') && (ev.key === ' ' || ev.key === 'Enter')) { ev.preventDefault(); const e = mjUrgente(); if (e) mjToca(e); }
+  else if (M.estado === 'jugando' && (ev.key === 'p' || ev.key === 'P')) mjPausa();
+});
+$('mj-cv').addEventListener('contextmenu', (ev) => ev.preventDefault());   // sin menú al dejar el dedo apretado
+document.addEventListener('visibilitychange', () => { if (document.hidden) mjPausa(); });
+new ResizeObserver(() => { if (MJ) mjMide(); }).observe($('mj-cv'));
+
 /* ---------- vistas de prueba (datos inventados, solo para ver cómo quedará cada fase) */
 function demo(f) {
   let a = 20261126; const rnd = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -2594,10 +3197,14 @@ function demo(f) {
 $('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendiente = ''; tunea = false; postal = false; tuneoCosa = ''; cesta = []; $('demo').hidden = true; refresca(); });
 function leeHash() {
   const h = location.hash.slice(1); let m;
+  if (MJ && !mjHash(location.hash, MJ.c)) mjCierra(false);   // «atrás» (u otro enlace) con el minijuego abierto: se cierra
   if ((m = /^pueblo-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { if (i !== sel) elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1] }; }
   else if ((m = /^tunea-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tuneo'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tunea: true }; }     // enlace directo a la tienda de un pueblo
   else if ((m = /^postal-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'postal'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], postal: true }; }   // enlace directo a la postal de un pueblo
   else if (h === 'postal' && sel < 0) pidePostal(false);
+  else if ((m = /^minijuego-(\d{5}|\d{11})$/.exec(h))) { if (!MJ) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'minijuego'; mjPend = 0; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], minijuego: true }; } }   // el minijuego con un pueblo
+  else if ((m = /^reto-(\d{5}|\d{11})-(\d{1,5})$/.exec(h))) { if (!MJ) { const i = IDX.get(m[1]), n = +m[2]; if (i != null) { pendiente = 'minijuego'; mjPend = n; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], minijuego: true, reto: n }; } }   // el reto de un amigo
+  else if (h === 'minijuego') { if (!MJ) pideJuego(false); }
   else if ((m = /^ranking-(\d{2})$/.exec(h))) { const k = PROV.findIndex((p) => p.id === m[1]); if (k >= 0) verProv(k); }   // enlace directo al ranking de una provincia (código INE: #ranking-49 es Zamora)
   else if ((m = /^demo-(inscripcion|cerrado|listo|jugando|final)$/.exec(h))) demo(m[1]);
 }

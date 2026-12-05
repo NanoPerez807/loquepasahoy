@@ -254,14 +254,27 @@ html.eventos [data-sin-eventos]{display:none!important}
 .guia-mono{justify-self:end;height:236px;width:auto;margin:-6px 6px -92px 0}
 
 /* ---------- marcas */
-/* ---------- tienda (merch): aquí solo el aviso; la tienda entera está en tienda/ (la hace merch/web/gen_tienda_web.py). La lleva el chat «LQP · merch» */
-.tienda{background:var(--carton)}
-.tienda-in{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:center}
-.tienda p{margin-top:14px;font-size:17.5px;font-weight:600;max-width:30em}
-.tienda .boton{margin-top:20px;min-height:54px;padding:0 26px;font-size:17px}
-.tienda-foto img{width:100%;height:auto;background:#eceafc;border:var(--borde);border-radius:var(--r);box-shadow:0 5px 0 var(--tinta)}
-@media (min-width:860px){.tienda-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px}}
+/* ---------- tienda (merch): la cinta de arriba, el botón del menú y el aviso; la tienda entera está en tienda/ (la hace merch/web/gen_tienda_web.py). La lleva el chat «LQP · merch» */
+.cinta-tienda{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:9px 16px;background:var(--sol);color:var(--tinta);text-decoration:none;font-weight:700;font-size:14.5px;line-height:1.3;text-align:center;border-bottom:3px solid var(--tinta)}
+.cinta-tienda b{background:var(--tejado);color:#fff;padding:3px 10px;border-radius:999px;font-weight:900;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.cinta-tienda i{font-style:normal;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+.cinta-tienda:hover i{text-decoration-thickness:3px}
+.cinta-tienda .corta{display:none}
+@media (max-width:599px){.cinta-tienda{font-size:13.5px;gap:5px 12px;padding:8px 12px}.cinta-tienda b{order:1}.cinta-tienda i{order:2}.cinta-tienda .larga{display:none}.cinta-tienda .corta{display:block;order:3;flex-basis:100%}}
+.cab nav a.nav-tienda{background:var(--sol);color:var(--tinta);margin-left:4px}
+.cab nav a.nav-tienda:hover{background:#fff}
 @media (max-width:479px){.cab nav a.nav-tienda{display:none}}
+.tienda{background:var(--sol);overflow:hidden}
+.tienda-in{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);align-items:center}
+.tienda-pill{display:inline-block;background:var(--tinta);color:#fff;font-weight:900;font-size:14px;letter-spacing:.06em;border-radius:999px;padding:6px 14px;transform:rotate(-3deg);margin-bottom:14px}
+.tienda h2 span{display:inline-block;margin-top:10px;background:var(--tinta);color:var(--sol);padding:.04em .24em;border-radius:.16em}
+.tienda h2 em{font-style:normal;color:var(--tejado)}
+.tienda p{margin-top:16px;font-size:17.5px;font-weight:600;max-width:30em}
+.tienda .boton{margin-top:22px;min-height:56px;padding:0 28px;font-size:18px}
+.tienda-foto{position:relative;display:block}
+.tienda-foto img{display:block;width:100%;height:auto;background:#eceafc;border:var(--borde);border-radius:var(--r);box-shadow:0 6px 0 var(--tinta)}
+.tienda-foto .tienda-mono{position:absolute;right:-8px;bottom:-16px;width:22%;max-width:132px;height:auto;border:0;background:none;box-shadow:none;border-radius:0;transform:rotate(5deg)}
+@media (min-width:860px){.tienda-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px}}
 
 .marcas{background:var(--mar)}
 .marcas-in{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);align-items:center}
@@ -655,6 +668,9 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
 <a class="salto" href="#buscar">Ir al buscador de pueblos</a>
 <p class="demo" id="demo" hidden>Vista de prueba con datos inventados. <a href="#juego" id="demo-salir">Volver a los datos reales</a></p>
 
+<!-- TIENDA (merch): cinta de arriba que lleva a tienda/. OCULTA con «hidden» hasta el lanzamiento (la quita merch/web/lanzar.sh). Las cifras, las de las redes el día del lanzamiento (06-12-2026); pasada la semana, cambiar el texto por uno sin cifras. -->
+<a class="cinta-tienda" href="tienda/" hidden><b>¡Abrimos tienda!</b><span class="larga">50.000 en Instagram, 50.000 en TikTok y 30.000 en YouTube: lo celebramos con camisetas de las frases de los vídeos.</span><span class="corta">50.000 en Instagram y TikTok y 30.000 en YouTube: ¡lo celebramos!</span><i>Ver la tienda →</i></a>
+
 <header class="cab">
   <a class="logo" href="#juego" aria-label="LO QUE PASA: ir al principio"><i aria-hidden="true">LQP</i><span>LO QUE PASA</span></a>
   <nav aria-label="Secciones">
@@ -806,6 +822,19 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
     </div>
   </div>
 </section>
+<!-- TIENDA (merch): aviso que lleva a tienda/. OCULTO con «hidden» (aquí, en la cinta de arriba y en el enlace «Tienda» del menú) hasta el lanzamiento entero; lo decidió el usuario el 02-12-2026. NO quitar el «hidden» sin que él lo diga (lo quita merch/web/lanzar.sh). La carpeta tienda/ se copia desde merch/web/tienda/ ese día. -->
+<section class="sec tienda" id="tienda" aria-labelledby="tienda-t" hidden>
+  <div class="sec-in tienda-in">
+    <div>
+      <span class="tienda-pill">¿SABÍAS QUE…?</span>
+      <h2 id="tienda-t">Si llevas una de estas camisetas<em>…</em><br><span>…la llevas puesta.</span></h2>
+      <p>Ya hay tienda: las frases de los vídeos y el muñeco que las cuenta, en camisetas, sudaderas, tazas y más.</p>
+      <a class="boton blanco" href="tienda/">Ver la tienda →</a>
+    </div>
+    <a class="tienda-foto" href="tienda/" tabindex="-1" aria-hidden="true"><img src="tienda/img/te-mueras-esp-osc.webp" width="1000" height="580" loading="lazy" alt=""><img class="tienda-mono" src="media/m-fiesta.webp" width="550" height="900" loading="lazy" alt=""></a>
+  </div>
+</section>
+
 <section class="sec rk" id="ranking" aria-labelledby="rk-t">
   <div class="sec-in rk-in">
     <div class="rk-cab">
@@ -944,18 +973,6 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
       <a class="boton blanco guia-boton" href="guia/">Ver la guía</a>
     </div>
     <img class="guia-mono" src="media/m-senala.webp" width="475" height="900" loading="lazy" alt="" aria-hidden="true">
-  </div>
-</section>
-
-<!-- TIENDA (merch): aviso que lleva a tienda/. OCULTO con «hidden» (aquí y en el enlace «Tienda» del menú) hasta el lanzamiento entero; lo decidió el usuario el 02-12-2026. NO quitar el «hidden» sin que él lo diga. La carpeta tienda/ se copia desde merch/web/tienda/ ese día. -->
-<section class="sec tienda" id="tienda" aria-labelledby="tienda-t" hidden>
-  <div class="sec-in tienda-in">
-    <div>
-      <h2 id="tienda-t">Ya hay tienda</h2>
-      <p>Las frases de los vídeos y el muñeco que las cuenta, para llevarlos puestos: camisetas, sudaderas, tazas y un montón de cosas más.</p>
-      <a class="boton" href="tienda/">Ver la tienda</a>
-    </div>
-    <a class="tienda-foto" href="tienda/" tabindex="-1" aria-hidden="true"><img src="tienda/img/te-mueras-esp-osc.webp" width="1000" height="580" loading="lazy" alt=""></a>
   </div>
 </section>
 

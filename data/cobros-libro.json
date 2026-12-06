@@ -1889,6 +1889,83 @@
    "c": "45172",
    "k": "corona",
    "n": 1
+  },
+  {
+   "h": "2cb94638b3757dabfcb44701",
+   "creado": 1796598508,
+   "cent": 100,
+   "t": "COL",
+   "c": "33051",
+   "k": "morado",
+   "n": 1
+  },
+  {
+   "h": "4c452a0fac41b3b8857909be",
+   "creado": 1796598596,
+   "t": "ORO",
+   "c": "33051",
+   "n": 1,
+   "pack": "CMB",
+   "cent": 270
+  },
+  {
+   "h": "4c452a0fac41b3b8857909be+CMB:PNV",
+   "creado": 1796598596,
+   "t": "PNV",
+   "c": "33051",
+   "n": 1,
+   "pack": "CMB",
+   "cent": 270
+  },
+  {
+   "creado": 1796598596,
+   "h": "4c452a0fac41b3b8857909be+CMB:vaca",
+   "t": "TUN",
+   "c": "33051",
+   "k": "vaca",
+   "n": 1,
+   "pack": "CMB",
+   "cent": 72
+  },
+  {
+   "creado": 1796598596,
+   "h": "4c452a0fac41b3b8857909be+CMB:nieve",
+   "t": "TUN",
+   "c": "33051",
+   "k": "nieve",
+   "n": 1,
+   "pack": "CMB",
+   "cent": 72
+  },
+  {
+   "creado": 1796598596,
+   "h": "4c452a0fac41b3b8857909be+CMB:arbol",
+   "t": "TUN",
+   "c": "33051",
+   "k": "arbol",
+   "n": 1,
+   "pack": "CMB",
+   "cent": 72
+  },
+  {
+   "creado": 1796598596,
+   "h": "4c452a0fac41b3b8857909be+CMB:gafas",
+   "t": "TUN",
+   "c": "33051",
+   "k": "gafas",
+   "n": 1,
+   "pack": "CMB",
+   "cent": 72
+  },
+  {
+   "creado": 1796598596,
+   "h": "4c452a0fac41b3b8857909be+CMB:corona",
+   "t": "TUN",
+   "c": "33051",
+   "k": "corona",
+   "n": 1,
+   "pack": "CMB",
+   "cent": 72
   }
  ],
  "guia": {

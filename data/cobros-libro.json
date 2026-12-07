@@ -1974,6 +1974,24 @@
    "t": "DIA",
    "c": "33051",
    "n": 1
+  },
+  {
+   "h": "a4d451e27781da57c07aad6b",
+   "creado": 1796639578,
+   "cent": 1000,
+   "t": "VEC",
+   "c": "34098",
+   "n": 1,
+   "revisar": true
+  },
+  {
+   "h": "a4d451e27781da57c07aad6b+ORO",
+   "creado": 1796639578,
+   "cent": 300,
+   "anadido": true,
+   "t": "ORO",
+   "c": "34098",
+   "n": 1
   }
  ],
  "guia": {

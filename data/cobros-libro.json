@@ -2001,6 +2001,32 @@
    "c": "25203",
    "k": "gorro",
    "n": 1
+  },
+  {
+   "h": "c7f4055fcadb9586b646ea4f",
+   "creado": 1796670807,
+   "cent": 1000,
+   "t": "VEC",
+   "c": "46021",
+   "n": 1,
+   "revisar": true
+  },
+  {
+   "h": "c7f4055fcadb9586b646ea4f+ORO",
+   "creado": 1796670807,
+   "cent": 300,
+   "anadido": true,
+   "t": "ORO",
+   "c": "46021",
+   "n": 1
+  },
+  {
+   "h": "75bcf85f7b303fe14bfd33c2",
+   "creado": 1796670963,
+   "cent": 500,
+   "t": "PRI",
+   "c": "44021",
+   "n": 1
   }
  ],
  "guia": {

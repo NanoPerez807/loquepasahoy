@@ -649,6 +649,74 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
 @media (max-width:359px){.mj-panel{padding:14px 12px 12px}.mj-panel h2{font-size:22px}.mj-pts b{font-size:46px}.mjf{grid-template-columns:1fr}.mjf-mini{display:none}}
 @media (max-height:640px){.mj-panel{top:58px;gap:7px;padding:13px 12px 12px}.mj-panel h2{font-size:21px}.mj-panel p{font-size:14px;line-height:1.36}.mj-panel .mj-letra{font-size:12px}.mj-pts b{font-size:42px}.mj-reto{padding:6px 8px}}
 
+/* ---------- «El pueblo del día» (juego diario gratis, desde el 07-12-2026): botón bajo el buscador y el juego a pantalla completa */
+.adv-cta .pc-ico{background:var(--mar)}
+html.adv-abierto,html.adv-abierto body{overflow:hidden}
+.adv{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(11,23,54,.94)}
+.adv-caja{position:relative;display:flex;flex-direction:column;width:100%;height:100%;max-width:600px;overflow:hidden;background:var(--suelo)}
+@media (min-width:640px) and (min-height:640px){.adv-caja{height:calc(100% - 32px);max-height:980px;border:var(--borde);border-radius:22px;box-shadow:0 8px 0 #05091c}}
+.adv-in{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;color:#fff}
+.adv-in:focus{outline:0}
+.adv-cab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px 9px 14px;background:var(--suelo-2);border-bottom:3px solid var(--tinta);color:#fff}
+.adv-cab .mj-x{position:static;flex:none}
+.adv-cab p{font-weight:800;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--sol)}
+.adv-cab h2{font-weight:900;font-size:24px;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.adv-sub{font-size:15px;line-height:1.4;font-weight:600}
+.adv-pistas{display:flex;flex-wrap:wrap;gap:6px}
+.adv-pistas li{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 11px 5px 5px;border:2px solid var(--tinta);border-radius:999px;background:#fff;color:var(--tinta);font-weight:600;font-size:14.5px;line-height:1.3}
+.adv-pistas li i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sol);border:2px solid var(--tinta);font-style:normal;font-weight:900;font-size:12.5px}
+.adv-pistas li.prox{padding:2px 2px;border:0;background:none;color:#fff;font-weight:700;font-size:13.5px}
+.adv-pistas li.nueva{animation:adv-pista .9s ease-out}
+@media (prefers-reduced-motion:reduce){.adv-pistas li.nueva{animation:none}}
+@keyframes adv-pista{from{background:var(--sol)}to{background:#fff}}
+.adv-hueco{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.12em;white-space:pre-wrap}
+.adv-busca{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.adv-busca label{font-weight:800;font-size:15px}
+.adv-busca label b{color:var(--sol)}
+.adv-fila{display:flex;gap:8px}
+.adv-fila input{flex:1;width:0;min-width:0;height:52px;margin:0;border:var(--borde);border-radius:12px;padding:0 12px;font-weight:700;font-size:17px;color:var(--tinta);background:#fff;-webkit-appearance:none;appearance:none}
+.adv-fila input::placeholder{color:#626a8a;font-weight:600;opacity:1}
+.adv-fila input:focus-visible{outline:3px solid var(--sol);outline-offset:0;box-shadow:none}
+.adv-fila .boton{flex:none;min-height:52px;padding:0 16px}
+.adv-busca .lista{top:calc(100% + 4px);max-height:min(280px,42vh);color:var(--tinta)}
+.adv-busca .aviso{font-weight:700;font-size:14.5px;color:#fff}
+.adv-busca .aviso:empty{display:none}
+.adv-int{display:grid;gap:6px}
+.adv-int li{display:grid;grid-template-columns:28px minmax(0,1fr) auto 34px;align-items:center;gap:8px;min-height:46px;padding:5px 8px 5px 6px;border:2px solid var(--tinta);border-radius:12px;color:var(--tinta);font-weight:800;font-size:15.5px;line-height:1.2;background:#fff}
+.adv-int li.verde{background:#3ddc84}.adv-int li.amarillo{background:var(--sol)}.adv-int li.naranja{background:#ffad5c}.adv-int li.rojo{background:#ff8a99}
+.adv-int li.acierto{background:var(--brillo)}
+.adv-k{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;font-weight:900;font-size:13.5px}
+.adv-n{min-width:0;overflow-wrap:anywhere}
+.adv-n small{display:block;font-weight:600;font-size:12.5px;color:#2f3759}
+.adv-km{font-weight:900;font-size:16px;white-space:nowrap;text-align:right}
+.adv-fl{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--tinta)}
+.adv-fl svg{transform:rotate(var(--g,0deg))}
+.adv-mapa{width:100%;min-width:0;height:auto;aspect-ratio:4096/3546;max-height:44vh;border:var(--borde);border-radius:14px;background:#1492d4;box-shadow:0 4px 0 #05091c}
+.adv-ley{display:flex;flex-wrap:wrap;gap:4px 12px;font-weight:700;font-size:13px}
+.adv-ley span::before{content:'';display:inline-block;width:11px;height:11px;margin-right:5px;border:2px solid var(--tinta);border-radius:50%;vertical-align:-1px;background:var(--c)}
+.adv-fin{display:grid;gap:10px;justify-items:center;text-align:center;border:var(--borde);border-radius:16px;padding:16px 14px;background:#fff;color:var(--tinta);box-shadow:0 5px 0 #05091c}
+.adv-fin:focus{outline:0}
+.adv-fin:focus-visible{outline:3px solid var(--sol);outline-offset:3px;box-shadow:0 5px 0 #05091c}
+.adv-fin h3{font-weight:900;font-size:23px;line-height:1.1;text-wrap:balance}
+.adv-fin p{font-size:15px;line-height:1.4}
+.adv-casa{width:150px;height:104px}
+.adv-estado{font-weight:700}
+.adv-estado b{color:#0d8a63}.adv-estado b.cae{color:#c10d1b}
+.adv-cuadros{font-size:21px;line-height:1.3;letter-spacing:.06em}
+.adv-fin .fila{justify-content:center;gap:8px;width:100%}
+.adv-fin .fila .boton{flex:1 1 210px;min-width:0;padding:0 14px}
+.adv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.adv-stats div{padding:6px 2px;border:2px solid var(--tinta);border-radius:10px;background:var(--carton)}
+.adv-stats b{display:block;font-weight:900;font-size:21px;line-height:1.1}
+.adv-stats span{display:block;font-weight:700;font-size:11.5px;line-height:1.2;color:#3f4768}
+.adv-manana{font-weight:800}
+.adv-fin .adv-letra{font-size:12.5px;line-height:1.45;color:#3f4768}
+.adv-fin .aviso{font-size:14px;font-weight:700;color:#2f3759}
+.adv-fin .aviso:empty{display:none}
+.adv-tuyo{font-weight:800;color:#fff;text-align:center}
+.adv-tuyo button{border:0;background:none;padding:0;font-weight:800;color:var(--sol);text-decoration:underline;cursor:pointer}
+@media (max-width:359px){.adv-in{padding:10px 10px 26px}.adv-cab{padding-left:10px}.adv-cab h2{font-size:21px}.adv-int li{grid-template-columns:24px minmax(0,1fr) auto 30px;gap:6px;font-size:14.5px}.adv-k{width:22px;height:22px}.adv-fl{width:30px;height:30px}.adv-km{font-size:14.5px}.adv-stats b{font-size:18px}.adv-fila .boton{padding:0 12px}}
+
 /* ---------- pantallas anchas */
 @media (min-width:560px){
   .escena{margin:0;--H:290px;padding-top:128px}
@@ -755,8 +823,9 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
       <p class="oculto" id="q-estado" role="status" aria-live="polite"></p>
       <button type="button" class="postal-cta" id="postal-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3.5 5.2 12.6h3.3L4 19.5h16l-4.5-6.9h3.3z" fill="#19c592" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.6 19.5h2.8v3h-2.8z" fill="#c48a43" stroke="#0b1736" stroke-width="1.4"/><circle cx="12" cy="3.4" r="2.1" fill="#ffd43b" stroke="#0b1736" stroke-width="1.2"/></svg></span><span class="pc-t">Haz la postal de Navidad de tu pueblo<small>Gratis, con su casita tal y como está en el mapa.</small></span></button>
       <p class="postal-pista" id="postal-pista" hidden>Escribe tu pueblo y elígelo en la lista: se abre su postal.</p>
-      <button type="button" class="postal-cta mj-cta" id="mj-cta"><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M13.6 1.8 4.8 13.4h5.7L8.9 22.2l10.2-12.6h-5.9z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="pc-t">Minijuego: ¡defiende tu pueblo!<small>Gratis. Para las catástrofes de los episodios.</small></span><span class="etiqueta">Nuevo</span></button>
+      <button type="button" class="postal-cta mj-cta" id="mj-cta"><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M13.6 1.8 4.8 13.4h5.7L8.9 22.2l10.2-12.6h-5.9z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="pc-t">Minijuego: ¡defiende tu pueblo!<small>Gratis. Para las catástrofes de los episodios.</small></span></button>
       <p class="postal-pista" id="mj-pista" hidden>Escribe tu pueblo y elígelo en la lista: empieza el minijuego.</p>
+      <button type="button" class="postal-cta adv-cta" id="adv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 22.2s-7-7.1-7-12.3a7 7 0 0 1 14 0c0 5.2-7 12.3-7 12.3z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.9 8.4a2.2 2.2 0 1 1 3.1 2c-.7.3-1 .8-1 1.5" fill="none" stroke="#0b1736" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.1" fill="#0b1736"/></svg></span><span class="pc-t">El pueblo del día: ¿sabes cuál es?<small id="adv-cta-txt">Gratis. Un pueblo nuevo cada día: adivínalo en 6 intentos.</small></span><span class="etiqueta">Nuevo</span></button>
       <p class="postal-pista" id="p3-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Para tus pueblos», eliges los otros dos.</p>
     </form>
 
@@ -1047,6 +1116,29 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
   </div>
 </div>
 
+<div class="adv" id="adv" role="dialog" aria-modal="true" aria-labelledby="adv-t" hidden>
+  <div class="adv-caja">
+    <div class="adv-cab"><div><p id="adv-num">Juego diario · gratis</p><h2 id="adv-t">El pueblo del día</h2></div>
+      <button type="button" class="mj-x" id="adv-x" aria-label="Cerrar el pueblo del día"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="adv-in" id="adv-in" tabindex="-1">
+      <p class="adv-sub" id="adv-sub">Hay un pueblo escondido en el mapa. Escribe uno y te digo a cuántos kilómetros está y hacia dónde. Tienes 6 intentos.</p>
+      <div class="adv-fin" id="adv-fin" tabindex="-1" aria-labelledby="adv-fin-t" role="region" hidden></div>
+      <ol class="adv-int" id="adv-int" aria-label="Tus intentos" hidden></ol>
+      <ul class="adv-pistas" id="adv-pistas" aria-label="Pistas"></ul>
+      <form class="adv-busca" id="adv-form" autocomplete="off">
+        <label for="adv-q" id="adv-ql">Intento <b>1</b> de 6</label>
+        <div class="adv-fila"><input id="adv-q" type="text" inputmode="search" enterkeyhint="go" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Escribe un pueblo" role="combobox" aria-expanded="false" aria-controls="adv-ops" aria-autocomplete="list"><button type="submit" class="boton">Probar</button></div>
+        <ul class="lista" id="adv-ops" role="listbox" aria-label="Pueblos" hidden></ul>
+        <p class="aviso" id="adv-aviso" role="status"></p>
+      </form>
+      <canvas class="adv-mapa" id="adv-mapa" role="img" aria-label="Mapa de España con tus intentos"></canvas>
+      <p class="adv-ley" aria-hidden="true"><span style="--c:#3ddc84">a menos de 25 km</span><span style="--c:#ffd43b">25–100</span><span style="--c:#ffad5c">100–250</span><span style="--c:#ff8a99">más de 250</span></p>
+      <p class="adv-tuyo" id="adv-tuyo" hidden></p>
+      <p class="oculto" id="adv-vivo" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
 <footer class="pie">
   <div class="pie-in">
     <a class="logo" href="#juego" aria-label="LO QUE PASA: ir al principio"><i aria-hidden="true">LQP</i><span>LO QUE PASA</span></a>
@@ -1055,7 +1147,7 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
       <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>
       <a href="https://www.youtube.com/@loquepasa-hoy">YouTube</a>
     </nav>
-    <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad también se hace en tu dispositivo y no se sube a ningún sitio, y el minijuego guarda tu récord solo en este navegador. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador, igual que los pueblos que eliges en «Para tus pueblos». El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viajan el pueblo o los pueblos que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
+    <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad también se hace en tu dispositivo y no se sube a ningún sitio, y el minijuego guarda tu récord solo en este navegador, igual que «El pueblo del día» guarda tus intentos y tu racha. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador, igual que los pueblos que eliges en «Para tus pueblos». El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viajan el pueblo o los pueblos que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
     <p><b>Apoyos.</b> <a href="#condiciones">Condiciones de los apoyos</a>. Contacto por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</p>
     <p><b>Mapa.</b> Obra derivada de Equipamiento Geográfico de Referencia Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> <a href="https://www.ign.es">ign.es</a>, a través del paquete es-atlas. Pueblos, aldeas y parroquias: Nomenclátor Geográfico de Municipios y Entidades de Población (2026), © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
   </div>
@@ -1266,7 +1358,7 @@ function plazoEpisodio() {                     // en la tienda: cuánto falta pa
   if (P.innerHTML !== h) P.innerHTML = h; P.hidden = false;
 }
 function tic() {
-  plazoEpisodio();
+  plazoEpisodio(); advTic();
   const f = fase();
   if (f !== faseVista) refresca();
   if (f !== 'inscripcion') return;
@@ -2625,7 +2717,7 @@ function elige(i, desde) {
   const medio = Math.max(t.a ? 7 : 12, Math.min(250, radioVecinos(i) * 1.75));      // con las aldeas hay sitios con casitas a 200 m: se acerca más
   vuela(t.x, t.y, Math.min(W, H * 1.15) / base / 2 / medio);
   pintaFicha(true);
-  if (location.hash !== '#pueblo-' + t.c && !(quiere === 'minijuego' && mjHash(location.hash, t.c))) location.hash = 'pueblo-' + t.c;
+  if (!AD && location.hash !== '#pueblo-' + t.c && !(quiere === 'minijuego' && mjHash(location.hash, t.c))) location.hash = 'pueblo-' + t.c;   // con «El pueblo del día» abierto (#adivina), la dirección no cambia
   if (quiere === 'minijuego') { q.blur(); const r = mjPend; mjPend = 0; mjAbre(i, r); }      // el minijuego con este pueblo (r: el reto, si viene de un enlace de reto)
   else if (pagoModo) { q.blur(); abrePago(); }
   else if (tunea) { q.blur(); abreTuneo(); }
@@ -3342,6 +3434,231 @@ $('mj-cv').addEventListener('contextmenu', (ev) => ev.preventDefault());   // si
 document.addEventListener('visibilitychange', () => { if (document.hidden) mjPausa(); });
 new ResizeObserver(() => { if (MJ) mjMide(); }).observe($('mj-cv'));
 
+/* ---------- «El pueblo del día» (juego diario gratis, desde el 07-12-2026). Cada día, un municipio de 10.000 habitantes o más (ADV_LISTA: la escribe
+   web-src/adivina.py). Se adivina en 6 intentos: de cada uno se dice a cuántos km está el pueblo del día y hacia dónde. Pistas: la población desde
+   el principio; con 2 fallos, la comunidad; con 4, la provincia, y con 5, cómo se escribe. No tiene premios ni nada de pago, y no toca el sorteo.
+   Los intentos y la racha, solo en este navegador (localStorage «lqp-adivina»). Enlace: #adivina. */
+const ADV_LISTA = '03031 77|33076 15|08202 19|24222 19|28013 64|15041 12|44013 16|36038 83|41079 12|46235 30|21010 22|35030 17|06083 60|31232 39|26089 150|12028 21|17160 23|22158 18|38006 89|03094 19|15072 11|02003 180|36008 27|41049 14|46015 11|28007 180|35012 21|21055 13|07062 13|30021 19|33037 36|17118 19|11032 70|25011 11|49021 17|08125 37|14002 13|38031 38|41053 28|46070 29|28176 24|36051 18|39079 11|03079 25|30022 27|33034 11|21005 25|15082 19|07027 36|48013 100|08121 130|14021 320|34120 77|41020 16|46166 11|28090 15|11008 25|35028 22|06011 35|30043 36|23003 10|33014 10|15002 33|03066 56|48036 25|08019 1700|14017 15|07011 54|45087 10|46145 31|28054 17|12040 180|11023 12|22112 15|30036 30|23095 10|36039 21|43901 12|02037 31|18087 240|08035 21|06153 26|07003 22|29025 79|46165 11|28084 25|26071 12|51001 84|13053 18|30026 36|33011 11|36017 20|43171 24|03063 48|18122 21|08089 48|06088 15|07013 13|27028 100|46031 15|28177 18|12138 31|14054 17|13028 13|30017 15|21021 22|36042 23|33032 12|03059 31|23086 14|08136 17|15036 65|04902 91|35003 14|46169 47|28047 68|17141 10|50272 19|13082 37|30015 26|21050 24|48027 30|14055 22|24010 10|23024 15|08112 21|18911 12|38022 25|29051 80|46083 22|28005 200|41016 11|50095 17|03041 13|30033 18|11038 17|01036 18|17044 11|35026 100|23061 10|08245 120|20017 12|13078 12|33002 10|46102 27|28092 210|48902 25|04102 29|32009 13|30013 10|11014 24|06149 12|09018 34|43014 23|23009 16|08161 18|38011 29|17047 12|15031 31|46111 18|28080 74|48054 33|04029 13|03113 17|30002 13|11039 13|22125 55|18021 25|43163 41|41005 12|08260 26|35014 30|45173 14|15017 25|46202 28|28074 200|48046 17|04075 12|20067 39|21072 13|19024 15|11020 220|22061 10|18193 20|07044 15|08298 50|41065 27|30019 35|29069 160|46214 25|28015 38|48084 28|04035 15|13039 18|35023 14|09059 180|11012 110|03089 13|18100 11|43155 36|14007 18|08147 25|41058 24|31023 13|46078 42|28149 11|17095 42|29067 600|20019 14|35018 20|42173 41|11041 12|03093 27|18905 24|43148 140|13034 76|08218 11|41029 17|36061 10|46164 18|28061 37|21002 23|33004 76|29084 34|35006 39|12005 11|17199 13|37294 15|18089 19|39052 27|38040 13|08040 15|41068 17|10148 40|46230 20|28903 55|31097 14|21041 140|30041 21|35034 19|12009 29|17034 12|45121 16|18101 12|02069 16|29038 29|08295 16|41095 52|33035 14|46159 33|28004 11|14042 22|36033 15|23055 56|07026 55|48015 40|21054 11|45142 11|50251 11|04013 200|30008 24|08238 20|41011 20|01002 10|46029 28|28152 25|17117 25|36003 12|33036 14|12085 12|09219 37|38023 160|45165 84|03019 22|29082 52|35022 80|08096 65|41024 30|48029 12|46105 25|28129 14|39020 33|36029 19|20055 22|18014 11|22130 14|37046 12|45161 31|03005 13|07057 13|35002 34|08086 21|41087 15|31060 21|46085 17|28181 30|39035 11|19071 14|26036 25|33031 39|15054 40|17114 40|47010 23|03018 25|36004 12|14013 20|08157 12|41021 29|10037 97|46013 26|28115 89|02081 25|39075 180|13056 16|04006 13|38026 43|29007 45|17023 42|30038 23|18023 21|15011 19|08180 40|41059 48|10131 17|46256 12|28096 33|44216 37|39073 14|47076 23|06095 12|38017 59|11006 31|17048 13|30005 44|07048 31|21035 13|08074 18|49275 60|23010 17|46135 14|28058 190|12126 32|33024 270|41060 19|36057 300|24089 120|11015 91|15057 14|30007 10|18140 60|07042 18|08076 23|31901 20|23005 36|46081 14|28113 57|03128 13|48003 20|04003 26|50089 15|21044 30|32008 11|11007 23|30030 480|40076 10|07061 14|08046 19|31903 11|17155 35|46244 91|28161 86|03133 100|25137 16|20018 15|15075 17|13087 31|32085 14|38032 18|30901 16|11004 130|07014 13|08169 66|31016 11|17066 50|46110 32|28010 16|43123 110|02025 10|29094 88|19058 12|25120 150|16078 54|03056 11|30037 41|11031 93|36006 14|08123 27|31907 16|07002 10|46054 17|28160 14|41086 23|35011 33|47085 20|38001 51|19046 36|29901 71|20069 190|30010 12|11022 65|36060 38|08221 21|03104 34|39025 11|46060 12|28132 21|18175 16|35027 13|41038 140|12135 54|15078 100|29012 14|48020 350|30035 36|11016 20|36045 29|08219 21|50297 700|24142 30|46021 35|28148 140|07055 14|35004 70|22048 18|10067 12|15073 27|29015 42|48044 76|30018 13|20040 20|36026 24|08124 53|39087 52|11027 90|46147 26|28130 39|38037 16|18017 28|35017 46|03049 20|41047 14|15030 250|48011 12|29042 26|20032 12|36022 11|08285 15|23050 110|30003 38|46017 49|28104 28|02009 25|33020 16|06015 150|03053 12|18022 21|35021 19|25040 18|29070 94|17079 110|12084 26|08259 10|23087 13|07046 29|46172 10|28068 18|20030 27|43905 31|32054 110|03009 62|18153 12|13079 15|27066 15|29091 22|17180 14|38046 12|08022 18|45163 11|07031 40|46005 30|28022 66|30029 18|43136 16|12082 14|14038 43|03902 24|18173 13|33044 220|23092 34|17062 11|38028 32|08155 10|29080 10|20074 14|46181 27|28045 59|39008 18|37274 150|13023 12|11030 30|03123 10|35009 25|36050 11|41041 12|15005 34|30024 99|08205 98|29068 18|48085 15|46019 13|28049 80|20063 10|04053 21|50067 20|24008 10|03122 60|39016 31|36055 17|41102 19|07005 12|38019 23|08163 30|29075 22|31201 210|46051 13|28123 100|18127 22|30012 12|21042 22|35019 55|03102 11|27065 14|06158 17|48082 47|07022 19|43092 15|41004 78|08110 20|29008 28|46250 840|28083 16|05019 59|50074 10|20076 11|16203 17|03047 27|27019 10|21060 16|17022 12|07024 12|23053 11|33066 53|08073 92|41077 11|46007 17|28073 21|15009 14|38035 24|20036 17|32019 14|03015 23|11035 19|27057 14|21064 10|07040 440|23058 11|31086 23|08252 34|14052 10|46186 28|28127 100|41018 13|30016 220|04049 11|15059 13|03140 35|33060 16|35024 24|20081 10|38038 210|29054 85|27031 19|08105 13|24115 63|46190 76|28131 19|41040 17|36054 14|04079 110|15019 32|03090 29|23002 22|33033 10|21013 14|17152 20|12032 38|47186 300|08009 13|48017 17|46193 12|28134 97|35015 21|36024 20|04052 19|45205 13|03050 32|20071 20|41007 17|30009 21|26018 15|18003 20|07015 33|08187 220|48078 45|46184 37|28172 19|19130 93|36035 18|52001 87|45019 11|03121 40|20902 19|41023 11|30027 78|14056 30|38024 21|15058 39|08279 230|48080 12|46171 22|28066 11|04100 20|36041 17|07054 42|26084 12|03119 27|20064 16|41055 18|30902 20|01059 260|38020 22|43051 16|45106 10|08263 29|46011 11|28065 200|31227 11|36021 15|48034 16|33016 22|03076 19|20059 12|41044 11|07033 49|06044 38|25217 19|23060 24|45168 87|08307 71|46213 21|28079 3500|13005 32|37107 12|43161 26|33025 10|03099 84|04066 33|15035 12|41034 31|17147 11|18062 17|30039 34|45066 13|08184 83|46022 22|28026 11|38043 25|25203 13|14049 21|43153 18|03139 38|11033 35|12027 30|41069 39|17015 21|13071 46|30020 12|45081 33|08003 10|46249 12|28106 140|48069 18|35016 380|20045 64|43038 37|03014 370|11028 42|38039 15|41039 40|40194 52|07032 31|18145 15|08126 13|46220 73|08211 47|28009 21|08056 70|46205 22|20009 15|43037 32|03082 31|08102 42|46116 20|41081 41|08088 17|07036 40|08231 33|28014 60|08077 48|46094 31|08305 43|46903 11|08262 10|20079 23|43004 10|03011 21|08015 230|46194 23|41017 23|08156 16|28006 120|08250 11|46238 18|08072 16|46223 11|08051 25|28040 26|08041 17|41093 26|08006 17|03065 250|08301 68|28167 14|08159 19|28053 11|08230 11|41075 14|08101 290|41091 690|46131 83|08200 85|08270 33|08302 13|08197 12|08284 19|08106 11|08119 10|08113 81|08196 27|08904 13|08240 13|08107 17|08023 10|08266 58|08054 13|08001 13|08118 25|08114 29|08194 39|08172 29|08181 11|08033 19|08217 36';   // «código población» (en miles, con dos cifras) separados por «|»: el día n (n = 1 el 07-12-2026) toca el n-ésimo
+const ADV_INI = Date.UTC(2026, 11, 7), ADV_MAX = 6;
+const ADV = ADV_LISTA.split('|').map((x) => x.split(' ')).filter((x) => /^\d{5}$/.test(x[0])).map((x) => ({ c: x[0], p: Math.max(0, +x[1] || 0) }));
+const ADV_FLECHA = ['⬆️', '↗️', '➡️', '↘️', '⬇️', '↙️', '⬅️', '↖️'], ADV_RUMBO = ['el norte', 'el noreste', 'el este', 'el sureste', 'el sur', 'el suroeste', 'el oeste', 'el noroeste'];
+const ADV_COL = [[25, 'verde', '🟩', '#3ddc84'], [100, 'amarillo', '🟨', '#ffd43b'], [250, 'naranja', '🟧', '#ffad5c'], [Infinity, 'rojo', '🟥', '#ff8a99']];   // [hasta km, clase, cuadrado para compartir, color en el mapa]
+const advCol = (km) => ADV_COL.find((c) => km < c[0]), advSector = (g) => Math.round(g / 45) % 8;
+const advKm = (km) => (km < 10 ? km.toFixed(1).replace('.', ',') : miles(Math.round(km))) + ' km';
+const advHueco = (n) => n.replace(/\p{L}+/gu, (w) => w[0].toLocaleUpperCase('es') + '_'.repeat(w.length - 1));   // «La Orotava» → «L_ O______»
+const ADV_CASA = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 3l9 8.5h-2.6V21H5.6v-9.5z" fill="#ff2e4d" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/><path d="M10 21v-5.5h4V21" fill="#0b1736"/></svg>';
+let AD = null, advVuelve = null, advOps = [], advAct = -1, advT = 0, advMan = '';   // la partida · a dónde vuelve el foco · sugerencias · cuándo se miró el día · el texto de «mañana, otro»
+const advMem = {   // { n: día, g: [códigos probados ese día], s: { j: jugados, a: acertados, r: racha, m: mejor racha, u: último día acertado, d: [acertados con 1, 2… 6 intentos] } }
+  lee() { try { const o = JSON.parse(localStorage.getItem('lqp-adivina') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } },
+  pon(o) { try { localStorage.setItem('lqp-adivina', JSON.stringify(o)); return true; } catch (e) { return false; } } };
+function advStats(o) { const s = o && o.s && typeof o.s === 'object' ? o.s : {}, n = (v) => Math.max(0, Math.floor(+v) || 0);
+  return { j: n(s.j), a: n(s.a), r: n(s.r), m: n(s.m), u: n(s.u), d: Array.from({ length: ADV_MAX }, (x, k) => n(Array.isArray(s.d) ? s.d[k] : 0)) }; }
+function advMadrid() {                           // [año, mes, día, segundos desde las 00:00] en Madrid
+  const x = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()), g = (k) => +x.find((y) => y.type === k).value;
+  return [g('year'), g('month'), g('day'), g('hour') * 3600 + g('minute') * 60 + g('second')];
+}
+const advHoy = () => { const [y, m, d] = advMadrid(); return Math.max(1, Math.round((Date.UTC(y, m - 1, d) - ADV_INI) / 864e5) + 1); };   // n.º del pueblo del día: 1 el 07-12-2026
+const advFecha = (n) => { const f = new Date(ADV_INI + (n - 1) * 864e5); return DIAS_S[f.getUTCDay()] + ' ' + f.getUTCDate() + ' de ' + MESES[f.getUTCMonth()]; };
+function advGeo(i) {                             // longitud y latitud de un pueblo, deshaciendo la proyección del mapa (web-src/datos.py: Canarias va 7,3° al este y 6,2° al norte, en su recuadro)
+  const t = PUEBLOS[i], can = !!PROV[t.p] && (PROV[t.p].id === '35' || PROV[t.p].id === '38');
+  return [(t.x - 2874.4843) / 252.317 - (can ? 7.3 : 0), (14557.4503 - t.y) / 329.3845 - (can ? 6.2 : 0)];
+}
+function advDist(a, b) {                         // [km, rumbo en grados (0 el norte, 90 el este)] desde el pueblo a hasta el b
+  const r = Math.PI / 180, [l1, f1] = advGeo(a), [l2, f2] = advGeo(b), p1 = f1 * r, p2 = f2 * r, dl = (l2 - l1) * r;
+  const h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  return [2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h))), (Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / r + 360) % 360];
+}
+function advHoyDe(n) {                           // la partida del día n: el pueblo y lo que se probó en este navegador
+  const P = ADV[(n - 1) % ADV.length], i = P ? IDX.get(P.c) : null; if (i == null) return null;
+  const o = advMem.lee(); let g = o.n === n && Array.isArray(o.g) ? o.g.map((c) => IDX.get(String(c))).filter((k) => k != null && k < N_MUN) : [];
+  g = [...new Set(g)].slice(0, ADV_MAX); const k = g.indexOf(i); if (k >= 0) g = g.slice(0, k + 1);
+  return { n, i, p: P.p, g, fin: k >= 0 ? 1 : g.length >= ADV_MAX ? 2 : 0 };
+}
+function advCta() {                              // el texto pequeño del botón: lo de hoy en este navegador
+  const s = $('adv-cta-txt'); if (!s || !N_MUN || !ADV.length) return; const A = advHoyDe(advHoy()); if (!A) return;
+  const k = A.g.length, txt = A.fin === 1 ? 'Hoy lo has acertado en ' + (k === 1 ? '1 intento' : k + ' intentos') + '. Mañana, otro pueblo.' : A.fin === 2 ? 'Hoy no ha podido ser. Mañana, otro pueblo.'
+    : k ? 'Llevas ' + k + ' de ' + ADV_MAX + ' intentos. ¡Sigue!' : 'Gratis. Un pueblo nuevo cada día: adivínalo en 6 intentos.';
+  if (s.textContent !== txt) s.textContent = txt;
+}
+function advAbre() {                             // abre el juego (con #adivina en la dirección: «atrás» lo cierra)
+  if (!MAPA || !N_MUN || !ADV.length) return;
+  if (MJ) mjCierra(false);
+  const A = advHoyDe(advHoy()); if (!A) return;
+  if (!AD) advVuelve = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+  AD = Object.assign(A, { empuja: AD ? AD.empuja : false });
+  $('adv').hidden = false; document.documentElement.classList.add('adv-abierto');
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = true;
+  if (location.hash !== '#adivina') { location.hash = 'adivina'; AD.empuja = true; }
+  $('adv-q').value = ''; advLista(''); $('adv-aviso').textContent = ''; advPinta(); $('adv-in').scrollTop = 0;
+  if (!AD.fin && matchMedia('(hover: hover) and (pointer: fine)').matches) $('adv-q').focus({ preventScroll: true });   // con ratón, a escribir; en el móvil, sin sacar el teclado de golpe
+  else (AD.fin ? $('adv-fin') : $('adv-in')).focus({ preventScroll: true });
+}
+function advCierra(conHash) {                    // conHash: quita el #adivina de la dirección (al cerrar con la ✕ o con Escape)
+  const A = AD; if (!A) return; AD = null;
+  $('adv').hidden = true; advLista(''); $('adv-vivo').textContent = ''; document.documentElement.classList.remove('adv-abierto');
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = false;
+  if (conHash && location.hash === '#adivina') { if (A.empuja) history.back(); else try { history.replaceState(null, '', location.href.split('#')[0] + (sel >= 0 ? '#pueblo-' + PUEBLOS[sel].c : '')); } catch (e) { /* nada */ } }
+  advCta(); const f = advVuelve && document.contains(advVuelve) ? advVuelve : $('adv-cta'); advVuelve = null; if (f) f.focus({ preventScroll: true });
+}
+function advSal(i) {                             // cierra el juego y va al mapa: al pueblo i o, sin él, al buscador (sin dejar el #adivina en el historial)
+  advCierra(false);
+  try { history.replaceState(null, '', location.href.split('#')[0] + (i != null ? '#pueblo-' + PUEBLOS[i].c : '')); } catch (e) { /* nada */ }
+  if (i != null) elige(i, 'ranking'); else vaBuscar();
+}
+function advPistas(A) {                          // las pistas que ya tiene y cuándo llega la siguiente
+  const t = PUEBLOS[A.i], f = A.g.length, pr = PROV[t.p], L = ['Tiene unos <b>' + miles(A.p * 1000) + '</b> habitantes.'];
+  if (f >= 2) L.push((pr.r === '18' || pr.r === '19' ? 'Ciudad' : 'Comunidad') + ' autónoma: <b>' + esc(COMUN[pr.r] || pr.n) + '</b>.');
+  if (f >= 4) L.push('Provincia: <b>' + esc(pr.n) + '</b>.');
+  if (f >= 5) L.push('Se escribe así: <b class="adv-hueco">' + esc(advHueco(t.n)) + '</b> (' + (t.n.match(/\p{L}/gu) || []).length + ' letras).');
+  const prox = f < 2 ? 'Con 2 fallos te digo la comunidad.' : f < 4 ? 'Con 4 fallos, la provincia.' : f < 5 ? 'Con 5, cómo se escribe.' : '', nueva = f === 2 || f === 4 || f === 5 ? L.length - 1 : -1;
+  return L.map((x, k) => `<li${k === nueva ? ' class="nueva"' : ''}><i aria-hidden="true">${k + 1}</i><span>${x}</span></li>`).join('') + (prox ? `<li class="prox">${prox}</li>` : '');
+}
+function advFila(A, i, k) {                      // un intento: el pueblo, a cuántos km está el del día y hacia dónde
+  const t = PUEBLOS[i], n = `<span class="adv-k">${k + 1}</span><span class="adv-n">${parte(t.n)}<small>${parte(PROV[t.p].n)}</small></span>`;
+  if (i === A.i) return `<li class="acierto">${n}<span class="adv-km">¡Es este!</span><span class="adv-fl">${ADV_CASA}</span></li>`;
+  const [km, g] = advDist(i, A.i), C = advCol(km), r = ADV_RUMBO[advSector(g)];
+  return `<li class="${C[1]}">${n}<span class="adv-km">${advKm(km)}</span><span class="adv-fl" title="Hacia ${r}"><svg width="20" height="20" viewBox="0 0 24 24" style="--g:${Math.round(g)}deg" aria-hidden="true"><path d="M12 2.5 19.5 10.5h-5V21.5h-5V10.5h-5z" fill="#0b1736"/></svg><span class="oculto">hacia ${r}</span></span></li>`;
+}
+const advCuadros = (A) => A.g.map((i) => (i === A.i ? '🏠' : ((d) => advCol(d[0])[2] + ADV_FLECHA[advSector(d[1])])(advDist(i, A.i)))).join(' ');
+const advTexto = (A) => 'El pueblo del día n.º ' + A.n + ': ' + (A.fin === 1 ? A.g.length : 'X') + '/' + ADV_MAX + '\n' + advCuadros(A) + '\n¿Lo adivinas? ' + location.href.split('#')[0] + '#adivina';
+function advManana(A) {                          // cuánto falta para el siguiente (a las 00:00 de Madrid) o, si ya ha llegado, el botón para jugarlo
+  if (advHoy() !== A.n) return '¡Ya hay pueblo nuevo! <button type="button" class="chip" id="adv-otro">Jugar el de hoy</button>';
+  const m = Math.max(1, Math.ceil((86400 - advMadrid()[3]) / 60)), h = Math.floor(m / 60);
+  return 'Mañana, otro pueblo: dentro de <b>' + (h ? h + '&nbsp;h ' + String(m % 60).padStart(2, '0') + '&nbsp;min' : m + '&nbsp;min') + '</b>.';
+}
+function advFin(A) {                             // el resultado: el pueblo, su casita tal y como está en el mapa, compartir y la racha
+  const i = A.i, t = PUEBLOS[i], T = parte(t.n), ok = A.fin === 1, k = A.g.length, S = advStats(advMem.lee()), e = estado(t.c), J = JUEGO, d = J.caidos.get(t.c);
+  const est = e === 'enpie' ? 'En El último pueblo en pie, <b>sigue en pie</b>' + (J.dia > 1 ? ' tras ' + J.dia + ' días de catástrofes' : '') + '.'
+    : e === 'eliminado' ? 'En El último pueblo en pie, <b class="cae">' + (d ? 'cayó el día ' + esc(d.dia) : 'ha caído') + '</b>.' : e === 'ganador' ? '¡Es <b>el último pueblo en pie</b>!' : '';
+  const racha = S.u >= A.n - 1 ? S.r : 0, pc = S.j ? Math.round(100 * S.a / S.j) : 0;
+  advMan = advManana(A);
+  return `<h3 id="adv-fin-t">${ok ? (k === 1 ? '¡A la primera!' : '¡Acertado en ' + k + ' intentos!') : '¡Uy! Se acabaron los intentos'}</h3>`
+    + `<p>${ok ? 'Era' : 'El pueblo de hoy era'} <b>${T}</b> (${parte(PROV[t.p].n)}).</p>`
+    + '<canvas class="adv-casa" id="adv-casa" width="150" height="104" aria-hidden="true"></canvas>'
+    + (est ? `<p class="adv-estado">${est}${PUN[i] ? ' Lleva ' + puntosT(PUN[i]) + ' en el ranking.' : ''}</p>` : '')
+    + `<p class="adv-cuadros" aria-hidden="true">${advCuadros(A)}</p>`
+    + '<div class="fila"><button type="button" class="boton" id="adv-comparte">Compartir resultado</button><button type="button" class="boton blanco" id="adv-ver">Verlo en el mapa</button></div>'
+    + '<p class="aviso" id="adv-faviso" role="status"></p>'
+    + `<div class="adv-stats"><div><b>${miles(S.j)}</b><span>jugados</span></div><div><b>${pc}&nbsp;%</b><span>aciertos</span></div><div><b>${miles(racha)}</b><span>racha</span></div><div><b>${miles(S.m)}</b><span>mejor racha</span></div></div>`
+    + `<p class="adv-manana" id="adv-manana">${advMan}</p>`
+    + '<p class="adv-letra">Juego gratis: no tiene premios ni cambia nada del sorteo. Tus intentos y tu racha se guardan solo en este navegador.</p>';
+}
+function advCasa() {                             // la casita del pueblo del día, tal y como está en el mapa
+  const c = $('adv-casa'), A = AD; if (!c || !A) return; const i = A.i, e = EST[i] || 0, L = LOOK[i], o = ORO[i], md = LIDER.has(i), nv = e !== 2 ? NIV[i] : -1;
+  dibujaEn(c, 150, 104, () => { const E = encuadre(L, o, 150, 104, 46, nv, md); if (L) adorno(E.x, E.y, E.h, e, L, false, NIV[i]); casa(E.x, E.y, E.h, e, o, TUMBA[i], i); if (L) adorno(E.x, E.y, E.h, e, L, true, NIV[i]); if (md) medalla(E.x, E.y, E.h); });
+}
+function advMapa() {                             // España con los intentos (de colores, según lo cerca que estaban) y, al acabar, la casita del pueblo del día
+  const c = $('adv-mapa'), A = AD; if (!c || !A || !MAPA) return; const r = c.getBoundingClientRect(); if (!r.width || !r.height) return;
+  const w = r.width, h = r.height;
+  dibujaEn(c, w, h, () => {
+    const g = cx, s = Math.min((w - 12) / MAPA.w, (h - 12) / MAPA.h), ox = (w - MAPA.w * s) / 2, oy = (h - MAPA.h * s) / 2;
+    const mar = g.createLinearGradient(0, 0, w, h); mar.addColorStop(0, '#3acde8'); mar.addColorStop(1, '#1492d4'); g.fillStyle = mar; g.fillRect(0, 0, w, h);
+    g.save(); g.translate(ox, oy); g.scale(s, s);
+    const b = MAPA.box; g.fillStyle = 'rgba(255,255,255,.17)'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.4 / s; caja(b[0], b[1], b[2] - b[0], b[3] - b[1], 30); g.fill(); g.stroke();
+    g.fillStyle = '#f2e0ad'; g.fill(MAPA.tierra);
+    for (const p of PROV) { g.fillStyle = p.color; g.fill(p.path, 'evenodd'); }
+    g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 0.7 / s; g.stroke(MAPA.lineas[1]);
+    g.strokeStyle = '#ffffff'; g.lineWidth = 1.2 / s; g.stroke(MAPA.lineas[2]); g.strokeStyle = '#fff5d6'; g.stroke(MAPA.lineas[0]);
+    g.restore();
+    const P = (i) => [ox + PUEBLOS[i].x * s, oy + PUEBLOS[i].y * s], R = Math.max(7, Math.min(11, w / 34));
+    if (A.fin) { const [tx, ty] = P(A.i); g.setLineDash([4, 4]); g.lineWidth = 1.6; g.strokeStyle = 'rgba(11,23,54,.7)'; g.beginPath(); for (const i of A.g) if (i !== A.i) { const [x, y] = P(i); g.moveTo(x, y); g.lineTo(tx, ty); } g.stroke(); g.setLineDash([]); }
+    A.g.forEach((i, k) => { if (i === A.i) return; const [x, y] = P(i); g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fillStyle = advCol(advDist(i, A.i)[0])[3]; g.fill(); g.lineWidth = 2; g.strokeStyle = TINTA; g.stroke();
+      rotulo(String(k + 1), x, y + 0.5, '900 ' + (R * 1.15).toFixed(1) + 'px Montserrat, sans-serif', TINTA); });
+    if (A.fin) { const i = A.i, [x, y] = P(i), e = EST[i] || 0, hh = Math.max(15, Math.min(24, w / 16)), L = LOOK[i];
+      if (L) adorno(x, y - hh * 0.3, hh, e, L, false, NIV[i]); casa(x, y - hh * 0.3, hh, e, ORO[i], TUMBA[i], i); if (L) adorno(x, y - hh * 0.3, hh, e, L, true, NIV[i]);
+      const txt = PUEBLOS[i].n.toLocaleUpperCase('es'), f = '900 ' + (w > 420 ? 13 : 11.5) + 'px Montserrat, sans-serif'; g.font = f; const tw = g.measureText(txt).width;
+      const lx = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, x)), ly = y - hh * 1.35 - 9 < 10 ? y + hh * 0.75 + 9 : y - hh * 1.35 - 9;
+      g.fillStyle = '#ffffff'; caja(lx - tw / 2 - 6, ly - 10, tw + 12, 20, 6); g.fill(); g.lineWidth = 2; g.strokeStyle = TINTA; g.stroke(); rotulo(txt, lx, ly + 0.5, f, TINTA); }
+  });
+  c.setAttribute('aria-label', 'Mapa de España con tus intentos' + (A.fin ? ' y el pueblo del día, ' + PUEBLOS[A.i].n : '') + '.');
+}
+function advPinta() {                            // todo el juego, según cómo va la partida
+  const A = AD; if (!A) return; const f = A.g.length;
+  $('adv-num').textContent = 'N.º ' + A.n + ' · ' + advFecha(A.n);
+  $('adv-sub').hidden = f > 0 || !!A.fin;
+  const F = $('adv-fin'); F.hidden = !A.fin; F.innerHTML = A.fin ? advFin(A) : ''; if (A.fin) advCasa();
+  const I = $('adv-int'); I.hidden = !f; I.innerHTML = A.g.map((i, k) => advFila(A, i, k)).join('');
+  $('adv-pistas').hidden = !!A.fin; $('adv-pistas').innerHTML = A.fin ? '' : advPistas(A);
+  $('adv-form').hidden = !!A.fin; $('adv-ql').innerHTML = 'Intento <b>' + Math.min(ADV_MAX, f + 1) + '</b> de ' + ADV_MAX;
+  const Y = $('adv-tuyo'), mio = IDX.get(guardado.lee()); Y.hidden = !A.fin;
+  if (A.fin) Y.innerHTML = mio != null && mio !== A.i ? '¿Y ' + parte(PUEBLOS[mio].n) + '? <button type="button" id="adv-tuyo-b" data-i="' + mio + '">Mira cómo va en el mapa</button>' : '¿Y tu pueblo? ¿Sigue en pie? <button type="button" id="adv-tuyo-b">Búscalo en el mapa</button>';
+  advMapa();
+}
+function advLista(v) {                           // las sugerencias: solo municipios (el pueblo del día siempre es uno)
+  const L = $('adv-ops'), I = $('adv-q');
+  if (!norm(v)) { L.hidden = true; L.innerHTML = ''; I.setAttribute('aria-expanded', 'false'); I.removeAttribute('aria-activedescendant'); advOps = []; advAct = -1; return; }
+  advOps = busca(v).filter((i) => i < N_MUN).slice(0, 6); advAct = -1;
+  L.innerHTML = advOps.length ? advOps.map((i, n) => `<li role="option" id="adv-op-${n}" data-i="${i}" aria-selected="false">${esc(PUEBLOS[i].n)}<span>${AD && AD.g.includes(i) ? 'ya probado' : esc(PROV[PUEBLOS[i].p].n)}</span></li>`).join('')
+    : '<li class="nada" role="presentation">No encuentro ningún municipio con ese nombre. Aquí valen solo municipios (no aldeas ni barrios).</li>';
+  L.hidden = false; L.scrollTop = 0; I.setAttribute('aria-expanded', 'true'); I.removeAttribute('aria-activedescendant');
+}
+function advMarca(n) {
+  const L = $('adv-ops'), I = $('adv-q'); if (!advOps.length) return; advAct = (n + advOps.length) % advOps.length;
+  [...L.querySelectorAll('[role=option]')].forEach((li, k) => { li.setAttribute('aria-selected', k === advAct ? 'true' : 'false'); if (k === advAct) li.scrollIntoView({ block: 'nearest' }); });
+  I.setAttribute('aria-activedescendant', 'adv-op-' + advAct);
+}
+function advEnvia() {                            // «Probar» o Intro: el marcado, el único o el que se llama exactamente así (si hay varios, que elija)
+  const A = AD, v = $('adv-q').value, av = $('adv-aviso'); if (!A || A.fin) return;
+  if (!norm(v)) { av.textContent = 'Escribe el nombre de un pueblo y elígelo en la lista.'; $('adv-q').focus(); return; }
+  if (!advOps.length) advLista(v);
+  if (!advOps.length) { av.textContent = 'No encuentro ese pueblo. Prueba con otro nombre: valen solo municipios.'; return; }
+  const qn = norm(v), i = advOps[Math.max(0, advAct)], t = PUEBLOS[i], exacto = t.k === qn || t.kc === qn.replace(/ /g, '') || (t.ks && t.ks.includes(qn)) || (t.al && t.al.includes(qn));
+  if (advAct < 0 && advOps.length > 1 && !exacto) { av.textContent = 'Hay varios que se llaman así: elige uno de la lista.'; advMarca(0); return; }
+  advProbar(i);
+}
+function advProbar(i) {                          // un intento
+  const A = AD, av = $('adv-aviso'); if (!A || A.fin || i == null || i < 0 || i >= N_MUN) return;
+  if (A.g.includes(i)) { av.textContent = 'Ya has probado ' + PUEBLOS[i].n + '. Prueba con otro.'; return; }
+  av.textContent = ''; A.g.push(i);
+  if (i === A.i) A.fin = 1; else if (A.g.length >= ADV_MAX) A.fin = 2;
+  const o = advMem.lee(), s = advStats(o);
+  if (A.fin) { s.j++; if (A.fin === 1) { s.a++; s.d[A.g.length - 1]++; s.r = s.u === A.n - 1 ? s.r + 1 : 1; s.u = A.n; s.m = Math.max(s.m, s.r); } else s.r = 0; }
+  advMem.pon({ n: A.n, g: A.g.map((k) => PUEBLOS[k].c), s });
+  $('adv-q').value = ''; advLista(''); advPinta(); advCta();
+  const t = PUEBLOS[i], v = $('adv-vivo');
+  if (A.fin === 1) v.textContent = '¡Acertado! Era ' + t.n + '.';
+  else { const [km, g] = advDist(i, A.i); v.textContent = t.n + ': el pueblo del día está a ' + advKm(km) + ', hacia ' + ADV_RUMBO[advSector(g)] + '.' + (A.fin === 2 ? ' Se acabaron los intentos: era ' + PUEBLOS[A.i].n + '.' : ''); }
+  if (A.fin) { $('adv-in').scrollTop = 0; $('adv-fin').focus({ preventScroll: true }); }
+  else { const u = $('adv-int').lastElementChild; if (u) u.scrollIntoView({ block: 'nearest' }); }
+}
+async function advComparte() {                   // con «compartir» del móvil; si no hay, WhatsApp y el texto copiado
+  const A = AD; if (!A || !A.fin) return; const txt = advTexto(A), av = $('adv-faviso');
+  if (navigator.share) { try { await navigator.share({ text: txt }); av.textContent = ''; return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const w = window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  const ok = await copia(txt); av.textContent = ok ? 'Resultado copiado: pégalo donde quieras.' : w ? '' : 'No se ha podido compartir. Copia esto: ' + txt;
+}
+function advTic() {                              // cada segundo (tic): «mañana, otro» y, cada medio minuto, el texto del botón
+  const A = AD, m = $('adv-manana'); if (A && A.fin && m) { const h = advManana(A); if (h !== advMan) { advMan = h; m.innerHTML = h; } }
+  if (Date.now() - advT > 30e3) { advT = Date.now(); advCta(); }
+}
+$('adv-cta').addEventListener('click', () => { if (JUEGO) advAbre(); });
+$('adv-form').addEventListener('submit', (ev) => { ev.preventDefault(); advEnvia(); });
+$('adv-q').addEventListener('input', (ev) => { $('adv-aviso').textContent = ''; advLista(ev.target.value); });
+$('adv-q').addEventListener('keydown', (ev) => {
+  if (ev.key === 'ArrowDown') { ev.preventDefault(); if (!advOps.length) advLista(ev.target.value); advMarca(advAct + 1); }
+  else if (ev.key === 'ArrowUp') { ev.preventDefault(); advMarca(advAct - 1); }
+});
+$('adv-ops').addEventListener('click', (ev) => { const li = ev.target.closest('li[data-i]'); if (li) { advProbar(+li.dataset.i); if (AD && !AD.fin) $('adv-q').focus({ preventScroll: true }); } });
+$('adv').addEventListener('click', (ev) => {
+  if (!AD) return; if (!ev.target.closest('.adv-busca')) advLista('');                   // tocar fuera cierra las sugerencias
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'adv-x') advCierra(true);
+  else if (b.id === 'adv-comparte') advComparte();
+  else if (b.id === 'adv-ver') advSal(AD.i);
+  else if (b.id === 'adv-otro') advAbre();
+  else if (b.id === 'adv-tuyo-b') advSal(b.dataset.i != null ? +b.dataset.i : null);
+});
+document.addEventListener('keydown', (ev) => {
+  if (!AD) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); if (!$('adv-ops').hidden) advLista(''); else advCierra(true); return; }
+  if (ev.key === 'Tab') {                        // el foco no sale del juego mientras está abierto
+    const F = [...$('adv').querySelectorAll('button, input, a[href]')].filter((el) => !el.closest('[hidden]') && !el.disabled); if (!F.length) return;
+    const a = F[0], z = F[F.length - 1], f = document.activeElement;
+    if (!$('adv').contains(f)) { ev.preventDefault(); a.focus(); } else if (ev.shiftKey && (f === a || f === $('adv-in') || f === $('adv-fin'))) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && f === z) { ev.preventDefault(); a.focus(); }
+  }
+});
+new ResizeObserver(() => { if (AD) advMapa(); }).observe($('adv-mapa'));
+
 /* ---------- vistas de prueba (datos inventados, solo para ver cómo quedará cada fase) */
 function demo(f) {
   let a = 20261126; const rnd = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -3372,6 +3689,7 @@ $('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendi
 function leeHash() {
   const h = location.hash.slice(1); let m;
   if (MJ && !mjHash(location.hash, MJ.c)) mjCierra(false);   // «atrás» (u otro enlace) con el minijuego abierto: se cierra
+  if (AD && h !== 'adivina') advCierra(false);               // lo mismo con «El pueblo del día»
   if ((m = /^pueblo-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { if (i !== sel) elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1] }; }
   else if ((m = /^tunea-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tuneo'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tunea: true }; }     // enlace directo a la tienda de un pueblo
   else if ((m = /^postal-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'postal'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], postal: true }; }   // enlace directo a la postal de un pueblo
@@ -3381,6 +3699,7 @@ function leeHash() {
   else if (h === 'minijuego') { if (!MJ) pideJuego(false); }
   else if ((m = /^tuspueblos-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'oroPueblos'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], p3: true }; }   // «Para tus pueblos» con un pueblo
   else if (h === 'tuspueblos') pideP3(false);
+  else if (h === 'adivina') { if (!AD) advAbre(); }                                      // «El pueblo del día»
   else if ((m = /^ranking-(\d{2})$/.exec(h))) { const k = PROV.findIndex((p) => p.id === m[1]); if (k >= 0) verProv(k); }   // enlace directo al ranking de una provincia (código INE: #ranking-49 es Zamora)
   else if ((m = /^demo-(inscripcion|cerrado|listo|jugando|final)$/.exec(h))) demo(m[1]);
 }

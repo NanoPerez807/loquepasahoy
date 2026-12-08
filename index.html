@@ -613,6 +613,26 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 .ficha .p3-pista{font-size:14.5px;font-weight:700;color:#3f4768}
 .p3 .aviso:empty{display:none}
 @media (max-width:359px){.p3{padding:20px 10px 14px}.p3-mini{display:none}.p3-casa{width:58px;height:44px}.p3-num{display:none}}
+/* «El relevo» (desde el 08-12): mismo bloque que «Para tus pueblos», con la franja de la tumba (gris) al verde de «sigue en pie» */
+.disco.relevo{border-color:#0f9a70;background:linear-gradient(90deg,#d4d9e4 0 50%,#c9f5e6 50%)}
+.p3.rv{background:linear-gradient(90deg,#aab1c3 0 50%,var(--cesped) 50%) top/100% 8px no-repeat,#fff}
+.boton.rv-abre,.rv .boton.largo{background:var(--cesped)}
+.ficha .rv-hecho{font-size:14.5px;line-height:1.4;font-weight:700;color:#0d5c43}
+.rv-hecho .med,.oro-linea .med.rvi,.tu-rv .med{vertical-align:-4px;margin-right:4px}
+.rv-sug{display:grid;gap:8px;width:100%}
+.rv-op{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:62px;margin:0;padding:6px 10px 6px 6px;border:2px solid var(--tinta);border-radius:12px;background:#fffdf5;font:inherit;color:var(--tinta);text-align:left;cursor:pointer;box-shadow:0 3px 0 var(--tinta)}
+.rv-op:hover{background:#eafff6}
+.rv-op:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tinta)}
+.rv-op:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.rv-op>span{flex:1;min-width:0;font-weight:900;font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.rv-op small{display:block;margin-top:2px;font-weight:600;font-size:13px;color:#3f4768}
+.rv-busca{position:relative;width:100%;padding:8px;border:2px dashed var(--tinta);border-radius:12px;background:#fff}
+.rv-par>li{min-height:62px}
+.p3 .chip.rv-otro{min-height:40px;margin-top:-4px;padding:0 14px;font-size:14px}
+.tu-rv{font-weight:700}
+.rv-cta{margin-top:10px}
+.rv-cta .pc-ico{background:#eafff6}
+@media (max-width:359px){.rv-op{min-height:56px}}
 
 /* ---------- minijuego «¡Defiende tu pueblo!» (gratis, desde el 05-12-2026): botón bajo el buscador, bloque en la ficha y la partida a pantalla completa */
 .mj-cta{margin-top:10px}
@@ -827,6 +847,8 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <p class="postal-pista" id="mj-pista" hidden>Escribe tu pueblo y elígelo en la lista: empieza el minijuego.</p>
       <button type="button" class="postal-cta adv-cta" id="adv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 22.2s-7-7.1-7-12.3a7 7 0 0 1 14 0c0 5.2-7 12.3-7 12.3z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.9 8.4a2.2 2.2 0 1 1 3.1 2c-.7.3-1 .8-1 1.5" fill="none" stroke="#0b1736" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.1" fill="#0b1736"/></svg></span><span class="pc-t">El pueblo del día: ¿sabes cuál es?<small id="adv-cta-txt">Gratis. Un pueblo nuevo cada día: adivínalo en 6 intentos.</small></span><span class="etiqueta">Nuevo</span></button>
       <p class="postal-pista" id="p3-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Para tus pueblos», eliges los otros dos.</p>
+      <button type="button" class="postal-cta rv-cta" id="rv-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 22.5V2.2" fill="none" stroke="#0b1736" stroke-width="2.2" stroke-linecap="round"/><path d="M6.7 3.3h13.6l-3.5 4.5 3.5 4.5H6.7z" fill="#19c592" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="rv-cta-t">Tu pueblo ha caído: pásale el relevo</span><small>A un pueblo que siga en pie: flores para el tuyo y el banderín del relevo en la casita del otro.</small></span></button>
+      <p class="postal-pista" id="rv-pista" hidden>Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «El relevo».</p>
     </form>
 
     <div class="escena" id="escena">
@@ -883,6 +905,8 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <button type="button" class="chip ir-pago" data-m="combo" hidden>Combo para tu pueblo</button><p class="pronto mini" data-m="combo">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco navidad">3<small>€</small></span><div><h3>Pack Navidad <span class="etiqueta">Nuevo</span></h3><p>Luces, nieve en el tejado, árbol de Navidad y estrella para la casita de tu pueblo: 4 tuneos por 3 €. Suma 4 puntos en el ranking.</p>
           <button type="button" class="chip ir-pago" data-m="packNavidad" hidden>Ponle la Navidad a tu pueblo</button><p class="pronto mini" data-m="packNavidad">Muy pronto</p></div></li>
+        <li class="nuevo"><span class="disco relevo">4<small>€</small></span><div><h3>El relevo <span class="etiqueta">Nuevo</span></h3><p>¿Tu pueblo ha caído? Que siga en el juego: pásale el relevo a un pueblo que siga en pie. Flores para el tuyo (1 punto) y, para el otro, un apoyo de oro (3 puntos) y el banderín del relevo en su casita, con cuántos pueblos caídos se lo han pasado. No salva a nadie: es un homenaje.</p>
+          <button type="button" class="chip ir-pago" data-m="relevo" hidden>Pasa el relevo de tu pueblo</button><p class="pronto mini" data-m="relevo">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco flores">1<small>€</small></span><div><h3>Flores para los caídos <span class="etiqueta">Nuevo</span></h3><p>Si tu pueblo cae, no se acaba: déjale flores. Se ven junto a su tumba en el mapa y suman 1 punto para él y para su provincia.</p>
           <button type="button" class="chip ir-pago" data-m="flores" hidden>Busca tu pueblo</button><p class="pronto mini" data-m="flores">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco metas" aria-hidden="true">★</span><div><h3>Metas por provincia <span class="etiqueta">Nuevas</span></h3><p>Todo lo que compras suma también para tu provincia. Con los puntos de todos sus pueblos llegan la bandera, el saludo, la portada, su nombre en letras gigantes, fuegos artificiales, un vuelo por la provincia, una estatua de oro y hasta un episodio especial.</p>
@@ -898,7 +922,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
         <summary>Condiciones de los apoyos</summary>
         <ul>
           <li><b>Qué compras.</b> Todos los precios llevan el IVA incluido. Tuneo: 1 € cada uno, IVA incluido. Es un adorno para la casita de un pueblo en este mapa (gorro, gafas, luces, una vaca…). Pueblo de oro: 3 € por apoyo, IVA incluido. La casita de tu pueblo se ve dorada en este mapa. Vecino de honor: 10 €, IVA incluido. Tu nombre y tu pueblo salen en los agradecimientos de un episodio del juego, y tu pueblo suma un apoyo de oro.</li>
-          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; combo pueblo completo, 12; oro para 3 pueblos, 3 para cada pueblo; Navidad para 3 pueblos, 4 para cada pueblo). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
+          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; combo pueblo completo, 12; oro para 3 pueblos, 3 para cada pueblo; Navidad para 3 pueblos, 4 para cada pueblo; el relevo, 1 para el pueblo caído y 3 para el que sigue en pie). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
           <li><b>Diamante y color del tejado.</b> Pueblo de diamante: 10 € cada uno, IVA incluido; la casita de tu pueblo se ve de diamante en este mapa y en el tablero de los episodios (10 puntos). Color del tejado: 1 € cada voto, IVA incluido; el tejado lleva el color más votado (si empatan, el que va antes: azul, verde, morado, rosa, negro) y cada voto es 1 punto. Si el pueblo cae, su tumba es de diamante y se queda con todo lo demás.</li>
           <li><b>Niveles de casita.</b> Con los puntos del ranking, la casita de cada pueblo crece en este mapa y en el tablero de los episodios: casa con huerto a los 3 puntos, piscina a los 10, chalet a los 25, mansión a los 50, palacio a los 100, castillo a los 250, rascacielos a los 500, catedral a los 750 y cohete a los 1.000. Es solo decorativo y no cambia el sorteo: el cohete no despega.</li>
           <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
@@ -906,6 +930,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <li><b>Tuneos.</b> Cada tuneo es un voto. En la cabeza, la casita lleva lo más votado: gorro, corona, boina, cigüeña, paraguas, limón o estrella (si empatan, el que va antes en la tienda). Gafas, bigote, luces, flotador, vaca, nieve y árbol los lleva en cuanto tienen un voto. Cualquiera puede tunear cualquier pueblo. Si el pueblo cae, en este mapa su casita se convierte en una tumba que conserva sus tuneos y su oro (tumba dorada): lo pagado no se pierde.</li>
           <li><b>Packs y primer plano.</b> Packs de tuneos: 3 por 2,50 €, 5 por 4 € y 10 por 7,50 €. Cada tuneo es un voto para la cosa que elijas; en un mismo pack puedes elegir cosas distintas o repetirlas, y si eliges menos de las que trae, se repiten en el orden en que las elegiste (cada pack da tantos puntos como tuneos). Combo pueblo completo: 9 €, es un apoyo de oro, el pack Navidad y 5 tuneos a elegir para el mismo pueblo (12 puntos; por separado, 10 €). Pack de 3 oros: 8 €, son 3 apoyos de oro (9 puntos). Pack Navidad: 3 €, son 4 tuneos, un voto para cada uno: luces, nieve en el tejado, árbol de Navidad y estrella (4 puntos). Primer plano: 5 €, tu pueblo sale de cerca y con su nombre en un episodio (5 puntos); hay 10 huecos por episodio, lo pagado antes de las 14:00 va al de ese día y, si está lleno, al siguiente con hueco. Si tu pueblo cae antes, su primer plano es su caída. Nada de esto cambia el sorteo.</li>
           <li><b>Para tus pueblos.</b> Oro para 3 pueblos: 8 €, IVA incluido; son 3 apoyos de oro, uno para cada uno de los tres pueblos que elijas (3 puntos para cada pueblo; por separado, 9 €). Navidad para 3 pueblos: 8 €, IVA incluido; es el pack Navidad (luces, nieve en el tejado, árbol de Navidad y estrella: 4 tuneos y 4 puntos) para cada uno, solo para pueblos que sigan en pie (por separado, 9 €). Si eliges dos pueblos, al primero le tocan dos. En la página de pago puedes subir la cantidad: cada pack más se reparte igual que el primero. Los pueblos van apuntados en el enlace. No cambia el sorteo ni salva a ningún pueblo.</li>
+          <li><b>El relevo.</b> 4 €, IVA incluido. Se pasa desde la ficha de un pueblo que ha caído a un pueblo que sigue en pie, el que elijas: el pueblo caído recibe flores junto a su tumba (1 punto) y el otro, un apoyo de oro (3 puntos) y el banderín del relevo en su casita de este mapa, con cuántos pueblos caídos se lo han pasado (en su ficha, cuáles). El oro y las flores también se ven en el tablero de los episodios; el banderín, en este mapa. Los dos pueblos van apuntados en el enlace; en la página de pago puedes subir la cantidad (cada relevo más suma lo mismo). Es un homenaje: no levanta al pueblo caído, no salva al otro ni cambia el sorteo. Si el que lo lleva cae, su tumba se queda con el banderín.</li>
           <li><b>Varias cosas en un pago.</b> En la página de pago puedes cambiar la cantidad y añadir otras cosas de la tienda para el mismo pueblo. Cada una cuenta igual que si la compraras por separado: tres vecinos de honor son 30 puntos y el nombre sale «×3»; varios primeros planos, en episodios seguidos. Si añades un vecino de honor, pon el nombre en la casilla «nombre para los créditos».</li>
           <li><b>Negocios y ayuntamientos.</b> 50 € cada apoyo, IVA incluido: el cartel con vuestro nombre sobre vuestro pueblo en este mapa y en el tablero de los episodios, «con el apoyo de…» en el siguiente episodio con hueco (es un patrocinio y se dice así) y 50 puntos por cada apoyo, para el pueblo y su provincia. El nombre lo revisamos antes de publicarlo: el de vuestro negocio o ayuntamiento, sí; marcas de otros o nombres ofensivos, no (si no se puede publicar, os escribimos o os devolvemos el dinero). Para algo más grande, escribidnos.</li>
           <li><b>Flores.</b> 1 € cada ramo, para los pueblos que ya han caído. Se ven junto a su tumba (o a sus ruinas) en este mapa y en el tablero de los episodios, y suman 1 punto para el pueblo y para su provincia. No lo devuelven al juego.</li>
@@ -1165,7 +1190,7 @@ const REDES = { tiktok: 'https://www.tiktok.com/@loquepasa.es', instagram: 'http
 const RED_NOMBRE = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube' };
 // Pueblos de oro: los enlaces de pago, el correo y los apoyos de cada pueblo van en data/juego.json (pago, correo, apoyos, vecinos, negocios).
 // Aquí solo están los precios. La página no cobra ni manda nada: enseña el texto que hay que pegar en el mensaje del pago y enlaza a la página de pago.
-const PRECIO = { oro: 3, vecino: 10, tuneo: 1, primer: 5, packTuneos: 4, packOro: 8, packNavidad: 3, flores: 1, negocio: 50, packTuneos3: 2.5, packTuneos10: 7.5, combo: 9, diamante: 10, color: 1, oroPueblos: 8, navidadPueblos: 8 };
+const PRECIO = { oro: 3, vecino: 10, tuneo: 1, primer: 5, packTuneos: 4, packOro: 8, packNavidad: 3, flores: 1, negocio: 50, packTuneos3: 2.5, packTuneos10: 7.5, combo: 9, diamante: 10, color: 1, oroPueblos: 8, navidadPueblos: 8, relevo: 4 };
 const P3 = { oro: { m: 'oroPueblos', ref: 'OR3', pts: 3 }, navidad: { m: 'navidadPueblos', ref: 'NV3', pts: 4 } };   // «Para tus pueblos» (desde el 06-12): 3 unidades por pack, repartidas por turnos entre los pueblos elegidos (como el robot)
 const eur = (x) => (x % 1 ? x.toFixed(2).replace('.', ',') : String(x)) + ' €';
 const PACKS_T = [   // la cesta de tuneos (desde el 29-11): cuántos y a qué precio; las cosas, a elegir (pueden ser distintas o repetirse)
@@ -1237,6 +1262,7 @@ const PROV_MAX = 25;   // hasta cuántos euros se dice lo que le falta para ser 
 let tunea = false, tuneoCosa = '', LOOK = [], N_TUN = 0, tuneoPack = '1', cesta = [];   // … · la cesta: cuántos (PACKS_T) y las cosas elegidas  // tienda de tuneos abierta · cosa elegida · lo que lleva cada casita · cuántas van tuneadas
 let pagoModo = '', pagoNombre = '', pendiente = '';       // panel de pago abierto ('oro' | 'vecino') · nombre del vecino · modo elegido antes de tener pueblo
 let pueblos3 = false, p3Otros = [], p3Que = 'oro';        // «Para tus pueblos» abierto · los otros pueblos elegidos (códigos, como mucho 2) · 'oro' | 'navidad'
+let relevo = false, rvOtro = '', rvPara = '', RELV = new Uint16Array(0);   // «El relevo» abierto · a quién se le pasa (código) · el que viene en un enlace #relevo-a-… · banderín: cuántos pueblos caídos le han pasado el relevo
 
 /* ---------- estado del juego */
 function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado a mano) · k = cobros.json (lo que apunta solo el robot de cobros) · l = su libro (cobros-libro.json)
@@ -1260,9 +1286,9 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
   J.pique = ult && ult.pique && ult.pique.a && ult.pique.b && !ult.pique.gana ? J.piques.get(String(ult.pique.a)).slice(-1)[0] : null;
   J.dia = J.dias.length ? J.dias[J.dias.length - 1].dia : 0;
   const pg = j.pago || {};
-  J.pago = J.demo ? { oro: 'demo{ref}', vecino: 'demo{ref}', tuneo: 'demo{ref}', negocio: '', primer: 'demo{ref}', packTuneos: 'demo{ref}', packOro: 'demo{ref}', packNavidad: 'demo{ref}', flores: 'demo{ref}', packTuneos3: 'demo{ref}', packTuneos10: 'demo{ref}', combo: 'demo{ref}', diamante: 'demo{ref}', color: 'demo{ref}', oroPueblos: 'demo{ref}', navidadPueblos: 'demo{ref}' }
-    : { oro: enlace(pg.oro), vecino: enlace(pg.vecino), tuneo: enlace(pg.tuneo), negocio: enlace(pg.negocio), primer: enlace(pg.primer), packTuneos: enlace(pg.packTuneos), packOro: enlace(pg.packOro), packNavidad: enlace(pg.packNavidad), flores: enlace(pg.flores), packTuneos3: enlace(pg.packTuneos3), packTuneos10: enlace(pg.packTuneos10), combo: enlace(pg.combo), diamante: enlace(pg.diamante), color: enlace(pg.color), oroPueblos: enlace(pg.oroPueblos), navidadPueblos: enlace(pg.navidadPueblos) };
-  for (const m of ['primer', 'packTuneos', 'packOro', 'packNavidad', 'flores', 'packTuneos3', 'packTuneos10', 'combo', 'diamante', 'color', 'oroPueblos', 'navidadPueblos']) if (J.pago[m].indexOf('{ref}') < 0) J.pago[m] = '';   // sin {ref} no se sabría el pueblo
+  J.pago = J.demo ? { oro: 'demo{ref}', vecino: 'demo{ref}', tuneo: 'demo{ref}', negocio: '', primer: 'demo{ref}', packTuneos: 'demo{ref}', packOro: 'demo{ref}', packNavidad: 'demo{ref}', flores: 'demo{ref}', packTuneos3: 'demo{ref}', packTuneos10: 'demo{ref}', combo: 'demo{ref}', diamante: 'demo{ref}', color: 'demo{ref}', oroPueblos: 'demo{ref}', navidadPueblos: 'demo{ref}', relevo: 'demo{ref}' }
+    : { oro: enlace(pg.oro), vecino: enlace(pg.vecino), tuneo: enlace(pg.tuneo), negocio: enlace(pg.negocio), primer: enlace(pg.primer), packTuneos: enlace(pg.packTuneos), packOro: enlace(pg.packOro), packNavidad: enlace(pg.packNavidad), flores: enlace(pg.flores), packTuneos3: enlace(pg.packTuneos3), packTuneos10: enlace(pg.packTuneos10), combo: enlace(pg.combo), diamante: enlace(pg.diamante), color: enlace(pg.color), oroPueblos: enlace(pg.oroPueblos), navidadPueblos: enlace(pg.navidadPueblos), relevo: enlace(pg.relevo) };
+  for (const m of ['primer', 'packTuneos', 'packOro', 'packNavidad', 'flores', 'packTuneos3', 'packTuneos10', 'combo', 'diamante', 'color', 'oroPueblos', 'navidadPueblos', 'relevo']) if (J.pago[m].indexOf('{ref}') < 0) J.pago[m] = '';   // sin {ref} no se sabría el pueblo
   J.primeros = new Map(); J.priDe = new Map();                          // primer plano: episodio (fecha) → pueblos · pueblo → episodios
   for (const d in (k && k.primeros) || {}) { const L = Array.isArray(k.primeros[d]) ? k.primeros[d].map(String) : []; J.primeros.set(d, L); for (const c of L) { if (!J.priDe.has(c)) J.priDe.set(c, []); J.priDe.get(c).push(d); } }
   if (J.pago.tuneo.indexOf('{ref}') < 0) J.pago.tuneo = '';          // sin {ref} no se sabría ni el pueblo ni la cosa: mejor «muy pronto»
@@ -1284,6 +1310,11 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
     for (const c in f.colores || {}) { const o = f.colores[c], v = J.colores.get(String(c)) || {}; let hay = false; if (!o || typeof o !== 'object') continue;
       for (const x in o) { const n = Math.floor(+o[x]); if (COLORES_T[x] && n > 0) { v[x] = (v[x] || 0) + n; hay = true; } }
       if (hay) J.colores.set(String(c), v); } }
+  J.relevos = new Map(); J.relevoA = new Map();                         // el relevo (desde el 08-12): el que sigue en pie → Map(caído → relevos) · y al revés, el caído → Map(el que sigue → relevos)
+  for (const f of J.demo ? [j] : [k || {}]) for (const c in f.relevos || {}) { const o = f.relevos[c]; if (!o || typeof o !== 'object' || !/^(\d{5}|\d{11})$/.test(c)) continue;   // solo lo que apunta el robot (cobros.json)
+    for (const x in o) { const n = Math.floor(+o[x]), C = String(c), X = String(x); if (!(n > 0) || !/^(\d{5}|\d{11})$/.test(X) || X === C) continue;
+      if (!J.relevos.has(C)) J.relevos.set(C, new Map()); J.relevos.get(C).set(X, (J.relevos.get(C).get(X) || 0) + n);
+      if (!J.relevoA.has(X)) J.relevoA.set(X, new Map()); J.relevoA.get(X).set(C, (J.relevoA.get(X).get(C) || 0) + n); } }
   // Ranking: lo apuntado a mano en juego.json más cada pago del libro del robot (el libro no lleva datos de nadie: solo el pueblo, lo comprado y la
   // hora). Sin libro vale lo sumado en cobros.json (ahí un vecino de honor sin nombre revisado cuenta como un apoyo de oro). «desde»: el primer pago de
   // cada pueblo, para desempatar (va delante el que llegó antes). «feed»: los últimos apoyos.
@@ -1305,7 +1336,7 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
     if (!t || !/^(\d{5}|\d{11})$/.test(c) || (t === 'tuneo' && !COSAS[p.k]) || (t === 'color' && !COLORES_T[p.k])) continue;
     suma(c, ya ? 0 : PTS[t] * n, s);                                     // los «YA» se apuntaron a mano en juego.json: del libro solo sale la hora
     if (!ya && s) J.hist.push([c, PTS[t] * n, s]);
-    if (s) J.feed.push({ c, t, n, k: p.k, s, pack: p.pack || '', rep: Math.floor(+p.rep) || 0 });   // rep: entre cuántos pueblos se repartió (oro o Navidad para 3 pueblos)
+    if (s) J.feed.push({ c, t, n, k: p.k, s, pack: p.pack || '', rep: Math.floor(+p.rep) || 0, rel: /^(\d{5}|\d{11})$/.test(String(p.rel || '')) ? String(p.rel) : '' });   // rep: entre cuántos pueblos se repartió (oro o Navidad para 3 pueblos) · rel: el otro pueblo del relevo
     if (s && t === 'vecino') { if (!J.vecT.has(c)) J.vecT.set(c, []); for (let x = 0; x < n; x++) J.vecT.get(c).push(s); } }
   else if (k) de(k, false);
   if (J.demo && Array.isArray(j.recientes)) J.feed = j.recientes.slice();
@@ -1442,12 +1473,14 @@ function refresca() {
   DIAM = new Uint16Array(PUEBLOS.length); DIAS = []; TECHO = new Array(PUEBLOS.length).fill('');
   for (const [c, n] of JUEGO.diamantes) { const i = IDX.get(c); if (i != null) { DIAM[i] = Math.min(65535, n); DIAS.push(i); } }
   for (const [c, v] of JUEGO.colores) { const i = IDX.get(c); if (i == null) continue; let b = '', bv = 0; for (const k of Object.keys(COLORES_T)) if ((v[k] || 0) > bv) { bv = v[k]; b = k; } TECHO[i] = b; }   // el más votado (si empatan, el que va antes)
+  RELV = new Uint16Array(PUEBLOS.length); for (const [c, M] of JUEGO.relevos) { const i = IDX.get(c); if (i != null) RELV[i] = Math.min(65535, M.size); }   // el banderín del relevo: cuántos pueblos caídos se lo han pasado
   TUMBA = new Uint8Array(PUEBLOS.length);   // un caído con algún apoyo pagado no se queda en ruinas: es una tumba (dorada si era de oro; de diamante, si lo era) que conserva sus tuneos
   for (let i = 0; i < PUEBLOS.length; i++) if (EST[i] === 2 && (ORO[i] || DIAM[i] || TECHO[i] || LOOK[i] || NEG.has(i) || JUEGO.priDe.has(PUEBLOS[i].c))) TUMBA[i] = 1;
   ranking();
   if (pagoModo && !JUEGO.pago[pagoModo]) pagoModo = '';
   if (tunea && !JUEGO.pago.tuneo) { tunea = false; tuneoCosa = ''; cesta = []; }
-  cv.setAttribute('aria-label', 'Mapa de España con una casita por cada pueblo, aldea, pedanía o parroquia.' + (OROS.length ? ' Las doradas son pueblos de oro.' : '') + (DIAS.length ? ' Las azules brillantes son de diamante.' : '') + ' Con los puntos, las casitas crecen: piscina, chalet, palacio, castillo…' + (LIDER.size ? ' El n.º 1 de cada provincia lleva una medalla.' : '') + (N_TUN ? ' Algunas van tuneadas, con gorro, gafas o hasta una vaca.' : '') + ' Usa el buscador para encontrar el tuyo.');
+  if (relevo && !JUEGO.pago.relevo) { relevo = false; rvOtro = ''; }
+  cv.setAttribute('aria-label', 'Mapa de España con una casita por cada pueblo, aldea, pedanía o parroquia.' + (OROS.length ? ' Las doradas son pueblos de oro.' : '') + (DIAS.length ? ' Las azules brillantes son de diamante.' : '') + ' Con los puntos, las casitas crecen: piscina, chalet, palacio, castillo…' + (LIDER.size ? ' El n.º 1 de cada provincia lleva una medalla.' : '') + (JUEGO.relevos.size ? ' Las que llevan un banderín verde han recibido el relevo de pueblos caídos.' : '') + (N_TUN ? ' Algunas van tuneadas, con gorro, gafas o hasta una vaca.' : '') + ' Usa el buscador para encontrar el tuyo.');
   document.documentElement.classList.toggle('eventos', !!JUEGO.eventos);
   pintaPanel(); pintaPique(); pintaFicha(false); tic(); pide();
 }
@@ -1526,7 +1559,7 @@ function sumaAldeas(A) {                    // data/aldeas.json (lo escribe web-
   EST = new Uint8Array(PUEBLOS.length); ORO = new Uint16Array(PUEBLOS.length); VX = new Float32Array(PUEBLOS.length); VY = new Float32Array(PUEBLOS.length); VIS = new Int32Array(PUEBLOS.length);
   for (const e of document.querySelectorAll('[data-total]')) e.textContent = miles(TOTAL);
   refresca();
-  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } elige(g, 'hash'); } }
+  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } elige(g, 'hash'); } }
   ESPERA = null;
   if (!lista.hidden && document.activeElement === q && norm(q.value)) abreLista(busca(q.value));
 }
@@ -1670,6 +1703,15 @@ function medalla(x, y, h) {                 // el n.º 1 de su provincia (LIDER)
   cx.beginPath(); cx.arc(mx, my, r, 0, 6.3); cx.fillStyle = '#ffd43b'; cx.fill(); cx.stroke();
   if (r >= 9) { cx.beginPath(); cx.arc(mx, my, r * 0.74, 0, 6.3); cx.lineWidth = Math.max(0.8, r * 0.08); cx.strokeStyle = '#e58a00'; cx.stroke(); cx.strokeStyle = TINTA; }
   rotulo('1', mx, my + r * 0.07, '900 ' + (r * 1.22).toFixed(1) + 'px Montserrat, sans-serif', TINTA);
+}
+function banderin(x, y, h, n) {               // el relevo (desde el 08-12): banderín verde («sigue en pie») en un mástil a la izquierda de la casita; con 2 o más, cuántos pueblos caídos se lo han pasado
+  const r = Math.max(5.5, h * 0.26), px = x - h * 0.66, top = y - h * 0.56 - r, w = r * 2.1, fh = r * 1.5, fy = top + r * 0.12;   // r crece con la casita (en la postal, 1080 px)
+  cx.lineJoin = 'round'; cx.lineCap = 'round'; cx.strokeStyle = TINTA;
+  cx.lineWidth = Math.max(1.2, r * 0.24); cx.beginPath(); cx.moveTo(px, y + h * 0.5); cx.lineTo(px, top); cx.stroke();                     // el mástil
+  cx.beginPath(); cx.moveTo(px, fy); cx.lineTo(px - w, fy); cx.lineTo(px - w + r * 0.55, fy + fh / 2); cx.lineTo(px - w, fy + fh); cx.lineTo(px, fy + fh); cx.closePath();
+  cx.fillStyle = '#19c592'; cx.fill(); cx.lineWidth = Math.max(1, r * 0.17); cx.stroke();
+  if (n > 1) { const t = n > 99 ? '99+' : String(n); rotulo(t, px - (w - r * 0.55) / 2, fy + fh / 2 + 0.5, '900 ' + (r * (t.length > 2 ? 0.78 : t.length > 1 ? 1 : 1.15)).toFixed(1) + 'px Montserrat, sans-serif', TINTA); }
+  cx.fillStyle = '#ffd43b'; cx.beginPath(); cx.arc(px, top, Math.max(1.6, r * 0.24), 0, 6.3); cx.fill(); cx.lineWidth = Math.max(0.8, r * 0.12); cx.stroke();   // la bola del mástil
 }
 // ----- tuneos. Medidas en alturas de casita (h), con el centro de la casita en (x, y): paredes de y-0,04h a y+0,5h, tejado hasta y-0,52h, puerta desde y+0,2h.
 const TINTA = '#0b1736';
@@ -1903,7 +1945,7 @@ function pinta(ahora) {
     vis.sort((a, b) => a[0] - b[0]);
     for (const v of vis) { const o = ORO[v[2]], h = hs * crece(v[2]) * (o || DIAM[v[2]] ? 1.18 : PUEBLOS[v[2]].a ? 0.84 : 1); if (!h) continue; const L = h >= 7.5 ? LOOK[v[2]] : null;
       if (L) adorno(v[1], v[0], h, EST[v[2]], L, false, NIV[v[2]]); casa(v[1], v[0], h, EST[v[2]], o, TUMBA[v[2]], v[2]); if (L) adorno(v[1], v[0], h, EST[v[2]], L, true, NIV[v[2]]); }
-    if (hs >= 7.5 && !entrando) for (const v of vis) { const i = v[2]; if (ORO[i]) insignia(v[1], v[0], hs * 1.18, ORO[i]); if (LIDER.has(i)) medalla(v[1], v[0], hs * (ORO[i] || DIAM[i] ? 1.18 : PUEBLOS[i].a ? 0.84 : 1)); }
+    if (hs >= 7.5 && !entrando) for (const v of vis) { const i = v[2]; if (ORO[i]) insignia(v[1], v[0], hs * 1.18, ORO[i]); if (RELV[i]) banderin(v[1], v[0], hs * (ORO[i] || DIAM[i] ? 1.18 : PUEBLOS[i].a ? 0.84 : 1), RELV[i]); if (LIDER.has(i)) medalla(v[1], v[0], hs * (ORO[i] || DIAM[i] ? 1.18 : PUEBLOS[i].a ? 0.84 : 1)); }
     if (vista.k >= 5 && !anim) {                                                     // nombres de los vecinos, sin pisarse
       const cxm = W / 2, cym = H / 2, puestos = [[0, H - 58, 172, H], [W * 0.36, 0, W, 50]]; if (senalSel) { puestos.push([senalSel.x - 4, senalSel.y - 4, senalSel.x + senalSel.w + 4, senalSel.y + senalSel.h + 4], senalSel.casa); const g = senalSel.neg; if (g) puestos.push([g.x - 3, g.y - 9, g.x + g.w + 3, g.y + 24]); }
       const casas = vis.map((v) => [v[1] - hs * (LOOK[v[2]] && LOOK[v[2]].vaca ? 1.3 : 0.62), v[0] - hs * 0.58 - sobre(v[2], hs), v[1] + hs * (LOOK[v[2]] && LOOK[v[2]].arbol ? 1.2 : 0.62), v[0] + hs * 0.56, v[2]]);                     // tampoco encima de otra casita
@@ -1927,7 +1969,7 @@ function pinta(ahora) {
     if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
     cx.beginPath(); cx.arc(x, y + h * 0.08, h * 1.12, 0, 6.3); cx.fillStyle = 'rgba(255,212,59,.5)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = '#fff'; cx.stroke();
     cx.beginPath(); cx.arc(x, y + h * 0.08, h * 1.12 + 2.5, 0, 6.3); cx.lineWidth = 1.5; cx.strokeStyle = '#0b1736'; cx.stroke();
-    const L = LOOK[m]; if (L) adorno(x, y, h, EST[m], L, false, NIV[m]); casa(x, y, h, EST[m], ORO[m], TUMBA[m], m); if (L) adorno(x, y, h, EST[m], L, true, NIV[m]); if (ORO[m]) insignia(x, y, h, ORO[m]); if (LIDER.has(m)) medalla(x, y, h);
+    const L = LOOK[m]; if (L) adorno(x, y, h, EST[m], L, false, NIV[m]); casa(x, y, h, EST[m], ORO[m], TUMBA[m], m); if (L) adorno(x, y, h, EST[m], L, true, NIV[m]); if (ORO[m]) insignia(x, y, h, ORO[m]); if (RELV[m]) banderin(x, y, h, RELV[m]); if (LIDER.has(m)) medalla(x, y, h);
     if (m !== sel) continue;
     const py = y - h * 0.52 - sobre(m, h);
     cx.strokeStyle = '#0b1736'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(x, py); cx.lineTo(x, py - 15); cx.stroke();
@@ -1973,6 +2015,7 @@ function encajaPista() { const e = $('escena'), p = $('pista'); e.style.paddingT
 // el pueblo viaja en el enlace (ORO-13082, VEC-13082-Marta_G); si no, se enseña el texto que hay que pegar en el mensaje del pago.
 const DESTELLO = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.7 7.8 7.8 2.7-7.8 2.7-2.7 7.8-2.7-7.8L1.5 12l7.8-2.7z" fill="#fff" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/></svg>';
 const MEDALLA = '<svg class="med" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 11.6 5.4 2.7 8.9 1.4l3.6 8.9z" fill="#ff2e4d" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.7 11.6l3.9-8.9-3.5-1.3-3.6 8.9z" fill="#2d7ff9" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="15.6" r="6.6" fill="#ffd43b" stroke="#0b1736" stroke-width="1.8"/><path d="M10.8 13.4l1.9-1.2v7" fill="none" stroke="#0b1736" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';   // la medalla del n.º 1 de cada provincia (la del mapa la pinta medalla())
+const BANDERIN = '<svg class="med rvi" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22.5V2.2" fill="none" stroke="#0b1736" stroke-width="2.2" stroke-linecap="round"/><path d="M6.7 3.3h13.6l-3.5 4.5 3.5 4.5H6.7z" fill="#19c592" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/></svg>';   // el banderín del relevo (el del mapa lo pinta banderin())
 const limpiaNombre = (v) => String(v).replace(/[\u0000-\u001f<>{}]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30).trim();
 const refNombre = (v) => v.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40).replace(/_+$/, '');   // solo letras, cifras y guiones bajos
 const conRef = (m) => JUEGO.pago[m].indexOf('{ref}') >= 0;
@@ -2022,6 +2065,8 @@ function oroFicha(t, e) {                    // el bloque dorado de la ficha: cu
   else if (ofrece && (J.pago.oro || J.pago.tuneo || J.pago.vecino)) h += `<p class="oro-estado"><b>Sin puntos todavía.</b> Con 1 € entra en el ranking${PRANK.length ? ', en el puesto ' + miles(PRANK.length + 1) : ' y se pone el n.º 1 de España'}.</p>`;
   { const pr = (pt || ofrece) && (J.pago.oro || J.pago.tuneo || J.pago.vecino || pt) ? provTexto(sel, ofrece) : ''; if (pr) h += `<p class="oro-linea">${MEDALLA}${pr}${rkLink(t.p)}</p>`; }   // y en su provincia
   { const fl = J.flores.get(t.c); if (fl) h += `<p class="oro-linea">${fl === 1 ? 'Le han dejado un ramo de flores.' : 'Le han dejado ' + miles(fl) + ' ramos de flores.'}</p>`; }
+  { const R = J.relevos.get(t.c); if (R && R.size) h += `<p class="oro-linea">${BANDERIN}Lleva el relevo de ${rvNombres(R)}${R.size > 1 ? ': ' + miles(R.size) + ' pueblos caídos en su banderín' : ''}.</p>`;   // el relevo
+    if (J.pago.relevo && (e === 'enpie' || e === 'ganador')) h += `<p class="oro-linea mini">¿Tu pueblo ha caído? Puede pasarle el relevo a ${T}: <a href="#relevo-a-${t.c}">pásaselo</a>.</p>`; }
   if (PROV[t.p]) h += `<p class="oro-linea">${metaTexto(t.p)}</p>`;
   if (vec) { const vu = [...vec.reduce((m, v) => m.set(v, (m.get(v) || 0) + 1), new Map())].map(([v, x]) => x > 1 ? v + ' (×' + x + ')' : v), L = vu.slice(0, 8).map((v) => [v, esc(v)]);   // el mismo nombre dos veces sale una, con «×2»
     const txt = vu.length > 8 ? L.map((v) => v[1]).join(', ') + ' y ' + (vu.length - 8) + ' más' : enumera(L);
@@ -2044,7 +2089,7 @@ function abrePago() {                        // lleva la vista y el foco al pane
 }
 function pintaApoya() {                      // la sección «Haz de oro a tu pueblo»: botones de cada nivel y clasificación
   const J = JUEGO;
-  for (const b of document.querySelectorAll('.ir-pago')) { const m = b.dataset.m; b.hidden = !J.pago[m]; b.textContent = m === 'oro' ? 'Haz de oro a tu pueblo' : m === 'diamante' ? 'Haz de diamante a tu pueblo' : m === 'color' ? 'Pinta el tejado de tu pueblo' : m === 'vecino' ? 'Hazte vecino de honor' : m === 'packNavidad' ? 'Ponle la Navidad a tu pueblo' : m === 'combo' ? 'Combo para tu pueblo' : m === 'oroPueblos' ? 'Elige tus pueblos' : m === 'flores' || m === 'negocio' ? 'Busca tu pueblo' : 'Tunea tu pueblo'; }   // generales: no nombran el pueblo que se esté mirando
+  for (const b of document.querySelectorAll('.ir-pago')) { const m = b.dataset.m; b.hidden = !J.pago[m]; b.textContent = m === 'oro' ? 'Haz de oro a tu pueblo' : m === 'diamante' ? 'Haz de diamante a tu pueblo' : m === 'color' ? 'Pinta el tejado de tu pueblo' : m === 'vecino' ? 'Hazte vecino de honor' : m === 'packNavidad' ? 'Ponle la Navidad a tu pueblo' : m === 'combo' ? 'Combo para tu pueblo' : m === 'oroPueblos' ? 'Elige tus pueblos' : m === 'relevo' ? 'Pasa el relevo de tu pueblo' : m === 'flores' || m === 'negocio' ? 'Busca tu pueblo' : 'Tunea tu pueblo'; }   // generales: no nombran el pueblo que se esté mirando
   for (const s of document.querySelectorAll('#apoya .pronto')) s.hidden = !!J.pago[s.dataset.m];
   { const A = $('ap-prov'), g = IDX.get(guardado.lee()), i = g != null ? g : sel, p = i != null && i >= 0 && PROV[PUEBLOS[i].p] ? PUEBLOS[i].p : -1;   // «N.º 1 de tu provincia»: la del pueblo guardado o la del que se mira
     A.textContent = p >= 0 ? 'Ver el ranking de ' + PROV[p].n : 'Ver el ranking de tu provincia'; A.dataset.rkprov = p; A.href = p >= 0 ? '#ranking-' + PROV[p].id : '#ranking'; }
@@ -2077,7 +2122,7 @@ function hace(s) { const d = Math.max(0, Date.now() / 1000 - s), h = Math.round(
   return d < 90 ? 'ahora mismo' : d < 3570 ? 'hace ' + Math.round(d / 60) + ' min' : d < 84600 ? 'hace ' + h + (h === 1 ? ' hora' : ' horas') : d < 172800 ? 'ayer' : 'el ' + f.getDate() + ' de ' + MESES[f.getMonth()]; }
 function casitaRk(c, i, corona) {             // la casita de un pueblo como está en el mapa (el n.º 1, con corona en la cabeza; el n.º 1 de su provincia, con su medalla)
   const M = corona ? conCosa(LOOK[i], 'corona') : LOOK[i], e = EST[i], o = ORO[i], md = LIDER.has(i);
-  dibujaEn(c, 118, 92, () => { const { x, y, h } = encuadre(M, o, 118, 92, 46, e !== 2 ? NIV[i] : -1, md); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, TUMBA[i], i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (md) medalla(x, y, h); });
+  dibujaEn(c, 118, 92, () => { const { x, y, h } = encuadre(M, o, 118, 92, 46, e !== 2 ? NIV[i] : -1, md, RELV[i]); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, TUMBA[i], i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (RELV[i]) banderin(x, y, h, RELV[i]); if (md) medalla(x, y, h); });
 }
 function pintaRanking() {
   const V = rkVista, pue = V === 'pueblos', fem = !pue, o_ = fem ? '.ª' : '.º', pv = pue && rkProv >= 0 && rkProv < PROV.length ? rkProv : -1, PN = pv >= 0 ? PROV[pv].n : '';
@@ -2160,6 +2205,7 @@ function pintaTu() {                           // la tarjeta de tu pueblo (el gu
   const pp = RPROV.findIndex((o) => o.k === t.p), r = PROV[t.p].r, pc = RCCAA.findIndex((o) => o.k === r);
   if (pp >= 0) h += `<p>${esc(PROV[t.p].n)} va la ${pp + 1}.ª de ${RPROV.length === 1 ? 'la única provincia con puntos' : miles(RPROV.length) + ' provincias'}${pc >= 0 && COMUN[r] && RCCAA.length > 1 ? ', y ' + esc(COMUN[r]) + ' la ' + (pc + 1) + '.ª de ' + RCCAA.length + ' comunidades' : ''}.</p>`;
   h += `<p class="tu-meta">${metaTexto(t.p)} <a href="#rk-esc-t">Ver las metas</a></p>`;
+  if (JUEGO.pago.relevo && estado(t.c) === 'eliminado') h += `<p class="tu-rv">${BANDERIN}${parte(t.n)} ha caído, pero puede seguir en el juego: <a href="#relevo-${t.c}">pásale el relevo</a> a un pueblo que siga en pie.</p>`;
   if (ofrece && (JUEGO.pago.oro || JUEGO.pago.tuneo || JUEGO.pago.vecino)) h += `<div class="fila"><button type="button" class="boton dorado" data-i="${i}">Súmale puntos</button>${JUEGO.demo ? '' : `<a class="boton wa" href="${esc(waHref(i))}" target="_blank" rel="noopener">Pide apoyo por WhatsApp</a>`}</div>`;
   T.innerHTML = h;
 }
@@ -2182,7 +2228,9 @@ function pintaFeed() {
   $('rk-feed').innerHTML = F.length ? F.map((e) => { const i = IDX.get(e.c), t = PUEBLOS[i];
     if (e.t === 'meta') { const m = metaN(e.k);                  // una provincia llega a una meta (el pueblo es el que la ha hecho llegar)
       return `<li class="f-meta"><button type="button" data-i="${i}"><span class="f-q">${esc(PROV[e.p].n)} <small>la provincia, gracias a ${parte(t.n)}</small></span><span class="f-que">¡Meta conseguida! ${m[1]}: ${m[2]}.</span><time datetime="${new Date(e.s * 1000).toISOString()}">${hace(e.s)}</time><span class="f-mas" aria-hidden="true">★</span></button></li>`; }
-    const que = e.t === 'primer' ? 'Saldrá en primer plano' + (JUEGO.priDe.get(e.c) ? ' el ' + diaTexto(JUEGO.priDe.get(e.c)[0]) : ' en un episodio') : e.t === 'navidad' ? (e.rep > 1 ? 'Navidad para ' + e.rep + ' pueblos: luces, nieve, árbol y estrella' : 'Se pone la Navidad: luces, nieve, árbol y estrella') + (e.n > 1 ? ' (x' + e.n + ')' : '') : e.t === 'flores' ? (e.n > 1 ? 'Le dejan ' + e.n + ' ramos de flores' : 'Le dejan flores') : e.t === 'negocio' ? (((JUEGO.negocios.get(e.c) || [])[0] || {}).n ? 'Le apoya un negocio: ' + esc(JUEGO.negocios.get(e.c)[0].n) : 'Le apoya un negocio') + (e.n > 1 ? ' (×' + e.n + ')' : '') : e.t === 'tuneo' ? (e.pack ? 'Pack de tuneos: le ponen ' : 'Le ponen ') + COSAS[e.k].a + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'diamante' ? (e.n > 1 ? 'Recibe ' + e.n + ' diamantes' : 'Se vuelve de diamante') : e.t === 'color' ? 'Le pintan el tejado de ' + (COLORES_T[e.k] ? COLORES_T[e.k][1].toLowerCase() : 'color') + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'vecino' ? (e.n > 1 ? 'Estrena ' + e.n + ' vecinos de honor' : 'Estrena vecino de honor' + (nombreVec(e) ? ': ' + esc(nombreVec(e)) : '')) : (e.rep > 1 ? 'Oro para ' + e.rep + ' pueblos: recibe ' : e.pack ? 'Pack de oro: recibe ' : 'Recibe ') + (e.n > 1 ? e.n + ' apoyos' : 'un apoyo') + ' de oro';
+    const que = e.t === 'primer' ? 'Saldrá en primer plano' + (JUEGO.priDe.get(e.c) ? ' el ' + diaTexto(JUEGO.priDe.get(e.c)[0]) : ' en un episodio') : e.t === 'navidad' ? (e.rep > 1 ? 'Navidad para ' + e.rep + ' pueblos: luces, nieve, árbol y estrella' : 'Se pone la Navidad: luces, nieve, árbol y estrella') + (e.n > 1 ? ' (x' + e.n + ')' : '') : e.t === 'flores' && e.pack === 'REL' ? (e.rel ? 'Pasa el relevo a ' + esc(nomDe(e.rel)) + ' y le dejan flores' : 'El relevo: le dejan flores') + (e.n > 1 ? ' (×' + e.n + ')' : '')
+      : e.t === 'oro' && e.pack === 'REL' ? (e.rel ? 'Recibe el relevo de ' + esc(nomDe(e.rel)) + ': su banderín y ' : 'El relevo: recibe ') + (e.n > 1 ? e.n + ' apoyos' : 'un apoyo') + ' de oro'
+      : e.t === 'flores' ? (e.n > 1 ? 'Le dejan ' + e.n + ' ramos de flores' : 'Le dejan flores') : e.t === 'negocio' ? (((JUEGO.negocios.get(e.c) || [])[0] || {}).n ? 'Le apoya un negocio: ' + esc(JUEGO.negocios.get(e.c)[0].n) : 'Le apoya un negocio') + (e.n > 1 ? ' (×' + e.n + ')' : '') : e.t === 'tuneo' ? (e.pack ? 'Pack de tuneos: le ponen ' : 'Le ponen ') + COSAS[e.k].a + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'diamante' ? (e.n > 1 ? 'Recibe ' + e.n + ' diamantes' : 'Se vuelve de diamante') : e.t === 'color' ? 'Le pintan el tejado de ' + (COLORES_T[e.k] ? COLORES_T[e.k][1].toLowerCase() : 'color') + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'vecino' ? (e.n > 1 ? 'Estrena ' + e.n + ' vecinos de honor' : 'Estrena vecino de honor' + (nombreVec(e) ? ': ' + esc(nombreVec(e)) : '')) : (e.rep > 1 ? 'Oro para ' + e.rep + ' pueblos: recibe ' : e.pack ? 'Pack de oro: recibe ' : 'Recibe ') + (e.n > 1 ? e.n + ' apoyos' : 'un apoyo') + ' de oro';
     return `<li><button type="button" data-i="${i}"><span class="f-q">${parte(t.n)} <small>${parte(donde(t))}</small></span><span class="f-que">${que}</span><time datetime="${new Date(e.s * 1000).toISOString()}">${hace(e.s)}</time><span class="f-mas" aria-label="${puntosT(PTS[e.t] * e.n)} más">+${miles(PTS[e.t] * e.n)}</span></button></li>`; }).join('')
     : '<li class="vacio">Todavía no hay apoyos. El primero se pone el n.º 1.</li>';
 }
@@ -2246,8 +2294,8 @@ function tuneoFicha(t, e) {                  // el bloque de los tuneos: la casi
   return h + `<p class="oro-letra">En la página de pago puedes subir la cantidad (cada pack más suma sus votos) y añadir oro, primer plano o el pack Navidad en el mismo pago. Solo decorativo: no cambia el sorteo. Aparece en el mapa en menos de 24 horas. Solo para mayores de 18 años.</p>
     <p class="aviso" id="f-tuneo-aviso" role="status"></p><button type="button" class="chip" id="f-tuneo-cerrar">Ahora no</button></div>`;
 }
-function encuadre(L, o, w, alto, max, nv, med) { // tamaño y sitio de una casita para que quepa entera con lo que lleva y con su nivel (en px del lienzo); med: lleva la medalla de n.º 1 de su provincia
-  const X = extNivel(nv == null ? -1 : nv), a = L && L.cabeza ? COSAS[L.cabeza].alto : 0, arriba = Math.max(X.arriba, 0.56 + Math.max(a, o ? 0.15 : 0) + (X.arriba > 0.56 && X.arriba < 1.5 ? X.arriba - 0.56 : 0)), izq = Math.max(X.izq, L && L.vaca ? 1.44 : L && L.flotador ? 0.74 : 0.62, med ? 0.9 : 0);
+function encuadre(L, o, w, alto, max, nv, med, rv) { // tamaño y sitio de una casita para que quepa entera con lo que lleva y con su nivel (en px del lienzo); med: lleva la medalla de n.º 1 de su provincia; rv: el banderín del relevo
+  const X = extNivel(nv == null ? -1 : nv), a = L && L.cabeza ? COSAS[L.cabeza].alto : 0, arriba = Math.max(X.arriba, 0.56 + Math.max(a, o ? 0.15 : 0) + (X.arriba > 0.56 && X.arriba < 1.5 ? X.arriba - 0.56 : 0), rv ? 0.9 : 0), izq = Math.max(X.izq, L && L.vaca ? 1.44 : L && L.flotador ? 0.74 : 0.62, med ? 0.9 : 0, rv ? 1.24 : 0);
   const der = Math.max(X.der, o ? 0.84 : L && L.flotador ? 0.74 : 0.62, L && L.arbol ? 1.22 : 0), abajo = Math.max(L && L.flotador ? 0.72 : 0.6, med ? 0.74 : 0), h = Math.min(max, (w - 10) / (izq + der), (alto - 8) / (arriba + abajo));
   return { h, x: 5 + izq * h + (w - 10 - (izq + der) * h) / 2, y: 4 + arriba * h + (alto - 8 - (arriba + abajo) * h) / 2 };
 }
@@ -2255,7 +2303,7 @@ function pintaTuneos() {                     // pinta la casita del pueblo (con 
   const c = $('f-tcasa'); if (!c || sel < 0) return;
   const t = PUEBLOS[sel], puede = estado(t.c) !== 'nojuega' && !!JUEGO.pago.tuneo, L = tunea && puede ? lookCesta(LOOK[sel]) : LOOK[sel], e = EST[sel], o = tunea && puede && tuneoPack === 'combo' ? Math.max(ORO[sel] || 0, 1) : ORO[sel];
   const md = LIDER.has(sel);
-  dibujaEn(c, 132, 102, () => { const { x, y, h } = encuadre(L, o, 132, 102, 54, e !== 2 ? NIV[sel] : -1, md); if (L) adorno(x, y, h, e, L, false, NIV[sel]); casa(x, y, h, e, o, TUMBA[sel], sel); if (L) adorno(x, y, h, e, L, true, NIV[sel]); if (md) medalla(x, y, h); });
+  dibujaEn(c, 132, 102, () => { const { x, y, h } = encuadre(L, o, 132, 102, 54, e !== 2 ? NIV[sel] : -1, md, RELV[sel]); if (L) adorno(x, y, h, e, L, false, NIV[sel]); casa(x, y, h, e, o, TUMBA[sel], sel); if (L) adorno(x, y, h, e, L, true, NIV[sel]); if (RELV[sel]) banderin(x, y, h, RELV[sel]); if (md) medalla(x, y, h); });
   for (const b of document.querySelectorAll('#f-tuneo .cosa')) { const k = b.dataset.k, M = conCosa(null, k);
     dibujaEn(b.querySelector('canvas'), 56, 46, () => { const { x, y, h } = encuadre(M, 0, 56, 46, 30); adorno(x, y, h, 0, M, false); casa(x, y, h, 0, 0); adorno(x, y, h, 0, M, true); }); }
 }
@@ -2351,7 +2399,7 @@ function dibujaPostal(c, i, ancho, fmt) {     // pinta la postal en el lienzo c 
     // la casita, como en el mapa: nivel, oro o diamante, color del tejado y tuneos (o su tumba, o sus ruinas)
     const L = LOOK[i], o = ORO[i], nv = NIV[i];
     const md = LIDER.has(i), E = encuadre(L, o, AN, Math.max(80, suelo - hueco + 8), alta ? 290 : 236, es !== 2 ? nv : -1, md), h = E.h, hx = M + E.x, hy = suelo - h * 0.5;
-    if (L) adorno(hx, hy, h, es, L, false, nv); casa(hx, hy, h, es, o, TUMBA[i], i); if (L) adorno(hx, hy, h, es, L, true, nv); if (md) medalla(hx, hy, h);
+    if (L) adorno(hx, hy, h, es, L, false, nv); casa(hx, hy, h, es, o, TUMBA[i], i); if (L) adorno(hx, hy, h, es, L, true, nv); if (RELV[i]) banderin(hx, hy, h, RELV[i]); if (md) medalla(hx, hy, h);
     copos(24, hueco - 30, suelo - 10, 3, 7);
     // cabecera: el logo y el juego
     if (demo) { g.fillStyle = '#d90f1e'; g.fillRect(0, logoY - 44 - 58, W, 50); pT('VISTA DE PRUEBA · DATOS INVENTADOS', W / 2, logoY - 44 - 23, 26, 900, '#ffffff'); }
@@ -2491,7 +2539,7 @@ function p3Ficha(t, e) {                       // el bloque de la ficha: cerrado
 }
 function casitaP3(c, i, ver) {                 // la casita de uno de tus pueblos: como está en el mapa y, mientras se elige, cómo le quedaría lo elegido
   const e = EST[i], md = LIDER.has(i), o = ver === 'oro' ? Math.max(ORO[i] || 0, 1) : ORO[i], M = ver === 'navidad' && e !== 2 ? navidadEn(i) : LOOK[i], tb = TUMBA[i] || (e === 2 && o ? 1 : 0);
-  dibujaEn(c, 66, 50, () => { const { x, y, h } = encuadre(M, o, 66, 50, 26, e !== 2 ? NIV[i] : -1, md); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, tb, i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (md) medalla(x, y, h); });
+  dibujaEn(c, 66, 50, () => { const { x, y, h } = encuadre(M, o, 66, 50, 26, e !== 2 ? NIV[i] : -1, md, RELV[i]); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, tb, i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (RELV[i]) banderin(x, y, h, RELV[i]); if (md) medalla(x, y, h); });
 }
 function pintaP3() {                           // la miniatura (cerrado: su casita tal y como está, entre dos casitas por elegir) o las casitas de la lista (abierto)
   const m = $('f-p3mini');
@@ -2500,7 +2548,7 @@ function pintaP3() {                           // la miniatura (cerrado: su casi
       for (const x of [19, 101]) { casa(x, 48, 17, 1, 0, 0); cx.fillStyle = '#ffd43b'; cx.strokeStyle = TINTA; cx.lineWidth = 1.6; cx.beginPath(); cx.arc(x + 9, 30, 6.2, 0, 6.3); cx.fill(); cx.stroke();
         cx.beginPath(); cx.moveTo(x + 9, 26.8); cx.lineTo(x + 9, 33.2); cx.moveTo(x + 5.8, 30); cx.lineTo(x + 12.2, 30); cx.lineWidth = 1.9; cx.stroke(); }
       const E = encuadre(L, o, 70, 62, 30, e !== 2 ? NIV[i] : -1, md), x = E.x + 25, y = E.y + 2;
-      if (L) adorno(x, y, E.h, e, L, false, NIV[i]); casa(x, y, E.h, e, o, TUMBA[i], i); if (L) adorno(x, y, E.h, e, L, true, NIV[i]); if (md) medalla(x, y, E.h); });
+      if (L) adorno(x, y, E.h, e, L, false, NIV[i]); casa(x, y, E.h, e, o, TUMBA[i], i); if (L) adorno(x, y, E.h, e, L, true, NIV[i]); if (RELV[i]) banderin(x, y, E.h, RELV[i]); if (md) medalla(x, y, E.h); });
   }
   for (const c of document.querySelectorAll('#f-p3-caja .p3-casa')) casitaP3(c, +c.dataset.i, pueblos3 ? p3Que : '');
 }
@@ -2540,10 +2588,114 @@ function pideP3(enfoca) {                      // #tuspueblos sin pueblo elegido
   $('p3-pista').hidden = false;
   scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
 }
+/* ---------- «El relevo» (desde el 08-12): un pueblo caído pasa el relevo a uno que sigue en pie. 4 €: flores para el caído (1 punto) y un apoyo de oro
+   para el otro (3 puntos), que lleva en su casita el banderín del relevo (con cuántos pueblos caídos se lo han pasado). Referencia REL-<caído>-<el que sigue>:
+   el robot de cobros hace los dos apuntes y cobros.json lleva «relevos» (el que sigue → {caído: relevos}). Es un homenaje: no levanta al caído, no salva al
+   otro ni cambia el sorteo. La vista previa (cómo quedarían) solo sale aquí, mientras se elige. Enlaces: #relevo, #relevo-13082, #relevo-13082-13005 y #relevo-a-13005. */
+const rvVale = (c) => { if (!IDX.has(c)) return false; const e = estado(c); return e === 'enpie' || e === 'ganador'; };   // solo se le pasa a uno que siga en pie
+const rvRef = (t) => 'REL-' + t.c + '-' + rvOtro;
+const rvHref = (t) => (JUEGO.demo ? '#juego' : JUEGO.pago.relevo.split('{ref}').join(rvRef(t)));
+const rvKm = (a, b) => advKm(advDist(a, b)[0]);
+const rvNombres = (M, max = 6) => { const L = [...M].sort((a, b) => b[1] - a[1]).map(([c, n]) => { const i = IDX.get(c), nom = i != null ? PUEBLOS[i].n : c; return [nom, esc(nom) + (n > 1 ? ' (×' + n + ')' : '')]; });
+  return L.length > max ? L.slice(0, max).map((v) => v[1]).join(', ') + ' y ' + miles(L.length - max) + ' más' : enumera(L); };
+function rvSugiere(i) {                         // a quién: su municipio (si es una aldea y sigue en pie), los 3 municipios en pie más cerca y el que más puntos tiene en pie de su provincia
+  const t = PUEBLOS[i], S = [], pon = (k, por) => { if (k != null && k >= 0 && k !== i && !S.some((s) => s.i === k) && rvVale(PUEBLOS[k].c)) S.push({ i: k, por }); };
+  if (t.a && t.m >= 0) pon(t.m, 'mun');
+  const C = [];
+  for (let k = 0; k < N_MUN; k++) { if (k === i || (EST[k] !== 0 && EST[k] !== 3)) continue; const d = (PUEBLOS[k].x - t.x) ** 2 + (PUEBLOS[k].y - t.y) ** 2;
+    if (C.length < 3 || d < C[C.length - 1][0]) { C.push([d, k]); C.sort((a, b) => a[0] - b[0]); if (C.length > 3) C.pop(); } }
+  for (const [, k] of C) pon(k, 'cerca');
+  for (const k of PROVR.get(t.p) || []) if (rvVale(PUEBLOS[k].c)) { pon(k, 'puntos'); break; }
+  return S;
+}
+function rvFicha(t, e) {                       // el bloque de la ficha de un pueblo caído: cerrado, una miniatura y el botón; abierto, a quién, cómo quedarían y el enlace de pago
+  const J = JUEGO; if (e !== 'eliminado' || !J.pago.relevo) return '';
+  const T = parte(t.n), ya = J.relevoA.get(t.c), hecho = ya && ya.size ? `<p class="rv-hecho">${BANDERIN}Ya ha pasado el relevo a ${rvNombres(ya)}.</p>` : '';
+  if (!relevo) return `<div class="p3 rv" id="f-rv-caja"><h3>El relevo <span class="etiqueta">Nuevo</span></h3>${hecho}<div class="p3-cab"><canvas class="p3-mini" id="f-rvmini" width="120" height="66" aria-hidden="true"></canvas><p>${T} ha caído, pero puede seguir en el juego: pásale el relevo a un pueblo que siga en pie. Flores para ${T} y, para el otro, un apoyo de oro y el banderín del relevo.</p></div>`
+    + `<button type="button" class="boton p3-abre rv-abre" id="f-rv"><span>${ya && ya.size ? 'Pasa otro relevo' : 'Pasa el relevo'}</span><span class="precio">${eur(PRECIO.relevo)}</span></button></div>`;
+  let h = `<div class="p3 rv" id="f-rv-caja" tabindex="-1" role="group" aria-labelledby="f-rv-t"><h3 id="f-rv-t">El relevo de ${T}</h3>${hecho}`;
+  const o = rvOtro && rvVale(rvOtro) && rvOtro !== t.c ? IDX.get(rvOtro) : -1;
+  if (o < 0) {
+    rvOtro = ''; const S = rvSugiere(sel);
+    h += `<p class="p3-sub">¿A quién se lo pasas? Elige un pueblo que siga en pie: el de al lado, el de tus primos, el último que quede de tu provincia…</p>`;
+    if (S.length) h += '<div class="rv-sug" role="group" aria-label="Pueblos en pie">' + S.map((s) => { const u = PUEBLOS[s.i];
+      return `<button type="button" class="rv-op" data-c="${u.c}"><canvas class="p3-casa" data-i="${s.i}" width="66" height="50" aria-hidden="true"></canvas><span>${parte(u.n)}<small>${s.por === 'mun' ? 'Su municipio · a ' + rvKm(sel, s.i) : s.por === 'puntos' ? 'De ' + esc(PROV[u.p].n) + ', el que más puntos tiene en pie' : 'A ' + rvKm(sel, s.i) + ' · sigue en pie'}</small></span></button>`; }).join('') + '</div>';
+    h += `<div class="p3-busca rv-busca"><label for="f-rvq">${S.length ? 'O busca otro' : 'Busca uno'} que siga en pie</label><input id="f-rvq" type="text" inputmode="search" enterkeyhint="search" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Escribe su nombre" role="combobox" aria-expanded="false" aria-controls="f-rv-ops" aria-autocomplete="list"><ul class="lista" id="f-rv-ops" role="listbox" aria-label="Pueblos en pie" hidden></ul></div>`;
+  } else {
+    const u = PUEBLOS[o], U = parte(u.n), ya2 = J.relevos.get(u.c), lleva = ya2 ? ya2.size - (ya2.has(t.c) ? 1 : 0) : 0;
+    h += `<ol class="p3-lista rv-par"><li><canvas class="p3-casa" data-i="${sel}" data-rv="flores" width="66" height="50" aria-hidden="true"></canvas><span class="p3-n">${T}<small class="p3-cae">Ha caído: le dejas flores</small></span></li>`
+      + `<li><canvas class="p3-casa" data-i="${o}" data-rv="oro" width="66" height="50" aria-hidden="true"></canvas><span class="p3-n">${U}<small>Sigue en pie · a ${rvKm(sel, o)}</small></span></li></ol><button type="button" class="chip rv-otro" id="f-rv-otro">Elegir otro pueblo</button>`
+      + `<p class="p3-reparto"><b>${T}</b>: flores junto a su tumba (1 punto). <b>${U}</b>: un apoyo de oro y el banderín del relevo en su casita (3 puntos)${lleva ? ', con ' + (lleva === 1 ? 'otro pueblo caído que ya se lo ha pasado' : miles(lleva) + ' pueblos caídos que ya se lo han pasado') : ''}.</p>`
+      + `<a class="boton largo" id="f-rvpagar" target="_blank" rel="noopener" href="${esc(rvHref(t))}"><span>Ir a pagar el relevo</span><span class="precio">${eur(PRECIO.relevo)}</span></a>`;
+  }
+  return h + `<p class="oro-letra">${eur(PRECIO.relevo)}, IVA incluido: flores para ${T} y un apoyo de oro para el pueblo que elijas, con el banderín del relevo en su casita del mapa. Los dos pueblos van apuntados en el enlace; en la página de pago puedes subir la cantidad. Es un homenaje: no levanta a ${T}, no salva al otro ni cambia el sorteo (si cae, su tumba se queda con el banderín). Aparece en el mapa en menos de 24 horas. Solo para mayores de 18 años.</p>`
+    + '<p class="aviso" id="f-rv-aviso" role="status"></p><p class="oculto" id="f-rv-vivo" aria-live="polite"></p><button type="button" class="chip" id="f-rv-cerrar">Ahora no</button></div>';
+}
+function rvCasita(c, i, ver) {                 // una casita del bloque: como está y, mientras se elige, cómo quedaría (flores en la tumba del caído; oro y banderín en la del otro)
+  const e = EST[i], md = LIDER.has(i), caido = sel >= 0 ? PUEBLOS[sel].c : '';
+  const M = ver === 'flores' ? Object.assign({ cabeza: '' }, LOOK[i] || {}, { flores: ((LOOK[i] && LOOK[i].flores) || 0) + 1 }) : LOOK[i];
+  const o = ver === 'oro' ? (ORO[i] || 0) + 1 : ORO[i], tb = TUMBA[i] || (e === 2 && (o || ver === 'flores') ? 1 : 0);
+  const rv = ver === 'oro' ? RELV[i] + ((JUEGO.relevos.get(PUEBLOS[i].c) || new Map()).has(caido) ? 0 : 1) : RELV[i];
+  dibujaEn(c, 66, 50, () => { const { x, y, h } = encuadre(M, o, 66, 50, 26, e !== 2 ? NIV[i] : -1, md, rv); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, tb, i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (rv) banderin(x, y, h, rv); if (md) medalla(x, y, h); });
+}
+function pintaRv() {                            // la miniatura (cerrado: su tumba con flores, una flecha y una casita en pie con el banderín) o las casitas del bloque abierto
+  const m = $('f-rvmini');
+  if (m && sel >= 0) { const i = sel, M = Object.assign({ cabeza: '' }, LOOK[i] || {}, { arbol: false, vaca: false, flotador: false, flores: ((LOOK[i] && LOOK[i].flores) || 0) + 1 });   // sin lo de los lados: no tapa la flecha
+    dibujaEn(m, 120, 66, () => {
+      adorno(25, 40, 26, 2, M, false, -1); casa(25, 40, 26, 2, ORO[i], 1, i); adorno(25, 40, 26, 2, M, true, -1);
+      cx.strokeStyle = TINTA; cx.lineWidth = 2.6; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(45, 36); cx.lineTo(59, 36); cx.moveTo(53.5, 30.5); cx.lineTo(59, 36); cx.lineTo(53.5, 41.5); cx.stroke();   // la flecha
+      casa(101, 42, 24, 0, 1, 0); banderin(101, 42, 24, 1); }); }
+  for (const c of document.querySelectorAll('#f-rv-caja .p3-casa')) rvCasita(c, +c.dataset.i, c.dataset.rv || '');
+}
+function abreRv() {                             // lleva la vista y el foco al bloque recién abierto
+  const p = $('f-rv-caja'); if (!p || !relevo) return; p.focus({ preventScroll: true });
+  const r = p.getBoundingClientRect(); if (r.top < 8 || r.top > innerHeight * 0.45) scrollTo({ top: Math.max(0, r.top + scrollY - 14), behavior: CALMA ? 'auto' : 'smooth' });
+}
+function repintaRv(foco) {                      // al elegir solo cambia el bloque: el foco se queda donde estaba (o en lo que se diga)
+  const v = $('f-rv-caja'); if (!v || sel < 0) return; const t = PUEBLOS[sel];
+  v.outerHTML = rvFicha(t, estado(t.c)); pintaRv(); const b = foco && document.querySelector(foco); if (b) b.focus({ preventScroll: true });
+}
+function rvPon(c) {                             // a quién se le pasa el relevo
+  const t = PUEBLOS[sel]; if (!t || c === t.c || !rvVale(c)) return;
+  rvOtro = c; repintaRv('#f-rvpagar');
+  const n = PUEBLOS[IDX.get(c)].n, v = $('f-rv-vivo'); if (v) setTimeout(() => { v.textContent = n + ' se lleva el relevo. Ya puedes ir a pagar.'; }, 60);
+}
+let rvOps = [], rvAct = -1;
+function rvBusca(v) {                           // las sugerencias del buscador del bloque: solo pueblos en pie (sin el de la ficha)
+  const L = $('f-rv-ops'), I = $('f-rvq'); if (!L || !I) return; const t = PUEBLOS[sel];
+  if (!norm(v)) { L.hidden = true; I.setAttribute('aria-expanded', 'false'); I.removeAttribute('aria-activedescendant'); rvOps = []; rvAct = -1; return; }
+  const res = busca(v), vivos = res.filter((i) => PUEBLOS[i].c !== t.c && rvVale(PUEBLOS[i].c));
+  rvOps = vivos.slice(0, 5); rvAct = -1;
+  L.innerHTML = rvOps.length ? rvOps.map((i, n) => `<li role="option" id="rv-op-${n}" data-i="${i}" aria-selected="false">${esc(PUEBLOS[i].n)}<span>${esc(donde(PUEBLOS[i]))}</span></li>`).join('')
+    : '<li class="nada" role="presentation">' + (ALDEAS === 'cargando' ? 'Todavía estoy cargando las aldeas. Espera un segundo.' : res.length ? 'Ha caído: el relevo se pasa a un pueblo que siga en pie.' : 'No encuentro ningún pueblo con ese nombre.') + '</li>';
+  L.hidden = false; L.scrollTop = 0; I.setAttribute('aria-expanded', 'true'); I.removeAttribute('aria-activedescendant');
+}
+function rvMarca(n) {
+  const L = $('f-rv-ops'), I = $('f-rvq'); if (!L || !I || !rvOps.length) return; rvAct = (n + rvOps.length) % rvOps.length;
+  [...L.querySelectorAll('[role=option]')].forEach((li, k) => { li.setAttribute('aria-selected', k === rvAct ? 'true' : 'false'); if (k === rvAct) li.scrollIntoView({ block: 'nearest' }); });
+  I.setAttribute('aria-activedescendant', 'rv-op-' + rvAct);
+}
+function rvAbreEn(g) {                          // abre «El relevo» en la ficha del pueblo caído g (si ya se está mirando, sin volar otra vez hasta él)
+  if (g !== sel) { pendiente = 'relevo'; elige(g, 'mio'); return; }
+  const rp = rvPara; pendiente = ''; rvPara = ''; $('rv-pista').hidden = true;
+  relevo = !!JUEGO.pago.relevo; rvOtro = relevo && rp && rp !== PUEBLOS[g].c && rvVale(rp) ? rp : '';
+  pintaFicha(false); abreRv();
+  if (!AD && location.hash !== '#pueblo-' + PUEBLOS[g].c) location.hash = 'pueblo-' + PUEBLOS[g].c;   // como al elegirlo: la dirección es la de su ficha
+}
+function pideRv(enfoca) {                       // «El relevo» sin pueblo: el que se mira o el guardado, si han caído; si no, al buscador (con «para quién», si viene de #relevo-a-…)
+  for (const g of [sel, IDX.get(guardado.lee())]) if (g != null && g >= 0 && JUEGO.pago.relevo && estado(PUEBLOS[g].c) === 'eliminado') { rvAbreEn(g); return; }
+  pendiente = 'relevo'; const o = IDX.get(rvPara), P = $('rv-pista');
+  P.textContent = o != null ? 'Escribe tu pueblo (el que ha caído) y elígelo en la lista: se abre el relevo para ' + PUEBLOS[o].n + '.' : 'Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «El relevo».';
+  P.hidden = false; scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
+}
+function pintaRvCta() {                         // bajo el buscador: si tu pueblo guardado ha caído, «pásale el relevo»
+  const b = $('rv-cta'), g = IDX.get(guardado.lee()), ok = g != null && !!JUEGO.pago.relevo && estado(PUEBLOS[g].c) === 'eliminado';
+  b.hidden = !ok; if (ok) $('rv-cta-t').textContent = PUEBLOS[g].n + ' ha caído: pásale el relevo';
+}
 
 function pintaFicha(conGolpe) {
   const F = $('ficha'), S = $('sello');
-  pintaApoya();
+  pintaApoya(); pintaRvCta();
   $('pista').innerHTML = sel < 0 ? (TOTAL ? '<b>' + miles(TOTAL) + '</b> pueblos, aldeas y parroquias, una casita cada uno. Toca el mapa o escribe el tuyo.' : 'Todos los pueblos de España, una casita cada uno. Toca el mapa o escribe el tuyo.') : 'Toca otra casita para ver cómo va ese pueblo.';
   encajaPista();
   if (sel < 0) { F.hidden = true; S.hidden = true; mono('abajo'); return; }
@@ -2577,11 +2729,11 @@ function pintaFicha(conGolpe) {
   }
   const mio = guardado.lee() === t.c;
   F.innerHTML = `<div class="senal" data-e="${e}"><div class="senal-cartel"${t.n.length > 22 ? ' style="font-size:19px"' : ''}>${T.replace(/\//g, '/<wbr>')}</div><div class="senal-prov">${esc(pv)}</div>${ORO[sel] ? `<div class="senal-oro">${DESTELLO}Pueblo de oro</div>` : ''}${LIDER.has(sel) && PROV[t.p] ? `<div class="senal-oro senal-n1">${MEDALLA}N.º 1 de ${esc(PROV[t.p].n)}</div>` : ''}<div class="senal-patas"><i></i><i></i></div></div>
-    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${tuneoFicha(t, e)}${oroFicha(t, e)}${p3Ficha(t, e)}${postalFicha(t, e)}${mjFicha(t)}<hr class="sep">
+    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${rvFicha(t, e)}${tuneoFicha(t, e)}${oroFicha(t, e)}${p3Ficha(t, e)}${postalFicha(t, e)}${mjFicha(t)}<hr class="sep">
     <div class="fila"><button type="button" class="boton blanco" id="f-guardar">${mio ? 'Dejar de guardarlo' : 'Guardar como mi pueblo'}</button>
     <button type="button" class="boton blanco" id="f-compartir">${navigator.share ? 'Compartir' : 'Copiar enlace'}</button>${e !== 'nojuega' && !JUEGO.demo ? `<a class="boton wa" href="${esc(waHref(sel))}" target="_blank" rel="noopener">Pide apoyo por WhatsApp</a>` : ''}</div>
     <p class="aviso" id="f-aviso" role="status"></p>`;
-  F.hidden = false; pintaTuneos(); pintaPostal(); pintaP3(); mjMini();
+  F.hidden = false; pintaTuneos(); pintaPostal(); pintaP3(); pintaRv(); mjMini();
   S.textContent = SELLO[e]; S.dataset.e = e; S.hidden = false;
   if (conGolpe) { S.classList.remove('pum'); void S.offsetWidth; S.classList.add('pum'); }
   mono(POSTURA[e]);
@@ -2589,10 +2741,19 @@ function pintaFicha(conGolpe) {
 async function copia(txt) { try { await navigator.clipboard.writeText(txt); return true; } catch (e) { return false; } }
 $('ficha').addEventListener('click', async (ev) => {
   const o3 = ev.target.closest('#f-p3-ops li[data-i]'); if (o3 && sel >= 0) { p3Pon(PUEBLOS[+o3.dataset.i].c); return; }   // «Para tus pueblos»: un pueblo de la lista
-  const b = ev.target.closest('button, #f-pagar, #f-tpagar, #f-p3pagar'); if (!b || sel < 0) return;
+  const orv = ev.target.closest('#f-rv-ops li[data-i]'); if (orv && sel >= 0) { rvPon(PUEBLOS[+orv.dataset.i].c); return; }   // «El relevo»: un pueblo de la lista
+  const b = ev.target.closest('button, #f-pagar, #f-tpagar, #f-p3pagar, #f-rvpagar'); if (!b || sel < 0) return;
   const t = PUEBLOS[sel], aviso = (m) => { $('f-aviso').textContent = m; }, avisoPago = (m) => { $('f-pago-aviso').textContent = m; };
   const pideNombre = () => { avisoPago('Escribe primero el nombre que quieres que salga, con letras o números.'); $('f-nombre').focus(); };
-  if (b.id === 'f-p3') { pueblos3 = true; p3Abre(t); pintaFicha(false); abreP3(); }                       // «Para tus pueblos» (antes que lo de los tuneos: sus botones también son .tpack)
+  if (b.id === 'f-rv') { relevo = true; rvOtro = ''; pintaFicha(false); abreRv(); }                        // «El relevo»
+  else if (b.id === 'f-rv-cerrar') { relevo = false; rvOtro = ''; pintaFicha(false); if ($('f-rv')) $('f-rv').focus({ preventScroll: true }); }
+  else if (b.classList.contains('rv-op')) rvPon(b.dataset.c);
+  else if (b.id === 'f-rv-otro') { rvOtro = ''; repintaRv('#f-rvq'); }
+  else if (b.id === 'f-rvpagar') {
+    const av = $('f-rv-aviso');
+    if (JUEGO.demo) { ev.preventDefault(); if (av) av.textContent = 'Vista de prueba: aquí se abriría la página de pago con la referencia ' + rvRef(t) + '.'; }
+    else if (av) av.textContent = 'La página de pago se abre aparte. Cuando termines, las flores y el relevo aparecen en el mapa en unos minutos (como mucho, 24 horas).';
+  } else if (b.id === 'f-p3') { pueblos3 = true; p3Abre(t); pintaFicha(false); abreP3(); }                       // «Para tus pueblos» (antes que lo de los tuneos: sus botones también son .tpack)
   else if (b.id === 'f-p3-cerrar') { pueblos3 = false; pintaFicha(false); if ($('f-p3')) $('f-p3').focus({ preventScroll: true }); }
   else if (b.classList.contains('p3-quita')) { p3Otros = p3Otros.filter((c) => c !== b.dataset.c); misPueblos.pon(p3Todos(t)); repintaP3('#f-p3q'); }
   else if (b.closest('.p3-que')) { if (!b.disabled && P3[b.dataset.q]) { p3Que = b.dataset.q; repintaP3('#f-p3-caja .tpack[data-q="' + p3Que + '"]'); } }
@@ -2632,7 +2793,7 @@ $('ficha').addEventListener('click', async (ev) => {
     const mio = guardado.lee() === t.c;
     if (!guardado.pon(mio ? null : t.c)) { aviso('Este navegador no deja guardar datos. Usa «' + $('f-compartir').textContent + '» y guarda el enlace.'); return; }
     b.textContent = mio ? 'Guardar como mi pueblo' : 'Dejar de guardarlo';
-    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles();
+    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles(); pintaRvCta();
   } else if (b.id === 'f-mj') mjAbre(sel, 0);
   else if (b.id === 'f-postal') { postal = true; pintaFicha(false); abrePostal(); }
   else if (b.id === 'f-postal-cerrar') { postal = false; pintaFicha(false); if ($('f-postal')) $('f-postal').focus({ preventScroll: true }); }
@@ -2666,6 +2827,16 @@ $('ficha').addEventListener('keydown', (ev) => {
   else if (ev.key === 'Escape' && !$('f-p3-ops').hidden) { ev.preventDefault(); p3Lista(''); }
 });
 document.addEventListener('click', (ev) => { const L = $('f-p3-ops'); if (L && !L.hidden && !ev.target.closest('.p3-busca')) p3Lista(''); });   // tocar fuera cierra las sugerencias
+$('ficha').addEventListener('input', (ev) => { if (ev.target.id === 'f-rvq' && sel >= 0) rvBusca(ev.target.value); });   // «El relevo»: el buscador del bloque (solo pueblos en pie)
+$('ficha').addEventListener('keydown', (ev) => {
+  if (ev.target.id !== 'f-rvq' || sel < 0) return;
+  if (ev.key === 'ArrowDown') { ev.preventDefault(); if (!rvOps.length) rvBusca(ev.target.value); rvMarca(rvAct + 1); }
+  else if (ev.key === 'ArrowUp') { ev.preventDefault(); rvMarca(rvAct - 1); }
+  else if (ev.key === 'Enter') { ev.preventDefault(); if (!rvOps.length) rvBusca(ev.target.value); const i = rvOps[Math.max(0, rvAct)]; if (i != null) rvPon(PUEBLOS[i].c); }
+  else if (ev.key === 'Escape' && !$('f-rv-ops').hidden) { ev.preventDefault(); rvBusca(''); }
+});
+document.addEventListener('click', (ev) => { const L = $('f-rv-ops'); if (L && !L.hidden && !ev.target.closest('.rv-busca')) rvBusca(''); });
+$('rv-cta').addEventListener('click', () => { if (!JUEGO) return; rvPara = ''; const g = IDX.get(guardado.lee()); if (g != null && estado(PUEBLOS[g].c) === 'eliminado') rvAbreEn(g); else pideRv(true); });
 $('ficha').addEventListener('input', (ev) => {   // el nombre del vecino de honor: cambia el texto y el enlace sin repintar la ficha (el campo no pierde el foco)
   if (ev.target.id !== 'f-nombre' || sel < 0 || !pagoModo) return;
   pagoNombre = limpiaNombre(ev.target.value); const o = $('f-nota'), a = $('f-pagar');
@@ -2673,6 +2844,7 @@ $('ficha').addEventListener('input', (ev) => {   // el nombre del vecino de hono
 });
 for (const b of document.querySelectorAll('.ir-pago')) b.addEventListener('click', () => {      // botones de la sección: con «mi pueblo» guardado abren su pago; si no, llevan al buscador a elegirlo
   const m = b.dataset.m; if (!JUEGO || !JUEGO.pago[m]) return;
+  if (m === 'relevo') { rvPara = ''; pideRv(true); return; }                                      // el relevo se pasa desde un pueblo caído: el que se mira, el guardado o, si no, al buscador
   const g = IDX.get(guardado.lee()); pendiente = m;
   if (g != null && estado(PUEBLOS[g].c) !== 'nojuega') { elige(g, 'mio'); return; }
   scrollTo({ top: $('buscar').getBoundingClientRect().top + scrollY - 10, behavior: CALMA ? 'auto' : 'smooth' }); q.focus({ preventScroll: true });
@@ -2708,7 +2880,10 @@ document.addEventListener('click', (ev) => {   // «Ver el ranking de Zamora» (
 
 function elige(i, desde) {
   const t = PUEBLOS[i]; sel = i; const quiere = pendiente, vale = estado(t.c) !== 'nojuega'; pendiente = '';
-  pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'color' && quiere !== 'oroPueblos' && JUEGO.pago[quiere] && vale ? quiere : '';
+  pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'color' && quiere !== 'oroPueblos' && quiere !== 'relevo' && JUEGO.pago[quiere] && vale ? quiere : '';
+  const rvp = rvPara, cae = estado(t.c) === 'eliminado'; rvPara = '';                 // «El relevo»: solo desde un pueblo caído (rvp: a quién, si venía en el enlace)
+  relevo = quiere === 'relevo' && cae && !!JUEGO.pago.relevo; rvOtro = relevo && rvp && rvp !== t.c && rvVale(rvp) ? rvp : ''; $('rv-pista').hidden = true;
+  if (quiere === 'relevo' && !cae && JUEGO.pago.relevo) { const P = $('rv-pista'); P.textContent = t.n + (vale ? ' sigue en pie' : ' no juega') + ': el relevo se pasa desde un pueblo que ha caído. Escribe el tuyo y elígelo en la lista.'; P.hidden = false; pendiente = 'relevo'; rvPara = rvp; }   // el siguiente que elija, también
   tunea = (quiere === 'tuneo' || quiere === 'packNavidad' || quiere === 'combo' || quiere === 'color') && !!JUEGO.pago.tuneo && vale; tuneoCosa = ''; cesta = [];
   tuneoPack = quiere === 'combo' && JUEGO.pago.combo && estado(t.c) !== 'eliminado' ? 'combo' : '1';
   postal = quiere === 'postal' && vale; $('postal-pista').hidden = true; $('mj-pista').hidden = true; $('p3-pista').hidden = true;
@@ -2723,6 +2898,7 @@ function elige(i, desde) {
   else if (tunea) { q.blur(); abreTuneo(); }
   else if (postal) { q.blur(); abrePostal(); }
   else if (pueblos3) { q.blur(); abreP3(); }
+  else if (relevo) { q.blur(); abreRv(); }
   else if (desde === 'ranking') { const d = matchMedia('(max-width: 939px)').matches ? $('buscar') : $('juego'); scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); $('ficha').focus({ preventScroll: true }); }
   else if (desde === 'busca' && matchMedia('(max-width: 939px)').matches) { q.blur(); scrollTo({ top: $('buscar').getBoundingClientRect().top + scrollY - 10, behavior: CALMA ? 'auto' : 'smooth' }); }
 }
@@ -3254,7 +3430,7 @@ function mjCasa() {                            // la casita del pueblo, como en 
   if (M.estado === 'cae' || M.estado === 'fin') { const tb = ORO[i] || DIAM[i] || TECHO[i] || LOOK[i] || NEG.has(i) || JUEGO.priDe.has(M.c) ? 1 : 0;
     if (L) adorno(x, y, h, 2, L, false, -1); casa(x, y, h, 2, o, tb, i); if (L) adorno(x, y, h, 2, L, true, -1); return; }
   const e = EST[i] === 3 ? 3 : 0, nv = NIV[i];
-  if (L) adorno(x, y, h, e, L, false, nv); casa(x, y, h, e, o, 0, i); if (L) adorno(x, y, h, e, L, true, nv); if (LIDER.has(i)) medalla(x, y, h);
+  if (L) adorno(x, y, h, e, L, false, nv); casa(x, y, h, e, o, 0, i); if (L) adorno(x, y, h, e, L, true, nv); if (RELV[i]) banderin(x, y, h, RELV[i]); if (LIDER.has(i)) medalla(x, y, h);
 }
 function mjPinta() {
   const M = MJ, c = $('mj-cv'); if (!M || !M.W || !M.fondo) return;
@@ -3378,7 +3554,7 @@ function mjImagen() {                          // la imagen del reto (1080 × 13
     loma(); g.lineTo(W + 20, H + 20); g.lineTo(-20, H + 20); g.closePath(); const verde = g.createLinearGradient(0, suelo - 50, 0, H); verde.addColorStop(0, '#22d39d'); verde.addColorStop(1, '#0f9a70'); g.fillStyle = verde; g.fill();
     loma(); g.lineWidth = 6; g.strokeStyle = TINTA; g.stroke();
     const L = LOOK[i], o = ORO[i], nv = NIV[i], md = LIDER.has(i), E = encuadre(L, o, AN * 0.62, Math.max(90, suelo - y - 10), 220, nv, md), h = E.h, hx = W / 2, hy = suelo - h * 0.5, es = EST[i] === 3 ? 3 : 0;
-    if (L) adorno(hx, hy, h, es, L, false, nv); casa(hx, hy, h, es, o, 0, i); if (L) adorno(hx, hy, h, es, L, true, nv); if (md) medalla(hx, hy, h);
+    if (L) adorno(hx, hy, h, es, L, false, nv); casa(hx, hy, h, es, o, 0, i); if (L) adorno(hx, hy, h, es, L, true, nv); if (RELV[i]) banderin(hx, hy, h, RELV[i]); if (md) medalla(hx, hy, h);
     const k = Math.max(0.7, Math.min(1.25, (suelo - y) / 330));   // catástrofes paradas alrededor, con su «¡PUM!»
     mjEstalla(W * 0.15, suelo - 205 * k, 92 * k, '#ffd43b'); mjBogavante({ x: W * 0.15, y: suelo - 200 * k, r: 46 * k, rot: -0.5 }); pT('¡PUM!', W * 0.15 + 70 * k, suelo - 268 * k, Math.round(40 * k), 900, '#ff4d68', 'center', 8 * k);
     mjEstalla(W * 0.85, suelo - 240 * k, 76 * k, '#ffffff'); mjAlbondiga({ x: W * 0.85, y: suelo - 236 * k, r: 36 * k, rot: 0.2 }); pT('¡PLAF!', W * 0.85 - 52 * k, suelo - 300 * k, Math.round(36 * k), 900, '#ffd43b', 'center', 8 * k);
@@ -3545,7 +3721,7 @@ function advFin(A) {                             // el resultado: el pueblo, su 
 }
 function advCasa() {                             // la casita del pueblo del día, tal y como está en el mapa
   const c = $('adv-casa'), A = AD; if (!c || !A) return; const i = A.i, e = EST[i] || 0, L = LOOK[i], o = ORO[i], md = LIDER.has(i), nv = e !== 2 ? NIV[i] : -1;
-  dibujaEn(c, 150, 104, () => { const E = encuadre(L, o, 150, 104, 46, nv, md); if (L) adorno(E.x, E.y, E.h, e, L, false, NIV[i]); casa(E.x, E.y, E.h, e, o, TUMBA[i], i); if (L) adorno(E.x, E.y, E.h, e, L, true, NIV[i]); if (md) medalla(E.x, E.y, E.h); });
+  dibujaEn(c, 150, 104, () => { const E = encuadre(L, o, 150, 104, 46, nv, md, RELV[i]); if (L) adorno(E.x, E.y, E.h, e, L, false, NIV[i]); casa(E.x, E.y, E.h, e, o, TUMBA[i], i); if (L) adorno(E.x, E.y, E.h, e, L, true, NIV[i]); if (RELV[i]) banderin(E.x, E.y, E.h, RELV[i]); if (md) medalla(E.x, E.y, E.h); });
 }
 function advMapa() {                             // España con los intentos (de colores, según lo cerca que estaban) y, al acabar, la casita del pueblo del día
   const c = $('adv-mapa'), A = AD; if (!c || !A || !MAPA) return; const r = c.getBoundingClientRect(); if (!r.width || !r.height) return;
@@ -3683,9 +3859,10 @@ function demo(f) {
   j.flores = { 13019: 6, 13061: 1 };
   j.recientes = [['13082', 'vecino', 1, '', 0.3], ['13028', 'navidad', 1, '', 0.5], ['13019', 'flores', 3, '', 0.9], ['27051', 'tuneo', 1, 'ciguena', 1.2], ['13005', 'oro', 2, '', 3], ['41095', 'tuneo', 1, 'paraguas', 5.5], ['03031', 'oro', 1, '', 27], ['22130', 'tuneo', 2, 'boina', 51]]
     .map(([c, t, n, k, h]) => ({ c, t, n, k, s: Math.round(ya - h * 3600) }));
-  JUEGO = prepara(j); pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; tuneoCosa = ''; cesta = []; $('demo').hidden = false; refresca();
+  j.relevos = { 13082: { 13019: 2, 13061: 1 } };   // el relevo: dos pueblos caídos se lo han pasado al primero
+  JUEGO = prepara(j); pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; rvOtro = rvPara = ''; tuneoCosa = ''; cesta = []; $('demo').hidden = false; refresca();
 }
-$('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; tuneoCosa = ''; cesta = []; $('demo').hidden = true; refresca(); });
+$('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; rvOtro = rvPara = ''; tuneoCosa = ''; cesta = []; $('demo').hidden = true; refresca(); });
 function leeHash() {
   const h = location.hash.slice(1); let m;
   if (MJ && !mjHash(location.hash, MJ.c)) mjCierra(false);   // «atrás» (u otro enlace) con el minijuego abierto: se cierra
@@ -3699,6 +3876,10 @@ function leeHash() {
   else if (h === 'minijuego') { if (!MJ) pideJuego(false); }
   else if ((m = /^tuspueblos-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'oroPueblos'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], p3: true }; }   // «Para tus pueblos» con un pueblo
   else if (h === 'tuspueblos') pideP3(false);
+  else if ((m = /^relevo-(\d{5}|\d{11})(?:-(\d{5}|\d{11}))?$/.exec(h))) { rvPara = m[2] || ''; const i = IDX.get(m[1]);   // «El relevo» de un pueblo caído (y a quién, si viene)
+    if (i != null) { if (JUEGO.pago.relevo && estado(PUEBLOS[i].c) === 'eliminado') rvAbreEn(i); else { pendiente = 'relevo'; elige(i, 'hash'); } } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], rv: true, rvo: m[2] || '' }; }
+  else if ((m = /^relevo-a-(\d{5}|\d{11})$/.exec(h))) { rvPara = m[1]; pideRv(false); }       // «pásale el relevo a…»: falta saber cuál es el pueblo caído
+  else if (h === 'relevo') { rvPara = ''; pideRv(false); }
   else if (h === 'adivina') { if (!AD) advAbre(); }                                      // «El pueblo del día»
   else if ((m = /^ranking-(\d{2})$/.exec(h))) { const k = PROV.findIndex((p) => p.id === m[1]); if (k >= 0) verProv(k); }   // enlace directo al ranking de una provincia (código INE: #ranking-49 es Zamora)
   else if ((m = /^demo-(inscripcion|cerrado|listo|jugando|final)$/.exec(h))) demo(m[1]);

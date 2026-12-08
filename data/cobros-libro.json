@@ -2077,6 +2077,36 @@
    "t": "PNV",
    "c": "19034",
    "n": 1
+  },
+  {
+   "creado": 1796726741,
+   "h": "4f2bbb34c0c795975d5ff068",
+   "t": "TUN",
+   "c": "19034",
+   "k": "boina",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 84
+  },
+  {
+   "creado": 1796726741,
+   "h": "4f2bbb34c0c795975d5ff068+PK3:vaca",
+   "t": "TUN",
+   "c": "19034",
+   "k": "vaca",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 83
+  },
+  {
+   "creado": 1796726741,
+   "h": "4f2bbb34c0c795975d5ff068+PK3:bigote",
+   "t": "TUN",
+   "c": "19034",
+   "k": "bigote",
+   "n": 1,
+   "pack": "PK3",
+   "cent": 83
   }
  ],
  "guia": {

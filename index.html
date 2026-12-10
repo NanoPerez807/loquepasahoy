@@ -634,6 +634,42 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 .rv-cta .pc-ico{background:#eafff6}
 @media (max-width:359px){.rv-op{min-height:56px}}
 
+/* ---------- «Papeletas gratis» (desde el 10-12-2026): el comentario listo para copiar, dónde pegarlo y «Pide likes por WhatsApp». Gratis: no es un producto */
+.pap-cta .pc-ico{background:var(--sol)}
+.pap-cta:not([hidden])~.postal-cta{margin-top:10px}
+.p3.pap{background:linear-gradient(90deg,var(--mar) 0 50%,var(--sol) 50%) top/100% 8px no-repeat,#fff}
+.p3-mini.pap-mini{background:#e3f6fd}
+.boton.pap-abre{background:var(--mar)}
+.ficha .pap-ya{font-size:15px;line-height:1.4;font-weight:600}
+.pap-pasos{display:grid;gap:14px;width:100%;margin:0;padding:0;list-style:none}
+.pap-pasos>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.pap-num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sol);border:2px solid var(--tinta);font-weight:900;font-size:15px;line-height:1}
+.pap-pasos>li>div{display:grid;gap:8px;justify-items:start;min-width:0}
+.ficha .pap-paso{padding-top:4px;font-weight:900;font-size:16px;line-height:1.25}
+.ficha .pap-cuando{margin-top:-2px;font-size:14px;line-height:1.4;color:#2f3759}
+.pap .comenta{grid-template-columns:minmax(0,1fr)}
+.pap .comenta output{overflow-wrap:anywhere}
+.pap-bot{align-items:center}
+.pap-bot .boton{min-height:46px;padding:0 24px}
+.p3 .chip.pap-otra{min-height:40px;padding:0 14px;font-size:14px}
+.pap .boton.wa{width:100%;max-width:520px;min-height:50px;padding:8px 16px;line-height:1.2;text-align:center}
+.pap-dia{display:grid;gap:8px;width:100%;padding:12px 10px 10px;border:2px dashed #9aa2bd;border-radius:12px;background:#fbfaf3}
+.ficha .pap-dia-t{font-weight:900;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#3f4768}
+.ficha .pap-dia-s{font-size:14px;line-height:1.4}
+.pap-barras{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.pap-barras li{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 8px 10px;border-radius:8px;font-weight:800;font-size:14.5px;line-height:1.2}
+.pap-barras li.tuyo{background:#fff3c4;box-shadow:inset 0 0 0 2px var(--tinta)}
+.pb-pos{font-weight:900;font-size:13px;color:#5d6480;text-align:right;font-variant-numeric:tabular-nums}
+.pb-n{min-width:0;overflow-wrap:anywhere}
+.pb-n small{display:block;margin-top:1px;font-weight:600;font-size:12px;color:#5d6480}
+.pap-barras b{font-weight:900;font-variant-numeric:tabular-nums}
+.pap-barras i{position:absolute;left:40px;bottom:4px;width:calc((100% - 48px) * var(--w,0));min-width:4px;height:4px;border-radius:2px;background:var(--mar)}
+.pap-barras li.tuyo i{background:var(--tinta)}
+.pap-barras li.pb-salto{display:block;padding:0 8px;text-align:center;font-weight:900;color:#5d6480}
+.ficha .pap-ej{font-size:14.5px;line-height:1.4;font-weight:700;color:#0d5c43}
+.pap .aviso:empty{display:none}
+@media (max-width:359px){.pap-pasos>li{grid-template-columns:minmax(0,1fr)}.pap-num{display:none}.pap-barras li{grid-template-columns:20px minmax(0,1fr) auto;gap:6px;padding:5px 6px 10px}.pap-barras i{left:32px;width:calc((100% - 38px) * var(--w,0))}}
+
 /* ---------- minijuego «¡Defiende tu pueblo!» (gratis, desde el 05-12-2026): botón bajo el buscador, bloque en la ficha y la partida a pantalla completa */
 .mj-cta{margin-top:10px}
 .mj-cta .pc-ico{background:#2b2794}
@@ -841,11 +877,13 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
         <ul class="lista" id="q-lista" role="listbox" aria-label="Pueblos" hidden></ul>
       </div>
       <p class="oculto" id="q-estado" role="status" aria-live="polite"></p>
+      <button type="button" class="postal-cta pap-cta" id="pap-cta" data-eventos hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8.3 1.9h7.4v10.2H8.3z" fill="#fff" stroke="#0b1736" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.2 4.9h3.6M10.2 7.6h3.6" stroke="#0b1736" stroke-width="1.3" stroke-linecap="round"/><path d="M3.6 10.6h16.8v10.6H3.6z" fill="#19b3df" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10.6h9.2" stroke="#0b1736" stroke-width="2.7" stroke-linecap="round"/><path d="M8.6 15.9h6.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="pc-t"><span id="pap-cta-t">Papeletas gratis: comenta tu pueblo</span><small id="pap-cta-txt">Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.</small></span><span class="etiqueta">Nuevo</span></button>
+      <p class="postal-pista" id="pap-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Papeletas gratis».</p>
       <button type="button" class="postal-cta" id="postal-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3.5 5.2 12.6h3.3L4 19.5h16l-4.5-6.9h3.3z" fill="#19c592" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.6 19.5h2.8v3h-2.8z" fill="#c48a43" stroke="#0b1736" stroke-width="1.4"/><circle cx="12" cy="3.4" r="2.1" fill="#ffd43b" stroke="#0b1736" stroke-width="1.2"/></svg></span><span class="pc-t">Haz la postal de Navidad de tu pueblo<small>Gratis, con su casita tal y como está en el mapa.</small></span></button>
       <p class="postal-pista" id="postal-pista" hidden>Escribe tu pueblo y elígelo en la lista: se abre su postal.</p>
       <button type="button" class="postal-cta mj-cta" id="mj-cta"><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M13.6 1.8 4.8 13.4h5.7L8.9 22.2l10.2-12.6h-5.9z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="pc-t">Minijuego: ¡defiende tu pueblo!<small>Gratis. Para las catástrofes de los episodios.</small></span></button>
       <p class="postal-pista" id="mj-pista" hidden>Escribe tu pueblo y elígelo en la lista: empieza el minijuego.</p>
-      <button type="button" class="postal-cta adv-cta" id="adv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 22.2s-7-7.1-7-12.3a7 7 0 0 1 14 0c0 5.2-7 12.3-7 12.3z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.9 8.4a2.2 2.2 0 1 1 3.1 2c-.7.3-1 .8-1 1.5" fill="none" stroke="#0b1736" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.1" fill="#0b1736"/></svg></span><span class="pc-t">El pueblo del día: ¿sabes cuál es?<small id="adv-cta-txt">Gratis. Un pueblo nuevo cada día: adivínalo en 6 intentos.</small></span><span class="etiqueta">Nuevo</span></button>
+      <button type="button" class="postal-cta adv-cta" id="adv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 22.2s-7-7.1-7-12.3a7 7 0 0 1 14 0c0 5.2-7 12.3-7 12.3z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.9 8.4a2.2 2.2 0 1 1 3.1 2c-.7.3-1 .8-1 1.5" fill="none" stroke="#0b1736" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.1" fill="#0b1736"/></svg></span><span class="pc-t">El pueblo del día: ¿sabes cuál es?<small id="adv-cta-txt">Gratis. Un pueblo nuevo cada día: adivínalo en 6 intentos.</small></span></button>
       <p class="postal-pista" id="p3-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Para tus pueblos», eliges los otros dos.</p>
       <button type="button" class="postal-cta rv-cta" id="rv-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 22.5V2.2" fill="none" stroke="#0b1736" stroke-width="2.2" stroke-linecap="round"/><path d="M6.7 3.3h13.6l-3.5 4.5 3.5 4.5H6.7z" fill="#19c592" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="rv-cta-t">Tu pueblo ha caído: pásale el relevo</span><small>A un pueblo que siga en pie: flores para el tuyo y el banderín del relevo en la casita del otro.</small></span></button>
       <p class="postal-pista" id="rv-pista" hidden>Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «El relevo».</p>
@@ -1044,7 +1082,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <li><b>Comentar tiene premio.</b> El comentario con más likes elige la catástrofe del día siguiente, los más graciosos salen en el episodio y los piques se deciden en los comentarios.</li>
           <li><b>Las catástrofes caen igual para todos.</b> Las decide solo el sorteo con el número de la ONCE: da igual lo grande que sea tu pueblo, cuánta gente lo comente o cuánto lo apoyen.</li>
           <li><b>Los eventos buenos se ganan comentando.</b> Desde el día 2, en cada episodio pasa una de estas tres cosas: un <b>milagro</b> (vuelve a jugar un pueblo caído; el 15 % de los días), un <b>escudo</b> (un pueblo en pie lo lleva en el episodio siguiente y, si la catástrofe le toca, se salva; el 45 %) o una <b>fiesta</b> (un pueblo sale de verbena; el 40 %). Desde el día 30, siempre fiesta.</li>
-          <li><b>Papeletas.</b> Antes de cada episodio miro los comentarios con más likes del anterior, unos 30 por red (TikTok, Instagram y YouTube). Cada pueblo nombrado suma los likes de sus comentarios: esas son sus papeletas. El escudo y la fiesta se sortean entre los pueblos en pie con papeletas, y el milagro, entre los caídos con papeletas (comenta para resucitar a tu pueblo), cada uno en proporción a sus papeletas. Si no hay ninguno, entre todos. Los 10 con más papeletas salen en el episodio como «los más comentados».</li>
+          <li><b>Papeletas.</b> Antes de cada episodio miro los comentarios con más likes del anterior, unos 30 por red (TikTok, Instagram y YouTube). Cada pueblo nombrado suma los likes de sus comentarios: esas son sus papeletas. El escudo y la fiesta se sortean entre los pueblos en pie con papeletas, y el milagro, entre los caídos con papeletas (comenta para resucitar a tu pueblo), cada uno en proporción a sus papeletas. Si no hay ninguno, entre todos. Los 10 con más papeletas salen en el episodio como «los más comentados». <a href="#papeletas">Consigue papeletas para tu pueblo</a>: el comentario, listo para copiar.</li>
           <li><b>Piques.</b> En cada episodio, dos pueblos vecinos sorteados se pican. Gana el que defienda el comentario con más likes que nombre a uno de los dos. El ganador lleva la copa del pique en su casita; el perdedor, un pañal durante un episodio. Si nadie los nombra, empate y copa de cartón para los dos.</li>
           <li><b>Batallas.</b> A veces, los dos comentarios con más likes se pelean en el episodio. Arrasa la catástrofe del que tenga más likes, pero caen los mismos pueblos.</li>
           <li><b>Todo se puede comprobar.</b> Los eventos salen de la misma semilla pública que las catástrofes y las papeletas de cada día se publican en el parte de catástrofes. Un milagro o un escudo no cambian el calendario: cada día quedan en pie los pueblos previstos.</li>
@@ -1389,7 +1427,7 @@ function plazoEpisodio() {                     // en la tienda: cuánto falta pa
   if (P.innerHTML !== h) P.innerHTML = h; P.hidden = false;
 }
 function tic() {
-  plazoEpisodio(); advTic();
+  plazoEpisodio(); advTic(); papTic();
   const f = fase();
   if (f !== faseVista) refresca();
   if (f !== 'inscripcion') return;
@@ -1559,7 +1597,7 @@ function sumaAldeas(A) {                    // data/aldeas.json (lo escribe web-
   EST = new Uint8Array(PUEBLOS.length); ORO = new Uint16Array(PUEBLOS.length); VX = new Float32Array(PUEBLOS.length); VY = new Float32Array(PUEBLOS.length); VIS = new Int32Array(PUEBLOS.length);
   for (const e of document.querySelectorAll('[data-total]')) e.textContent = miles(TOTAL);
   refresca();
-  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } elige(g, 'hash'); } }
+  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } else if (ESPERA.pap) pendiente = 'papeletas'; elige(g, 'hash'); } }
   ESPERA = null;
   if (!lista.hidden && document.activeElement === q && norm(q.value)) abreLista(busca(q.value));
 }
@@ -2692,10 +2730,124 @@ function pintaRvCta() {                         // bajo el buscador: si tu puebl
   const b = $('rv-cta'), g = IDX.get(guardado.lee()), ok = g != null && !!JUEGO.pago.relevo && estado(PUEBLOS[g].c) === 'eliminado';
   b.hidden = !ok; if (ok) $('rv-cta-t').textContent = PUEBLOS[g].n + ' ha caído: pásale el relevo';
 }
+/* ---------- «Papeletas gratis» (desde el 10-12): en la ficha de cada pueblo, el comentario listo para copiar, dónde pegarlo y «Pide likes por WhatsApp», con las
+   papeletas del último día. Las papeletas salen de los comentarios con más likes de cada episodio (unos 30 por red; cada pueblo suma los likes de los que lo
+   nombran: web-src/juego/papeletas.py) y con ellas se sortean los eventos buenos del siguiente (eventos.py): escudo y fiesta entre los pueblos en pie, milagro
+   entre los caídos; desde el episodio 30, siempre fiesta (entonces los caídos no tienen bloque). No es un producto: gratis, sin nada de pago dentro, y los apoyos
+   no dan papeletas. No guarda nada en el navegador. Enlaces: #papeletas (el pueblo que se mira o el guardado) y #papeletas-13082. */
+let papAbierto = false, papFrase = -1, papCerr = null;
+const PAP_FIESTA = 30, PAP_FIN = Math.round((Date.parse(PRIMER.fin) - Date.parse(PRIMER.inicio)) / 864e5) + 1;   // desde el episodio 30, siempre fiesta · el último, el 35
+const PAP_FRASES = {                            // varias, para que no salgan todos los comentarios iguales («Otra frase»); {p} = el pueblo con su provincia
+  enpie: ['¡Escudo para {p}! 🛡️', '{p} sigue en pie 💪', 'Que no caiga {p} 🙏', 'Todo mi apoyo a {p} 🏠', '{p}, hasta el final 🛡️'],
+  fiesta: ['¡Fiesta en {p}! 🎉', '{p} sigue en pie 💪', '{p}, hasta el final 🏆', 'Que no caiga {p} 🙏'],
+  caido: ['¡Milagro para {p}! 🙏', 'Que vuelva {p} ✨', '{p} merece otra oportunidad 🙏', '¡Vuelve, {p}! ✨'] };
+const PAP_MINI = '<svg class="p3-mini pap-mini" width="120" height="66" viewBox="0 0 120 66" aria-hidden="true"><path d="M25 47C15.5 40.2 10 34.6 10 28.3a7.6 7.6 0 0 1 15-1.9 7.6 7.6 0 0 1 15 1.9C40 34.6 34.5 40.2 25 47z" fill="#ff2e4d" stroke="#0b1736" stroke-width="2.4" stroke-linejoin="round"/>'
+  + '<path d="M45 34h14m-5.5-5.5L59 34l-5.5 5.5" fill="none" stroke="#0b1736" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 7h22v28H76z" fill="#fff" stroke="#0b1736" stroke-width="2.2" stroke-linejoin="round"/>'
+  + '<path d="M80.5 14h13M80.5 20h13M80.5 26h8" stroke="#0b1736" stroke-width="1.8" stroke-linecap="round"/><path d="M65 31h44v27H65z" fill="#19b3df" stroke="#0b1736" stroke-width="2.4" stroke-linejoin="round"/>'
+  + '<path d="M74 31h26" stroke="#0b1736" stroke-width="4.2" stroke-linecap="round"/><path d="M77 45h20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const papSitio = (t) => t.n + ' (' + (t.a ? PUEBLOS[t.m].n + ', ' : '') + PROV[t.p].n + ')';   // «Lébor (Totana, Murcia)»: con la provincia, que no haya dudas al contarlas
+const papTipo = (e, w) => (e === 'eliminado' ? 'caido' : w.k >= PAP_FIESTA ? 'fiesta' : 'enpie');
+const papPara = (e, w) => ({ caido: 'para que vuelva a jugar con un milagro', fiesta: 'para que le toque la fiesta', enpie: 'para que le toque el escudo o la fiesta' })[papTipo(e, w)];
+const papRedes = () => '<div class="fila">' + Object.keys(REDES).map((r) => `<a class="chip" target="_blank" rel="noopener" href="${esc(JUEGO.videos[r] || REDES[r])}">${RED_NOMBRE[r]}</a>`).join('') + '</div>';
+function papCuando() {                          // el último episodio de la web (N) y para qué episodio cuentan ahora los comentarios (k): los del N se cuentan hacia las 14:00 del día del N + 1
+  const N = JUEGO.dia; if (!N) return null;
+  const x = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const g = (k) => (x.find((y) => y.type === k) || { value: '0' }).value, hoy = g('year') + '-' + g('month') + '-' + g('day'), min = +g('hour') * 60 + +g('minute');
+  const [a, m, d] = PRIMER.inicio.split('-').map(Number), sig = new Date(Date.UTC(a, m - 1, d + N)).toISOString().slice(0, 10);   // el día del episodio N + 1 (uno cada día desde el 27-11)
+  const cerrado = hoy > sig || (hoy === sig && min >= 14 * 60);
+  return { N, k: N + (cerrado ? 2 : 1), cerrado };
+}
+function papVale(t, e) {                        // ¿le sirven ahora las papeletas? en pie: escudo y fiesta · caído: milagro (hasta el episodio 29) · en la final, nada
+  if (!JUEGO.eventos || fase() !== 'jugando') return false;
+  const w = papCuando(); if (!w || w.k > PAP_FIN) return false;
+  return e === 'enpie' || (e === 'eliminado' && w.k < PAP_FIESTA);
+}
+function papDia() {                             // las papeletas del último día, ordenadas como en eventos.py (más papeletas antes; a igualdad, por código)
+  const d = JUEGO.dias.length ? JUEGO.dias[JUEGO.dias.length - 1] : null; if (!d || !d.papeletas) return null;
+  const P = Object.entries(d.papeletas).map(([c, n]) => [String(c), Math.floor(+n) || 0]).filter((x) => x[1] > 0).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1));
+  return P.length ? { d, P, tot: P.reduce((s, x) => s + x[1], 0), de: (c) => (P.find((x) => x[0] === c) || [c, 0])[1], pos: (n) => 1 + P.filter((x) => x[1] > n).length } : null;
+}
+function papFrases(t, e, w) {                   // las frases del comentario; si está en el pique del día, la primera es la del pique (sin nombrar al otro: también se llevaría las papeletas)
+  const L = PAP_FRASES[papTipo(e, w)].slice(), q = JUEGO.pique;
+  if (e === 'enpie' && !w.cerrado && q && !q.gana && (q.a === t.c || q.b === t.c)) L.unshift('¡{p} gana el pique! 🏆');
+  return L.map((f) => f.split('{p}').join(papSitio(t)));
+}
+function papWa(t, e, w) {                       // lo que se manda por WhatsApp para pedir likes (gratis: aquí no se habla de dinero)
+  const tipo = papTipo(e, w);
+  return (tipo === 'caido' ? t.n + ' ha caído en El último pueblo en pie, pero puede volver con un milagro.' : '¡Ayuda a ' + t.n + ' en El último pueblo en pie!')
+    + ' Es gratis: comenta «' + papSitio(t) + '» en el último episodio, en TikTok, Instagram o YouTube, y dale like a los comentarios que lo nombren. Cada like es una papeleta '
+    + ({ caido: 'para el milagro', fiesta: 'para la fiesta', enpie: 'para el escudo' })[tipo] + '. Aquí tienes el comentario y los enlaces: ' + location.href.split('#')[0] + '#papeletas-' + t.c;
+}
+function papEjemplo(caido) {                    // un evento que se llevó un pueblo con muy pocas papeletas: que se vea que cada like cuenta
+  const D = JUEGO.dias.slice().reverse(), ok = (d, T) => { const v = d.evento; return !!(v && v.codigo && v.modo === 'papeletas' && v.papeletas > 0 && v.papeletas <= 2 && T.includes(v.tipo)); };
+  const d = D.find((x) => ok(x, caido ? ['milagro'] : ['escudo'])) || (caido ? null : D.find((x) => ok(x, ['fiesta']))); if (!d) return '';
+  const v = d.evento, p = v.papeletas === 1 ? 'una sola papeleta' : 'solo ' + v.papeletas + ' papeletas';
+  return 'El día ' + d.dia + ', ' + esc(nomDe(v.codigo, v.nombre)) + (v.tipo === 'milagro' ? ' volvió a jugar por un milagro' : v.tipo === 'escudo' ? ' se llevó el escudo' : ' salió de fiesta') + ' con ' + p + '.';
+}
+function papTabla(t, S) {                       // las papeletas del último día: las 10 primeras (y la de este pueblo, si va más abajo), con su barra
+  const { d, P, tot } = S, max = P[0][1], k = P.findIndex((x) => x[0] === t.c);
+  const fila = (x) => { const i = IDX.get(x[0]), u = i != null ? PUEBLOS[i] : null, cae = !!u && estado(u.c) === 'eliminado';
+    return `<li${x[0] === t.c ? ' class="tuyo"' : ''}><span class="pb-pos">${S.pos(x[1])}</span><span class="pb-n">${esc(nomDe(x[0]))}${u ? '<small>' + esc(donde(u)) + (cae ? ' · ha caído' : '') + '</small>' : ''}</span><b>${miles(x[1])}</b><i style="--w:${(x[1] / max).toFixed(3)}"></i></li>`; };
+  const v = d.evento, ev = v && v.codigo ? ' ' + (v.tipo === 'milagro' ? 'Milagro: volvió ' : v.tipo === 'escudo' ? 'Escudo para ' : 'Fiesta en ') + '<b>' + esc(nomDe(v.codigo, v.nombre)) + '</b>'
+    + (v.papeletas ? ' (' + papT(v.papeletas) + ')' : '') + (v.tipo === 'escudo' ? ', para el día ' + (d.dia + 1) : '') + '.' : '';
+  return `<div class="pap-dia"><p class="pap-dia-t">Las papeletas del día ${d.dia}</p><p class="pap-dia-s">${papT(tot)} entre ${pueblos(P.length)}, de los comentarios del episodio del día ${d.dia - 1}.${ev}</p>`
+    + `<ol class="pap-barras">${P.slice(0, 10).map(fila).join('')}${k >= 10 ? '<li class="pb-salto" aria-hidden="true">…</li>' + fila(P[k]) : ''}</ol></div>`;
+}
+function papFicha(t, e) {                       // el bloque de la ficha: cerrado, una línea y el botón; abierto, los tres pasos y las papeletas del último día
+  if (!papVale(t, e)) return '';
+  const w = papCuando(), S = papDia(), T = parte(t.n), mia = S ? S.de(t.c) : 0;
+  if (!papAbierto) return `<div class="p3 pap" id="f-pap-caja"><h3>Papeletas gratis <span class="etiqueta">Nuevo</span></h3><div class="p3-cab">${PAP_MINI}<p>Comenta ${T} en el último episodio y pide likes: cada like es una papeleta ${papPara(e, w)}.</p></div>`
+    + `<button type="button" class="boton p3-abre pap-abre" id="f-pap"><span>Consigue papeletas</span><span class="precio">Gratis</span></button></div>`;
+  const F = papFrases(t, e, w), pq = F.length > PAP_FRASES[papTipo(e, w)].length;
+  if (papFrase < 0 || papFrase >= F.length) papFrase = pq ? 0 : Math.floor(Math.random() * F.length);   // al azar: que no comente todo el mundo lo mismo
+  const N = w.N, ult = JUEGO.dias[JUEGO.dias.length - 1], ej = papEjemplo(e === 'eliminado');
+  const cuando = w.cerrado ? `Los del día ${N} ya se han contado: pégalo en el episodio del día ${N + 1} en cuanto salga.` : `Ahora, en el del día ${N}${ult && ult.titulo ? ': «' + esc(ult.titulo) + '»' : ''}.`;
+  return `<div class="p3 pap" id="f-pap-caja" tabindex="-1" role="group" aria-labelledby="f-pap-t"><h3 id="f-pap-t">Papeletas para ${T}</h3>`
+    + (S ? `<p class="pap-ya">${mia ? `En el día ${S.d.dia} tuvo <b>${papT(mia)}</b>: el ${S.pos(mia)}.º de ${pueblos(S.P.length)} con papeletas.` : `En el día ${S.d.dia} no tuvo papeletas. Con muy pocos likes ya puede entrar en el sorteo.`}</p>` : '')
+    + '<ol class="pap-pasos">'
+    + `<li><b class="pap-num" aria-hidden="true">1</b><div><p class="pap-paso">Copia el comentario</p><div class="comenta"><output id="f-pap-texto" aria-live="polite">${esc(F[papFrase])}</output></div><div class="fila pap-bot"><button type="button" class="boton" id="f-pap-copiar">Copiar</button>${F.length > 1 ? '<button type="button" class="chip pap-otra" id="f-pap-otra">Otra frase</button>' : ''}</div></div></li>`
+    + `<li><b class="pap-num" aria-hidden="true">2</b><div><p class="pap-paso">Pégalo en el último episodio</p><p class="pap-cuando">${cuando}</p>${papRedes()}</div></li>`
+    + `<li><b class="pap-num" aria-hidden="true">3</b><div><p class="pap-paso">Pide likes: cada like es una papeleta</p><a class="boton wa" id="f-pap-wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text=' + encodeURIComponent(papWa(t, e, w)))}">Pide likes por WhatsApp</a></div></li></ol>`
+    + (S ? papTabla(t, S) : '') + (ej ? `<p class="pap-ej">${ej}</p>` : '')
+    + `<p class="oro-letra">Gratis: las papeletas no se compran y los apoyos no dan papeletas. Antes de cada episodio se miran los comentarios con más likes del anterior, unos 30 por red, y cada pueblo suma los likes de los que lo nombran. Escribe el pueblo y su provincia, que no haya dudas (si nombras dos pueblos, cuenta para los dos). Cada episodio trae un evento, sorteado con el número de la ONCE entre los pueblos con papeletas, en proporción a sus papeletas: el escudo salva a un pueblo en pie si la catástrofe le toca, la fiesta lo saca de verbena en el episodio y el milagro devuelve al juego a uno caído. Desde el día ${PAP_FIESTA}, siempre fiesta. Tener papeletas no asegura nada: entras en el sorteo.</p>`
+    + '<p class="aviso" id="f-pap-aviso" role="status"></p><button type="button" class="chip" id="f-pap-cerrar">Ahora no</button></div>';
+}
+function abrePap() {                            // lleva la vista y el foco al bloque recién abierto
+  const p = $('f-pap-caja'); if (!p || !papAbierto) return; p.focus({ preventScroll: true });
+  const r = p.getBoundingClientRect(); if (r.top < 8 || r.top > innerHeight * 0.45) scrollTo({ top: Math.max(0, r.top + scrollY - 14), behavior: CALMA ? 'auto' : 'smooth' });
+}
+function repintaPap() {                         // solo el bloque (a las 14:00 cambia dónde hay que comentar)
+  const v = $('f-pap-caja'); if (!v || sel < 0) return; const t = PUEBLOS[sel]; v.outerHTML = papFicha(t, estado(t.c));
+}
+function papAbreEn(g) {                         // abre el bloque en la ficha del pueblo g (si ya se está mirando, sin volar otra vez hasta él)
+  if (g !== sel) { pendiente = 'papeletas'; elige(g, 'mio'); return; }
+  pendiente = ''; $('pap-pista').hidden = true;
+  if (!papAbierto) { papAbierto = true; papFrase = -1; pintaFicha(false); } abrePap();
+  if (!AD && location.hash !== '#pueblo-' + PUEBLOS[g].c) location.hash = 'pueblo-' + PUEBLOS[g].c;
+}
+function pidePap(enfoca) {                      // «Papeletas gratis» sin pueblo: el que se mira o el guardado (si les sirven); si no, al buscador
+  for (const g of [sel, IDX.get(guardado.lee())]) if (g != null && g >= 0 && papVale(PUEBLOS[g], estado(PUEBLOS[g].c))) { papAbreEn(g); return; }
+  pendiente = 'papeletas'; const P = $('pap-pista'); P.textContent = 'Escribe tu pueblo y elígelo en la lista: en su ficha, «Papeletas gratis».'; P.hidden = false;
+  scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
+}
+function pintaPapCta() {                        // bajo el buscador: el botón (con el pueblo guardado, cómo le fue en el último recuento)
+  const b = $('pap-cta'), w = JUEGO && JUEGO.eventos && fase() === 'jugando' ? papCuando() : null, on = !!w && w.k <= PAP_FIN; b.hidden = !on; if (!on) return;
+  const g = IDX.get(guardado.lee()), t = g != null ? PUEBLOS[g] : null, S = papDia();
+  let tt = 'Papeletas gratis: comenta tu pueblo', sm = w.k >= PAP_FIESTA ? 'Cada like a tu comentario es una papeleta para la fiesta del episodio.' : 'Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.';
+  if (t && papVale(t, estado(t.c))) { const n = S ? S.de(t.c) : 0; tt = 'Papeletas gratis para ' + t.n; sm = (S ? 'En el día ' + S.d.dia + (n ? ' tuvo ' + papT(n) : ' no tuvo papeletas') + '. ' : '') + 'Comenta y pide likes: es gratis.'; }
+  $('pap-cta-t').textContent = tt; $('pap-cta-txt').textContent = sm;
+}
+function papTic() {                             // cada segundo (tic): si el bloque está abierto y pasan las 14:00, cambia dónde hay que comentar
+  if (!papAbierto || sel < 0 || !JUEGO || !JUEGO.eventos) { papCerr = null; return; }
+  const w = papCuando(); if (!w) return;
+  if (papCerr !== null && w.cerrado !== papCerr) repintaPap();
+  papCerr = w.cerrado;
+}
+$('pap-cta').addEventListener('click', () => { if (JUEGO) pidePap(true); });
 
 function pintaFicha(conGolpe) {
   const F = $('ficha'), S = $('sello');
-  pintaApoya(); pintaRvCta();
+  pintaApoya(); pintaRvCta(); pintaPapCta();
   $('pista').innerHTML = sel < 0 ? (TOTAL ? '<b>' + miles(TOTAL) + '</b> pueblos, aldeas y parroquias, una casita cada uno. Toca el mapa o escribe el tuyo.' : 'Todos los pueblos de España, una casita cada uno. Toca el mapa o escribe el tuyo.') : 'Toca otra casita para ver cómo va ese pueblo.';
   encajaPista();
   if (sel < 0) { F.hidden = true; S.hidden = true; mono('abajo'); return; }
@@ -2729,7 +2881,7 @@ function pintaFicha(conGolpe) {
   }
   const mio = guardado.lee() === t.c;
   F.innerHTML = `<div class="senal" data-e="${e}"><div class="senal-cartel"${t.n.length > 22 ? ' style="font-size:19px"' : ''}>${T.replace(/\//g, '/<wbr>')}</div><div class="senal-prov">${esc(pv)}</div>${ORO[sel] ? `<div class="senal-oro">${DESTELLO}Pueblo de oro</div>` : ''}${LIDER.has(sel) && PROV[t.p] ? `<div class="senal-oro senal-n1">${MEDALLA}N.º 1 de ${esc(PROV[t.p].n)}</div>` : ''}<div class="senal-patas"><i></i><i></i></div></div>
-    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${rvFicha(t, e)}${tuneoFicha(t, e)}${oroFicha(t, e)}${p3Ficha(t, e)}${postalFicha(t, e)}${mjFicha(t)}<hr class="sep">
+    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${papFicha(t, e)}${rvFicha(t, e)}${tuneoFicha(t, e)}${oroFicha(t, e)}${p3Ficha(t, e)}${postalFicha(t, e)}${mjFicha(t)}<hr class="sep">
     <div class="fila"><button type="button" class="boton blanco" id="f-guardar">${mio ? 'Dejar de guardarlo' : 'Guardar como mi pueblo'}</button>
     <button type="button" class="boton blanco" id="f-compartir">${navigator.share ? 'Compartir' : 'Copiar enlace'}</button>${e !== 'nojuega' && !JUEGO.demo ? `<a class="boton wa" href="${esc(waHref(sel))}" target="_blank" rel="noopener">Pide apoyo por WhatsApp</a>` : ''}</div>
     <p class="aviso" id="f-aviso" role="status"></p>`;
@@ -2745,7 +2897,14 @@ $('ficha').addEventListener('click', async (ev) => {
   const b = ev.target.closest('button, #f-pagar, #f-tpagar, #f-p3pagar, #f-rvpagar'); if (!b || sel < 0) return;
   const t = PUEBLOS[sel], aviso = (m) => { $('f-aviso').textContent = m; }, avisoPago = (m) => { $('f-pago-aviso').textContent = m; };
   const pideNombre = () => { avisoPago('Escribe primero el nombre que quieres que salga, con letras o números.'); $('f-nombre').focus(); };
-  if (b.id === 'f-rv') { relevo = true; rvOtro = ''; pintaFicha(false); abreRv(); }                        // «El relevo»
+  if (b.id === 'f-pap') { papAbierto = true; papFrase = -1; pintaFicha(false); abrePap(); }                 // «Papeletas gratis»
+  else if (b.id === 'f-pap-cerrar') { papAbierto = false; pintaFicha(false); if ($('f-pap')) $('f-pap').focus({ preventScroll: true }); }
+  else if (b.id === 'f-pap-otra') { const F = papFrases(t, estado(t.c), papCuando()); papFrase = (papFrase + 1) % F.length; const o = $('f-pap-texto'), c = $('f-pap-copiar'); if (o) o.textContent = F[papFrase]; if (c) c.textContent = 'Copiar'; $('f-pap-aviso').textContent = ''; }
+  else if (b.id === 'f-pap-copiar') {
+    const o = $('f-pap-texto'), av = $('f-pap-aviso'); if (!o) return;
+    if (await copia(o.textContent)) { b.textContent = 'Copiado'; av.textContent = 'Comentario copiado. Pégalo en el último episodio y pide likes.'; setTimeout(() => { if (b.isConnected) b.textContent = 'Copiar'; }, 2500); }
+    else { const r = document.createRange(); r.selectNodeContents(o); const s = getSelection(); s.removeAllRanges(); s.addRange(r); av.textContent = 'No se ha podido copiar solo. El texto está seleccionado: cópialo tú.'; }
+  } else if (b.id === 'f-rv') { relevo = true; rvOtro = ''; pintaFicha(false); abreRv(); }                        // «El relevo»
   else if (b.id === 'f-rv-cerrar') { relevo = false; rvOtro = ''; pintaFicha(false); if ($('f-rv')) $('f-rv').focus({ preventScroll: true }); }
   else if (b.classList.contains('rv-op')) rvPon(b.dataset.c);
   else if (b.id === 'f-rv-otro') { rvOtro = ''; repintaRv('#f-rvq'); }
@@ -2793,7 +2952,7 @@ $('ficha').addEventListener('click', async (ev) => {
     const mio = guardado.lee() === t.c;
     if (!guardado.pon(mio ? null : t.c)) { aviso('Este navegador no deja guardar datos. Usa «' + $('f-compartir').textContent + '» y guarda el enlace.'); return; }
     b.textContent = mio ? 'Guardar como mi pueblo' : 'Dejar de guardarlo';
-    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles(); pintaRvCta();
+    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles(); pintaRvCta(); pintaPapCta();
   } else if (b.id === 'f-mj') mjAbre(sel, 0);
   else if (b.id === 'f-postal') { postal = true; pintaFicha(false); abrePostal(); }
   else if (b.id === 'f-postal-cerrar') { postal = false; pintaFicha(false); if ($('f-postal')) $('f-postal').focus({ preventScroll: true }); }
@@ -2888,6 +3047,8 @@ function elige(i, desde) {
   tuneoPack = quiere === 'combo' && JUEGO.pago.combo && estado(t.c) !== 'eliminado' ? 'combo' : '1';
   postal = quiere === 'postal' && vale; $('postal-pista').hidden = true; $('mj-pista').hidden = true; $('p3-pista').hidden = true;
   pueblos3 = quiere === 'oroPueblos' && vale && !!(JUEGO.pago.oroPueblos || JUEGO.pago.navidadPueblos); if (pueblos3) p3Abre(t);
+  papAbierto = quiere === 'papeletas' && papVale(t, estado(t.c)); papFrase = -1; $('pap-pista').hidden = true;   // «Papeletas gratis»
+  if (quiere === 'papeletas' && !papAbierto && cae && JUEGO.eventos && fase() === 'jugando') { const P = $('pap-pista'); P.textContent = t.n + ' ha caído y ya no quedan milagros: las papeletas son para los pueblos en pie. Escribe otro y elígelo en la lista.'; P.hidden = false; pendiente = 'papeletas'; }
   q.value = t.n; $('q-borrar').hidden = false; cierraLista();
   const medio = Math.max(t.a ? 7 : 12, Math.min(250, radioVecinos(i) * 1.75));      // con las aldeas hay sitios con casitas a 200 m: se acerca más
   vuela(t.x, t.y, Math.min(W, H * 1.15) / base / 2 / medio);
@@ -2899,11 +3060,12 @@ function elige(i, desde) {
   else if (postal) { q.blur(); abrePostal(); }
   else if (pueblos3) { q.blur(); abreP3(); }
   else if (relevo) { q.blur(); abreRv(); }
+  else if (papAbierto) { q.blur(); abrePap(); }
   else if (desde === 'ranking') { const d = matchMedia('(max-width: 939px)').matches ? $('buscar') : $('juego'); scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); $('ficha').focus({ preventScroll: true }); }
   else if (desde === 'busca' && matchMedia('(max-width: 939px)').matches) { q.blur(); scrollTo({ top: $('buscar').getBoundingClientRect().top + scrollY - 10, behavior: CALMA ? 'auto' : 'smooth' }); }
 }
 function suelta() {
-  sel = -1; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; tuneoCosa = ''; cesta = []; q.value = ''; $('q-borrar').hidden = true; cierraLista(); pintaFicha(false); vuela(MAPA.w / 2, MAPA.h / 2, 1);
+  sel = -1; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; papAbierto = false; tuneoCosa = ''; cesta = []; q.value = ''; $('q-borrar').hidden = true; cierraLista(); pintaFicha(false); vuela(MAPA.w / 2, MAPA.h / 2, 1);
   if (/^#pueblo-/.test(location.hash)) { try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { location.hash = ''; } }
 }
 $('ver-todo').addEventListener('click', () => vuela(MAPA.w / 2, MAPA.h / 2, 1));
@@ -3860,9 +4022,9 @@ function demo(f) {
   j.recientes = [['13082', 'vecino', 1, '', 0.3], ['13028', 'navidad', 1, '', 0.5], ['13019', 'flores', 3, '', 0.9], ['27051', 'tuneo', 1, 'ciguena', 1.2], ['13005', 'oro', 2, '', 3], ['41095', 'tuneo', 1, 'paraguas', 5.5], ['03031', 'oro', 1, '', 27], ['22130', 'tuneo', 2, 'boina', 51]]
     .map(([c, t, n, k, h]) => ({ c, t, n, k, s: Math.round(ya - h * 3600) }));
   j.relevos = { 13082: { 13019: 2, 13061: 1 } };   // el relevo: dos pueblos caídos se lo han pasado al primero
-  JUEGO = prepara(j); pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; rvOtro = rvPara = ''; tuneoCosa = ''; cesta = []; $('demo').hidden = false; refresca();
+  JUEGO = prepara(j); pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; papAbierto = false; rvOtro = rvPara = ''; tuneoCosa = ''; cesta = []; $('demo').hidden = false; refresca();
 }
-$('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; rvOtro = rvPara = ''; tuneoCosa = ''; cesta = []; $('demo').hidden = true; refresca(); });
+$('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; papAbierto = false; rvOtro = rvPara = ''; tuneoCosa = ''; cesta = []; $('demo').hidden = true; refresca(); });
 function leeHash() {
   const h = location.hash.slice(1); let m;
   if (MJ && !mjHash(location.hash, MJ.c)) mjCierra(false);   // «atrás» (u otro enlace) con el minijuego abierto: se cierra
@@ -3880,7 +4042,10 @@ function leeHash() {
     if (i != null) { if (JUEGO.pago.relevo && estado(PUEBLOS[i].c) === 'eliminado') rvAbreEn(i); else { pendiente = 'relevo'; elige(i, 'hash'); } } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], rv: true, rvo: m[2] || '' }; }
   else if ((m = /^relevo-a-(\d{5}|\d{11})$/.exec(h))) { rvPara = m[1]; pideRv(false); }       // «pásale el relevo a…»: falta saber cuál es el pueblo caído
   else if (h === 'relevo') { rvPara = ''; pideRv(false); }
-  else if (h === 'adivina') { if (!AD) advAbre(); }                                      // «El pueblo del día»
+  else if ((m = /^papeletas-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]);       // «Papeletas gratis» de un pueblo (el enlace de «Pide likes por WhatsApp»)
+    if (i != null) { if (papVale(PUEBLOS[i], estado(PUEBLOS[i].c))) papAbreEn(i); else { pendiente = 'papeletas'; elige(i, 'hash'); } } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], pap: true }; }
+  else if (h === 'papeletas') pidePap(false);
+  else if (h === 'adivina') { if (!AD) advAbre(); }                                    // «El pueblo del día»
   else if ((m = /^ranking-(\d{2})$/.exec(h))) { const k = PROV.findIndex((p) => p.id === m[1]); if (k >= 0) verProv(k); }   // enlace directo al ranking de una provincia (código INE: #ranking-49 es Zamora)
   else if ((m = /^demo-(inscripcion|cerrado|listo|jugando|final)$/.exec(h))) demo(m[1]);
 }

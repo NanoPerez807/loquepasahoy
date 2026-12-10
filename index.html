@@ -511,6 +511,7 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 .cosa[aria-pressed="true"]{background:var(--sol);box-shadow:0 0 0 2px var(--tinta),0 3px 0 2px var(--tinta)}
 .tuneo-elegido{display:grid;gap:10px;width:100%}
 .tuneo-sube{display:grid;gap:8px;justify-items:start;margin:0;padding:10px 12px;border:2px dashed var(--tinta);border-radius:12px;background:#fff9dd;font-size:14px;line-height:1.35}
+.tuneo-completa{margin-top:8px;background:#fff3c4}
 .tuneo-sube .chip.sube{min-height:40px;background:#fff;font-weight:800}
 .tpacks{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;width:100%}
 .tpack{display:grid;justify-items:center;gap:1px;min-width:0;padding:7px 4px 8px;border:2px solid var(--tinta);border-radius:12px;background:#fff;color:var(--tinta);font:inherit;line-height:1.15;cursor:pointer;box-shadow:0 3px 0 var(--tinta)}
@@ -2304,12 +2305,20 @@ function lookCesta(L) {                    // cómo le queda la casita con lo de
   for (const k of ORDEN_COSAS) if (c[k] > mx) { mx = c[k]; cab = k; }
   return cab ? conCosa(R, cab) : R;
 }
-function sugiereSubir(P, OP, cae) {         // «sube de pack»: lo que ahorra pasar al siguiente pack de tuneos (todo sale de PRECIO; sin presión)
-  const i = OP.findIndex((x) => x.p === P.p), S = P.p === 'combo' ? null : OP[i + 1];
-  if (!S || S.p === 'combo') return '';
-  const ahorra = S.n * PRECIO.tuneo - PRECIO[S.m], mas = S.n - P.n, cuesta = PRECIO[S.m] - PRECIO[P.m];
-  return `<p class="tuneo-sube"><span>Con <b>${S.n} tuneos</b> pagas ${eur(PRECIO[S.m])} en vez de ${eur(S.n * PRECIO.tuneo)}: ahorras ${eur(ahorra)}. ${mas === 1 ? '1 más' : mas + ' más'} por ${eur(cuesta)}.</span>`
-    + `<button type="button" class="chip sube" data-p="${S.p}">Pasar a ${S.n} tuneos</button></p>`;
+function sugiereSubir(P, OP, cae) {         // «sube de pack» y «completa tu pueblo»: lo que ahorra pasar al siguiente pack de tuneos y, desde 3 y 5, al combo (todo sale de PRECIO; sin presión)
+  const i = OP.findIndex((x) => x.p === P.p), S = P.p === 'combo' ? null : OP[i + 1], C = OP.find((x) => x.p === 'combo');
+  let h = '';
+  if (S && S.p !== 'combo') {
+    const ahorra = S.n * PRECIO.tuneo - PRECIO[S.m], mas = S.n - P.n, cuesta = PRECIO[S.m] - PRECIO[P.m];
+    h += `<p class="tuneo-sube"><span>Con <b>${S.n} tuneos</b> pagas ${eur(PRECIO[S.m])} en vez de ${eur(S.n * PRECIO.tuneo)}: ahorras ${eur(ahorra)}. ${mas === 1 ? '1 más' : mas + ' más'} por ${eur(cuesta)}.</span>`
+      + `<button type="button" class="chip sube" data-p="${S.p}">Pasar a ${S.n} tuneos</button></p>`;
+  }
+  if (C && (P.p === '3' || P.p === '5')) {
+    const sep = PRECIO.oro + PRECIO.packNavidad + PRECIO.packTuneos, ahorra = sep - PRECIO.combo;
+    h += `<p class="tuneo-sube tuneo-completa"><span><b>Completa tu pueblo:</b> el combo (${eur(PRECIO.combo)}) suma oro y la Navidad completa a 5 tuneos. Por separado serían ${eur(sep)}${ahorra > 0 ? ': ahorras ' + eur(ahorra) : ''}.</span>`
+      + `<button type="button" class="chip sube" data-p="combo">Pasar al combo</button></p>`;
+  }
+  return h;
 }
 function tuneoFicha(t, e) {                  // el bloque de los tuneos: la casita con lo que lleva y, abierta, la tienda (1 € cada cosa)
   const J = JUEGO, L = LOOK[sel], T = parte(t.n), puede = e !== 'nojuega' && !!J.pago.tuneo;

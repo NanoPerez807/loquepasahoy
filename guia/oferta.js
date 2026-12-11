@@ -12,19 +12,20 @@
      [data-solo-oferta]   solo se ve mientras quedan a 19 €
      [data-sin-oferta]    solo se ve cuando ya no quedan
    La barra de abajo (.barra-oferta) sale sola; en la página de la guía, solo cuando el botón grande no se ve.
-   11-12-2026: vendidas las 3 a 19 €. Desde entonces la guía sale a 40 € aunque no se pueda leer data/cobros.json. */
+   11-12-2026: vendidas las 3, el usuario abre 5 más a 19 € con el PDF nuevo («ponerla a 19 de nuevo y poner que quedan 5… y luego a 40»):
+   el MISMO enlace de 19 €, con el límite de Stripe subido de 3 a 8 compras. */
 (() => {
 'use strict';
 const OFERTA = {
-  plazas: 3,                                                                        // las 3 primeras compras desde el 30-11-2026
-  oferta: { precio: 19, enlace: 'https://buy.stripe.com/8x2eV57mBelD2n97JDdnW0h' },   // plink_1UhXud1p5e7gGFT3KdJc96xp (metadata precio «oferta19»; se cierra solo a las 3)
+  plazas: 8,                                                                        // 3 desde el 30-11-2026 (vendidas) + 5 desde el 11-12-2026 (límite del enlace: 8)
+  oferta: { precio: 19, enlace: 'https://buy.stripe.com/8x2eV57mBelD2n97JDdnW0h' },   // plink_1UhXud1p5e7gGFT3KdJc96xp (metadata precio «oferta19»; se cierra solo a las 8)
   normal: { precio: 40, enlace: 'https://buy.stripe.com/8x26ozcGVcdv2n9e81dnW0i' },   // plink_1UhXuj1p5e7gGFT38eRud9cU (metadata precio «normal40»)
 };
 const NB = ' ';
 const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = s => document.querySelectorAll(s);
 const euros = n => n + NB + '€';
-let vendidas = OFERTA.plazas;   // 11-12-2026: ya se vendieron las 3 (si cobros.json dijera menos, volvería a ofrecerlas)
+let vendidas = 3;   // las vendidas al abrir las 5 nuevas (11-12-2026); el número bueno llega de data/cobros.json
 const quedan = () => Math.max(0, OFERTA.plazas - vendidas);
 const quedanTxt = q => (q === 1 ? 'Queda 1' : 'Quedan ' + q) + ' a este precio';
 

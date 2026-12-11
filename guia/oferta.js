@@ -11,7 +11,8 @@
      [data-quedan]        cuántas quedan a 19 € («3»)
      [data-solo-oferta]   solo se ve mientras quedan a 19 €
      [data-sin-oferta]    solo se ve cuando ya no quedan
-   La barra de abajo (.barra-oferta) sale sola; en la página de la guía, solo cuando el botón grande no se ve. */
+   La barra de abajo (.barra-oferta) sale sola; en la página de la guía, solo cuando el botón grande no se ve.
+   11-12-2026: vendidas las 3 a 19 €. Desde entonces la guía sale a 40 € aunque no se pueda leer data/cobros.json. */
 (() => {
 'use strict';
 const OFERTA = {
@@ -23,7 +24,7 @@ const NB = ' ';
 const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = s => document.querySelectorAll(s);
 const euros = n => n + NB + '€';
-let vendidas = 0;
+let vendidas = OFERTA.plazas;   // 11-12-2026: ya se vendieron las 3 (si cobros.json dijera menos, volvería a ofrecerlas)
 const quedan = () => Math.max(0, OFERTA.plazas - vendidas);
 const quedanTxt = q => (q === 1 ? 'Queda 1' : 'Quedan ' + q) + ' a este precio';
 

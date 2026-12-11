@@ -673,6 +673,47 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 .pap .aviso:empty{display:none}
 @media (max-width:359px){.pap-pasos>li{grid-template-columns:minmax(0,1fr)}.pap-num{display:none}.pap-barras li{grid-template-columns:20px minmax(0,1fr) auto;gap:6px;padding:5px 6px 10px}.pap-barras i{left:32px;width:calc((100% - 38px) * var(--w,0))}}
 
+/* ---------- «Cara a cara» (desde el 11-12-2026): tu pueblo contra el de un colega (quién aguanta más, quién lo tiene más tuneado y quién tiene más papeletas). Gratis: no es un producto */
+.cc-cta .pc-ico{background:linear-gradient(90deg,var(--sol) 0 50%,#ff8a99 50%)}
+.cc-cta:not([hidden])~.postal-cta{margin-top:10px}
+.p3.cc{background:linear-gradient(90deg,var(--sol) 0 50%,var(--tejado) 50%) top/100% 8px no-repeat,#fff}
+.p3-mini.cc-mini{background:linear-gradient(100deg,#fff3c4 0 50%,#ffe3e8 50%)}
+.boton.cc-abre{background:var(--sol)}
+.cc-par{display:grid;gap:2px;width:100%}
+.cc-lado{display:flex;align-items:center;gap:10px;min-width:0;padding:6px 10px 6px 6px;border:2px solid var(--tinta);border-radius:12px}
+.cc-lado.a{background:#fff6d1}.cc-lado.b{background:#ffeef1}
+.cc-casa{flex:none;width:88px;height:66px;border-radius:8px;background:radial-gradient(ellipse 80% 30% at 50% 82%,#e9cf86 0 98%,transparent 100%),#fbf0cf}
+.cc-n{flex:1;min-width:0;font-weight:900;font-size:16.5px;line-height:1.2;overflow-wrap:anywhere}
+.cc-n small{display:block;margin-top:1px;font-weight:600;font-size:13px;color:#3f4768}
+.cc-est{display:inline-block;margin-top:5px;padding:2px 9px 1px;border:2px solid var(--tinta);border-radius:999px;background:var(--cesped);font-weight:900;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.cc-est.cae{background:#ff8a99}.cc-est.gan{background:var(--brillo)}
+.ficha .cc-vs{display:flex;align-items:center;gap:10px;width:100%;max-width:none;margin:0;font-size:15px}
+.cc-vs::before,.cc-vs::after{content:'';flex:1;height:3px;border-radius:2px;background:var(--tinta)}
+.cc-vs b{display:grid;place-items:center;width:40px;height:40px;border:3px solid #fff;border-radius:50%;background:var(--tinta);color:var(--sol);font-weight:900;letter-spacing:-.02em;transform:rotate(-8deg);box-shadow:0 0 0 2px var(--tinta)}
+.ficha .cc-km{margin-top:-6px;font-size:14px;font-weight:600;color:#3f4768}
+.cc-fila{display:grid;gap:6px;width:100%;padding:10px 10px 9px;border:2px dashed #9aa2bd;border-radius:12px;background:#fbfaf3}
+.ficha .cc-q{font-weight:900;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#3f4768}
+.cc-barras{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.cc-barras li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:6px 8px 12px;border-radius:9px;font-weight:800;font-size:15px;line-height:1.2}
+.cc-barras li.gana{background:#fff3c4;box-shadow:inset 0 0 0 2px var(--tinta)}
+.cc-bn{min-width:0;overflow-wrap:anywhere}
+.cc-camino{display:block;margin-top:3px;font-size:14px;line-height:1.35;letter-spacing:.02em;overflow-wrap:anywhere}
+.cc-barras b{font-weight:900;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cc-barras b small{display:block;margin-top:1px;font-weight:600;font-size:12px;color:#5d6480;white-space:normal}
+.cc-barras i{position:absolute;left:8px;bottom:4px;width:calc((100% - 16px) * var(--w,0));min-width:4px;height:5px;border-radius:3px;background:#c3c8d8}
+.cc-barras li.a i{background:#e5a600}.cc-barras li.b i{background:var(--tejado)}
+.cc-copa{vertical-align:-3px;margin-right:4px}
+.ficha .cc-nota{font-size:13.5px;line-height:1.4;color:#2f3759}
+.ficha .cc-nota a{color:var(--tinta);font-weight:800}
+.ficha .cc-emp{font-weight:900;font-size:13px;color:#3f4768}
+.ficha .cc-veredicto{width:100%;max-width:none;padding:12px 14px;border-radius:12px;background:var(--tinta);color:#fff;font-weight:700;font-size:16px;line-height:1.4;text-align:center;text-wrap:balance}
+.cc-veredicto b{color:var(--sol);font-weight:900}
+.cc-bot{width:100%}
+.cc .boton.wa{flex:1 1 100%;min-height:50px}
+.p3 .chip.cc-chip{min-height:40px;padding:0 14px;font-size:14px}
+.cc .aviso:empty{display:none}
+@media (max-width:359px){.cc-casa{width:72px;height:54px}.cc-lado{gap:8px}.cc-barras li{padding:6px 6px 12px}}
+
 /* ---------- minijuego «¡Defiende tu pueblo!» (gratis, desde el 05-12-2026): botón bajo el buscador, bloque en la ficha y la partida a pantalla completa */
 .mj-cta{margin-top:10px}
 .mj-cta .pc-ico{background:#2b2794}
@@ -880,8 +921,10 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
         <ul class="lista" id="q-lista" role="listbox" aria-label="Pueblos" hidden></ul>
       </div>
       <p class="oculto" id="q-estado" role="status" aria-live="polite"></p>
-      <button type="button" class="postal-cta pap-cta" id="pap-cta" data-eventos hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8.3 1.9h7.4v10.2H8.3z" fill="#fff" stroke="#0b1736" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.2 4.9h3.6M10.2 7.6h3.6" stroke="#0b1736" stroke-width="1.3" stroke-linecap="round"/><path d="M3.6 10.6h16.8v10.6H3.6z" fill="#19b3df" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10.6h9.2" stroke="#0b1736" stroke-width="2.7" stroke-linecap="round"/><path d="M8.6 15.9h6.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="pc-t"><span id="pap-cta-t">Papeletas gratis: comenta tu pueblo</span><small id="pap-cta-txt">Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.</small></span><span class="etiqueta">Nuevo</span></button>
+      <button type="button" class="postal-cta pap-cta" id="pap-cta" data-eventos hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8.3 1.9h7.4v10.2H8.3z" fill="#fff" stroke="#0b1736" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.2 4.9h3.6M10.2 7.6h3.6" stroke="#0b1736" stroke-width="1.3" stroke-linecap="round"/><path d="M3.6 10.6h16.8v10.6H3.6z" fill="#19b3df" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10.6h9.2" stroke="#0b1736" stroke-width="2.7" stroke-linecap="round"/><path d="M8.6 15.9h6.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="pc-t"><span id="pap-cta-t">Papeletas gratis: comenta tu pueblo</span><small id="pap-cta-txt">Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.</small></span></button>
       <p class="postal-pista" id="pap-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Papeletas gratis».</p>
+      <button type="button" class="postal-cta cc-cta" id="cc-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M2.6 13.3 6.5 8.6l3.9 4.7v7.4H2.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.6 13.3l3.9-4.7 3.9 4.7v7.4h-7.8z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 1.8 10.4 8.6h3.2l-2.4 6.6" fill="none" stroke="#0b1736" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="cc-cta-t">Cara a cara: tu pueblo contra el de un colega</span><small id="cc-cta-txt">Gratis. ¿Cuál aguanta más? Compáralos y rétale por WhatsApp.</small></span><span class="etiqueta">Nuevo</span></button>
+      <p class="postal-pista" id="cc-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Cara a cara».</p>
       <button type="button" class="postal-cta" id="postal-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3.5 5.2 12.6h3.3L4 19.5h16l-4.5-6.9h3.3z" fill="#19c592" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.6 19.5h2.8v3h-2.8z" fill="#c48a43" stroke="#0b1736" stroke-width="1.4"/><circle cx="12" cy="3.4" r="2.1" fill="#ffd43b" stroke="#0b1736" stroke-width="1.2"/></svg></span><span class="pc-t">Haz la postal de Navidad de tu pueblo<small>Gratis, con su casita tal y como está en el mapa.</small></span></button>
       <p class="postal-pista" id="postal-pista" hidden>Escribe tu pueblo y elígelo en la lista: se abre su postal.</p>
       <button type="button" class="postal-cta mj-cta" id="mj-cta"><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M13.6 1.8 4.8 13.4h5.7L8.9 22.2l10.2-12.6h-5.9z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="pc-t">Minijuego: ¡defiende tu pueblo!<small>Gratis. Para las catástrofes de los episodios.</small></span></button>
@@ -1213,7 +1256,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>
       <a href="https://www.youtube.com/@loquepasa-hoy">YouTube</a>
     </nav>
-    <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad también se hace en tu dispositivo y no se sube a ningún sitio, y el minijuego guarda tu récord solo en este navegador, igual que «El pueblo del día» guarda tus intentos y tu racha. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador, igual que los pueblos que eliges en «Para tus pueblos». El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viajan el pueblo o los pueblos que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
+    <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad y la imagen del «Cara a cara» también se hacen en tu dispositivo y no se suben a ningún sitio, y el minijuego guarda tu récord solo en este navegador, igual que «El pueblo del día» guarda tus intentos y tu racha. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador, igual que los pueblos que eliges en «Para tus pueblos». El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viajan el pueblo o los pueblos que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
     <p><b>Apoyos.</b> <a href="#condiciones">Condiciones de los apoyos</a>. Contacto por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</p>
     <p><b>Mapa.</b> Obra derivada de Equipamiento Geográfico de Referencia Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> <a href="https://www.ign.es">ign.es</a>, a través del paquete es-atlas. Pueblos, aldeas y parroquias: Nomenclátor Geográfico de Municipios y Entidades de Población (2026), © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
   </div>
@@ -1600,7 +1643,7 @@ function sumaAldeas(A) {                    // data/aldeas.json (lo escribe web-
   EST = new Uint8Array(PUEBLOS.length); ORO = new Uint16Array(PUEBLOS.length); VX = new Float32Array(PUEBLOS.length); VY = new Float32Array(PUEBLOS.length); VIS = new Int32Array(PUEBLOS.length);
   for (const e of document.querySelectorAll('[data-total]')) e.textContent = miles(TOTAL);
   refresca();
-  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } else if (ESPERA.pap) pendiente = 'papeletas'; elige(g, 'hash'); } }
+  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } else if (ESPERA.pap) pendiente = 'papeletas'; else if (ESPERA.cc) { pendiente = 'cara'; ccPara = ESPERA.cco || ''; } elige(g, 'hash'); } }
   ESPERA = null;
   if (!lista.hidden && document.activeElement === q && norm(q.value)) abreLista(busca(q.value));
 }
@@ -2863,9 +2906,255 @@ function papTic() {                             // cada segundo (tic): si el blo
 }
 $('pap-cta').addEventListener('click', () => { if (JUEGO) pidePap(true); });
 
+/* ---------- «Cara a cara» (desde el 11-12): tu pueblo contra el de un colega. Compara quién aguanta más (lo decide el sorteo de cada día), quién lo tiene más
+   tuneado (sus puntos del ranking) y quién tiene más papeletas (los likes de sus comentarios, sumando todos los días), y lo manda por WhatsApp con una imagen
+   y el enlace #cara-<uno>-<otro>. No es un producto: gratis, sin nada de pago dentro; no da puntos ni cambia el sorteo. No guarda nada en el navegador: la
+   imagen se hace aquí y solo sale si se comparte. Enlaces: #cara (el pueblo que se mira o el guardado), #cara-13082 y #cara-13082-13078 (ya con el rival). */
+let ccAbierto = false, ccOtro = '', ccPara = '', ccImg = null, ccImgDe = '', ccPintado = '', CC_CV = null, ccOps = [], ccAct = -1;   // abierto · el rival · el de un enlace · la imagen (File) y de qué par es · el par pintado en el lienzo · el buscador
+const ccHay = () => { const f = fase(); return f === 'jugando' || f === 'final'; };
+const ccVale = (c) => { if (!IDX.has(c)) return false; const e = estado(c); return e === 'enpie' || e === 'eliminado' || e === 'ganador'; };
+const COPA = '<svg class="cc-copa" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8h10v5.8a5 5 0 0 1-10 0z" fill="#ffc526" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 4.8H3.6a3.6 3.6 0 0 0 4.2 4.8M17 4.8h3.4a3.6 3.6 0 0 1-4.2 4.8" fill="none" stroke="#0b1736" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13.6v3.6M8.2 21.2h7.6l-.9-4H9.1z" fill="#ffc526" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const CC_ICO = [[/calcetin/, '🧦'], [/retumbar|gigante/, '🦶'], [/albondiga/, '🧆'], [/lagrima/, '😢'], [/escano/, '🪑'], [/cerveza/, '🍺'], [/bogavante/, '🦞'], [/thunder|espada|rayo|tormenta/, '⚡'],
+  [/paella/, '🥘'], [/chancla/, '🩴'], [/\bbolas?\b/, '🐉'], [/mago|bruja/, '🧙'], [/zombi/, '🧟'], [/hacia arriba|gravedad|espacio/, '🚀'], [/meteor|asteroide/, '☄️'], [/volcan|\blava\b/, '🌋'],
+  [/tsunami|\bolas?\b|inunda|diluvio/, '🌊'], [/fuego|incendio|llamas/, '🔥'], [/nieve|hielo|helad|congela/, '❄️'], [/tornado|huracan|viento/, '🌪️'], [/lluvia|granizo/, '🌧️'], [/alien|ovni|marcian/, '🛸'],
+  [/dinosaurio/, '🦖'], [/robot/, '🤖'], [/terremoto|temblor/, '🫨']];   // un dibujo por catástrofe, según el título del episodio (lo que no se reconozca, 💥)
+const ccIco = (d) => { const s = norm(d.titulo || ''); for (const [r, e] of CC_ICO) if (r.test(s)) return e; return '💥'; };
+const diasT = (n) => (n === 1 ? '1 día' : miles(n) + ' días');
+function ccDe(i) {                              // lo que se compara de un pueblo: el día que cayó (0: sigue en pie), sus puntos y su puesto en el ranking y sus papeletas de todos los días
+  const t = PUEBLOS[i], J = JUEGO, e = estado(t.c), d = J.caidos.get(t.c), cae = e === 'eliminado' ? (d ? d.dia : J.dia) : 0;
+  let pap = 0; for (const x of J.dias) if (x.papeletas) pap += Math.max(0, Math.floor(+x.papeletas[t.c]) || 0);
+  return { i, t, e, cae, gana: e === 'ganador', dias: cae ? cae - 1 : J.dia, pts: PUN[i] || 0, pos: PPOS.has(i) ? PPOS.get(i) + 1 : 0, pap, mil: J.milagros.get(t.c) || null };
+}
+function ccAguante(A, B) {                      // 1: gana A · -1: gana B · 0: empate (los dos en pie, de momento, o caídos el mismo día)
+  if (A.gana || B.gana) return A.gana ? 1 : -1;
+  if (!A.cae || !B.cae) return !A.cae && !B.cae ? 0 : !A.cae ? 1 : -1;
+  return Math.sign(A.cae - B.cae);
+}
+function ccFallo(A, B) {                        // el veredicto: { r, a: quién gana (o empate), b: por qué }
+  const r = ccAguante(A, B), G = r > 0 ? A : B, P = r > 0 ? B : A, n = G.cae - P.cae;
+  if (!r) return A.cae ? { r, a: 'Empate', b: 'los dos cayeron el día ' + A.cae + '.' } : { r, a: 'De momento, empate', b: 'los dos siguen en pie. ¿Cuál cae antes? Lo decide el sorteo de cada día.' };
+  return { r, g: G, a: 'Gana ' + G.t.n, b: G.gana ? 'es el último pueblo en pie.' : !G.cae ? 'sigue en pie y ' + P.t.n + ' cayó el día ' + P.cae + '.' : 'aguantó ' + (n === 1 ? 'un día' : n + ' días') + ' más que ' + P.t.n + '.' };
+}
+function ccCamino(c) {                          // un dibujo por catástrofe superada; 🛡️ el día que le salvó el escudo, 💀 la que lo tiró y ✨ si volvió con un milagro
+  let s = '', vivo = true;
+  for (const d of JUEGO.dias) {
+    if (vivo) { const u = d.escudo_usado;
+      if ((d.caidos || []).some((x) => String(x) === c)) { s += '💀'; vivo = false; }
+      else s += u && u.salvado && String(u.codigo) === c ? '🛡️' : ccIco(d); }
+    const v = d.evento; if (!vivo && v && v.tipo === 'milagro' && String(v.codigo) === c) { s += '✨'; vivo = true; }
+  }
+  return s;
+}
+const ccEst = (X) => (X.gana ? 'ha ganado' : X.cae ? 'cayó el día ' + X.cae : X.mil ? 'en pie: volvió con un milagro' : 'sigue en pie');
+function ccSugiere(i) {                         // contra quién: tu pueblo guardado, su rival del último pique, su municipio (si es una aldea), los 3 municipios más cerca y el n.º 1 de su provincia
+  const t = PUEBLOS[i], S = [], pon = (k, por, dia) => { if (k != null && k >= 0 && k !== i && !S.some((s) => s.i === k) && ccVale(PUEBLOS[k].c)) S.push({ i: k, por, dia }); };
+  const g = IDX.get(guardado.lee()); if (g != null) pon(g, 'tuyo');
+  const Q = JUEGO.piques.get(t.c); if (Q && Q.length) { const x = Q[Q.length - 1]; pon(IDX.get(x.a === t.c ? x.b : x.a), 'pique', x.dia); }
+  if (t.a && t.m >= 0) pon(t.m, 'mun');
+  const C = [];
+  for (let k = 0; k < N_MUN; k++) { if (k === i || (t.a && k === t.m)) continue; const d = (PUEBLOS[k].x - t.x) ** 2 + (PUEBLOS[k].y - t.y) ** 2;
+    if (C.length < 3 || d < C[C.length - 1][0]) { C.push([d, k]); C.sort((a, b) => a[0] - b[0]); if (C.length > 3) C.pop(); } }
+  for (const [, k] of C) pon(k, 'cerca');
+  const L = PROVR.get(t.p); if (L && L.length && L[0] !== i) pon(L[0], 'lider');
+  return S.slice(0, 6);
+}
+function ccFicha(t, e) {                        // el bloque de la ficha: cerrado, una miniatura y el botón; abierto, contra quién; con el rival elegido, el cara a cara
+  if (!ccHay() || !ccVale(t.c)) return '';
+  const T = parte(t.n);
+  if (!ccAbierto) return `<div class="p3 cc" id="f-cc-caja"><h3>Cara a cara <span class="etiqueta">Nuevo</span></h3><div class="p3-cab"><canvas class="p3-mini cc-mini" id="f-ccmini" width="120" height="66" aria-hidden="true"></canvas><p>¿Quién aguanta más: ${T} o el pueblo de tu colega? Compáralos y rétale por WhatsApp.</p></div>`
+    + `<button type="button" class="boton p3-abre cc-abre" id="f-cc"><span>Elige el rival</span><span class="precio">Gratis</span></button></div>`;
+  const o = ccOtro && ccOtro !== t.c && ccVale(ccOtro) ? IDX.get(ccOtro) : -1;
+  let h = `<div class="p3 cc" id="f-cc-caja" tabindex="-1" role="group" aria-labelledby="f-cc-t">`;
+  if (o < 0) {
+    ccOtro = ''; const S = ccSugiere(sel);
+    h += `<h3 id="f-cc-t">Cara a cara: ${T} contra…</h3><p class="p3-sub">Elige el pueblo de un colega, el de al lado o vuestro rival de siempre.</p>`;
+    if (S.length) h += '<div class="rv-sug" role="group" aria-label="Rivales">' + S.map((s) => { const u = PUEBLOS[s.i];
+      const por = s.por === 'tuyo' ? 'Tu pueblo' : s.por === 'pique' ? 'Su rival del pique del día ' + s.dia : s.por === 'mun' ? 'Su municipio' : s.por === 'lider' ? 'El n.º 1 de ' + esc(PROV[u.p].n) : 'A ' + rvKm(sel, s.i);
+      return `<button type="button" class="rv-op cc-op" data-c="${u.c}"><canvas class="p3-casa" data-i="${s.i}" width="66" height="50" aria-hidden="true"></canvas><span>${parte(u.n)}<small>${por} · ${esc(ccEst(ccDe(s.i)))}</small></span></button>`; }).join('') + '</div>';
+    h += `<div class="p3-busca rv-busca cc-busca"><label for="f-ccq">${S.length ? 'O busca otro' : 'Busca el pueblo de tu colega'}</label><input id="f-ccq" type="text" inputmode="search" enterkeyhint="search" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Escribe su nombre" role="combobox" aria-expanded="false" aria-controls="f-cc-ops" aria-autocomplete="list"><ul class="lista" id="f-cc-ops" role="listbox" aria-label="Pueblos" hidden></ul></div>`
+      + '<p class="oro-letra">Gratis. Solo compara: no da puntos ni cambia el sorteo.</p>';
+  } else {
+    const J = JUEGO, A = ccDe(sel), B = ccDe(o), F = ccFallo(A, B), U = parte(B.t.n);
+    const lado = (X, k) => `<div class="cc-lado ${k}"><canvas class="cc-casa" data-i="${X.i}" width="88" height="66" aria-hidden="true"></canvas><span class="cc-n">${parte(X.t.n)}<small>${esc(donde(X.t))}</small><span class="cc-est${X.gana ? ' gan' : X.cae ? ' cae' : ''}">${X.gana ? 'Ganador' : X.cae ? 'Cayó el día ' + X.cae : 'En pie'}</span></span></div>`;
+    const fila = (q, va, vb, w, nota, camino) => {   // va, vb: [lo que sale, la línea pequeña, la barra (0 a 1)] · w: 1 gana A, -1 gana B, 0 empate
+      const li = (X, v, g, k) => `<li class="${k}${g ? ' gana' : ''}"><span class="cc-bn">${parte(X.t.n)}${camino ? '<span class="cc-camino" aria-hidden="true">' + ccCamino(X.t.c) + '</span>' : ''}</span><b>${g ? COPA : ''}${v[0]}${v[1] ? '<small>' + v[1] + '</small>' : ''}</b><i style="--w:${Math.max(0, Math.min(1, v[2])).toFixed(3)}"></i></li>`;
+      return `<div class="cc-fila"><p class="cc-q">${q}</p><ol class="cc-barras">${li(A, va, w > 0, 'a')}${li(B, vb, w < 0, 'b')}</ol>${w ? '' : '<p class="cc-emp">Empate</p>'}${nota ? '<p class="cc-nota">' + nota + '</p>' : ''}</div>`; };
+    const ag = (X) => (X.gana ? ['¡Ha ganado!', diasT(J.dia), 1] : X.cae ? [diasT(X.dias), 'cayó el día ' + X.cae, X.dias / Math.max(1, J.dia)] : X.mil ? ['En pie', 'volvió con un milagro el día ' + X.mil.dia, 1] : [diasT(J.dia), 'sigue en pie', 1]);
+    const mp = Math.max(A.pts, B.pts, 1), mq = Math.max(A.pap, B.pap, 1);
+    const tu = (X) => [X.pts ? puntosT(X.pts) : 'Sin tunear', X.pts ? 'n.º ' + miles(X.pos) + ' del ranking' : '', X.pts / mp], pp = (X) => [miles(X.pap), X.pap === 1 ? 'papeleta' : 'papeletas', X.pap / mq];
+    h += `<h3 id="f-cc-t">Cara a cara</h3><div class="cc-par">${lado(A, 'a')}<p class="cc-vs"><b>VS</b><span class="oculto">contra</span></p>${lado(B, 'b')}</div>`
+      + `<p class="cc-km">A ${rvKm(sel, o)} el uno del otro${A.t.p === B.t.p && PROV[A.t.p] ? ' · los dos de ' + esc(PROV[A.t.p].n) : ''}.</p>`
+      + fila('¿Quién aguanta más?', ag(A), ag(B), F.r, 'Cada dibujo es una catástrofe superada; 🛡️, el escudo que le salvó; 💀, la que lo tiró, y ✨, un milagro.', true)
+      + fila('¿Quién lo tiene más tuneado?', tu(A), tu(B), Math.sign(A.pts - B.pts), 'Son los puntos del ranking: los apoyos solo decoran, no salvan a nadie.' + (J.pago.tuneo ? ` <a href="#tunea-${A.t.c}">Tunear ${T}</a> (desde 1 €).` : ''))
+      + fila('¿Quién tiene más papeletas?', pp(A), pp(B), Math.sign(A.pap - B.pap), 'Salen gratis de los likes de los comentarios de los episodios.' + (papVale(A.t, A.e) ? ` <a href="#papeletas-${A.t.c}">Consigue papeletas para ${T}</a>.` : ''))
+      + `<p class="cc-veredicto"><b>${esc(F.a)}:</b> ${esc(F.b)}</p>`
+      + `<div class="fila cc-bot"><button type="button" class="boton wa" id="f-cc-reta">Reta a tu colega</button><button type="button" class="chip cc-chip" id="f-cc-otro">Cambiar rival</button><button type="button" class="chip cc-chip" id="f-cc-ver">Ver ${U}</button>${PUEDE_FOTO ? '' : '<button type="button" class="chip cc-chip" id="f-cc-bajar">Descargar la imagen</button>'}</div>`
+      + `<p class="oro-letra">Gratis. El cara a cara solo compara: no da puntos, no cambia el sorteo y no salva a nadie. Quién aguanta más lo decide el sorteo de cada día; lo tuneado son los puntos del ranking y las papeletas, los likes de los comentarios. «Reta a tu colega» manda una imagen con los dos pueblos y el enlace a este cara a cara: la imagen se hace en tu móvil y aquí no se guarda nada.</p>`;
+  }
+  return h + '<p class="aviso" id="f-cc-aviso" role="status"></p><p class="oculto" id="f-cc-vivo" aria-live="polite"></p><button type="button" class="chip" id="f-cc-cerrar">Ahora no</button></div>';
+}
+function ccCasita(c, i, w, h) {                 // una casita tal y como está en el mapa (nivel, oro, tuneos, tumba o ruinas, banderín y medalla)
+  const e = EST[i], md = LIDER.has(i), L = LOOK[i], o = ORO[i];
+  dibujaEn(c, w, h, () => { const E = encuadre(L, o, w, h, h * 0.52, e !== 2 ? NIV[i] : -1, md, RELV[i]); if (L) adorno(E.x, E.y, E.h, e, L, false, NIV[i]); casa(E.x, E.y, E.h, e, o, TUMBA[i], i); if (L) adorno(E.x, E.y, E.h, e, L, true, NIV[i]); if (RELV[i]) banderin(E.x, E.y, E.h, RELV[i]); if (md) medalla(E.x, E.y, E.h); });
+}
+function pintaCc() {                            // la miniatura (cerrado: su casita, el VS y la del rival) y las casitas del bloque abierto; con el rival elegido, la imagen para compartir
+  const m = $('f-ccmini');
+  if (m && sel >= 0) { const i = sel, e = EST[i], L = LOOK[i], o = ORO[i];
+    dibujaEn(m, 120, 66, () => { const E = encuadre(L, o, 54, 64, 27, e !== 2 ? NIV[i] : -1, false);
+      if (L) adorno(E.x + 2, E.y + 1, E.h, e, L, false, NIV[i]); casa(E.x + 2, E.y + 1, E.h, e, o, TUMBA[i], i); if (L) adorno(E.x + 2, E.y + 1, E.h, e, L, true, NIV[i]);
+      casa(97, 41, 21, 0, 0, 0); rotulo('VS', 64, 34, '900 17px Montserrat, sans-serif', '#ffd43b', TINTA); }); }
+  for (const c of document.querySelectorAll('#f-cc-caja .p3-casa')) ccCasita(c, +c.dataset.i, 66, 50);
+  for (const c of document.querySelectorAll('#f-cc-caja .cc-casa')) ccCasita(c, +c.dataset.i, 88, 66);
+  const o = ccAbierto && ccOtro && sel >= 0 ? IDX.get(ccOtro) : null; if (o == null) return;
+  const de = PUEBLOS[sel].c + '-' + ccOtro, a = sel;
+  if (ccImgDe !== de) { ccImg = null; ccImgDe = de; setTimeout(() => { if (ccImgDe === de && sel === a && ccPintado !== de) ccImagen(a, o, de); }, 120); }
+}
+function abreCc() {                             // lleva la vista y el foco al bloque recién abierto
+  const p = $('f-cc-caja'); if (!p || !ccAbierto) return; p.focus({ preventScroll: true });
+  const r = p.getBoundingClientRect(); if (r.top < 8 || r.top > innerHeight * 0.45) scrollTo({ top: Math.max(0, r.top + scrollY - 14), behavior: CALMA ? 'auto' : 'smooth' });
+}
+function repintaCc(foco) {                      // al elegir solo cambia el bloque: el foco se queda donde estaba (o en lo que se diga)
+  const v = $('f-cc-caja'); if (!v || sel < 0) return; const t = PUEBLOS[sel];
+  v.outerHTML = ccFicha(t, estado(t.c)); pintaCc(); const b = foco && document.querySelector(foco); if (b) b.focus({ preventScroll: true });
+}
+function ccPon(c) {                             // el rival
+  const t = PUEBLOS[sel]; if (!t || c === t.c || !ccVale(c)) return;
+  ccOtro = c; repintaCc('#f-cc-caja'); abreCc();
+  const F = ccFallo(ccDe(sel), ccDe(IDX.get(c))), v = $('f-cc-vivo'); if (v) setTimeout(() => { v.textContent = 'Cara a cara: ' + t.n + ' contra ' + PUEBLOS[IDX.get(c)].n + '. ' + F.a + ': ' + F.b; }, 60);
+}
+function ccBusca(v) {                           // las sugerencias del buscador del bloque: cualquier pueblo que juegue (menos el de la ficha)
+  const L = $('f-cc-ops'), I = $('f-ccq'); if (!L || !I) return; const t = PUEBLOS[sel];
+  if (!norm(v)) { L.hidden = true; I.setAttribute('aria-expanded', 'false'); I.removeAttribute('aria-activedescendant'); ccOps = []; ccAct = -1; return; }
+  const res = busca(v), ok = res.filter((i) => PUEBLOS[i].c !== t.c && ccVale(PUEBLOS[i].c));
+  ccOps = ok.slice(0, 5); ccAct = -1;
+  L.innerHTML = ccOps.length ? ccOps.map((i, n) => `<li role="option" id="cc-op-${n}" data-i="${i}" aria-selected="false">${esc(PUEBLOS[i].n)}<span>${esc(donde(PUEBLOS[i]))}</span></li>`).join('')
+    : '<li class="nada" role="presentation">' + (ALDEAS === 'cargando' ? 'Todavía estoy cargando las aldeas. Espera un segundo.' : res.length ? 'Es el mismo pueblo: elige otro.' : 'No encuentro ningún pueblo con ese nombre.') + '</li>';
+  L.hidden = false; L.scrollTop = 0; I.setAttribute('aria-expanded', 'true'); I.removeAttribute('aria-activedescendant');
+}
+function ccMarca(n) {
+  const L = $('f-cc-ops'), I = $('f-ccq'); if (!L || !I || !ccOps.length) return; ccAct = (n + ccOps.length) % ccOps.length;
+  [...L.querySelectorAll('[role=option]')].forEach((li, k) => { li.setAttribute('aria-selected', k === ccAct ? 'true' : 'false'); if (k === ccAct) li.scrollIntoView({ block: 'nearest' }); });
+  I.setAttribute('aria-activedescendant', 'cc-op-' + ccAct);
+}
+function ccAbreEn(g) {                          // abre «Cara a cara» en la ficha del pueblo g, con el rival de ccPara si lo hay (si ya se está mirando, sin volar otra vez hasta él)
+  if (g !== sel) { pendiente = 'cara'; elige(g, 'mio'); return; }
+  const rp = ccPara, c = PUEBLOS[g].c; pendiente = ''; ccPara = ''; $('cc-pista').hidden = true;
+  if (ccHay() && ccVale(c)) { ccAbierto = true; ccOtro = rp && rp !== c && ccVale(rp) ? rp : ''; pintaFicha(false); abreCc(); }
+  if (!AD && location.hash !== '#pueblo-' + c) location.hash = 'pueblo-' + c;   // como al elegirlo: la dirección es la de su ficha
+}
+function pideCc(enfoca) {                       // «Cara a cara» sin pueblo: el que se mira o el guardado; si no, al buscador
+  if (!ccHay()) return;
+  for (const g of [sel, IDX.get(guardado.lee())]) if (g != null && g >= 0 && ccVale(PUEBLOS[g].c)) { ccAbreEn(g); return; }
+  pendiente = 'cara'; $('cc-pista').hidden = false;
+  scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
+}
+const ccMioContra = () => {                     // con un pueblo guardado: [el guardado, el que se mira (si es otro y juega, si no -1)]; sin él, null
+  const g = IDX.get(guardado.lee()); if (g == null || !ccVale(PUEBLOS[g].c)) return null;
+  return [g, sel >= 0 && sel !== g && ccVale(PUEBLOS[sel].c) ? sel : -1];
+};
+function pintaCcCta() {                         // bajo el buscador: el botón (con el pueblo guardado, «X contra…» o, si se mira otro, «X contra Y»)
+  const b = $('cc-cta'), on = !!JUEGO && ccHay(); b.hidden = !on; if (!on) return;
+  const G = ccMioContra(), t = G ? PUEBLOS[G[0]] : null, o = G && G[1] >= 0 ? PUEBLOS[G[1]] : null;
+  $('cc-cta-t').textContent = t ? 'Cara a cara: ' + t.n + ' contra' + (o ? ' ' + o.n : '…') : 'Cara a cara: tu pueblo contra el de un colega';
+  $('cc-cta-txt').textContent = o ? 'Gratis. ¿Cuál aguanta más? Míralo y rétale por WhatsApp.' : t ? 'Gratis. Elige el pueblo de un colega y mirad cuál aguanta más.' : 'Gratis. ¿Cuál aguanta más? Compáralos y rétale por WhatsApp.';
+}
+const ccUrl = (a, b) => location.href.split('#')[0] + '#cara-' + PUEBLOS[a].c + '-' + PUEBLOS[b].c;
+function ccTexto(a, b) {                        // lo que se manda: los dos pueblos, su camino (como los cuadraditos del Wordle), quién gana y el enlace
+  const A = ccDe(a), B = ccDe(b), F = ccFallo(A, B), lin = (X) => X.t.n + ': ' + ccCamino(X.t.c) + (X.gana ? ' 🏆' : X.cae ? '' : ' 🏠');
+  return '🥊 Cara a cara en El último pueblo en pie: ' + A.t.n + ' contra ' + B.t.n + '.\n' + lin(A) + '\n' + lin(B) + '\n' + F.a + (F.r ? ' 🏆' : '') + ': ' + F.b + '\n¿Y tu pueblo contra el mío? ' + ccUrl(a, b);
+}
+const ccNombre = (A, B) => 'cara-a-cara-' + [A, B].map((t) => t.n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || t.c).join('-') + '.jpg';
+function ccImagen(a, b, de) {                   // la imagen del reto (1080 × 1350, como la postal): los dos carteles, sus casitas tal y como están en el mapa, el VS, lo comparado y quién gana
+  const c = CC_CV || (CC_CV = document.createElement('canvas')), W = 1080, H = 1350, M = 56, AN = W - 2 * M, MX = W / 2;
+  c.width = W; c.height = H; const g = c.getContext('2d'), antes = cx; cx = g;
+  const A = ccDe(a), B = ccDe(b), F = ccFallo(A, B), demo = !!JUEGO.demo;
+  try {
+    g.fillStyle = TINTA; g.fillRect(0, 0, W, H);
+    const y0 = demo ? 58 : 0, logoY = y0 + 82;
+    if (demo) { g.fillStyle = '#d90f1e'; g.fillRect(0, 0, W, 50); pT('VISTA DE PRUEBA · DATOS INVENTADOS', MX, 35, 26, 900, '#ffffff'); }
+    g.beginPath(); g.arc(M + 44, logoY, 44, 0, 6.3); g.fillStyle = '#ffd43b'; g.fill(); g.beginPath(); g.arc(M + 71, logoY - 15.5, 7.8, 0, 6.3); g.fillStyle = '#ff2e4d'; g.fill();
+    pT('LQP', M + 41, logoY + 12, 32, 900, TINTA); pT('LO QUE PASA', M + 104, logoY + 12, 34, 900, '#ffffff', 'left'); pT('EL ÚLTIMO PUEBLO EN PIE', W - M, logoY + 10, 24, 800, '#ffd43b', 'right');
+    const tit = 'CARA A CARA', ts = Math.min(112, Math.floor((AN - 20) * 100 / pMide(tit, 100, 900)));
+    pT(tit, MX, logoY + 64 + ts * 0.76, ts, 900, '#ffd43b', 'center', ts * 0.17, ts * 0.08);
+    // la arena: amarillo a la izquierda, rojo a la derecha, partidos por un rayo
+    const A0 = logoY + 64 + ts + 30, A1 = A0 + 500 - y0, AH = A1 - A0, ZZ = [[MX + 46, A0], [MX - 16, A0 + AH * 0.47], [MX + 20, A0 + AH * 0.47], [MX - 46, A1]];
+    const rayo = () => { g.beginPath(); g.moveTo(ZZ[0][0], ZZ[0][1]); for (const [x, y] of ZZ.slice(1)) g.lineTo(x, y); };
+    g.fillStyle = '#ffd43b'; g.fillRect(0, A0, W, AH);
+    rayo(); g.lineTo(W, A1); g.lineTo(W, A0); g.closePath(); g.fillStyle = '#ff2e4d'; g.fill();
+    rayo(); g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = TINTA; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#ffffff'; g.stroke();
+    const lado = (X, xc) => {                   // su cartel (tachado si ha caído), la provincia, su casita en su loma y cómo está
+      const NOM = X.t.n.toLocaleUpperCase('es'), [lin, ns] = mjAjusta(NOM, 320, 56, 24, 900), lh = ns * 1.06;
+      const sw = Math.min(400, Math.max(...lin.map((l) => pMide(l, ns, 900))) + 70), sh = lin.length * lh + 40, sx = xc - sw / 2, sy = A0 + 26;
+      g.fillStyle = TINTA; caja(sx - 6, sy + 4, sw + 12, sh + 12, 22); g.fill(); g.fillStyle = '#ffffff'; caja(sx - 6, sy - 6, sw + 12, sh + 12, 22); g.fill();
+      g.fillStyle = X.gana ? TINTA : '#d90f1e'; caja(sx, sy, sw, sh, 17); g.fill(); g.fillStyle = X.gana ? '#ffd43b' : '#ffffff'; caja(sx + 12, sy + 12, sw - 24, sh - 24, 8); g.fill();
+      if (X.cae) { g.save(); caja(sx + 12, sy + 12, sw - 24, sh - 24, 8); g.clip(); g.strokeStyle = '#d90f1e'; g.lineWidth = 14; g.beginPath(); g.moveTo(sx, sy + sh); g.lineTo(sx + sw, sy); g.stroke(); g.restore(); }
+      const ty = sy + (sh - lin.length * lh) / 2;
+      lin.forEach((l, k) => { const ly = ty + k * lh + ns * 0.88; if (X.cae) { g.font = '900 ' + ns + 'px Montserrat, sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = ns * 0.16; g.strokeStyle = '#ffffff'; g.strokeText(l, xc, ly); } pT(l, xc, ly, ns, 900, '#101014'); });
+      const pv = donde(X.t), pvs = Math.min(27, Math.floor(27 * 380 / pMide(pv, 27, 800))); pT(pv, xc, sy + sh + 42, pvs, 800, TINTA);
+      const i = X.i, es = EST[i], L = LOOK[i], o = ORO[i], nv = NIV[i], md = LIDER.has(i), pie = A1 - 100, top = sy + sh + 62;
+      g.fillStyle = 'rgba(11,23,54,.18)'; g.beginPath(); g.ellipse(xc, pie + 8, 170, 26, 0, 0, 6.3); g.fill();
+      const E = encuadre(L, o, 380, Math.max(80, pie - top + 20), 150, es !== 2 ? nv : -1, md, RELV[i]), hh = E.h, hx = xc - 190 + E.x, hy = pie - hh * 0.5;
+      if (L) adorno(hx, hy, hh, es, L, false, nv); casa(hx, hy, hh, es, o, TUMBA[i], i); if (L) adorno(hx, hy, hh, es, L, true, nv); if (RELV[i]) banderin(hx, hy, hh, RELV[i]); if (md) medalla(hx, hy, hh);
+      const st = (X.gana ? '¡Ha ganado!' : X.cae ? 'Cayó el día ' + X.cae : 'En pie').toLocaleUpperCase('es'), ss = 30, pw = pMide(st, ss, 900) + 56, ph = 56, px = xc - pw / 2, py = A1 - 76;
+      g.fillStyle = TINTA; caja(px, py + 5, pw, ph, 28); g.fill(); g.fillStyle = X.gana ? '#ffc526' : X.cae ? TINTA : '#19c592'; caja(px, py, pw, ph, 28); g.fill(); g.lineWidth = 5; g.strokeStyle = X.cae ? '#ffffff' : TINTA; g.stroke();
+      pT(st, xc, py + ph * 0.5 + ss * 0.36, ss, 900, X.cae ? '#ffffff' : TINTA);
+    };
+    lado(A, W * 0.25); lado(B, W * 0.75);
+    const vy = A0 + AH * 0.47; g.beginPath(); g.arc(MX, vy + 7, 64, 0, 6.3); g.fillStyle = TINTA; g.fill(); g.beginPath(); g.arc(MX, vy, 64, 0, 6.3); g.fill(); g.lineWidth = 7; g.strokeStyle = '#ffffff'; g.stroke();
+    pT('VS', MX, vy + 23, 64, 900, '#ffd43b');
+    // lo comparado, en tres filas: lo de cada uno a los lados y, el que gana, en amarillo
+    const ag = (X) => (X.gana ? '¡Ganador!' : X.cae ? 'Cayó el día ' + X.cae : 'En pie · ' + diasT(JUEGO.dia)), tu = (X) => (X.pts ? puntosT(X.pts) : 'Sin tunear'), pp = (X) => miles(X.pap);
+    let y = A1 + 30;
+    for (const [q, va, vb, w] of [['AGUANTE', ag(A), ag(B), F.r], ['TUNEO', tu(A), tu(B), Math.sign(A.pts - B.pts)], ['PAPELETAS', pp(A), pp(B), Math.sign(A.pap - B.pap)]]) {
+      pT(q, MX, y + 42, 23, 900, '#9aa2bd');
+      for (const [v, gana, x, al] of [[va, w > 0, MX - 104, 'right'], [vb, w < 0, MX + 104, 'left']]) {
+        const vs = Math.min(34, Math.floor(34 * 330 / pMide(v, 34, 900))), tw = pMide(v, vs, 900);
+        if (gana) { g.fillStyle = '#ffd43b'; caja(al === 'right' ? x - tw - 20 : x - 20, y + 6, tw + 40, 54, 27); g.fill(); }
+        pT(v, x, y + 33 + vs * 0.36, vs, 900, gana ? TINTA : '#ffffff', al); }
+      y += 70;
+    }
+    // el veredicto y el pie con la web
+    const vt = (F.r ? '¡' + F.a + '!' : A.cae ? 'Empate' : 'Empate… de momento').toLocaleUpperCase('es'), vz = Math.min(60, Math.floor((AN - 20) * 60 / pMide(vt, 60, 900)));
+    pT(vt, MX, y + 24 + vz * 0.8, vz, 900, '#ffd43b', 'center', vz * 0.14);
+    const sub = F.b.charAt(0).toUpperCase() + F.b.slice(1), sL = reparte(sub, AN - 40, 29, 700).slice(0, 2);
+    sL.forEach((l, k) => pT(l, MX, y + 24 + vz + 38 + k * 36, 29, 700, '#ffffff'));
+    const pieH = 128, pieT = H - 42 - pieH;
+    g.fillStyle = '#05091c'; caja(M, pieT + 9, AN, pieH, 26); g.fill(); g.fillStyle = '#ffd43b'; caja(M, pieT, AN, pieH, 26); g.fill(); g.lineWidth = 6; g.strokeStyle = '#ffffff'; g.stroke();
+    pT('¿Y tu pueblo contra el mío? Míralo gratis en', MX, pieT + pieH * 0.38, 30, 800, TINTA); pT('loquepasahoy.es', MX, pieT + pieH * 0.8, 60, 900, TINTA);
+  } finally { cx = antes; }
+  ccPintado = de;
+  if (!c.toBlob) return;
+  c.toBlob((bl) => { if (ccImgDe !== de || !bl) return; try { ccImg = new File([bl], ccNombre(A.t, B.t), { type: 'image/jpeg' }); } catch (e) { ccImg = null; } }, 'image/jpeg', 0.9);
+}
+async function ccReta() {                       // comparte el reto: con la imagen si el móvil deja; si no, el texto con el enlace (o WhatsApp en el ordenador)
+  const o = IDX.get(ccOtro); if (sel < 0 || o == null) return; const av = $('f-cc-aviso'), txt = ccTexto(sel, o), de = PUEBLOS[sel].c + '-' + ccOtro;
+  if (!navigator.share) { window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener'); if (av) av.textContent = 'Se abre WhatsApp con el reto. Si no, este es el enlace: ' + ccUrl(sel, o); return; }
+  try { if (ccImg && ccImgDe === de && PUEDE_FOTO) await navigator.share({ files: [ccImg], text: txt }); else await navigator.share({ text: txt }); if (av) av.textContent = ''; }
+  catch (err) { if (err && err.name === 'AbortError') return; if (av) av.textContent = await copia(txt) ? 'Reto copiado: pégalo en WhatsApp o donde quieras.' : 'No se ha podido compartir. El enlace es ' + ccUrl(sel, o); }
+}
+function ccBaja() {                             // sin «compartir» con fotos (el ordenador): descarga la imagen
+  const o = IDX.get(ccOtro); if (sel < 0 || o == null) return; const de = PUEBLOS[sel].c + '-' + ccOtro;
+  if (ccPintado !== de || !CC_CV) { ccImgDe = de; ccImagen(sel, o, de); }
+  const a = document.createElement('a'); a.href = CC_CV.toDataURL('image/jpeg', 0.92); a.download = ccNombre(PUEBLOS[sel], PUEBLOS[o]); document.body.appendChild(a); a.click(); a.remove();
+  $('f-cc-aviso').textContent = 'Descargada. Mándasela a tu colega con el enlace: ' + ccUrl(sel, o);
+}
+$('cc-cta').addEventListener('click', () => {    // con un pueblo guardado, su cara a cara (contra el que se mira, si es otro); si no, el del que se mira o al buscador
+  if (!JUEGO || !ccHay()) return; const G = ccMioContra();
+  if (G) { ccPara = G[1] >= 0 ? PUEBLOS[G[1]].c : ''; ccAbreEn(G[0]); } else { ccPara = ''; pideCc(true); }
+});
+$('ficha').addEventListener('input', (ev) => { if (ev.target.id === 'f-ccq' && sel >= 0) ccBusca(ev.target.value); });   // el buscador del bloque
+$('ficha').addEventListener('keydown', (ev) => {
+  if (ev.target.id !== 'f-ccq' || sel < 0) return;
+  if (ev.key === 'ArrowDown') { ev.preventDefault(); if (!ccOps.length) ccBusca(ev.target.value); ccMarca(ccAct + 1); }
+  else if (ev.key === 'ArrowUp') { ev.preventDefault(); ccMarca(ccAct - 1); }
+  else if (ev.key === 'Enter') { ev.preventDefault(); if (!ccOps.length) ccBusca(ev.target.value); const i = ccOps[Math.max(0, ccAct)]; if (i != null) ccPon(PUEBLOS[i].c); }
+  else if (ev.key === 'Escape' && !$('f-cc-ops').hidden) { ev.preventDefault(); ccBusca(''); }
+});
+document.addEventListener('click', (ev) => { const L = $('f-cc-ops'); if (L && !L.hidden && !ev.target.closest('.cc-busca')) ccBusca(''); });   // tocar fuera cierra las sugerencias
+
 function pintaFicha(conGolpe) {
   const F = $('ficha'), S = $('sello');
-  pintaApoya(); pintaRvCta(); pintaPapCta();
+  pintaApoya(); pintaRvCta(); pintaPapCta(); pintaCcCta();
   $('pista').innerHTML = sel < 0 ? (TOTAL ? '<b>' + miles(TOTAL) + '</b> pueblos, aldeas y parroquias, una casita cada uno. Toca el mapa o escribe el tuyo.' : 'Todos los pueblos de España, una casita cada uno. Toca el mapa o escribe el tuyo.') : 'Toca otra casita para ver cómo va ese pueblo.';
   encajaPista();
   if (sel < 0) { F.hidden = true; S.hidden = true; mono('abajo'); return; }
@@ -2899,23 +3188,31 @@ function pintaFicha(conGolpe) {
   }
   const mio = guardado.lee() === t.c;
   F.innerHTML = `<div class="senal" data-e="${e}"><div class="senal-cartel"${t.n.length > 22 ? ' style="font-size:19px"' : ''}>${T.replace(/\//g, '/<wbr>')}</div><div class="senal-prov">${esc(pv)}</div>${ORO[sel] ? `<div class="senal-oro">${DESTELLO}Pueblo de oro</div>` : ''}${LIDER.has(sel) && PROV[t.p] ? `<div class="senal-oro senal-n1">${MEDALLA}N.º 1 de ${esc(PROV[t.p].n)}</div>` : ''}<div class="senal-patas"><i></i><i></i></div></div>
-    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${papFicha(t, e)}${rvFicha(t, e)}${tuneoFicha(t, e)}${oroFicha(t, e)}${p3Ficha(t, e)}${postalFicha(t, e)}${mjFicha(t)}<hr class="sep">
+    <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${papFicha(t, e)}${rvFicha(t, e)}${tuneoFicha(t, e)}${oroFicha(t, e)}${p3Ficha(t, e)}${postalFicha(t, e)}${ccFicha(t, e)}${mjFicha(t)}<hr class="sep">
     <div class="fila"><button type="button" class="boton blanco" id="f-guardar">${mio ? 'Dejar de guardarlo' : 'Guardar como mi pueblo'}</button>
     <button type="button" class="boton blanco" id="f-compartir">${navigator.share ? 'Compartir' : 'Copiar enlace'}</button>${e !== 'nojuega' && !JUEGO.demo ? `<a class="boton wa" href="${esc(waHref(sel))}" target="_blank" rel="noopener">Pide apoyo por WhatsApp</a>` : ''}</div>
     <p class="aviso" id="f-aviso" role="status"></p>`;
-  F.hidden = false; pintaTuneos(); pintaPostal(); pintaP3(); pintaRv(); mjMini();
+  F.hidden = false; pintaTuneos(); pintaPostal(); pintaP3(); pintaRv(); pintaCc(); mjMini();
   S.textContent = SELLO[e]; S.dataset.e = e; S.hidden = false;
   if (conGolpe) { S.classList.remove('pum'); void S.offsetWidth; S.classList.add('pum'); }
   mono(POSTURA[e]);
 }
 async function copia(txt) { try { await navigator.clipboard.writeText(txt); return true; } catch (e) { return false; } }
 $('ficha').addEventListener('click', async (ev) => {
+  const occ = ev.target.closest('#f-cc-ops li[data-i]'); if (occ && sel >= 0) { ccPon(PUEBLOS[+occ.dataset.i].c); return; }   // «Cara a cara»: un pueblo de la lista
   const o3 = ev.target.closest('#f-p3-ops li[data-i]'); if (o3 && sel >= 0) { p3Pon(PUEBLOS[+o3.dataset.i].c); return; }   // «Para tus pueblos»: un pueblo de la lista
   const orv = ev.target.closest('#f-rv-ops li[data-i]'); if (orv && sel >= 0) { rvPon(PUEBLOS[+orv.dataset.i].c); return; }   // «El relevo»: un pueblo de la lista
   const b = ev.target.closest('button, #f-pagar, #f-tpagar, #f-p3pagar, #f-rvpagar'); if (!b || sel < 0) return;
   const t = PUEBLOS[sel], aviso = (m) => { $('f-aviso').textContent = m; }, avisoPago = (m) => { $('f-pago-aviso').textContent = m; };
   const pideNombre = () => { avisoPago('Escribe primero el nombre que quieres que salga, con letras o números.'); $('f-nombre').focus(); };
-  if (b.id === 'f-pap') { papAbierto = true; papFrase = -1; pintaFicha(false); abrePap(); }                 // «Papeletas gratis»
+  if (b.id === 'f-cc') { ccAbierto = true; ccOtro = ''; pintaFicha(false); abreCc(); }                       // «Cara a cara» (antes que lo del relevo: sus botones también son .rv-op)
+  else if (b.id === 'f-cc-cerrar') { ccAbierto = false; ccOtro = ''; pintaFicha(false); if ($('f-cc')) $('f-cc').focus({ preventScroll: true }); }
+  else if (b.classList.contains('cc-op')) ccPon(b.dataset.c);
+  else if (b.id === 'f-cc-otro') { ccOtro = ''; repintaCc('#f-ccq'); }
+  else if (b.id === 'f-cc-reta') ccReta();
+  else if (b.id === 'f-cc-bajar') ccBaja();
+  else if (b.id === 'f-cc-ver') { const k = IDX.get(ccOtro); if (k != null) elige(k, 'ranking'); }
+  else if (b.id === 'f-pap') { papAbierto = true; papFrase = -1; pintaFicha(false); abrePap(); }                 // «Papeletas gratis»
   else if (b.id === 'f-pap-cerrar') { papAbierto = false; pintaFicha(false); if ($('f-pap')) $('f-pap').focus({ preventScroll: true }); }
   else if (b.id === 'f-pap-otra') { const F = papFrases(t, estado(t.c), papCuando()); papFrase = (papFrase + 1) % F.length; const o = $('f-pap-texto'), c = $('f-pap-copiar'); if (o) o.textContent = F[papFrase]; if (c) c.textContent = 'Copiar'; $('f-pap-aviso').textContent = ''; }
   else if (b.id === 'f-pap-copiar') {
@@ -2970,7 +3267,7 @@ $('ficha').addEventListener('click', async (ev) => {
     const mio = guardado.lee() === t.c;
     if (!guardado.pon(mio ? null : t.c)) { aviso('Este navegador no deja guardar datos. Usa «' + $('f-compartir').textContent + '» y guarda el enlace.'); return; }
     b.textContent = mio ? 'Guardar como mi pueblo' : 'Dejar de guardarlo';
-    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles(); pintaRvCta(); pintaPapCta();
+    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles(); pintaRvCta(); pintaPapCta(); pintaCcCta();
   } else if (b.id === 'f-mj') mjAbre(sel, 0);
   else if (b.id === 'f-postal') { postal = true; pintaFicha(false); abrePostal(); }
   else if (b.id === 'f-postal-cerrar') { postal = false; pintaFicha(false); if ($('f-postal')) $('f-postal').focus({ preventScroll: true }); }
@@ -3067,6 +3364,8 @@ function elige(i, desde) {
   pueblos3 = quiere === 'oroPueblos' && vale && !!(JUEGO.pago.oroPueblos || JUEGO.pago.navidadPueblos); if (pueblos3) p3Abre(t);
   papAbierto = quiere === 'papeletas' && papVale(t, estado(t.c)); papFrase = -1; $('pap-pista').hidden = true;   // «Papeletas gratis»
   if (quiere === 'papeletas' && !papAbierto && cae && JUEGO.eventos && fase() === 'jugando') { const P = $('pap-pista'); P.textContent = t.n + ' ha caído y ya no quedan milagros: las papeletas son para los pueblos en pie. Escribe otro y elígelo en la lista.'; P.hidden = false; pendiente = 'papeletas'; }
+  const ccp = ccPara; ccPara = ''; $('cc-pista').hidden = true;                              // «Cara a cara» (ccp: el rival, si venía en el enlace)
+  ccAbierto = quiere === 'cara' && ccHay() && ccVale(t.c); ccOtro = ccAbierto && ccp && ccp !== t.c && ccVale(ccp) ? ccp : '';
   q.value = t.n; $('q-borrar').hidden = false; cierraLista();
   const medio = Math.max(t.a ? 7 : 12, Math.min(250, radioVecinos(i) * 1.75));      // con las aldeas hay sitios con casitas a 200 m: se acerca más
   vuela(t.x, t.y, Math.min(W, H * 1.15) / base / 2 / medio);
@@ -3079,11 +3378,12 @@ function elige(i, desde) {
   else if (pueblos3) { q.blur(); abreP3(); }
   else if (relevo) { q.blur(); abreRv(); }
   else if (papAbierto) { q.blur(); abrePap(); }
+  else if (ccAbierto) { q.blur(); abreCc(); }
   else if (desde === 'ranking') { const d = matchMedia('(max-width: 939px)').matches ? $('buscar') : $('juego'); scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); $('ficha').focus({ preventScroll: true }); }
   else if (desde === 'busca' && matchMedia('(max-width: 939px)').matches) { q.blur(); scrollTo({ top: $('buscar').getBoundingClientRect().top + scrollY - 10, behavior: CALMA ? 'auto' : 'smooth' }); }
 }
 function suelta() {
-  sel = -1; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; papAbierto = false; tuneoCosa = ''; cesta = []; q.value = ''; $('q-borrar').hidden = true; cierraLista(); pintaFicha(false); vuela(MAPA.w / 2, MAPA.h / 2, 1);
+  sel = -1; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; papAbierto = false; ccAbierto = false; ccOtro = ''; tuneoCosa = ''; cesta = []; q.value = ''; $('q-borrar').hidden = true; cierraLista(); pintaFicha(false); vuela(MAPA.w / 2, MAPA.h / 2, 1);
   if (/^#pueblo-/.test(location.hash)) { try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { location.hash = ''; } }
 }
 $('ver-todo').addEventListener('click', () => vuela(MAPA.w / 2, MAPA.h / 2, 1));
@@ -4040,9 +4340,9 @@ function demo(f) {
   j.recientes = [['13082', 'vecino', 1, '', 0.3], ['13028', 'navidad', 1, '', 0.5], ['13019', 'flores', 3, '', 0.9], ['27051', 'tuneo', 1, 'ciguena', 1.2], ['13005', 'oro', 2, '', 3], ['41095', 'tuneo', 1, 'paraguas', 5.5], ['03031', 'oro', 1, '', 27], ['22130', 'tuneo', 2, 'boina', 51]]
     .map(([c, t, n, k, h]) => ({ c, t, n, k, s: Math.round(ya - h * 3600) }));
   j.relevos = { 13082: { 13019: 2, 13061: 1 } };   // el relevo: dos pueblos caídos se lo han pasado al primero
-  JUEGO = prepara(j); pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; papAbierto = false; rvOtro = rvPara = ''; tuneoCosa = ''; cesta = []; $('demo').hidden = false; refresca();
+  JUEGO = prepara(j); pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; papAbierto = false; ccAbierto = false; rvOtro = rvPara = ccOtro = ccPara = ccImgDe = ccPintado = ''; ccImg = null; tuneoCosa = ''; cesta = []; $('demo').hidden = false; refresca();
 }
-$('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; papAbierto = false; rvOtro = rvPara = ''; tuneoCosa = ''; cesta = []; $('demo').hidden = true; refresca(); });
+$('demo-salir').addEventListener('click', () => { JUEGO = REAL; pagoModo = pendiente = ''; tunea = false; postal = false; pueblos3 = false; relevo = false; papAbierto = false; ccAbierto = false; rvOtro = rvPara = ccOtro = ccPara = ccImgDe = ccPintado = ''; ccImg = null; tuneoCosa = ''; cesta = []; $('demo').hidden = true; refresca(); });
 function leeHash() {
   const h = location.hash.slice(1); let m;
   if (MJ && !mjHash(location.hash, MJ.c)) mjCierra(false);   // «atrás» (u otro enlace) con el minijuego abierto: se cierra
@@ -4063,6 +4363,9 @@ function leeHash() {
   else if ((m = /^papeletas-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]);       // «Papeletas gratis» de un pueblo (el enlace de «Pide likes por WhatsApp»)
     if (i != null) { if (papVale(PUEBLOS[i], estado(PUEBLOS[i].c))) papAbreEn(i); else { pendiente = 'papeletas'; elige(i, 'hash'); } } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], pap: true }; }
   else if (h === 'papeletas') pidePap(false);
+  else if ((m = /^cara-(\d{5}|\d{11})(?:-(\d{5}|\d{11}))?$/.exec(h))) { const i = IDX.get(m[1]), o = m[2] || '';   // «Cara a cara» de un pueblo (y el rival, si viene: el enlace de «Reta a tu colega»)
+    if (i != null && (!o || IDX.has(o) || ALDEAS !== 'cargando')) { ccPara = o; ccAbreEn(i); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], cc: true, cco: o }; }
+  else if (h === 'cara') { ccPara = ''; pideCc(false); }
   else if (h === 'adivina') { if (!AD) advAbre(); }                                    // «El pueblo del día»
   else if ((m = /^ranking-(\d{2})$/.exec(h))) { const k = PROV.findIndex((p) => p.id === m[1]); if (k >= 0) verProv(k); }   // enlace directo al ranking de una provincia (código INE: #ranking-49 es Zamora)
   else if ((m = /^demo-(inscripcion|cerrado|listo|jugando|final)$/.exec(h))) demo(m[1]);

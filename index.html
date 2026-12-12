@@ -455,6 +455,7 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.cta-apoya{animation:none}}
 .disco.combo{border-color:var(--oro)}
+.disco.honor{border-color:#8a4dff;background:radial-gradient(circle at 36% 30%,#fff 0 20%,#e6dbff 21% 100%)}
 .boton.flores{background:#ff9cc2}.boton.negocio{background:var(--autovia);color:#fff}.boton.negocio .precio{color:var(--tinta)}
 .disco.navidad{border-color:#1f9d55}
 .disco.flores{border-color:#ff4d8d}
@@ -523,6 +524,10 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 .tpack[aria-pressed="true"]{background:var(--sol);box-shadow:0 0 0 2px var(--tinta),0 3px 0 2px var(--tinta)}
 .tpack.combo{background:#fff3c4}
 .tpack.combo[aria-pressed="true"]{background:var(--oro)}
+.tpack.honor{background:#f1ebff}
+.tpack.honor[aria-pressed="true"]{background:#c9b5ff}
+.tuneo-sube .chip.honor-ver{min-height:40px;background:#c9b5ff;font-weight:800}
+.tuneo-honor{background:#f4efff}
 .ficha .tuneo-combo{font-size:14.5px;line-height:1.4}
 .cosa{position:relative}
 .cosa .cuenta{position:absolute;top:3px;right:4px;font-style:normal;font-weight:900;font-size:12px;line-height:17px;padding:0 5px;border-radius:9px;background:var(--tinta);color:#fff}
@@ -987,6 +992,8 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <button type="button" class="chip ir-pago" data-m="vecino" hidden>Hazte vecino de honor</button><p class="pronto mini" data-m="vecino">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco combo">9<small>€</small></span><div><h3>Combo pueblo completo <span class="etiqueta">Nuevo</span></h3><p>Tu pueblo se vuelve de oro, lleva la Navidad completa (luces, nieve, árbol y estrella) y 5 tuneos que eliges tú, en un solo pago. 12 puntos en el ranking. Por separado serían 10 €.</p>
           <button type="button" class="chip ir-pago" data-m="combo" hidden>Combo para tu pueblo</button><p class="pronto mini" data-m="combo">Muy pronto</p></div></li>
+        <li class="nuevo"><span class="disco honor">17<small>€</small></span><div><h3>Pueblo de honor <span class="etiqueta">Nuevo</span></h3><p>El vecino de honor y el combo, en un solo pago: tu nombre sale en los agradecimientos de un episodio y tu pueblo se vuelve de oro, con la Navidad completa y 5 tuneos que eliges tú. 22 puntos en el ranking. Por separado serían 19 € (vecino de honor 10 € y combo 9 €).</p>
+          <button type="button" class="chip ir-pago" data-m="honor" hidden>Hazlo pueblo de honor</button><p class="pronto mini" data-m="honor">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco navidad">3<small>€</small></span><div><h3>Pack Navidad <span class="etiqueta">Nuevo</span></h3><p>Luces, nieve en el tejado, árbol de Navidad y estrella para la casita de tu pueblo: 4 tuneos por 3 €. Suma 4 puntos en el ranking.</p>
           <button type="button" class="chip ir-pago" data-m="packNavidad" hidden>Ponle la Navidad a tu pueblo</button><p class="pronto mini" data-m="packNavidad">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco relevo">4<small>€</small></span><div><h3>El relevo <span class="etiqueta">Nuevo</span></h3><p>¿Tu pueblo ha caído? Que siga en el juego: pásale el relevo a un pueblo que siga en pie. Flores para el tuyo (1 punto) y, para el otro, un apoyo de oro (3 puntos) y el banderín del relevo en su casita, con cuántos pueblos caídos se lo han pasado. No salva a nadie: es un homenaje.</p>
@@ -1006,7 +1013,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
         <summary>Condiciones de los apoyos</summary>
         <ul>
           <li><b>Qué compras.</b> Todos los precios llevan el IVA incluido. Tuneo: 1 € cada uno, IVA incluido. Es un adorno para la casita de un pueblo en este mapa (gorro, gafas, luces, una vaca…). Pueblo de oro: 3 € por apoyo, IVA incluido. La casita de tu pueblo se ve dorada en este mapa. Vecino de honor: 10 €, IVA incluido. Tu nombre y tu pueblo salen en los agradecimientos de un episodio del juego, y tu pueblo suma un apoyo de oro.</li>
-          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; combo pueblo completo, 12; oro para 3 pueblos, 3 para cada pueblo; Navidad para 3 pueblos, 4 para cada pueblo; el relevo, 1 para el pueblo caído y 3 para el que sigue en pie). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
+          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; combo pueblo completo, 12; pueblo de honor, 22; oro para 3 pueblos, 3 para cada pueblo; Navidad para 3 pueblos, 4 para cada pueblo; el relevo, 1 para el pueblo caído y 3 para el que sigue en pie). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
           <li><b>Diamante y color del tejado.</b> Pueblo de diamante: 10 € cada uno, IVA incluido; la casita de tu pueblo se ve de diamante en este mapa y en el tablero de los episodios (10 puntos). Color del tejado: 1 € cada voto, IVA incluido; el tejado lleva el color más votado (si empatan, el que va antes: azul, verde, morado, rosa, negro) y cada voto es 1 punto. Si el pueblo cae, su tumba es de diamante y se queda con todo lo demás.</li>
           <li><b>Niveles de casita.</b> Con los puntos del ranking, la casita de cada pueblo crece en este mapa y en el tablero de los episodios: casa con huerto a los 3 puntos, piscina a los 10, chalet a los 25, mansión a los 50, palacio a los 100, castillo a los 250, rascacielos a los 500, catedral a los 750 y cohete a los 1.000. Es solo decorativo y no cambia el sorteo: el cohete no despega.</li>
           <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
@@ -1014,6 +1021,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <li><b>Tuneos.</b> Cada tuneo es un voto. En la cabeza, la casita lleva lo más votado: gorro, corona, boina, cigüeña, paraguas, limón o estrella (si empatan, el que va antes en la tienda). Gafas, bigote, luces, flotador, vaca, nieve y árbol los lleva en cuanto tienen un voto. Cualquiera puede tunear cualquier pueblo. Si el pueblo cae, en este mapa su casita se convierte en una tumba que conserva sus tuneos y su oro (tumba dorada): lo pagado no se pierde.</li>
           <li><b>Packs y primer plano.</b> Packs de tuneos: 3 por 2,50 €, 5 por 4 € y 10 por 7,50 €. Cada tuneo es un voto para la cosa que elijas; en un mismo pack puedes elegir cosas distintas o repetirlas, y si eliges menos de las que trae, se repiten en el orden en que las elegiste (cada pack da tantos puntos como tuneos). Combo pueblo completo: 9 €, es un apoyo de oro, el pack Navidad y 5 tuneos a elegir para el mismo pueblo (12 puntos; por separado, 10 €). Pack de 3 oros: 8 €, son 3 apoyos de oro (9 puntos). Pack Navidad: 3 €, son 4 tuneos, un voto para cada uno: luces, nieve en el tejado, árbol de Navidad y estrella (4 puntos). Primer plano: 5 €, tu pueblo sale de cerca y con su nombre en un episodio (5 puntos); hay 10 huecos por episodio, lo pagado antes de las 14:00 va al de ese día y, si está lleno, al siguiente con hueco. Si tu pueblo cae antes, su primer plano es su caída. Nada de esto cambia el sorteo.</li>
           <li><b>Para tus pueblos.</b> Oro para 3 pueblos: 8 €, IVA incluido; son 3 apoyos de oro, uno para cada uno de los tres pueblos que elijas (3 puntos para cada pueblo; por separado, 9 €). Navidad para 3 pueblos: 8 €, IVA incluido; es el pack Navidad (luces, nieve en el tejado, árbol de Navidad y estrella: 4 tuneos y 4 puntos) para cada uno, solo para pueblos que sigan en pie (por separado, 9 €). Si eliges dos pueblos, al primero le tocan dos. En la página de pago puedes subir la cantidad: cada pack más se reparte igual que el primero. Los pueblos van apuntados en el enlace. No cambia el sorteo ni salva a ningún pueblo.</li>
+          <li><b>Pueblo de honor.</b> 17 €, IVA incluido, para un pueblo que siga en pie. Es un vecino de honor (tu nombre en los agradecimientos de un episodio y un apoyo de oro para tu pueblo: 10 puntos) y el combo pueblo completo para el mismo pueblo (otro apoyo de oro, la Navidad completa —luces, nieve en el tejado, árbol de Navidad y estrella— y 5 tuneos que eliges: 12 puntos). En total, 22 puntos; por separado serían 19 €. El nombre lo escribes en la página de pago y sigue las mismas reglas que el de cualquier vecino de honor (mira «Nombres» y «Plazos»). Si eliges menos de 5 tuneos, se repiten en el orden en que los elegiste. Solo decorativo: no cambia el sorteo ni salva a tu pueblo.</li>
           <li><b>El relevo.</b> 4 €, IVA incluido. Se pasa desde la ficha de un pueblo que ha caído a un pueblo que sigue en pie, el que elijas: el pueblo caído recibe flores junto a su tumba (1 punto) y el otro, un apoyo de oro (3 puntos) y el banderín del relevo en su casita de este mapa, con cuántos pueblos caídos se lo han pasado (en su ficha, cuáles). El oro y las flores también se ven en el tablero de los episodios; el banderín, en este mapa. Los dos pueblos van apuntados en el enlace; en la página de pago puedes subir la cantidad (cada relevo más suma lo mismo). Es un homenaje: no levanta al pueblo caído, no salva al otro ni cambia el sorteo. Si el que lo lleva cae, su tumba se queda con el banderín.</li>
           <li><b>Varias cosas en un pago.</b> En la página de pago puedes cambiar la cantidad y añadir otras cosas de la tienda para el mismo pueblo. Cada una cuenta igual que si la compraras por separado: tres vecinos de honor son 30 puntos y el nombre sale «×3»; varios primeros planos, en episodios seguidos. Si añades un vecino de honor, pon el nombre en la casilla «nombre para los créditos».</li>
           <li><b>Negocios y ayuntamientos.</b> 50 € cada apoyo, IVA incluido: el cartel con vuestro nombre sobre vuestro pueblo en este mapa y en el tablero de los episodios, «con el apoyo de…» en el siguiente episodio con hueco (es un patrocinio y se dice así) y 50 puntos por cada apoyo, para el pueblo y su provincia. El nombre lo revisamos antes de publicarlo: el de vuestro negocio o ayuntamiento, sí; marcas de otros o nombres ofensivos, no (si no se puede publicar, os escribimos o os devolvemos el dinero). Para algo más grande, escribidnos.</li>
@@ -1275,12 +1283,14 @@ const REDES = { tiktok: 'https://www.tiktok.com/@loquepasahoy.es', instagram: 'h
 const RED_NOMBRE = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube' };
 // Pueblos de oro: los enlaces de pago, el correo y los apoyos de cada pueblo van en data/juego.json (pago, correo, apoyos, vecinos, negocios).
 // Aquí solo están los precios. La página no cobra ni manda nada: enseña el texto que hay que pegar en el mensaje del pago y enlaza a la página de pago.
-const PRECIO = { oro: 3, vecino: 10, tuneo: 1, primer: 5, packTuneos: 4, packOro: 8, packNavidad: 3, flores: 1, negocio: 50, packTuneos3: 2.5, packTuneos10: 7.5, combo: 9, diamante: 10, color: 1, oroPueblos: 8, navidadPueblos: 8, relevo: 4 };
+const PRECIO = { oro: 3, vecino: 10, tuneo: 1, primer: 5, packTuneos: 4, packOro: 8, packNavidad: 3, flores: 1, negocio: 50, packTuneos3: 2.5, packTuneos10: 7.5, combo: 9, diamante: 10, color: 1, oroPueblos: 8, navidadPueblos: 8, relevo: 4, honor: 17 };
 const P3 = { oro: { m: 'oroPueblos', ref: 'OR3', pts: 3 }, navidad: { m: 'navidadPueblos', ref: 'NV3', pts: 4 } };   // «Para tus pueblos» (desde el 06-12): 3 unidades por pack, repartidas por turnos entre los pueblos elegidos (como el robot)
 const eur = (x) => (x % 1 ? x.toFixed(2).replace('.', ',') : String(x)) + ' €';
 const PACKS_T = [   // la cesta de tuneos (desde el 29-11): cuántos y a qué precio; las cosas, a elegir (pueden ser distintas o repetirse)
   { p: '1', n: 1, m: 'tuneo', ref: 'TUN' }, { p: '3', n: 3, m: 'packTuneos3', ref: 'PK3' }, { p: '5', n: 5, m: 'packTuneos', ref: 'PKT' },
-  { p: '10', n: 10, m: 'packTuneos10', ref: 'PKX' }, { p: 'combo', n: 5, m: 'combo', ref: 'CMB' }];
+  { p: '10', n: 10, m: 'packTuneos10', ref: 'PKX' }, { p: 'combo', n: 5, m: 'combo', ref: 'CMB' },
+  { p: 'honor', n: 5, m: 'honor', ref: 'PDH' }];   // pueblo de honor (desde el 12-12, 17 €): vecino de honor + combo; el nombre se escribe en la página de pago
+const conCombo = (p) => p === 'combo' || p === 'honor';   // los dos traen oro, la Navidad completa y 5 tuneos a elegir
 const PRIMER = { cupo: 10, cierre: 14, inicio: '2026-11-27', fin: '2026-12-31' };   // primer plano: 10 por episodio; lo pagado antes de las 14:00 va al de ese día
 // Metas por provincia: [puntos, nombre corto, lo que pasa]. Pasados los 1.000 puntos no se acaban: cada 500 más, otra ronda (metaN da la k-ésima).
 const METAS = [[25, 'Bandera', 'su bandera ondea en el mapa de los episodios'], [50, 'Saludo', 'saludo a toda la provincia en la voz de un episodio'], [100, 'Portada', 'la provincia sale en la portada de un episodio'],
@@ -1371,9 +1381,9 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
   J.pique = ult && ult.pique && ult.pique.a && ult.pique.b && !ult.pique.gana ? J.piques.get(String(ult.pique.a)).slice(-1)[0] : null;
   J.dia = J.dias.length ? J.dias[J.dias.length - 1].dia : 0;
   const pg = j.pago || {};
-  J.pago = J.demo ? { oro: 'demo{ref}', vecino: 'demo{ref}', tuneo: 'demo{ref}', negocio: '', primer: 'demo{ref}', packTuneos: 'demo{ref}', packOro: 'demo{ref}', packNavidad: 'demo{ref}', flores: 'demo{ref}', packTuneos3: 'demo{ref}', packTuneos10: 'demo{ref}', combo: 'demo{ref}', diamante: 'demo{ref}', color: 'demo{ref}', oroPueblos: 'demo{ref}', navidadPueblos: 'demo{ref}', relevo: 'demo{ref}' }
-    : { oro: enlace(pg.oro), vecino: enlace(pg.vecino), tuneo: enlace(pg.tuneo), negocio: enlace(pg.negocio), primer: enlace(pg.primer), packTuneos: enlace(pg.packTuneos), packOro: enlace(pg.packOro), packNavidad: enlace(pg.packNavidad), flores: enlace(pg.flores), packTuneos3: enlace(pg.packTuneos3), packTuneos10: enlace(pg.packTuneos10), combo: enlace(pg.combo), diamante: enlace(pg.diamante), color: enlace(pg.color), oroPueblos: enlace(pg.oroPueblos), navidadPueblos: enlace(pg.navidadPueblos), relevo: enlace(pg.relevo) };
-  for (const m of ['primer', 'packTuneos', 'packOro', 'packNavidad', 'flores', 'packTuneos3', 'packTuneos10', 'combo', 'diamante', 'color', 'oroPueblos', 'navidadPueblos', 'relevo']) if (J.pago[m].indexOf('{ref}') < 0) J.pago[m] = '';   // sin {ref} no se sabría el pueblo
+  J.pago = J.demo ? { oro: 'demo{ref}', vecino: 'demo{ref}', tuneo: 'demo{ref}', negocio: '', primer: 'demo{ref}', packTuneos: 'demo{ref}', packOro: 'demo{ref}', packNavidad: 'demo{ref}', flores: 'demo{ref}', packTuneos3: 'demo{ref}', packTuneos10: 'demo{ref}', combo: 'demo{ref}', diamante: 'demo{ref}', color: 'demo{ref}', oroPueblos: 'demo{ref}', navidadPueblos: 'demo{ref}', relevo: 'demo{ref}', honor: 'demo{ref}' }
+    : { oro: enlace(pg.oro), vecino: enlace(pg.vecino), tuneo: enlace(pg.tuneo), negocio: enlace(pg.negocio), primer: enlace(pg.primer), packTuneos: enlace(pg.packTuneos), packOro: enlace(pg.packOro), packNavidad: enlace(pg.packNavidad), flores: enlace(pg.flores), packTuneos3: enlace(pg.packTuneos3), packTuneos10: enlace(pg.packTuneos10), combo: enlace(pg.combo), diamante: enlace(pg.diamante), color: enlace(pg.color), oroPueblos: enlace(pg.oroPueblos), navidadPueblos: enlace(pg.navidadPueblos), relevo: enlace(pg.relevo), honor: enlace(pg.honor) };
+  for (const m of ['primer', 'packTuneos', 'packOro', 'packNavidad', 'flores', 'packTuneos3', 'packTuneos10', 'combo', 'diamante', 'color', 'oroPueblos', 'navidadPueblos', 'relevo', 'honor']) if (J.pago[m].indexOf('{ref}') < 0) J.pago[m] = '';   // sin {ref} no se sabría el pueblo
   J.primeros = new Map(); J.priDe = new Map();                          // primer plano: episodio (fecha) → pueblos · pueblo → episodios
   for (const d in (k && k.primeros) || {}) { const L = Array.isArray(k.primeros[d]) ? k.primeros[d].map(String) : []; J.primeros.set(d, L); for (const c of L) { if (!J.priDe.has(c)) J.priDe.set(c, []); J.priDe.get(c).push(d); } }
   if (J.pago.tuneo.indexOf('{ref}') < 0) J.pago.tuneo = '';          // sin {ref} no se sabría ni el pueblo ni la cosa: mejor «muy pronto»
@@ -1415,13 +1425,17 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
     if (neg) for (const g of Array.isArray(f.negocios) ? f.negocios : []) if (g && g.c) suma(g.c, PTS.negocio); };
   de(j, true);
   const TIPO = { ORO: 'oro', VEC: 'vecino', TUN: 'tuneo', PRI: 'primer', PNV: 'navidad', FLO: 'flores', NEG: 'negocio', DIA: 'diamante', COL: 'color' }, P = l && Array.isArray(l.pagos) ? l.pagos : null;
+  const honores = new Map();                                           // pueblo de honor (desde el 12-12): sus apuntes (vecino, oro, Navidad y tuneos) salen en «Últimos apoyos» en una sola línea por pago
   if (P) for (const p of P) {
     if (!p || p.devuelto) continue;
     const ya = p.t === 'YA', t = TIPO[ya ? p.era : p.t], c = String(p.c || ''), n = Math.max(1, Math.floor(+p.n || 1)), s = Math.floor(+p.creado || 0);
     if (!t || !/^(\d{5}|\d{11})$/.test(c) || (t === 'tuneo' && !COSAS[p.k]) || (t === 'color' && !COLORES_T[p.k])) continue;
     suma(c, ya ? 0 : PTS[t] * n, s);                                     // los «YA» se apuntaron a mano en juego.json: del libro solo sale la hora
     if (!ya && s) J.hist.push([c, PTS[t] * n, s]);
-    if (s) J.feed.push({ c, t, n, k: p.k, s, pack: p.pack || '', rep: Math.floor(+p.rep) || 0, rel: /^(\d{5}|\d{11})$/.test(String(p.rel || '')) ? String(p.rel) : '' });   // rep: entre cuántos pueblos se repartió (oro o Navidad para 3 pueblos) · rel: el otro pueblo del relevo
+    if (s && p.pack === 'PDH' && !ya) { const b = String(p.h || '').split('+')[0]; let e = honores.get(b);
+      if (!e) { honores.set(b, e = { c, t: 'honor', n: 1, k: '', s, pack: 'PDH', pts: 0, rep: 0, rel: '' }); J.feed.push(e); }
+      e.pts += PTS[t] * n; if (t === 'vecino') e.n = n; }
+    else if (s) J.feed.push({ c, t, n, k: p.k, s, pack: p.pack || '', rep: Math.floor(+p.rep) || 0, rel: /^(\d{5}|\d{11})$/.test(String(p.rel || '')) ? String(p.rel) : '' });   // rep: entre cuántos pueblos se repartió (oro o Navidad para 3 pueblos) · rel: el otro pueblo del relevo
     if (s && t === 'vecino') { if (!J.vecT.has(c)) J.vecT.set(c, []); for (let x = 0; x < n; x++) J.vecT.get(c).push(s); } }
   else if (k) de(k, false);
   if (J.demo && Array.isArray(j.recientes)) J.feed = j.recientes.slice();
@@ -1644,7 +1658,7 @@ function sumaAldeas(A) {                    // data/aldeas.json (lo escribe web-
   EST = new Uint8Array(PUEBLOS.length); ORO = new Uint16Array(PUEBLOS.length); VX = new Float32Array(PUEBLOS.length); VY = new Float32Array(PUEBLOS.length); VIS = new Int32Array(PUEBLOS.length);
   for (const e of document.querySelectorAll('[data-total]')) e.textContent = miles(TOTAL);
   refresca();
-  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } else if (ESPERA.pap) pendiente = 'papeletas'; else if (ESPERA.cc) { pendiente = 'cara'; ccPara = ESPERA.cco || ''; } elige(g, 'hash'); } }
+  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.honor) pendiente = 'honor'; else if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } else if (ESPERA.pap) pendiente = 'papeletas'; else if (ESPERA.cc) { pendiente = 'cara'; ccPara = ESPERA.cco || ''; } elige(g, 'hash'); } }
   ESPERA = null;
   if (!lista.hidden && document.activeElement === q && norm(q.value)) abreLista(busca(q.value));
 }
@@ -2120,6 +2134,8 @@ function pagoHTML(t, e) {                    // el panel de pago, dentro del blo
   if (ref) h += pagar;
   else h += `<ol class="pago-pasos"><li><div><p>Copia este texto:</p><div class="comenta"><output id="f-nota">${esc(notaPago(m, t, pagoNombre))}</output><button type="button" class="boton" id="f-nota-copiar">Copiar</button></div></div></li>
     <li><div><p>Pégalo en el mensaje del pago:</p>${pagar}</div></li></ol>`;
+  if (vec && JUEGO.pago.honor && JUEGO.pago.tuneo && e !== 'eliminado')   // pueblo de honor (desde el 12-12): el vecino de honor con el combo, en un solo pago
+    h += `<p class="tuneo-sube tuneo-honor"><span><b>¿Y para ${T}?</b> Con el pueblo de honor (${eur(PRECIO.honor)}) tu nombre sale igual y, además, ${T} se vuelve de oro, con la Navidad completa y 5 tuneos que eliges. Por separado serían ${eur(PRECIO.vecino + PRECIO.combo)}: ahorras ${eur(PRECIO.vecino + PRECIO.combo - PRECIO.honor)}.</span><button type="button" class="chip honor-ver" id="f-honor">Ver el pueblo de honor</button></p>`;
   return h + `<p class="oro-letra">${ref ? (vec ? 'El pueblo y el nombre van apuntados en el enlace. ' : 'Tu pueblo va apuntado en el enlace. ') : ''}Aparece en el mapa en menos de 24 horas. ${vec ? 'Nada de insultos ni nombres de otras personas: esos no salen y se devuelve el dinero.' : e === 'eliminado' ? 'El oro no lo levanta: lo que brilla son las ruinas.' : 'El oro no salva: si cae, cae con estilo.'} Solo para mayores de 18 años.</p>
     <p class="aviso" id="f-pago-aviso" role="status"></p><button type="button" class="chip" id="f-pago-cerrar">Ahora no</button></div>`;
 }
@@ -2174,7 +2190,7 @@ function abrePago() {                        // lleva la vista y el foco al pane
 }
 function pintaApoya() {                      // la sección «Haz de oro a tu pueblo»: botones de cada nivel y clasificación
   const J = JUEGO;
-  for (const b of document.querySelectorAll('.ir-pago')) { const m = b.dataset.m; b.hidden = !J.pago[m]; b.textContent = m === 'oro' ? 'Haz de oro a tu pueblo' : m === 'diamante' ? 'Haz de diamante a tu pueblo' : m === 'color' ? 'Pinta el tejado de tu pueblo' : m === 'vecino' ? 'Hazte vecino de honor' : m === 'packNavidad' ? 'Ponle la Navidad a tu pueblo' : m === 'combo' ? 'Combo para tu pueblo' : m === 'oroPueblos' ? 'Elige tus pueblos' : m === 'relevo' ? 'Pasa el relevo de tu pueblo' : m === 'flores' || m === 'negocio' ? 'Busca tu pueblo' : 'Tunea tu pueblo'; }   // generales: no nombran el pueblo que se esté mirando
+  for (const b of document.querySelectorAll('.ir-pago')) { const m = b.dataset.m; b.hidden = !J.pago[m]; b.textContent = m === 'oro' ? 'Haz de oro a tu pueblo' : m === 'diamante' ? 'Haz de diamante a tu pueblo' : m === 'color' ? 'Pinta el tejado de tu pueblo' : m === 'vecino' ? 'Hazte vecino de honor' : m === 'packNavidad' ? 'Ponle la Navidad a tu pueblo' : m === 'combo' ? 'Combo para tu pueblo' : m === 'honor' ? 'Hazlo pueblo de honor' : m === 'oroPueblos' ? 'Elige tus pueblos' : m === 'relevo' ? 'Pasa el relevo de tu pueblo' : m === 'flores' || m === 'negocio' ? 'Busca tu pueblo' : 'Tunea tu pueblo'; }   // generales: no nombran el pueblo que se esté mirando
   for (const s of document.querySelectorAll('#apoya .pronto')) s.hidden = !!J.pago[s.dataset.m];
   { const A = $('ap-prov'), g = IDX.get(guardado.lee()), i = g != null ? g : sel, p = i != null && i >= 0 && PROV[PUEBLOS[i].p] ? PUEBLOS[i].p : -1;   // «N.º 1 de tu provincia»: la del pueblo guardado o la del que se mira
     A.textContent = p >= 0 ? 'Ver el ranking de ' + PROV[p].n : 'Ver el ranking de tu provincia'; A.dataset.rkprov = p; A.href = p >= 0 ? '#ranking-' + PROV[p].id : '#ranking'; }
@@ -2313,10 +2329,11 @@ function pintaFeed() {
   $('rk-feed').innerHTML = F.length ? F.map((e) => { const i = IDX.get(e.c), t = PUEBLOS[i];
     if (e.t === 'meta') { const m = metaN(e.k);                  // una provincia llega a una meta (el pueblo es el que la ha hecho llegar)
       return `<li class="f-meta"><button type="button" data-i="${i}"><span class="f-q">${esc(PROV[e.p].n)} <small>la provincia, gracias a ${parte(t.n)}</small></span><span class="f-que">¡Meta conseguida! ${m[1]}: ${m[2]}.</span><time datetime="${new Date(e.s * 1000).toISOString()}">${hace(e.s)}</time><span class="f-mas" aria-hidden="true">★</span></button></li>`; }
-    const que = e.t === 'primer' ? 'Saldrá en primer plano' + (JUEGO.priDe.get(e.c) ? ' el ' + diaTexto(JUEGO.priDe.get(e.c)[0]) : ' en un episodio') : e.t === 'navidad' ? (e.rep > 1 ? 'Navidad para ' + e.rep + ' pueblos: luces, nieve, árbol y estrella' : 'Se pone la Navidad: luces, nieve, árbol y estrella') + (e.n > 1 ? ' (x' + e.n + ')' : '') : e.t === 'flores' && e.pack === 'REL' ? (e.rel ? 'Pasa el relevo a ' + esc(nomDe(e.rel)) + ' y le dejan flores' : 'El relevo: le dejan flores') + (e.n > 1 ? ' (×' + e.n + ')' : '')
+    const que = e.t === 'honor' ? 'Se hace pueblo de honor' + (e.n > 1 ? ' (×' + e.n + ')' : '') + ': oro, la Navidad, 5 tuneos y ' + (nombreVec(e) ? esc(nombreVec(e)) + ' en los agradecimientos' : 'un vecino de honor')
+      : e.t === 'primer' ? 'Saldrá en primer plano' + (JUEGO.priDe.get(e.c) ? ' el ' + diaTexto(JUEGO.priDe.get(e.c)[0]) : ' en un episodio') : e.t === 'navidad' ? (e.rep > 1 ? 'Navidad para ' + e.rep + ' pueblos: luces, nieve, árbol y estrella' : 'Se pone la Navidad: luces, nieve, árbol y estrella') + (e.n > 1 ? ' (x' + e.n + ')' : '') : e.t === 'flores' && e.pack === 'REL' ? (e.rel ? 'Pasa el relevo a ' + esc(nomDe(e.rel)) + ' y le dejan flores' : 'El relevo: le dejan flores') + (e.n > 1 ? ' (×' + e.n + ')' : '')
       : e.t === 'oro' && e.pack === 'REL' ? (e.rel ? 'Recibe el relevo de ' + esc(nomDe(e.rel)) + ': su banderín y ' : 'El relevo: recibe ') + (e.n > 1 ? e.n + ' apoyos' : 'un apoyo') + ' de oro'
       : e.t === 'flores' ? (e.n > 1 ? 'Le dejan ' + e.n + ' ramos de flores' : 'Le dejan flores') : e.t === 'negocio' ? (((JUEGO.negocios.get(e.c) || [])[0] || {}).n ? 'Le apoya un negocio: ' + esc(JUEGO.negocios.get(e.c)[0].n) : 'Le apoya un negocio') + (e.n > 1 ? ' (×' + e.n + ')' : '') : e.t === 'tuneo' ? (e.pack ? 'Pack de tuneos: le ponen ' : 'Le ponen ') + COSAS[e.k].a + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'diamante' ? (e.n > 1 ? 'Recibe ' + e.n + ' diamantes' : 'Se vuelve de diamante') : e.t === 'color' ? 'Le pintan el tejado de ' + (COLORES_T[e.k] ? COLORES_T[e.k][1].toLowerCase() : 'color') + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'vecino' ? (e.n > 1 ? 'Estrena ' + e.n + ' vecinos de honor' : 'Estrena vecino de honor' + (nombreVec(e) ? ': ' + esc(nombreVec(e)) : '')) : (e.rep > 1 ? 'Oro para ' + e.rep + ' pueblos: recibe ' : e.pack ? 'Pack de oro: recibe ' : 'Recibe ') + (e.n > 1 ? e.n + ' apoyos' : 'un apoyo') + ' de oro';
-    return `<li><button type="button" data-i="${i}"><span class="f-q">${parte(t.n)} <small>${parte(donde(t))}</small></span><span class="f-que">${que}</span><time datetime="${new Date(e.s * 1000).toISOString()}">${hace(e.s)}</time><span class="f-mas" aria-label="${puntosT(PTS[e.t] * e.n)} más">+${miles(PTS[e.t] * e.n)}</span></button></li>`; }).join('')
+    return `<li><button type="button" data-i="${i}"><span class="f-q">${parte(t.n)} <small>${parte(donde(t))}</small></span><span class="f-que">${que}</span><time datetime="${new Date(e.s * 1000).toISOString()}">${hace(e.s)}</time><span class="f-mas" aria-label="${puntosT(e.t === 'honor' ? e.pts : PTS[e.t] * e.n)} más">+${miles(e.t === 'honor' ? e.pts : PTS[e.t] * e.n)}</span></button></li>`; }).join('')
     : '<li class="vacio">Todavía no hay apoyos. El primero se pone el n.º 1.</li>';
 }
 function pintaNiveles() {
@@ -2344,15 +2361,15 @@ const repartoCesta = (n) => (cesta.length ? Array.from({ length: n }, (_, i) => 
 const refCesta = (t) => { const P = packDe(tuneoPack); return P.ref + '-' + t.c + '-' + (P.n === 1 ? cesta[0] : cesta.join('_')); };
 const hrefCesta = (t) => (JUEGO.demo ? '#juego' : JUEGO.pago[packDe(tuneoPack).m].split('{ref}').join(refCesta(t)));
 function lookCesta(L) {                    // cómo le queda la casita con lo de la cesta (en la cabeza, lo que más se repite)
-  const ks = tuneoPack === 'combo' ? NAVIDAD.concat(repartoCesta(5)) : repartoCesta(packDe(tuneoPack).n), c = {}; let R = L, cab = '', mx = 0;
+  const ks = conCombo(tuneoPack) ? NAVIDAD.concat(repartoCesta(5)) : repartoCesta(packDe(tuneoPack).n), c = {}; let R = L, cab = '', mx = 0;
   for (const k of ks) { if (COSAS[k].g === 'cabeza') c[k] = (c[k] || 0) + 1; else R = conCosa(R, k); }
   for (const k of ORDEN_COSAS) if (c[k] > mx) { mx = c[k]; cab = k; }
   return cab ? conCosa(R, cab) : R;
 }
 function sugiereSubir(P, OP, cae) {         // «sube de pack» y «completa tu pueblo»: lo que ahorra pasar al siguiente pack de tuneos y, desde 3 y 5, al combo (todo sale de PRECIO; sin presión)
-  const i = OP.findIndex((x) => x.p === P.p), S = P.p === 'combo' ? null : OP[i + 1], C = OP.find((x) => x.p === 'combo');
+  const i = OP.findIndex((x) => x.p === P.p), S = conCombo(P.p) ? null : OP[i + 1], C = OP.find((x) => x.p === 'combo'), H = OP.find((x) => x.p === 'honor');
   let h = '';
-  if (S && S.p !== 'combo') {
+  if (S && !conCombo(S.p)) {
     const ahorra = S.n * PRECIO.tuneo - PRECIO[S.m], mas = S.n - P.n, cuesta = PRECIO[S.m] - PRECIO[P.m];
     h += `<p class="tuneo-sube"><span>Con <b>${S.n} tuneos</b> pagas ${eur(PRECIO[S.m])} en vez de ${eur(S.n * PRECIO.tuneo)}: ahorras ${eur(ahorra)}. ${mas === 1 ? '1 más' : mas + ' más'} por ${eur(cuesta)}.</span>`
       + `<button type="button" class="chip sube" data-p="${S.p}">Pasar a ${S.n} tuneos</button></p>`;
@@ -2361,6 +2378,10 @@ function sugiereSubir(P, OP, cae) {         // «sube de pack» y «completa tu 
     const sep = PRECIO.oro + PRECIO.packNavidad + PRECIO.packTuneos, ahorra = sep - PRECIO.combo;
     h += `<p class="tuneo-sube tuneo-completa"><span><b>Completa tu pueblo:</b> el combo (${eur(PRECIO.combo)}) suma oro y la Navidad completa a 5 tuneos. Por separado serían ${eur(sep)}${ahorra > 0 ? ': ahorras ' + eur(ahorra) : ''}.</span>`
       + `<button type="button" class="chip sube" data-p="combo">Pasar al combo</button></p>`;
+  }
+  if (H && P.p === 'combo') {                 // del combo al pueblo de honor: lo mismo y, además, el vecino de honor
+    h += `<p class="tuneo-sube tuneo-honor"><span><b>¿Y tu nombre en el episodio?</b> El pueblo de honor (${eur(PRECIO.honor)}) es este combo y, además, un vecino de honor: tu nombre sale en los agradecimientos de un episodio. Son ${eur(PRECIO.honor - PRECIO.combo)} más; el vecino de honor suelto vale ${eur(PRECIO.vecino)}.</span>`
+      + `<button type="button" class="chip sube" data-p="honor">Pasar al pueblo de honor</button></p>`;
   }
   return h;
 }
@@ -2373,25 +2394,26 @@ function tuneoFicha(t, e) {                  // el bloque de los tuneos: la casi
     <div><h3 id="f-tuneo-t">${tunea && puede ? 'Tunea ' + T : 'La casita de ' + T}</h3><p class="tuneo-lleva">${L || (tunea && puede) || !puede ? llevaTexto(L) : 'Todavía no lleva nada. ¿Un gorro de Papá Noel? ¿Una vaca?'}</p>${votos.length && (tunea || votos.length > 1) ? `<p class="tuneo-votos">Votos: ${esc(votos.join(', '))}.</p>` : ''}</div></div>`;
   if (!puede) return h + (e !== 'nojuega' && !J.pago.tuneo ? '<p class="pronto mini">Tuneos, muy pronto</p>' : '') + '</div>';
   if (!tunea) return h + `<button type="button" class="boton tuneo-abre" id="f-tunea"><span>${L ? 'Tunéala más' : 'Tunea su casita'}</span><span class="precio">${PRECIO.tuneo} €</span></button>${J.pago.packNavidad && e !== 'eliminado' ? `<a class="boton navidad largo" id="f-npagar" target="_blank" rel="noopener" href="${esc(J.demo ? '#juego' : J.pago.packNavidad.split('{ref}').join('PNV-' + t.c))}"><span>Pack Navidad: luces, nieve, árbol y estrella</span><span class="precio">${PRECIO.packNavidad} €</span></a>` : ''}<p class="aviso" id="f-tuneo-aviso" role="status"></p></div>`;
-  const P = packDe(tuneoPack), cae = e === 'eliminado', OP = PACKS_T.filter((x) => J.pago[x.m] && !(x.p === 'combo' && cae));
+  const P = packDe(tuneoPack), cae = e === 'eliminado', OP = PACKS_T.filter((x) => J.pago[x.m] && !(conCombo(x.p) && cae)), hon = P.p === 'honor';
   h += `<p class="tuneo-sub">Elige cuántos y toca las cosas: pueden ser distintas o repetirse. Cada una es un voto y 1 punto, y lleva lo que más se pida.</p>`
-    + `<div class="tpacks" role="group" aria-label="Cuántos tuneos">` + OP.map((x) => `<button type="button" class="tpack${x.p === 'combo' ? ' combo' : ''}" data-p="${x.p}" aria-pressed="${x.p === P.p}"><b>${x.p === 'combo' ? 'Combo' : x.n === 1 ? '1 tuneo' : x.n + ' tuneos'}</b><span>${eur(PRECIO[x.m])}</span><small>${x.p === 'combo' ? 'oro + Navidad + 5' : x.n === 1 ? 'el que elijas' : eur(PRECIO[x.m] / x.n) + ' cada uno'}</small></button>`).join('') + '</div>'
+    + `<div class="tpacks" role="group" aria-label="Cuántos tuneos">` + OP.map((x) => `<button type="button" class="tpack${conCombo(x.p) ? ' ' + x.p : ''}" data-p="${x.p}" aria-pressed="${x.p === P.p}"><b>${x.p === 'combo' ? 'Combo' : x.p === 'honor' ? 'De honor' : x.n === 1 ? '1 tuneo' : x.n + ' tuneos'}</b><span>${eur(PRECIO[x.m])}</span><small>${x.p === 'combo' ? 'oro + Navidad + 5' : x.p === 'honor' ? 'el combo + tu nombre' : x.n === 1 ? 'el que elijas' : eur(PRECIO[x.m] / x.n) + ' cada uno'}</small></button>`).join('') + '</div>'
     + (P.p === 'combo' ? `<p class="tuneo-combo"><b>Combo pueblo completo:</b> ${T} se vuelve de oro, lleva la Navidad completa (luces, nieve, árbol y estrella) y los 5 tuneos que elijas. 12 puntos. Por separado serían ${eur(PRECIO.oro + PRECIO.packNavidad + PRECIO.packTuneos)}.</p>` : '')
+    + (hon ? `<p class="tuneo-combo"><b>Pueblo de honor:</b> el combo y un vecino de honor en un solo pago. Tu nombre sale en los agradecimientos de un episodio y ${T} se vuelve de oro, con la Navidad completa (luces, nieve, árbol y estrella) y los 5 tuneos que elijas. 22 puntos. Por separado serían ${eur(PRECIO.vecino + PRECIO.combo)}: vecino de honor ${eur(PRECIO.vecino)} y combo ${eur(PRECIO.combo)}. El nombre lo escribes en la página de pago.</p>` : '')
     + '<div class="cosas" role="group" aria-label="Qué le pones">'
     + ORDEN_COSAS.map((k) => { const n = cesta.filter((x) => x === k).length; return `<button type="button" class="cosa" data-k="${k}" aria-pressed="${n > 0}"><canvas width="56" height="46" aria-hidden="true"></canvas><span>${COSAS[k].c}</span>${n && P.n > 1 ? `<i class="cuenta">×${n}</i>` : ''}</button>`; }).join('') + '</div>'
     + (J.pago.color && !cae ? `<div class="pinta" role="group" aria-label="Color del tejado"><p class="tuneo-sub"><b>Pinta el tejado:</b> ${eur(PRECIO.color)} cada voto y 1 punto; lleva el color más votado.${TECHO[sel] ? ' Ahora lo lleva ' + COLORES_T[TECHO[sel]][1].toLowerCase() + '.' : ''}</p><div class="colores">`
       + Object.entries(COLORES_T).map(([k, [hx, nom]]) => `<a class="color" style="--c:${hx}" target="_blank" rel="noopener" href="${esc(J.demo ? '#juego' : J.pago.color.split('{ref}').join('COL-' + t.c + '-' + k))}"${TECHO[sel] === k ? ' aria-current="true"' : ''}><i aria-hidden="true"></i>${nom}</a>`).join('') + '</div></div>' : '')
-    + `${J.pago.packNavidad && !cae && P.p !== 'combo' ? `<a class="boton navidad largo" id="f-npagar" target="_blank" rel="noopener" href="${esc(J.demo ? '#juego' : J.pago.packNavidad.split('{ref}').join('PNV-' + t.c))}"><span>Pack Navidad: luces, nieve, árbol y estrella</span><span class="precio">${PRECIO.packNavidad} €</span></a>` : ''}`;
+    + `${J.pago.packNavidad && !cae && !conCombo(P.p) ? `<a class="boton navidad largo" id="f-npagar" target="_blank" rel="noopener" href="${esc(J.demo ? '#juego' : J.pago.packNavidad.split('{ref}').join('PNV-' + t.c))}"><span>Pack Navidad: luces, nieve, árbol y estrella</span><span class="precio">${PRECIO.packNavidad} €</span></a>` : ''}`;
   if (cesta.length) {
     const R = repartoCesta(P.n), cu = {}; for (const k of R) cu[k] = (cu[k] || 0) + 1;
     const lista = Object.keys(cu).map((k) => COSAS[k].c + (cu[k] > 1 ? ' ×' + cu[k] : '')).join(' · ');
     h += '<div class="tuneo-elegido">' + (P.n === 1 ? `<p><b>${COSAS[cesta[0]].n}</b> para ${T}. ${esc(COSAS[cesta[0]].d)} ${esc(votoTexto(t, cesta[0]))}</p>`
-      : `<p><b>${P.p === 'combo' ? 'Oro + Navidad + ' : ''}${esc(lista)}</b> para ${T}.${cesta.length < P.n ? ` Te ${P.n - cesta.length === 1 ? 'queda 1' : 'quedan ' + (P.n - cesta.length)} por elegir; si no, se repiten los que llevas.` : ''}</p>`
+      : `<p><b>${hon ? 'Vecino de honor + oro + Navidad + ' : P.p === 'combo' ? 'Oro + Navidad + ' : ''}${esc(lista)}</b> para ${T}.${cesta.length < P.n ? ` Te ${P.n - cesta.length === 1 ? 'queda 1' : 'quedan ' + (P.n - cesta.length)} por elegir; si no, se repiten los que llevas.` : ''}</p>`
         + `<div class="cesta" role="group" aria-label="Lo que llevas">${[...new Set(cesta)].map((k) => { const n = cesta.filter((x) => x === k).length; return `<button type="button" class="chip quita" data-k="${k}" aria-label="Quitar ${COSAS[k].c.toLowerCase()}">${COSAS[k].c}${n > 1 ? ' ×' + n : ''} ✕</button>`; }).join('')}</div>`)
-      + `<a class="boton largo" id="f-tpagar" target="_blank" rel="noopener" href="${esc(hrefCesta(t))}"><span>Ir a pagar${P.p === 'combo' ? ' el combo' : P.n > 1 ? ' los ' + P.n + ' tuneos' : ''}</span><span class="precio">${eur(PRECIO[P.m])}</span></a>${sugiereSubir(P, OP, cae)}</div>`;
+      + `<a class="boton largo" id="f-tpagar" target="_blank" rel="noopener" href="${esc(hrefCesta(t))}"><span>Ir a pagar${P.p === 'combo' ? ' el combo' : hon ? ' el pueblo de honor' : P.n > 1 ? ' los ' + P.n + ' tuneos' : ''}</span><span class="precio">${eur(PRECIO[P.m])}</span></a>${sugiereSubir(P, OP, cae)}</div>`;
   }
   else h += '<p class="tuneo-pista">Toca una cosa para ver cómo le queda.</p>';
-  return h + `<p class="oro-letra">En la página de pago puedes subir la cantidad (cada pack más suma sus votos) y añadir oro, primer plano o el pack Navidad en el mismo pago. Solo decorativo: no cambia el sorteo. Aparece en el mapa en menos de 24 horas. Solo para mayores de 18 años.</p>
+  return h + `<p class="oro-letra">${hon ? 'En la página de pago escribes el nombre para los agradecimientos (hasta 30 caracteres; nada de insultos ni nombres de otras personas: esos no salen y se devuelve el dinero) y puedes subir la cantidad. El oro, la Navidad y los tuneos aparecen en el mapa en menos de 24 horas; el nombre, en el siguiente episodio con hueco en los agradecimientos.' : 'En la página de pago puedes subir la cantidad (cada pack más suma sus votos) y añadir oro, primer plano o el pack Navidad en el mismo pago. Aparece en el mapa en menos de 24 horas.'} Solo decorativo: no cambia el sorteo. Solo para mayores de 18 años.</p>
     <p class="aviso" id="f-tuneo-aviso" role="status"></p><button type="button" class="chip" id="f-tuneo-cerrar">Ahora no</button></div>`;
 }
 function encuadre(L, o, w, alto, max, nv, med, rv) { // tamaño y sitio de una casita para que quepa entera con lo que lleva y con su nivel (en px del lienzo); med: lleva la medalla de n.º 1 de su provincia; rv: el banderín del relevo
@@ -2401,7 +2423,7 @@ function encuadre(L, o, w, alto, max, nv, med, rv) { // tamaño y sitio de una c
 }
 function pintaTuneos() {                     // pinta la casita del pueblo (con lo elegido puesto, si se está eligiendo) y la de cada cosa de la tienda
   const c = $('f-tcasa'); if (!c || sel < 0) return;
-  const t = PUEBLOS[sel], puede = estado(t.c) !== 'nojuega' && !!JUEGO.pago.tuneo, L = tunea && puede ? lookCesta(LOOK[sel]) : LOOK[sel], e = EST[sel], o = tunea && puede && tuneoPack === 'combo' ? Math.max(ORO[sel] || 0, 1) : ORO[sel];
+  const t = PUEBLOS[sel], puede = estado(t.c) !== 'nojuega' && !!JUEGO.pago.tuneo, L = tunea && puede ? lookCesta(LOOK[sel]) : LOOK[sel], e = EST[sel], o = tunea && puede && conCombo(tuneoPack) ? Math.max(ORO[sel] || 0, 1) : ORO[sel];
   const md = LIDER.has(sel);
   dibujaEn(c, 132, 102, () => { const { x, y, h } = encuadre(L, o, 132, 102, 54, e !== 2 ? NIV[sel] : -1, md, RELV[sel]); if (L) adorno(x, y, h, e, L, false, NIV[sel]); casa(x, y, h, e, o, TUMBA[sel], sel); if (L) adorno(x, y, h, e, L, true, NIV[sel]); if (RELV[sel]) banderin(x, y, h, RELV[sel]); if (md) medalla(x, y, h); });
   for (const b of document.querySelectorAll('#f-tuneo .cosa')) { const k = b.dataset.k, M = conCosa(null, k);
@@ -3237,6 +3259,7 @@ $('ficha').addEventListener('click', async (ev) => {
     if (JUEGO.demo) { ev.preventDefault(); if (av) av.textContent = 'Vista de prueba: aquí se abriría la página de pago con la referencia ' + p3Ref(t) + '.'; }
     else if (av) av.textContent = 'La página de pago se abre aparte. Cuando termines, aparece en el mapa en unos minutos (como mucho, 24 horas).';
   } else if (b.id === 'f-oro' || b.id === 'f-vecino') { pagoModo = b.id === 'f-oro' ? 'oro' : 'vecino'; pintaFicha(false); abrePago(); }
+  else if (b.id === 'f-honor') { pagoModo = ''; tunea = true; tuneoCosa = ''; cesta = []; tuneoPack = 'honor'; pintaFicha(false); abreTuneo(); }   // del vecino de honor al pueblo de honor (en la tienda de tuneos)
   else if (b.id === 'f-pago-cerrar') { const v = pagoModo === 'vecino' ? 'f-vecino' : 'f-oro'; pagoModo = ''; pintaFicha(false); if ($(v)) $(v).focus({ preventScroll: true }); }
   else if (b.id === 'f-pagar') {              // es un enlace: solo se frena si falta el nombre o si es una vista de prueba
     if (faltaNombre() && conRef(pagoModo)) { ev.preventDefault(); pideNombre(); }
@@ -3256,7 +3279,8 @@ $('ficha').addEventListener('click', async (ev) => {
     else if (av) av.textContent = 'La página de pago se abre aparte. Cuando termines, aparece aquí en unos minutos.';
   } else if (b.id === 'f-tpagar') {
     if (JUEGO.demo) { ev.preventDefault(); $('f-tuneo-aviso').textContent = 'Vista de prueba: aquí se abriría la página de pago con la referencia ' + refCesta(t) + '.'; }
-    else $('f-tuneo-aviso').textContent = 'La página de pago se abre aparte. Cuando termines, aparece en el mapa en unos minutos (como mucho, 24 horas).';
+    else $('f-tuneo-aviso').textContent = tuneoPack === 'honor' ? 'La página de pago se abre aparte: escribe allí el nombre para los agradecimientos. Cuando termines, el oro, la Navidad y los tuneos aparecen en el mapa en unos minutos (como mucho, 24 horas); el nombre, en cuanto lo revisemos.'
+      : 'La página de pago se abre aparte. Cuando termines, aparece en el mapa en unos minutos (como mucho, 24 horas).';
   } else if (b.id === 'f-nota-copiar') {
     if (faltaNombre()) { pideNombre(); return; }
     if (await copia($('f-nota').textContent)) { b.textContent = 'Copiado'; avisoPago('Texto copiado. Pégalo en el mensaje del pago.'); setTimeout(() => { b.textContent = 'Copiar'; }, 2500); }
@@ -3355,12 +3379,12 @@ document.addEventListener('click', (ev) => {   // «Ver el ranking de Zamora» (
 
 function elige(i, desde) {
   const t = PUEBLOS[i]; sel = i; const quiere = pendiente, vale = estado(t.c) !== 'nojuega'; pendiente = '';
-  pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'color' && quiere !== 'oroPueblos' && quiere !== 'relevo' && JUEGO.pago[quiere] && vale ? quiere : '';
+  pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'color' && quiere !== 'oroPueblos' && quiere !== 'relevo' && quiere !== 'honor' && JUEGO.pago[quiere] && vale ? quiere : '';
   const rvp = rvPara, cae = estado(t.c) === 'eliminado'; rvPara = '';                 // «El relevo»: solo desde un pueblo caído (rvp: a quién, si venía en el enlace)
   relevo = quiere === 'relevo' && cae && !!JUEGO.pago.relevo; rvOtro = relevo && rvp && rvp !== t.c && rvVale(rvp) ? rvp : ''; $('rv-pista').hidden = true;
   if (quiere === 'relevo' && !cae && JUEGO.pago.relevo) { const P = $('rv-pista'); P.textContent = t.n + (vale ? ' sigue en pie' : ' no juega') + ': el relevo se pasa desde un pueblo que ha caído. Escribe el tuyo y elígelo en la lista.'; P.hidden = false; pendiente = 'relevo'; rvPara = rvp; }   // el siguiente que elija, también
-  tunea = (quiere === 'tuneo' || quiere === 'packNavidad' || quiere === 'combo' || quiere === 'color') && !!JUEGO.pago.tuneo && vale; tuneoCosa = ''; cesta = [];
-  tuneoPack = quiere === 'combo' && JUEGO.pago.combo && estado(t.c) !== 'eliminado' ? 'combo' : '1';
+  tunea = (quiere === 'tuneo' || quiere === 'packNavidad' || quiere === 'combo' || quiere === 'color' || quiere === 'honor') && !!JUEGO.pago.tuneo && vale; tuneoCosa = ''; cesta = [];
+  tuneoPack = conCombo(quiere) && JUEGO.pago[quiere] && estado(t.c) !== 'eliminado' ? quiere : '1';   // el combo y el pueblo de honor, solo para los que siguen en pie
   postal = quiere === 'postal' && vale; $('postal-pista').hidden = true; $('mj-pista').hidden = true; $('p3-pista').hidden = true;
   pueblos3 = quiere === 'oroPueblos' && vale && !!(JUEGO.pago.oroPueblos || JUEGO.pago.navidadPueblos); if (pueblos3) p3Abre(t);
   papAbierto = quiere === 'papeletas' && papVale(t, estado(t.c)); papFrase = -1; $('pap-pista').hidden = true;   // «Papeletas gratis»
@@ -4350,6 +4374,9 @@ function leeHash() {
   if (AD && h !== 'adivina') advCierra(false);               // lo mismo con «El pueblo del día»
   if ((m = /^pueblo-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { if (i !== sel) elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1] }; }
   else if ((m = /^tunea-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tuneo'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tunea: true }; }     // enlace directo a la tienda de un pueblo
+  else if ((m = /^honor-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'honor'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], honor: true }; }     // el pueblo de honor de un pueblo (en su tienda)
+  else if (h === 'honor' && JUEGO && JUEGO.pago.honor) { const g = IDX.get(guardado.lee()), i = sel >= 0 ? sel : g != null ? g : -1;   // el del pueblo que se mira o el guardado; si no, al buscador (el siguiente que elija lo abre)
+    pendiente = 'honor'; if (i >= 0 && estado(PUEBLOS[i].c) !== 'nojuega') elige(i, 'hash'); else if (g == null && ALDEAS === 'cargando' && guardado.lee()) ESPERA = { c: guardado.lee(), honor: true }; else vaBuscar(); }
   else if ((m = /^postal-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'postal'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], postal: true }; }   // enlace directo a la postal de un pueblo
   else if (h === 'postal' && sel < 0) pidePostal(false);
   else if ((m = /^minijuego-(\d{5}|\d{11})$/.exec(h))) { if (!MJ) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'minijuego'; mjPend = 0; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], minijuego: true }; } }   // el minijuego con un pueblo

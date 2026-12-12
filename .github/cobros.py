@@ -14,6 +14,9 @@ que van detrás); las 3 unidades de cada pack se reparten por turnos entre esos 
 «El relevo» (desde el 08-12, 4 €): un pueblo caído pasa el relevo a uno que sigue en pie (REL-<caído>-<el que sigue>): flores para el caído
 (FLO, 1 €) y un apoyo de oro para el otro (ORO, 3 €), los dos con «pack» REL y «rel» = el otro pueblo; con eso, cobros.json lleva «relevos»
 (el que sigue → {caído: relevos}) y la web pinta el banderín en su casita.
+«Pueblo de honor» (desde el 12-12, 17 €): vecino de honor + combo pueblo completo para el mismo pueblo (PDH-24057-vaca_gafas, las cosas como
+en el combo): un apunte VEC con la huella del pago (su nombre, como el de cualquier vecino de honor, espera a que alguien lo revise: --nombre
+HUELLA), uno ORO, uno PNV y los tuneos, todos con «pack» PDH y el importe en céntimos exactos.
 
 uso (desde la raíz del repo de la web):
   python3 .github/cobros.py --stripe              lee de Stripe los pagos nuevos (necesita la variable STRIPE_KEY, una clave restringida
@@ -33,7 +36,7 @@ RAIZ = os.environ.get('COBROS_RAIZ') or os.getcwd()
 F_LIBRO = os.path.join(RAIZ, 'data', 'cobros-libro.json')
 F_WEB = os.path.join(RAIZ, 'data', 'cobros.json')
 F_PUEBLOS = os.path.join(RAIZ, 'data', 'pueblos.json')
-PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000, 'PK3': 250, 'PKX': 750, 'CMB': 900, 'DIA': 1000, 'COL': 100, 'OR3': 800, 'NV3': 800, 'REL': 400}   # céntimos, IVA incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio · OR3 y NV3: oro y Navidad para 3 pueblos · REL: el relevo)
+PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000, 'PK3': 250, 'PKX': 750, 'CMB': 900, 'DIA': 1000, 'COL': 100, 'OR3': 800, 'NV3': 800, 'REL': 400, 'PDH': 1700}   # céntimos, IVA incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio · OR3 y NV3: oro y Navidad para 3 pueblos · REL: el relevo · PDH: pueblo de honor)
 PRIMER = {'inicio': '2026-11-27', 'fin': '2026-12-31', 'cupo': 10, 'cierre_h': 14}   # primer plano: 10 por episodio; lo pagado antes de las 14:00 (Madrid) va al de ese día
 COSAS = ['gorro', 'luces', 'gafas', 'bigote', 'vaca', 'corona', 'boina', 'ciguena', 'paraguas', 'flotador', 'limon', 'nieve', 'arbol', 'estrella']   # el orden de la tienda
 NAVIDAD = ['luces', 'nieve', 'arbol', 'estrella']   # lo que lleva el pack Navidad (un voto de cada por pack)
@@ -45,15 +48,18 @@ COMBO = {'ORO': 270, 'PNV': 270}                   # combo pueblo completo (9 �
 PUEBLOS3 = {'OR3': 'ORO', 'NV3': 'PNV'}           # «para tus pueblos» (desde el 06-12, 8 € cada pack): 3 apoyos de oro (OR3) o 3 packs Navidad (NV3)
                                                    # repartidos por turnos entre los pueblos de la referencia (como mucho 3, sin repetir)
 RELEVO = {'FLO': 100, 'ORO': 300}                  # el relevo (desde el 08-12, 4 €): flores para el caído + un apoyo de oro para el que sigue en pie (el importe, así)
+HONOR = {'VEC': 850, 'ORO': 255, 'PNV': 255}       # pueblo de honor (desde el 12-12, 17 €): vecino de honor + combo (oro + pack Navidad + 5 tuneos a elegir). Reparto
+                                                   # del importe para el cuadre: lo de suelto (10 + 3 + 3 € y 4 € los 5 tuneos = 20 €) con un 15 % menos; los tuneos, lo que queda (3,40 €)
 NOMBRE_PACK = {'PK3': 'PACK DE 3 TUNEOS', 'PKT': 'PACK DE 5 TUNEOS', 'PKX': 'PACK DE 10 TUNEOS', 'CMB': 'COMBO PUEBLO COMPLETO', 'PKO': 'PACK DE 3 OROS',
-               'OR3': 'ORO PARA 3 PUEBLOS', 'NV3': 'NAVIDAD PARA 3 PUEBLOS', 'REL': 'RELEVO'}
+               'OR3': 'ORO PARA 3 PUEBLOS', 'NV3': 'NAVIDAD PARA 3 PUEBLOS', 'REL': 'RELEVO', 'PDH': 'PUEBLO DE HONOR'}
 PRECIO_ID = {   # precio de Stripe → tipo (los precios se ven en la página de pago: no son secretos)
     'price_1UfpeN1p5e7gGFT3skohqbja': 'TUN', 'price_1Ufimc1p5e7gGFT3U79as1fQ': 'ORO', 'price_1Ufimg1p5e7gGFT3iGIFB8H7': 'VEC',
     'price_1UgB5f1p5e7gGFT3OTb4r2OM': 'PRI', 'price_1UgB5j1p5e7gGFT3y0CET0Lr': 'PKT', 'price_1UgB5l1p5e7gGFT39g5i9Psq': 'PKO',
     'price_1UgCSz1p5e7gGFT3gTogCtth': 'PNV', 'price_1UgCT11p5e7gGFT3fqAtnh06': 'FLO', 'price_1UgE7m1p5e7gGFT3x2uRNCpX': 'NEG',
     'price_1Ugubv1p5e7gGFT3uIPBTfBK': 'PK3', 'price_1UgufI1p5e7gGFT3nImaeHAg': 'PKX', 'price_1UgufL1p5e7gGFT34RHWVfNI': 'CMB',
     'price_1UhxWp1p5e7gGFT3yhPvbvvq': 'DIA', 'price_1UhxWs1p5e7gGFT3IZKMyTwU': 'COL',
-    'price_1UjUef1p5e7gGFT3Dvq9XWiQ': 'OR3', 'price_1UjUej1p5e7gGFT3TPer2jcp': 'NV3', 'price_1UkDZc1p5e7gGFT3zXSB2aZZ': 'REL'}
+    'price_1UjUef1p5e7gGFT3Dvq9XWiQ': 'OR3', 'price_1UjUej1p5e7gGFT3TPer2jcp': 'NV3', 'price_1UkDZc1p5e7gGFT3zXSB2aZZ': 'REL',
+    'price_1UlfWM1p5e7gGFT3iRjExufE': 'PDH'}
 GUIA = 'guia'   # las compras de la guía (su enlace de pago lleva metadata tipo «guia») no son del juego: no se apuntan
 GUIA_CUENTA = ('oferta19', 'normal40')   # desde el 30-11: de las guías a 19 € (las 3 primeras) y a 40 € se guarda SOLO la huella, en el libro
                                          # aparte («guia»), para que la web diga cuántas quedan a 19 € y para el cuadre (19 y 40 € también
@@ -298,6 +304,16 @@ def uno(base, t, c, resto, n, P=None):
         a = {x: y for x, y in base.items() if x != 'cent'}
         return [dict(a, t='ORO', c=c, n=n, pack='CMB', cent=co), dict(a, h=base['h'] + '+CMB:PNV', t='PNV', c=c, n=n, pack='CMB', cent=cn)] \
             + reparte(base, c, ks * n, cent - co - cn, 'CMB', con_base=False)
+    if t == 'PDH':                                   # pueblo de honor: vecino de honor + oro + pack Navidad + 5 tuneos a elegir (como el combo)
+        ks = elegidas((resto or '').split('__')[0], 5)    # si algún día va el nombre detrás («vaca_gafas__Marta_G»), no cuenta: el nombre se lee en Stripe
+        if ks is None:
+            return [dict(base, t='RARO', c=c, nota=f'pueblo de honor con tuneos «{resto}» que no están en la tienda: revisar a mano')]
+        cent = int(base.get('cent') or n * PRECIO['PDH']); cv, co, cn = (cent * HONOR[k] // PRECIO['PDH'] for k in ('VEC', 'ORO', 'PNV'))
+        a = {x: y for x, y in base.items() if x != 'cent'}
+        return [dict(a, t='VEC', c=c, n=n, pack='PDH', cent=cv, revisar=True),          # la huella del pago, sin más: así --nombre HUELLA lo encuentra
+                dict(a, h=base['h'] + '+PDH:ORO', t='ORO', c=c, n=n, pack='PDH', cent=co),
+                dict(a, h=base['h'] + '+PDH:PNV', t='PNV', c=c, n=n, pack='PDH', cent=cn)] \
+            + reparte(base, c, ks * n, cent - cv - co - cn, 'PDH', con_base=False)
     if t == 'PKO':                                   # pack de 3 oros
         return [dict(base, t='ORO', c=c, n=3 * n, pack='PKO')]
     if t in ('PRI', 'PNV', 'FLO', 'ORO', 'DIA'):     # primer plano · pack Navidad · flores para un pueblo caído · oro · diamante
@@ -323,7 +339,7 @@ def apuntes(s, P, lineas=None, L=None):
     ref = (s.get('client_reference_id') or '').strip()
     h = huella(s['id'])
     base = {'h': h, 'creado': int(s.get('created') or 0)}
-    m = re.match(r'^(TUN|ORO|VEC|PRI|PKT|PKO|PNV|FLO|NEG|PK3|PKX|CMB|DIA|COL|OR3|NV3|REL)-(\d{11}|\d{5})(?:-([A-Za-z0-9_]+))?$', ref)      # 5 cifras: municipio · 11: aldea, pedanía, parroquia…
+    m = re.match(r'^(TUN|ORO|VEC|PRI|PKT|PKO|PNV|FLO|NEG|PK3|PKX|CMB|DIA|COL|OR3|NV3|REL|PDH)-(\d{11}|\d{5})(?:-([A-Za-z0-9_]+))?$', ref)      # 5 cifras: municipio · 11: aldea, pedanía, parroquia…
     if not m or m[2] not in P:
         return [dict(base, t='RARO', nota='referencia sin pueblo: revisar a mano en Stripe')]
     t, c, resto = m[1], m[2], m[3] or ''
@@ -342,9 +358,9 @@ def apuntes(s, P, lineas=None, L=None):
         base['cent'] = n * PRECIO[t]
     sal = uno(base, t, c, resto, n, P)
     for k, q in sorted(extra.items(), key=lambda kv: list(PRECIO).index(kv[0])):
-        r = resto.split('_')[0] if t in ('TUN', 'CMB') or t in PACK_T else cosa_top(L, c)   # un tuneo añadido: el de la referencia, o lo que más se pida
-        if k in PACK_T or k == 'CMB':
-            r = resto if t in ('TUN', 'CMB') or t in PACK_T else cosa_top(L, c)
+        r = resto.split('__')[0].split('_')[0] if t in ('TUN', 'CMB', 'PDH') or t in PACK_T else cosa_top(L, c)   # un tuneo añadido: el de la referencia, o lo que más se pida
+        if k in PACK_T or k in ('CMB', 'PDH'):
+            r = resto.split('__')[0] if t in ('TUN', 'CMB', 'PDH') or t in PACK_T else cosa_top(L, c)
         if k == 'COL':                               # un color añadido en la página de pago: el más votado del pueblo
             r = color_top(L, c)
         sal += uno({'h': h + '+' + k, 'creado': base['creado'], 'cent': q * PRECIO[k], 'anadido': True}, k, c, r, q, P)
@@ -418,11 +434,11 @@ def describe(a, P):
     if a['t'] == 'ORO' and a.get('pack') == 'REL':
         return f'RELEVO: ORO x{a["n"]} → {pueblo}' + (f' · lleva el relevo de {P.get(a["rel"], "?")} ({a["rel"]})' if a.get('rel') else ' · sin el otro pueblo: todo para este')
     if a['t'] == 'ORO':
-        return f'{"COMBO PUEBLO COMPLETO: ORO" if a.get("pack") == "CMB" else "ORO PARA 3 PUEBLOS" if a.get("pack") == "OR3" else "PACK DE 3 OROS" if a.get("pack") else "ORO"} x{a["n"]} → {pueblo}'
+        return f'{"COMBO PUEBLO COMPLETO: ORO" if a.get("pack") == "CMB" else "PUEBLO DE HONOR: ORO" if a.get("pack") == "PDH" else "ORO PARA 3 PUEBLOS" if a.get("pack") == "OR3" else "PACK DE 3 OROS" if a.get("pack") else "ORO"} x{a["n"]} → {pueblo}'
     if a['t'] == 'PRI':
         return f'PRIMER PLANO x{a["n"]} → {pueblo}'
     if a['t'] == 'PNV':
-        return f'{"COMBO PUEBLO COMPLETO: " if a.get("pack") == "CMB" else "NAVIDAD PARA 3 PUEBLOS: " if a.get("pack") == "NV3" else ""}PACK NAVIDAD x{a["n"]} (luces, nieve, árbol y estrella) → {pueblo}'
+        return f'{"COMBO PUEBLO COMPLETO: " if a.get("pack") == "CMB" else "PUEBLO DE HONOR: " if a.get("pack") == "PDH" else "NAVIDAD PARA 3 PUEBLOS: " if a.get("pack") == "NV3" else ""}PACK NAVIDAD x{a["n"]} (luces, nieve, árbol y estrella) → {pueblo}'
     if a['t'] == 'FLO':
         return f'{"RELEVO: " if a.get("pack") == "REL" else ""}FLORES x{a["n"]} → {pueblo}' + (f' · pasa el relevo a {P.get(a["rel"], "?")} ({a["rel"]})' if a.get('rel') else '')
     if a['t'] == 'DIA':
@@ -431,7 +447,7 @@ def describe(a, P):
         return f'COLOR DEL TEJADO {a["k"]} x{a["n"]} → {pueblo}'
     if a['t'] == 'NEG':
         return f'APOYO DE NEGOCIO x{a["n"]} ({a["n"] * 50} €) → {pueblo} · sus puntos ya cuentan; el cartel, cuando se revise el nombre (huella {corta(a["h"])})'
-    return f'VECINO DE HONOR{" x" + str(a["n"]) if int(a.get("n", 1)) > 1 else ""} → {pueblo} · su apoyo de oro ya cuenta; el nombre, cuando se revise (huella {corta(a["h"])})'
+    return f'{"PUEBLO DE HONOR: " if a.get("pack") == "PDH" else ""}VECINO DE HONOR{" x" + str(a["n"]) if int(a.get("n", 1)) > 1 else ""} → {pueblo} · su apoyo de oro ya cuenta; el nombre, cuando se revise (huella {corta(a["h"])})'
 
 
 def corta(h):

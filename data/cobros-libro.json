@@ -2209,6 +2209,24 @@
    "c": "40185000200",
    "n": 1,
    "nombre": "Antonio Garcia Garcia"
+  },
+  {
+   "h": "3aca2e80d18e583a2147dc70",
+   "creado": 1797053966,
+   "cent": 500,
+   "t": "PRI",
+   "c": "34098",
+   "n": 1
+  },
+  {
+   "h": "3aca2e80d18e583a2147dc70+PKO",
+   "creado": 1797053966,
+   "cent": 800,
+   "anadido": true,
+   "t": "ORO",
+   "c": "34098",
+   "n": 3,
+   "pack": "PKO"
   }
  ],
  "guia": {

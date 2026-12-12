@@ -2940,7 +2940,7 @@ const COPA = '<svg class="cc-copa" width="17" height="17" viewBox="0 0 24 24" ar
 const CC_ICO = [[/calcetin/, '🧦'], [/retumbar|gigante/, '🦶'], [/albondiga/, '🧆'], [/lagrima/, '😢'], [/escano/, '🪑'], [/cerveza/, '🍺'], [/bogavante/, '🦞'], [/thunder|espada|rayo|tormenta/, '⚡'],
   [/paella/, '🥘'], [/chancla/, '🩴'], [/\bbolas?\b/, '🐉'], [/mago|bruja/, '🧙'], [/zombi/, '🧟'], [/hacia arriba|gravedad|espacio/, '🚀'], [/meteor|asteroide/, '☄️'], [/volcan|\blava\b/, '🌋'],
   [/tsunami|\bolas?\b|inunda|diluvio/, '🌊'], [/fuego|incendio|llamas/, '🔥'], [/nieve|hielo|helad|congela/, '❄️'], [/tornado|huracan|viento/, '🌪️'], [/lluvia|granizo/, '🌧️'], [/alien|ovni|marcian/, '🛸'],
-  [/dinosaurio/, '🦖'], [/robot/, '🤖'], [/terremoto|temblor/, '🫨'], [/croqueta|fabrica/, '🏭']];   // un dibujo por catástrofe, según el título del episodio (lo que no se reconozca, 💥)
+  [/dinosaurio/, '🦖'], [/robot/, '🤖'], [/terremoto|temblor/, '🫨'], [/croqueta|fabrica/, '🏭'], [/paloma/, '🕊️']];   // un dibujo por catástrofe, según el título del episodio (lo que no se reconozca, 💥)
 const ccIco = (d) => { const s = norm(d.titulo || ''); for (const [r, e] of CC_ICO) if (r.test(s)) return e; return '💥'; };
 const diasT = (n) => (n === 1 ? '1 día' : miles(n) + ' días');
 function ccDe(i) {                              // lo que se compara de un pueblo: el día que cayó (0: sigue en pie), sus puntos y su puesto en el ranking y sus papeletas de todos los días

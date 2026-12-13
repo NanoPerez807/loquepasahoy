@@ -2322,6 +2322,84 @@
    "t": "DIA",
    "c": "24057",
    "n": 1
+  },
+  {
+   "h": "a074c6c4eec81cd7f92bca5d",
+   "creado": 1797168800,
+   "t": "VEC",
+   "c": "24224",
+   "n": 1,
+   "pack": "PDH",
+   "cent": 850,
+   "revisar": true
+  },
+  {
+   "h": "a074c6c4eec81cd7f92bca5d+PDH:ORO",
+   "creado": 1797168800,
+   "t": "ORO",
+   "c": "24224",
+   "n": 1,
+   "pack": "PDH",
+   "cent": 255
+  },
+  {
+   "h": "a074c6c4eec81cd7f92bca5d+PDH:PNV",
+   "creado": 1797168800,
+   "t": "PNV",
+   "c": "24224",
+   "n": 1,
+   "pack": "PDH",
+   "cent": 255
+  },
+  {
+   "creado": 1797168800,
+   "h": "a074c6c4eec81cd7f92bca5d+PDH:luces",
+   "t": "TUN",
+   "c": "24224",
+   "k": "luces",
+   "n": 1,
+   "pack": "PDH",
+   "cent": 68
+  },
+  {
+   "creado": 1797168800,
+   "h": "a074c6c4eec81cd7f92bca5d+PDH:ciguena",
+   "t": "TUN",
+   "c": "24224",
+   "k": "ciguena",
+   "n": 1,
+   "pack": "PDH",
+   "cent": 68
+  },
+  {
+   "creado": 1797168800,
+   "h": "a074c6c4eec81cd7f92bca5d+PDH:cotillon",
+   "t": "TUN",
+   "c": "24224",
+   "k": "cotillon",
+   "n": 1,
+   "pack": "PDH",
+   "cent": 68
+  },
+  {
+   "creado": 1797168800,
+   "h": "a074c6c4eec81cd7f92bca5d+PDH:estrella",
+   "t": "TUN",
+   "c": "24224",
+   "k": "estrella",
+   "n": 1,
+   "pack": "PDH",
+   "cent": 68
+  },
+  {
+   "creado": 1797168800,
+   "h": "a074c6c4eec81cd7f92bca5d+PDH:gorro",
+   "t": "TUN",
+   "c": "24224",
+   "k": "gorro",
+   "n": 1,
+   "pack": "PDH",
+   "cent": 68
   }
  ],
  "guia": {

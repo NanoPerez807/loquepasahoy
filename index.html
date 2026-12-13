@@ -915,6 +915,10 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 .cas-pegas{position:absolute;right:10px;top:-17px;font-size:27px;line-height:1;letter-spacing:1px;transform:rotate(5deg);filter:drop-shadow(0 2px 0 rgba(11,23,54,.55))}
 .muro-vacio{margin:6px 0 0;font-weight:800;font-size:17px}
 .muro-mas{margin-top:22px}
+.muro-honor{margin-top:34px}.muro-honor h3{margin:0;font-size:25px;font-weight:900;line-height:1.15}
+.muro-honor-s{margin:4px 0 4px;font-weight:700;font-size:14.5px;opacity:.85}
+.cas.honor{background:linear-gradient(160deg,#ff6b7d,var(--tejado));color:#fff}.cas.honor .cas-niv{background:var(--sol);color:var(--tinta)}
+.cas-motivo{margin:10px 0 0;font-size:13.5px;font-weight:800;line-height:1.3}
 .muro .nota{margin-top:26px;font-size:14px;opacity:.85}
 .cta-muro{position:relative;margin-top:16px;max-width:520px;width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 18px;border-radius:18px;background:var(--tinta);color:#fff;text-decoration:none;border:4px solid var(--sol);box-shadow:0 6px 0 var(--sol)}
 .cta-muro-t b{display:block;font-size:22px;font-weight:900;color:var(--sol);line-height:1.1}
@@ -1301,6 +1305,11 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <div class="cas nv4"><span class="cas-ej">EJEMPLO</span><span class="cas-pegas" aria-hidden="true">🔥👑🏆</span><div class="cas-cab"><span class="cas-niv">Leyenda</span><span class="cas-pt"><b>50</b> puntos</span></div><p class="cas-n">Tu nombre aquí</p><p class="cas-m">«Tu mensaje para el canal»</p><div class="cas-bar" aria-hidden="true"><i style="width:100%"></i></div><p class="cas-falta">Nivel máximo</p></div>
       <figcaption>Así puede quedar la tuya</figcaption>
     </figure>
+    </div>
+    <div class="muro-honor" id="muro-honor" hidden>
+      <h3>Casillas de honor</h3>
+      <p class="muro-honor-s">Son premios de LQP: el regalo no suma puntos; solo suman los apoyos.</p>
+      <ol class="muro-lista" id="muro-honor-lista"></ol>
     </div>
     <div class="muro-tabs" role="tablist" aria-label="Ver el muro">
       <button type="button" class="chip" role="tab" aria-selected="true" data-muro="top">Top del mes</button>
@@ -4667,16 +4676,23 @@ const PEGAS = [['corona', '👑', 'Corona'], ['arbol', '🎄', 'Árbol de Navida
 const NIVM = ['Básica', 'Bronce', 'Plata', 'Oro', 'Leyenda'], MESES_M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 let MURO = null, muroVista = 'top', muroTope = 24;
 const muroNom = (c) => c.n || (c.rev ? 'Casilla nueva' : 'Anónimo'), MURO_UMB = [0, 5, 10, 25, 50], fmtP = (x) => (+x || 0).toLocaleString('es-ES', { maximumFractionDigits: 2 });
+function casMuro(M, i, k, pos, vista) {    // una casilla del muro; las de honor (c.rg) son regalos de LQP: sin nivel ni barra
+  const c = M.c[i], nv = Math.max(0, Math.min(4, c.nv | 0));
+  const pg = (c.d || []).map((d) => (PEGAS.find((x) => x[0] === d) || [])[1] || '').join('');
+  const pt = +c.pt || 0, sube = MURO_UMB[nv + 1], pc = sube ? Math.max(4, Math.min(100, (pt - MURO_UMB[nv]) / (sube - MURO_UMB[nv]) * 100)) : 100;
+  const ptsV = vista === 'top' ? `<b>${fmtP(c.pm || 0)}</b> ${(+c.pm || 0) === 1 ? 'punto' : 'puntos'} este mes` : `<b>${fmtP(pt)}</b> ${pt === 1 ? 'punto' : 'puntos'}`;
+  const cab = c.rg ? `<span class="cas-niv">De honor</span><span class="cas-pt">Regalo de LQP${pt ? ' · ' + ptsV : ''}</span>` : `<span class="cas-niv">${NIVM[nv]}</span><span class="cas-pt">${ptsV}</span>`;
+  const pie = c.rg ? `<p class="cas-motivo">🏆 ${esc(c.rg)}</p>`
+    : `<div class="cas-bar" aria-hidden="true"><i style="width:${pc.toFixed(0)}%"></i></div><p class="cas-falta">${sube ? `Le ${sube - pt === 1 ? 'falta 1 punto' : 'faltan ' + fmtP(sube - pt) + ' puntos'} para ${NIVM[nv + 1]}` : 'Nivel máximo'}</p>`;
+  return `<li class="cas ${c.rg ? 'honor' : 'nv' + nv}">${pos ? `<span class="cas-pos${k < 3 ? ' med' + (k + 1) : ''}" aria-label="Puesto ${k + 1}">${k + 1}</span>` : ''}${pg ? `<span class="cas-pegas" role="img" aria-label="Pegatinas">${pg}</span>` : ''}<div class="cas-cab">${cab}</div>`
+    + `${(c.f || []).length ? `<p class="cas-frase">${esc(c.f[c.f.length - 1])}</p>` : ''}<p class="cas-n">${esc(muroNom(c))}${c.rev ? '<small>Su nombre y su mensaje salen muy pronto</small>' : ''}</p>${c.m ? `<p class="cas-m">«${esc(c.m)}»</p>` : ''}`
+    + pie + `<div class="cas-bot"><a class="chip" href="${MURO_MEJORA}?client_reference_id=MEC-${encodeURIComponent(i)}">Mejorar</a><button type="button" class="chip" data-pega="${esc(i)}">Pegatina</button></div></li>`;
+}
 function pintaMuro() {
   const M = MURO && MURO.c ? MURO : null, ids = M ? (M[muroVista] || []).filter((i) => M.c[i]) : [], pos = muroVista !== 'ultimos';
-  $('muro-lista').innerHTML = ids.slice(0, muroTope).map((i, k) => { const c = M.c[i], nv = Math.max(0, Math.min(4, c.nv | 0));
-    const pg = (c.d || []).map((d) => (PEGAS.find((x) => x[0] === d) || [])[1] || '').join('');
-    const pt = +c.pt || 0, sube = MURO_UMB[nv + 1], pc = sube ? Math.max(4, Math.min(100, (pt - MURO_UMB[nv]) / (sube - MURO_UMB[nv]) * 100)) : 100;
-    const ptsV = muroVista === 'top' ? `<b>${fmtP(c.pm || 0)}</b> ${(+c.pm || 0) === 1 ? 'punto' : 'puntos'} este mes` : `<b>${fmtP(pt)}</b> ${pt === 1 ? 'punto' : 'puntos'}`;
-    return `<li class="cas nv${nv}">${pos ? `<span class="cas-pos${k < 3 ? ' med' + (k + 1) : ''}" aria-label="Puesto ${k + 1}">${k + 1}</span>` : ''}${pg ? `<span class="cas-pegas" role="img" aria-label="Pegatinas">${pg}</span>` : ''}<div class="cas-cab"><span class="cas-niv">${NIVM[nv]}</span><span class="cas-pt">${ptsV}</span></div>`
-      + `${(c.f || []).length ? `<p class="cas-frase">${esc(c.f[c.f.length - 1])}</p>` : ''}<p class="cas-n">${esc(muroNom(c))}${c.rev ? '<small>Su nombre y su mensaje salen muy pronto</small>' : ''}</p>${c.m ? `<p class="cas-m">«${esc(c.m)}»</p>` : ''}`
-      + `<div class="cas-bar" aria-hidden="true"><i style="width:${pc.toFixed(0)}%"></i></div><p class="cas-falta">${sube ? `Le ${sube - pt === 1 ? 'falta 1 punto' : 'faltan ' + fmtP(sube - pt) + ' puntos'} para ${NIVM[nv + 1]}` : 'Nivel máximo'}</p>`
-      + `<div class="cas-bot"><a class="chip" href="${MURO_MEJORA}?client_reference_id=MEC-${encodeURIComponent(i)}">Mejorar</a><button type="button" class="chip" data-pega="${esc(i)}">Pegatina</button></div></li>`; }).join('');
+  const hon = M ? (M.honor || []).filter((i) => M.c[i]) : [];
+  $('muro-honor').hidden = !hon.length; $('muro-honor-lista').innerHTML = hon.map((i) => casMuro(M, i, 0, false, 'honor')).join('');
+  $('muro-lista').innerHTML = ids.slice(0, muroTope).map((i, k) => casMuro(M, i, k, pos, muroVista)).join('');
   // huecos libres: en el top, hasta el 3.º; en «Últimos», uno si no hay nadie (invitan a ponerse)
   const libres = muroVista === 'ultimos' ? (ids.length ? 0 : 1) : Math.max(0, 3 - ids.length);
   $('muro-lista').insertAdjacentHTML('beforeend', Array.from({ length: libres }, (_, j) => { const n = ids.length + j + 1;
@@ -4689,7 +4705,7 @@ document.querySelectorAll('[data-muro]').forEach((b) => b.addEventListener('clic
   muroVista = b.dataset.muro; muroTope = 24;
   document.querySelectorAll('[data-muro]').forEach((x) => x.setAttribute('aria-selected', x === b ? 'true' : 'false')); pintaMuro(); }));
 $('muro-mas').addEventListener('click', () => { muroTope += 24; pintaMuro(); });
-$('muro-lista').addEventListener('click', (ev) => {
+$('muro').addEventListener('click', (ev) => {     // «Pegatina» de cualquier casilla (también las de honor)
   const b = ev.target.closest('[data-pega]'); if (!b || !MURO) return;
   const i = b.dataset.pega, c = MURO.c[i] || {}, tiene = new Set(c.d || []);
   $('muro-dlg-sub').textContent = `Para la casilla de ${muroNom(c)}. 1 € cada una, y también suma para subirla de nivel.`;

@@ -44,6 +44,9 @@ uso (desde la raíz del repo de la web):
   python3 .github/cobros.py --sin-frase HUELLA     pancarta o pegatina cuya frase no se publica (sus puntos siguen contando)
   python3 .github/cobros.py --casilla ID "Nombre" ["Mensaje"]   nombre y mensaje (revisados) de una casilla del muro (ID: la casilla o la
                                                   huella del pago que la abrió). Nombre «-»: sale como anónimo. Sin mensaje: sin mensaje
+  python3 .github/cobros.py --regalo "Motivo" "Nombre" ["Mensaje"]   casilla de honor en el muro: un regalo de LQP (p. ej., el ganador
+        de un concurso). No es un cobro: sale con su sello «Regalo de LQP», sin puntos, y no cuenta para el top. Se cambia con --casilla ID.
+  python3 .github/cobros.py --sin-regalo ID     quita una casilla de honor (si nadie le ha puesto nada pagado)
 """
 import hashlib, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
@@ -143,6 +146,9 @@ def muro_de(L):
     """El muro de LQP para la web: cada casilla con su nombre y mensaje (si están revisados), su nivel, sus puntos (1 € = 1 punto; «pm», los del
     mes del top) y sus pegatinas, y tres listas de ids (los últimos, el top del mes del último pago del muro y el histórico)."""
     cas, ultimo = {}, 0
+    for r in L.get('regalos') or []:      # casillas de honor (--regalo): regalos de LQP, no son cobros y no suman puntos
+        cas[r['cas']] = {'tot': 0, 'mes': {}, 'd': [], 'f': [], 's0': r.get('creado') or 0, 's': r.get('creado') or 0,
+                         'n': r.get('nombre'), 'm': r.get('mensaje'), 'rg': r.get('motivo') or 'Primer mes de LQP'}
     for p in sorted(L['pagos'], key=lambda p: (p.get('creado') or 0, p['h'])):
         if p.get('devuelto') or p['t'] not in ('MEC', 'PEG', 'PEF') or not p.get('cas'):
             continue
@@ -165,11 +171,11 @@ def muro_de(L):
                 c['anon'] = True
     if not cas:
         return {}
-    mes = mes_madrid(ultimo)
+    mes = mes_madrid(ultimo or max(c['s'] for c in cas.values()) or time.time())
     sal = {}
     for i, c in cas.items():
         nv = max(k for k, u in enumerate(NIVELES_MURO) if c['tot'] >= u)
-        sal[i] = {k: v for k, v in (('n', c.get('n')), ('m', c.get('m')), ('nv', nv), ('d', c['d']), ('f', c['f']), ('rev', c.get('rev')), ('anon', c.get('anon')), ('s', c['s'])) if v not in (None, [], False)}
+        sal[i] = {k: v for k, v in (('n', c.get('n')), ('m', c.get('m')), ('nv', nv), ('d', c['d']), ('f', c['f']), ('rev', c.get('rev')), ('anon', c.get('anon')), ('rg', c.get('rg')), ('s', c['s'])) if v not in (None, [], False)}
         sal[i]['nv'] = nv
         sal[i]['pt'] = c['tot'] / 100 if c['tot'] % 100 else c['tot'] // 100     # puntos: 1 € = 1 punto (como el ranking de los pueblos)
         if c['mes'].get(mes):
@@ -178,7 +184,8 @@ def muro_de(L):
     return {'c': {i: sal[i] for i in ids},
             'ultimos': sorted(ids, key=lambda i: (-cas[i]['s'], i)),
             'mes': mes, 'top': sorted((i for i in ids if cas[i]['mes'].get(mes)), key=lambda i: (-cas[i]['mes'][mes], cas[i]['s0'], i))[:MURO_TOP],
-            'historico': sorted(ids, key=lambda i: (-cas[i]['tot'], cas[i]['s0'], i))[:MURO_TOP]}
+            'historico': sorted((i for i in ids if cas[i]['tot'] > 0), key=lambda i: (-cas[i]['tot'], cas[i]['s0'], i))[:MURO_TOP],
+            **({'honor': sorted((i for i in ids if cas[i].get('rg')), key=lambda i: (cas[i]['s0'], i))} if any(cas[i].get('rg') for i in ids) else {})}
 
 
 def apuntes_muro(s, base, ref, ls, L):
@@ -186,7 +193,7 @@ def apuntes_muro(s, base, ref, ls, L):
     cent = euros_cent(s)
     if not cent:
         raise Mal('pago del muro sin importe en euros: revisar a mano')
-    hay = {p['cas'] for p in (L or {}).get('pagos', []) if p.get('t') == 'MEC' and p.get('nueva') and not p.get('devuelto')}
+    hay = {p['cas'] for p in (L or {}).get('pagos', []) if p.get('t') == 'MEC' and p.get('nueva') and not p.get('devuelto')} | {r['cas'] for r in (L or {}).get('regalos') or []}
     mp = re.match(r'^PEG-([0-9a-f]{10})-([a-z]+)$', ref)
     tipos = {k for k, _ in (ls or [])}
     mf = re.match(r'^PEF-([0-9a-f]{10})$', ref)
@@ -665,7 +672,7 @@ def main(a):
             if len(a) < 3:
                 raise Mal('uso: --casilla ID "Nombre" ["Mensaje"]')
             cl = a[1].strip()
-            hay = [p for p in L['pagos'] if p['t'] == 'MEC' and p.get('nueva') and (p['cas'] == cl or p['h'].startswith(cl))]
+            hay = [p for p in L['pagos'] if p['t'] == 'MEC' and p.get('nueva') and (p['cas'] == cl or p['h'].startswith(cl))] + [r for r in L.get('regalos') or [] if r['cas'] == cl]
             if len(hay) != 1:
                 raise Mal(f'{"ninguna" if not hay else "más de una"} casilla del muro con «{cl[:12]}»')
             p = hay[0]
@@ -683,6 +690,35 @@ def main(a):
                 p.pop('mensaje', None)
             p.pop('revisar', None)
             n, dichos = 1, [f'casilla {p["cas"]} del muro: ' + (f'«{p["nombre"]}»' if p.get('nombre') else 'anónima') + (f' · «{p["mensaje"]}»' if p.get('mensaje') else ' · sin mensaje')]
+        elif a[0] == '--regalo':      # casilla de honor: un regalo de LQP en el muro (p. ej., el ganador de un concurso); no es un cobro y no suma puntos
+            if len(a) < 3:
+                raise Mal('uso: --regalo "Motivo" "Nombre" ["Mensaje"]')
+            motivo, nombre = limpia_mensaje(a[1]), limpia_nombre(a[2])
+            if len(motivo) < 3 or len(nombre) < 2:
+                raise Mal('falta el motivo o el nombre')
+            ahora, ya, k = int(time.time()), {p.get('cas') for p in L['pagos']} | {r['cas'] for r in L.get('regalos') or []}, 0
+            while True:
+                cid = hashlib.sha256(f'regalo:{motivo}:{nombre}:{ahora}:{k}'.encode()).hexdigest()[:10]
+                if cid not in ya:
+                    break
+                k += 1
+            r = {'cas': cid, 'motivo': motivo, 'nombre': nombre, 'creado': ahora}
+            msj = limpia_mensaje(' '.join(a[3:])) if len(a) > 3 else ''
+            if msj:
+                r['mensaje'] = msj
+            L.setdefault('regalos', []).append(r)
+            n, dichos = 1, [f'casilla de honor {cid} en el muro («{motivo}»): «{nombre}»' + (f' · «{msj}»' if msj else ' · sin mensaje') + ' · es un regalo: no suma puntos']
+        elif a[0] == '--sin-regalo':
+            cl = a[1].strip() if len(a) > 1 else ''
+            rs = [r for r in L.get('regalos') or [] if r['cas'] == cl]
+            if len(rs) != 1:
+                raise Mal(f'ninguna casilla de honor «{cl[:12]}»')
+            if any(p.get('cas') == cl and not p.get('devuelto') for p in L['pagos']):
+                raise Mal('esa casilla de honor ya tiene apoyos pagados: no se quita (mirarlo a mano)')
+            L['regalos'].remove(rs[0])
+            if not L['regalos']:
+                L.pop('regalos')
+            n, dichos = 1, [f'casilla de honor {cl} quitada del muro']
         elif a[0] in ('--nombre', '--sin-nombre'):
             p = busca(L, a[1], lambda p: p['t'] in ('VEC', 'NEG') and (p.get('revisar') or a[0] == '--sin-nombre'))
             if p['t'] not in ('VEC', 'NEG'):

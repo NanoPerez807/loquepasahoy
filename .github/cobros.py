@@ -20,6 +20,12 @@ HUELLA), uno ORO, uno PNV y los tuneos, todos con «pack» PDH y el importe en c
 «Pack Nochevieja» (desde el 13-12, 3 €): 4 tuneos nuevos para el mismo pueblo, un voto de cada: las doce uvas, gorro de cotillón,
 serpentinas y el reloj de las campanadas (PNO-24057). Se apunta como 4 apuntes TUN con «pack» PNO y el importe en céntimos exactos
 (0,75 € cada uno): nada nuevo en cobros.json. Esas 4 cosas también se venden sueltas (TUN-24057-uvas) y valen en los packs a elegir.
+«El muro de LQP» (desde el 13-12): apoyar al canal con lo que cada uno quiera (precio libre, desde 1 €) a cambio de una casilla en el muro de
+la web, con su nombre y, si quiere, un mensaje. NO es del juego (no da puntos ni toca el sorteo). MEC-nueva: casilla nueva (su id = las 10
+primeras cifras de la huella del pago; el nombre y el mensaje esperan a que alguien los revise: --casilla); MEC-<id>: lo que se pone suma en
+esa casilla (la puede mejorar cualquiera, como un pueblo); PEG-<id>-<cosa>: una pegatina para esa casilla (1 €, también suma). Lo que lleva
+una casilla en total da su nivel (básica, bronce 5 €, plata 10 €, oro 25 € y leyenda 50 €); en cobros.json van las casillas, los últimos,
+el top del mes (el del último pago del muro) y el histórico, con sus puntos (1 € = 1 punto, como los pueblos).
 
 uso (desde la raíz del repo de la web):
   python3 .github/cobros.py --stripe              lee de Stripe los pagos nuevos (necesita la variable STRIPE_KEY, una clave restringida
@@ -31,6 +37,8 @@ uso (desde la raíz del repo de la web):
   python3 .github/cobros.py --sin-nombre HUELLA   vecino de honor cuyo nombre no se publica (su apoyo de oro sigue contando)
   python3 .github/cobros.py --devuelto ID_O_HUELLA     pago devuelto: deja de contar
   python3 .github/cobros.py --ya ID [ID…]         pagos apuntados por otro camino (a mano): el robot no los vuelve a contar
+  python3 .github/cobros.py --casilla ID "Nombre" ["Mensaje"]   nombre y mensaje (revisados) de una casilla del muro (ID: la casilla o la
+                                                  huella del pago que la abrió). Nombre «-»: sale como anónimo. Sin mensaje: sin mensaje
 """
 import hashlib, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
@@ -39,7 +47,7 @@ RAIZ = os.environ.get('COBROS_RAIZ') or os.getcwd()
 F_LIBRO = os.path.join(RAIZ, 'data', 'cobros-libro.json')
 F_WEB = os.path.join(RAIZ, 'data', 'cobros.json')
 F_PUEBLOS = os.path.join(RAIZ, 'data', 'pueblos.json')
-PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000, 'PK3': 250, 'PKX': 750, 'CMB': 900, 'DIA': 1000, 'COL': 100, 'OR3': 800, 'NV3': 800, 'REL': 400, 'PDH': 1700, 'PNO': 300}   # céntimos, IVA incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio · OR3 y NV3: oro y Navidad para 3 pueblos · REL: el relevo · PDH: pueblo de honor · PNO: pack Nochevieja)
+PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000, 'PK3': 250, 'PKX': 750, 'CMB': 900, 'DIA': 1000, 'COL': 100, 'OR3': 800, 'NV3': 800, 'REL': 400, 'PDH': 1700, 'PNO': 300, 'MEC': 100, 'PEG': 100}   # céntimos, IVA (MEC: lo mínimo; el importe es libre) incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio · OR3 y NV3: oro y Navidad para 3 pueblos · REL: el relevo · PDH: pueblo de honor · PNO: pack Nochevieja)
 PRIMER = {'inicio': '2026-11-27', 'fin': '2026-12-31', 'cupo': 10, 'cierre_h': 14}   # primer plano: 10 por episodio; lo pagado antes de las 14:00 (Madrid) va al de ese día
 COSAS = ['gorro', 'luces', 'gafas', 'bigote', 'vaca', 'corona', 'boina', 'ciguena', 'paraguas', 'flotador', 'limon', 'nieve', 'arbol', 'estrella',
          'uvas', 'cotillon', 'serpentinas', 'reloj']   # el orden de la tienda (las 4 últimas, desde el 13-12: las de Nochevieja)
@@ -64,7 +72,11 @@ PRECIO_ID = {   # precio de Stripe → tipo (los precios se ven en la página de
     'price_1Ugubv1p5e7gGFT3uIPBTfBK': 'PK3', 'price_1UgufI1p5e7gGFT3nImaeHAg': 'PKX', 'price_1UgufL1p5e7gGFT34RHWVfNI': 'CMB',
     'price_1UhxWp1p5e7gGFT3yhPvbvvq': 'DIA', 'price_1UhxWs1p5e7gGFT3IZKMyTwU': 'COL',
     'price_1UjUef1p5e7gGFT3Dvq9XWiQ': 'OR3', 'price_1UjUej1p5e7gGFT3TPer2jcp': 'NV3', 'price_1UkDZc1p5e7gGFT3zXSB2aZZ': 'REL',
-    'price_1UlfWM1p5e7gGFT3iRjExufE': 'PDH', 'price_1Um21a1p5e7gGFT3Tqm3Q18D': 'PNO'}
+    'price_1UlfWM1p5e7gGFT3iRjExufE': 'PDH', 'price_1Um21a1p5e7gGFT3Tqm3Q18D': 'PNO',
+    'price_1UmImf1p5e7gGFT3yk4fybxf': 'MEC', 'price_1UmImg1p5e7gGFT3neXBwl7o': 'PEG'}
+PEGATINAS = ['corona', 'arbol', 'gafas', 'fuego', 'estrella', 'corazon', 'cohete', 'trofeo']   # las pegatinas del muro (1 € cada una)
+NIVELES_MURO = [0, 500, 1000, 2500, 5000]   # céntimos en total para cada nivel de casilla: básica, bronce, plata, oro y leyenda
+MURO_TOP = 10                               # cuántas casillas salen en el top del mes y en el histórico
 GUIA = 'guia'   # las compras de la guía (su enlace de pago lleva metadata tipo «guia») no son del juego: no se apuntan
 GUIA_CUENTA = ('oferta19', 'normal40')   # desde el 30-11: de las guías a 19 € (las 3 primeras) y a 40 € se guarda SOLO la huella, en el libro
                                          # aparte («guia»), para que la web diga cuántas quedan a 19 € y para el cuadre (19 y 40 € también
@@ -105,6 +117,76 @@ def limpia_nombre(s):
     return re.sub(r'\s+', ' ', s).strip()[:30].strip()
 
 
+def limpia_mensaje(s):
+    s = re.sub(r'[\x00-\x1f<>{}]', ' ', str(s))
+    return re.sub(r'\s+', ' ', s).strip()[:80].strip()
+
+
+def mes_madrid(t):
+    from datetime import timedelta
+    return (datetime.fromtimestamp(int(t), timezone.utc) + timedelta(hours=1)).strftime('%Y-%m')   # España peninsular en invierno; en verano, como mucho 1 h de diferencia
+
+
+def muro_de(L):
+    """El muro de LQP para la web: cada casilla con su nombre y mensaje (si están revisados), su nivel, sus puntos (1 € = 1 punto; «pm», los del
+    mes del top) y sus pegatinas, y tres listas de ids (los últimos, el top del mes del último pago del muro y el histórico)."""
+    cas, ultimo = {}, 0
+    for p in sorted(L['pagos'], key=lambda p: (p.get('creado') or 0, p['h'])):
+        if p.get('devuelto') or p['t'] not in ('MEC', 'PEG') or not p.get('cas'):
+            continue
+        c = cas.setdefault(p['cas'], {'tot': 0, 'mes': {}, 'd': [], 's0': p.get('creado') or 0, 's': 0})
+        cent = int(p.get('cent') or PRECIO[p['t']] * int(p.get('n', 1)))
+        c['tot'] += cent; m = mes_madrid(p.get('creado') or 0); c['mes'][m] = c['mes'].get(m, 0) + cent
+        c['s'] = max(c['s'], p.get('creado') or 0); ultimo = max(ultimo, p.get('creado') or 0)
+        if p['t'] == 'PEG' and p.get('k') in PEGATINAS and p['k'] not in c['d']:
+            c['d'].append(p['k'])
+        if p['t'] == 'MEC' and p.get('nueva'):
+            c['s0'] = p.get('creado') or 0
+            for k, v in (('n', p.get('nombre')), ('m', p.get('mensaje'))):
+                if v:
+                    c[k] = v
+            if p.get('revisar'):
+                c['rev'] = True
+            elif not p.get('nombre'):
+                c['anon'] = True
+    if not cas:
+        return {}
+    mes = mes_madrid(ultimo)
+    sal = {}
+    for i, c in cas.items():
+        nv = max(k for k, u in enumerate(NIVELES_MURO) if c['tot'] >= u)
+        sal[i] = {k: v for k, v in (('n', c.get('n')), ('m', c.get('m')), ('nv', nv), ('d', c['d']), ('rev', c.get('rev')), ('anon', c.get('anon')), ('s', c['s'])) if v not in (None, [], False)}
+        sal[i]['nv'] = nv
+        sal[i]['pt'] = c['tot'] / 100 if c['tot'] % 100 else c['tot'] // 100     # puntos: 1 € = 1 punto (como el ranking de los pueblos)
+        if c['mes'].get(mes):
+            sal[i]['pm'] = c['mes'][mes] / 100 if c['mes'][mes] % 100 else c['mes'][mes] // 100   # los del mes del top
+    ids = sorted(cas)
+    return {'c': {i: sal[i] for i in ids},
+            'ultimos': sorted(ids, key=lambda i: (-cas[i]['s'], i)),
+            'mes': mes, 'top': sorted((i for i in ids if cas[i]['mes'].get(mes)), key=lambda i: (-cas[i]['mes'][mes], cas[i]['s0'], i))[:MURO_TOP],
+            'historico': sorted(ids, key=lambda i: (-cas[i]['tot'], cas[i]['s0'], i))[:MURO_TOP]}
+
+
+def apuntes_muro(s, base, ref, ls, L):
+    """Un pago del muro de LQP → su apunte (MEC o PEG), con el importe que se pagó."""
+    cent = euros_cent(s)
+    if not cent:
+        raise Mal('pago del muro sin importe en euros: revisar a mano')
+    hay = {p['cas'] for p in (L or {}).get('pagos', []) if p.get('t') == 'MEC' and p.get('nueva') and not p.get('devuelto')}
+    mp = re.match(r'^PEG-([0-9a-f]{10})-([a-z]+)$', ref)
+    tipos = {k for k, _ in (ls or [])}
+    if mp or 'PEG' in tipos or (s.get('metadata') or {}).get('tipo') == 'muro_pegatina':
+        if not mp or mp[1] not in hay or mp[2] not in PEGATINAS:
+            return [dict(base, t='RARO', nota=f'pegatina del muro con referencia «{ref}» (sin casilla o sin pegatina conocida): revisar a mano')]
+        n = sum(q for k, q in (ls or []) if k == 'PEG') or 1
+        return [dict(base, t='PEG', cas=mp[1], k=mp[2], n=n, cent=cent)]
+    mm = re.match(r'^MEC-([0-9a-f]{10})$', ref)
+    if mm and mm[1] in hay:
+        return [dict(base, t='MEC', cas=mm[1], cent=cent)]
+    nota = {'nota': f'mejora para una casilla que no existe («{ref}»): casilla nueva'} if mm else {}
+    return [dict(base, t='MEC', cas=base['h'][:10], nueva=True, cent=cent, revisar=True, **nota)]
+
+
 def lee_libro():
     if not os.path.exists(F_LIBRO):
         return {'pagos': []}
@@ -132,7 +214,7 @@ def escribe(L):
 def suma(L):
     apoyos, vecinos, tuneos, flores, negocios, diamantes, colores, relevos = {}, {}, {}, {}, [], {}, {}, {}
     for p in L['pagos']:
-        if p.get('devuelto') or p['t'] in ('YA', 'RARO'):
+        if p.get('devuelto') or p['t'] in ('YA', 'RARO', 'MEC', 'PEG'):   # MEC y PEG: el muro de LQP, aparte (muro_de)
             continue
         c, n = p['c'], int(p.get('n', 1))
         if p['t'] == 'TUN':
@@ -166,8 +248,10 @@ def suma(L):
     colores = {c: {k: d[k] for k in COLORES if k in d} for c, d in sorted(colores.items())}
     extra = {'guia': {k: len(v) for k, v in sorted(L['guia'].items())}} if L.get('guia') else {}   # guías vendidas a 19 y 40 € (la web: «quedan N»)
     rel = {'relevos': {c: dict(sorted(d.items())) for c, d in sorted(relevos.items())}} if relevos else {}   # el que sigue → {caído: relevos} (sin relevos, ni la clave)
+    mu = muro_de(L)
+    muro = {'muro': mu} if mu else {}               # el muro de LQP (sin casillas, ni la clave)
     return {**extra, 'apoyos': dict(sorted(apoyos.items())), 'vecinos': dict(sorted(vecinos.items())), 'tuneos': tuneos, 'flores': dict(sorted(flores.items())), 'negocios': negocios, 'primeros': primeros(L),
-            'diamantes': dict(sorted(diamantes.items())), 'colores': colores, **rel}
+            'diamantes': dict(sorted(diamantes.items())), 'colores': colores, **rel, **muro}
 
 
 def primeros(L):
@@ -346,6 +430,9 @@ def apuntes(s, P, lineas=None, L=None):
     ref = (s.get('client_reference_id') or '').strip()
     h = huella(s['id'])
     base = {'h': h, 'creado': int(s.get('created') or 0)}
+    ls0 = lineas_de(s, lineas)
+    if re.match(r'^(MEC|PEG)-', ref) or ({k for k, _ in (ls0 or [])} & {'MEC', 'PEG'}) or str((s.get('metadata') or {}).get('tipo', '')).startswith('muro'):
+        return apuntes_muro(s, base, ref, ls0, L)     # el muro de LQP: no es del juego
     m = re.match(r'^(TUN|ORO|VEC|PRI|PKT|PKO|PNV|FLO|NEG|PK3|PKX|CMB|DIA|COL|OR3|NV3|REL|PDH|PNO)-(\d{11}|\d{5})(?:-([A-Za-z0-9_]+))?$', ref)      # 5 cifras: municipio · 11: aldea, pedanía, parroquia…
     if not m or m[2] not in P:
         return [dict(base, t='RARO', nota='referencia sin pueblo: revisar a mano en Stripe')]
@@ -435,7 +522,12 @@ def describe(a, P):
         return describe(dict(a, anadido=False), P) + ' · añadido en la página de pago'
     if a['t'] == 'RARO':
         return f'RARO {a["h"][:8]} · {a.get("nota", "")}'
-    pueblo = f'{P.get(a["c"], "?")} ({a["c"]})'
+    if a['t'] == 'MEC':
+        return (f'MURO: casilla nueva {a["cas"]} ({a["cent"] / 100:.2f} €) · el nombre y el mensaje, cuando se revisen (--casilla {a["cas"]})' if a.get('nueva')
+                else f'MURO: {a["cent"] / 100:.2f} € más para la casilla {a["cas"]}') + (f' · {a["nota"]}' if a.get('nota') else '')
+    if a['t'] == 'PEG':
+        return f'MURO: pegatina «{a["k"]}» x{a["n"]} para la casilla {a["cas"]}'
+    pueblo =f'{P.get(a["c"], "?")} ({a["c"]})'
     if a['t'] == 'TUN':
         return f'{NOMBRE_PACK.get(a.get("pack"), "PACK") if a.get("pack") else "TUNEO"} {a["k"]} x{a["n"]} → {pueblo}'
     if a['t'] == 'ORO' and a.get('pack') == 'REL':
@@ -489,9 +581,11 @@ def resumen(L, P):
     print(f'tuneos: {sum(sum(d.values()) for d in T.values())} votos en {len(T)} pueblos · oro suelto: {sum(W["apoyos"].values())} en {len(W["apoyos"])} pueblos · vecinos con nombre: {sum(len(v) for v in W["vecinos"].values())}')
     for c, d in sorted(T.items(), key=lambda kv: -sum(kv[1].values()))[:10]:
         print(f'  {P.get(c, "?")} ({c}): ' + ', '.join(f'{k} {n}' for k, n in sorted(d.items(), key=lambda kv: -kv[1])))
-    pend = [p for p in L['pagos'] if p['t'] in ('VEC', 'NEG') and p.get('revisar') and not p.get('devuelto')]
+    pend = [p for p in L['pagos'] if p['t'] in ('VEC', 'NEG', 'MEC') and p.get('revisar') and not p.get('devuelto')]
     if pend:
-        print(f'vecinos de honor a la espera de nombre: {len(pend)} (python3 .github/cobros.py --pendientes)')
+        print(f'vecinos de honor, negocios y casillas del muro a la espera de nombre: {len(pend)} (python3 .github/cobros.py --pendientes)')
+    if W.get('muro'):
+        print(f'muro de LQP: {len(W["muro"]["c"])} casillas · ' + ', '.join(f'{n} {sum(1 for c in W["muro"]["c"].values() if c["nv"] == k)}' for k, n in enumerate(['básicas', 'bronce', 'plata', 'oro', 'leyenda'])))
     raros = [p for p in L['pagos'] if p['t'] == 'RARO']
     if raros:
         print(f'pagos RAROS (sin pueblo o con algo que no está en la tienda): {len(raros)} → revisarlos a mano en Stripe')
@@ -520,7 +614,31 @@ def main(a):
             for p in L['pagos']:
                 if p['t'] in ('VEC', 'NEG') and p.get('revisar') and not p.get('devuelto'):
                     print(f'  {p["h"]} · {"NEGOCIO" if p["t"] == "NEG" else "vecino"} · {P.get(p["c"], "?")} ({p["c"]}) · pagado el {datetime.fromtimestamp(p["creado"], timezone.utc):%d-%m %H:%M} UTC')
+                if p['t'] == 'MEC' and p.get('revisar') and not p.get('devuelto'):
+                    print(f'  {p["h"]} · casilla del muro {p["cas"]} · pagado el {datetime.fromtimestamp(p["creado"], timezone.utc):%d-%m %H:%M} UTC')
             return 0
+        elif a[0] == '--casilla':
+            if len(a) < 3:
+                raise Mal('uso: --casilla ID "Nombre" ["Mensaje"]')
+            cl = a[1].strip()
+            hay = [p for p in L['pagos'] if p['t'] == 'MEC' and p.get('nueva') and (p['cas'] == cl or p['h'].startswith(cl))]
+            if len(hay) != 1:
+                raise Mal(f'{"ninguna" if not hay else "más de una"} casilla del muro con «{cl[:12]}»')
+            p = hay[0]
+            if a[2].strip() == '-':
+                p.pop('nombre', None)
+            else:
+                nombre = limpia_nombre(a[2])
+                if len(nombre) < 2:
+                    raise Mal('falta el nombre (o «-» para que salga como anónimo)')
+                p['nombre'] = nombre
+            msj = limpia_mensaje(' '.join(a[3:])) if len(a) > 3 else ''
+            if msj:
+                p['mensaje'] = msj
+            else:
+                p.pop('mensaje', None)
+            p.pop('revisar', None)
+            n, dichos = 1, [f'casilla {p["cas"]} del muro: ' + (f'«{p["nombre"]}»' if p.get('nombre') else 'anónima') + (f' · «{p["mensaje"]}»' if p.get('mensaje') else ' · sin mensaje')]
         elif a[0] in ('--nombre', '--sin-nombre'):
             p = busca(L, a[1], lambda p: p['t'] in ('VEC', 'NEG') and (p.get('revisar') or a[0] == '--sin-nombre'))
             if p['t'] not in ('VEC', 'NEG'):

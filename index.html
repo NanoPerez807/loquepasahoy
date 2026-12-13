@@ -878,6 +878,55 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
   .sello.pum{animation:none}
   .boton,.chip{transition:none}
 }
+/* ---------- el muro de LQP (desde el 13-12): apoyos libres desde 1 € con casilla, niveles y pegatinas; no es del juego */
+.muro{background:var(--suelo-2);color:#fff}
+.muro .sub{max-width:660px}
+.muro-acc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0 6px}
+.muro-acc small{font-weight:700;font-size:15px;opacity:.92}
+.muro-niv{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.muro-niv li{border:var(--borde);border-radius:12px;padding:6px 12px 7px;color:var(--tinta);font-size:13.5px;line-height:1.2;box-shadow:0 3px 0 var(--tinta);background:var(--carton)}
+.muro-niv b{display:block;font-weight:900;font-size:15px}
+.muro-nota{margin:14px 0 0;font-size:15px;opacity:.92;max-width:660px}
+.muro-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.muro-tabs .chip[aria-selected="true"]{background:var(--sol)}
+@media (max-width:429px){.muro-tabs{gap:6px}.muro-tabs .chip{padding:0 12px;font-size:14px}}
+.muro-cap{margin:4px 0 18px;font-weight:800;font-size:15px;opacity:.9;min-height:1.5em}
+.muro-lista{list-style:none;margin:0;padding:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 18px}
+.cas{position:relative;border:var(--borde);border-radius:18px;padding:16px 16px 14px;color:var(--tinta);background:var(--carton);box-shadow:0 5px 0 var(--tinta)}
+.cas.nv1{background:linear-gradient(160deg,#ffecd9,#f0a868)}
+.cas.nv2{background:linear-gradient(160deg,#fff,#cbd6e8)}
+.cas.nv3{background:var(--brillo)}
+.cas.nv4{background:var(--tinta);color:#fff;border-color:var(--sol);box-shadow:0 5px 0 var(--sol),0 0 0 4px rgba(255,212,59,.35),0 0 26px rgba(255,212,59,.5)}
+.cas-cab{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.cas-pt{font-size:14px;font-weight:700}.cas-pt b{font-size:19px;font-weight:900}
+.cas-bar{height:9px;border-radius:999px;background:rgba(11,23,54,.14);margin-top:12px;overflow:hidden}.cas-bar i{display:block;height:100%;border-radius:999px;background:var(--tinta)}
+.cas.nv4 .cas-bar{background:rgba(255,255,255,.18)}.cas.nv4 .cas-bar i{background:var(--sol)}
+.cas-falta{margin:5px 0 0;font-size:13px;font-weight:700;opacity:.8}
+.cas-pos.med1{background:var(--oro);width:42px;height:42px;font-size:19px;left:-12px;top:-17px}.cas-pos.med2{background:#dfe6f2}.cas-pos.med3{background:#f0a868}
+.cas-niv{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:var(--tinta);color:#fff;border-radius:999px;padding:3px 10px}
+.cas.nv4 .cas-niv{background:var(--sol);color:var(--tinta)}
+.cas-n{margin:10px 0 0;font-weight:900;font-size:22px;line-height:1.12}
+.cas-n small{display:block;font-weight:700;font-size:13px;opacity:.75;margin-top:2px}
+.cas-m{margin:6px 0 0;font-weight:600;font-size:15px;line-height:1.38}
+.cas-bot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cas-bot .chip{min-height:38px;font-size:14px;padding:0 13px}
+.cas-pos{position:absolute;left:-10px;top:-14px;width:36px;height:36px;border-radius:50%;background:var(--sol);color:var(--tinta);border:var(--borde);display:grid;place-items:center;font-weight:900;font-size:16px}
+.cas-pegas{position:absolute;right:10px;top:-17px;font-size:27px;line-height:1;letter-spacing:1px;transform:rotate(5deg);filter:drop-shadow(0 2px 0 rgba(11,23,54,.55))}
+.muro-vacio{margin:6px 0 0;font-weight:800;font-size:17px}
+.muro-mas{margin-top:22px}
+.muro .nota{margin-top:26px;font-size:14px;opacity:.85}
+.muro-dlg{border:var(--borde);border-radius:18px;padding:20px 18px 18px;max-width:400px;width:calc(100% - 28px);color:var(--tinta);background:var(--carton);box-shadow:0 8px 0 var(--tinta)}
+.muro-dlg::backdrop{background:rgba(11,23,54,.62)}
+.muro-dlg h3{margin:0;font-weight:900;font-size:24px;line-height:1.1}
+.muro-dlg p{margin:6px 0 0;font-size:15px}
+.muro-pegas{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.muro-pegas a{display:flex;align-items:center;gap:10px;min-height:56px;border:var(--borde);border-radius:12px;padding:6px 10px;background:#fff;color:var(--tinta);text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.15;box-shadow:0 3px 0 var(--tinta)}
+.muro-pegas a span{font-size:27px;line-height:1}
+.muro-pegas a small{display:block;font-weight:700;font-size:12px;opacity:.7}
+.cab nav a.nav-muro{display:none}
+@media (min-width:680px){.cab nav a.nav-muro{display:block}}
+@media (prefers-reduced-motion:no-preference){.cas.nv4{animation:leyenda 2.6s ease-in-out infinite alternate}}
+@keyframes leyenda{to{box-shadow:0 5px 0 var(--sol),0 0 0 7px rgba(255,212,59,.45),0 0 44px rgba(255,212,59,.8)}}
 </style>
 </head>
 <body>
@@ -895,6 +944,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     <a href="#videos">Vídeos</a>
     <a href="#marcas">Marcas</a>
     <a href="#apoya">Apoyar</a>
+    <a class="nav-muro" href="#muro">Muro</a>
     <a class="nav-tienda" href="tienda/">Tienda</a>
   </nav>
 </header>
@@ -1029,6 +1079,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; pack Nochevieja, 4; combo pueblo completo, 12; pueblo de honor, 22; oro para 3 pueblos, 3 para cada pueblo; Navidad para 3 pueblos, 4 para cada pueblo; el relevo, 1 para el pueblo caído y 3 para el que sigue en pie). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
           <li><b>Diamante y color del tejado.</b> Pueblo de diamante: 10 € cada uno, IVA incluido; la casita de tu pueblo se ve de diamante en este mapa y en el tablero de los episodios (10 puntos). Color del tejado: 1 € cada voto, IVA incluido; el tejado lleva el color más votado (si empatan, el que va antes: azul, verde, morado, rosa, negro) y cada voto es 1 punto. Si el pueblo cae, su tumba es de diamante y se queda con todo lo demás.</li>
           <li><b>Niveles de casita.</b> Con los puntos del ranking, la casita de cada pueblo crece en este mapa y en el tablero de los episodios: casa con huerto a los 3 puntos, piscina a los 10, chalet a los 25, mansión a los 50, palacio a los 100, castillo a los 250, rascacielos a los 500, catedral a los 750 y cohete a los 1.000. Es solo decorativo y no cambia el sorteo: el cohete no despega.</li>
+          <li><b>El muro de LQP.</b> Pones lo que quieras desde 1 €, IVA incluido, y te llevas una casilla en el muro de esta web, con tu nombre y tu mensaje si los escribes (los revisamos antes de publicarlos; sin nombre, sales como anónimo). Lo que se pone en una casilla suma para su nivel: bronce a partir de 5 € en total, plata a partir de 10 €, oro a partir de 25 € y leyenda a partir de 50 €. Cualquiera puede mejorar cualquier casilla. Pegatinas: 1 € cada una, IVA incluido (corona, árbol de Navidad, gafas de sol, fuego, estrella, corazón, cohete o trofeo); salen en la casilla y también suman. Cada euro es un punto: el top del mes y el histórico ordenan las casillas por sus puntos. No es del juego: no da puntos ni cambia el sorteo.</li>
           <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
           <li data-eventos><b>Eventos y piques.</b> Son gratis y no se compran. Las catástrofes caen igual para todos con el sorteo. Los eventos buenos (milagro, escudo y fiesta) se sortean con la misma semilla pública entre los pueblos con papeletas, que salen de los likes de los comentarios, y los piques los decide el comentario con más likes. Ningún apoyo da papeletas, eventos ni piques, y los eventos no dan puntos.</li>
           <li><b>Tuneos.</b> Cada tuneo es un voto. En la cabeza, la casita lleva lo más votado: gorro, corona, boina, cigüeña, paraguas, limón, estrella o gorro de cotillón (si empatan, el que va antes en la tienda). Gafas, bigote, luces, flotador, vaca, nieve, árbol, uvas, serpentinas y reloj los lleva en cuanto tienen un voto. Cualquiera puede tunear cualquier pueblo. Si el pueblo cae, en este mapa su casita se convierte en una tumba que conserva sus tuneos y su oro (tumba dorada): lo pagado no se pierde.</li>
@@ -1198,6 +1249,41 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       </div>
     </div>
   </div>
+</section>
+
+<section class="sec muro" id="muro" aria-labelledby="muro-t">
+  <div class="sec-in">
+    <h2 id="muro-t">El muro de LQP</h2>
+    <p class="sub">Si te gustan los vídeos y quieres que siga haciéndolos, apóyame con lo que quieras, desde 1&nbsp;€. No tienes que comprar nada… pero te llevas tu casilla en este muro, con tu nombre y, si quieres, un mensaje.</p>
+    <div class="muro-acc">
+      <a class="boton" id="muro-nueva" href="https://buy.stripe.com/3cIdR122h6Tbd1Nfc5dnW0q?client_reference_id=MEC-nueva">Quiero mi casilla</a>
+      <small>Desde 1&nbsp;€: la cantidad la pones tú</small>
+    </div>
+    <ol class="muro-niv" aria-label="Niveles de las casillas">
+      <li><b>Básica</b>desde 1&nbsp;€</li>
+      <li style="background:linear-gradient(160deg,#ffecd9,#f0a868)"><b>Bronce</b>5&nbsp;€ en total</li>
+      <li style="background:linear-gradient(160deg,#fff,#cbd6e8)"><b>Plata</b>10&nbsp;€</li>
+      <li style="background:var(--brillo)"><b>Oro</b>25&nbsp;€</li>
+      <li style="background:var(--tinta);color:#fff;border-color:var(--sol)"><b style="color:var(--sol)">Leyenda</b>50&nbsp;€</li>
+    </ol>
+    <p class="muro-nota">Cada euro es un punto: todo lo que se pone en una casilla suma para subirla de nivel y para el top, y cualquiera puede mejorar la de otro. Y se puede decorar con pegatinas, a 1&nbsp;€ cada una, que también suman.</p>
+    <div class="muro-tabs" role="tablist" aria-label="Ver el muro">
+      <button type="button" class="chip" role="tab" aria-selected="true" data-muro="top">Top del mes</button>
+      <button type="button" class="chip" role="tab" aria-selected="false" data-muro="historico">Histórico</button>
+      <button type="button" class="chip" role="tab" aria-selected="false" data-muro="ultimos">Últimos</button>
+    </div>
+    <p class="muro-cap" id="muro-cap" aria-live="polite"></p>
+    <ol class="muro-lista" id="muro-lista"></ol>
+    <p class="muro-vacio" id="muro-vacio">Todavía no hay nadie en el muro. ¡Estrénalo tú!</p>
+    <button type="button" class="chip muro-mas" id="muro-mas" hidden>Ver más casillas</button>
+    <p class="nota">Es un apoyo al canal: no cambia el juego ni el sorteo. Los nombres y los mensajes los reviso antes de que salgan; sin nombre, sales como anónimo.</p>
+  </div>
+  <dialog class="muro-dlg" id="muro-dlg" aria-labelledby="muro-dlg-t">
+    <h3 id="muro-dlg-t">Pon una pegatina</h3>
+    <p id="muro-dlg-sub"></p>
+    <ul class="muro-pegas" id="muro-pegas"></ul>
+    <button type="button" class="chip" id="muro-dlg-x">Cerrar</button>
+  </dialog>
 </section>
 
 <section class="sec guia" id="guia">
@@ -4519,11 +4605,45 @@ const corre = (d) => { const f = car.querySelector('figure'); car.scrollBy({ lef
 $('car-ant').addEventListener('click', () => corre(-1)); $('car-sig').addEventListener('click', () => corre(1));
 car.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') { ev.preventDefault(); corre(1); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); corre(-1); } });
 
+/* ---------- el muro de LQP (desde el 13-12): casillas con nombre, mensaje, nivel y pegatinas (data/cobros.json «muro», sin importes) */
+const MURO_MEJORA = 'https://buy.stripe.com/fZu28j8qFb9r6DpaVPdnW0r', MURO_PEGA = 'https://buy.stripe.com/dRmcMX9uJ3GZaTF2pjdnW0s';
+const PEGAS = [['corona', '👑', 'Corona'], ['arbol', '🎄', 'Árbol de Navidad'], ['gafas', '😎', 'Gafas de sol'], ['fuego', '🔥', 'Fuego'], ['estrella', '⭐', 'Estrella'], ['corazon', '❤️', 'Corazón'], ['cohete', '🚀', 'Cohete'], ['trofeo', '🏆', 'Trofeo']];
+const NIVM = ['Básica', 'Bronce', 'Plata', 'Oro', 'Leyenda'], MESES_M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+let MURO = null, muroVista = 'top', muroTope = 24;
+const muroNom = (c) => c.n || (c.rev ? 'Casilla nueva' : 'Anónimo'), MURO_UMB = [0, 5, 10, 25, 50], fmtP = (x) => (+x || 0).toLocaleString('es-ES', { maximumFractionDigits: 2 });
+function pintaMuro() {
+  const M = MURO && MURO.c ? MURO : null, ids = M ? (M[muroVista] || []).filter((i) => M.c[i]) : [], pos = muroVista !== 'ultimos';
+  $('muro-lista').innerHTML = ids.slice(0, muroTope).map((i, k) => { const c = M.c[i], nv = Math.max(0, Math.min(4, c.nv | 0));
+    const pg = (c.d || []).map((d) => (PEGAS.find((x) => x[0] === d) || [])[1] || '').join('');
+    const pt = +c.pt || 0, sube = MURO_UMB[nv + 1], pc = sube ? Math.max(4, Math.min(100, (pt - MURO_UMB[nv]) / (sube - MURO_UMB[nv]) * 100)) : 100;
+    const ptsV = muroVista === 'top' ? `<b>${fmtP(c.pm || 0)}</b> ${(+c.pm || 0) === 1 ? 'punto' : 'puntos'} este mes` : `<b>${fmtP(pt)}</b> ${pt === 1 ? 'punto' : 'puntos'}`;
+    return `<li class="cas nv${nv}">${pos ? `<span class="cas-pos${k < 3 ? ' med' + (k + 1) : ''}" aria-label="Puesto ${k + 1}">${k + 1}</span>` : ''}${pg ? `<span class="cas-pegas" role="img" aria-label="Pegatinas">${pg}</span>` : ''}<div class="cas-cab"><span class="cas-niv">${NIVM[nv]}</span><span class="cas-pt">${ptsV}</span></div>`
+      + `<p class="cas-n">${esc(muroNom(c))}${c.rev ? '<small>Su nombre y su mensaje salen en cuanto los revise</small>' : ''}</p>${c.m ? `<p class="cas-m">«${esc(c.m)}»</p>` : ''}`
+      + `<div class="cas-bar" aria-hidden="true"><i style="width:${pc.toFixed(0)}%"></i></div><p class="cas-falta">${sube ? `Le ${sube - pt === 1 ? 'falta 1 punto' : 'faltan ' + fmtP(sube - pt) + ' puntos'} para ${NIVM[nv + 1]}` : 'Nivel máximo'}</p>`
+      + `<div class="cas-bot"><a class="chip" href="${MURO_MEJORA}?client_reference_id=MEC-${encodeURIComponent(i)}">Mejorar</a><button type="button" class="chip" data-pega="${esc(i)}">Pegatina</button></div></li>`; }).join('');
+  $('muro-vacio').hidden = ids.length > 0; $('muro-mas').hidden = ids.length <= muroTope;
+  const [a, m] = String((M && M.mes) || '').split('-');
+  $('muro-cap').textContent = !ids.length ? '' : muroVista === 'top' ? `Los que más han apoyado en ${MESES_M[(+m || 1) - 1]} de ${a}` : muroVista === 'historico' ? 'Los que más han apoyado desde el principio' : 'Las casillas con movimiento más reciente';
+}
+document.querySelectorAll('[data-muro]').forEach((b) => b.addEventListener('click', () => {
+  muroVista = b.dataset.muro; muroTope = 24;
+  document.querySelectorAll('[data-muro]').forEach((x) => x.setAttribute('aria-selected', x === b ? 'true' : 'false')); pintaMuro(); }));
+$('muro-mas').addEventListener('click', () => { muroTope += 24; pintaMuro(); });
+$('muro-lista').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-pega]'); if (!b || !MURO) return;
+  const i = b.dataset.pega, c = MURO.c[i] || {}, tiene = new Set(c.d || []);
+  $('muro-dlg-sub').textContent = `Para la casilla de ${muroNom(c)}. 1 € cada una, y también suma para subirla de nivel.`;
+  $('muro-pegas').innerHTML = PEGAS.map(([k, e, n]) => `<li><a href="${MURO_PEGA}?client_reference_id=PEG-${encodeURIComponent(i)}-${k}"><span aria-hidden="true">${e}</span><b>${n}<small>${tiene.has(k) ? 'Ya la tiene' : '1 €'}</small></b></a></li>`).join('');
+  const d = $('muro-dlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });
+$('muro-dlg-x').addEventListener('click', () => { const d = $('muro-dlg'); if (d.close) d.close(); else d.removeAttribute('open'); });
+$('muro-dlg').addEventListener('click', (ev) => { if (ev.target === ev.currentTarget && ev.currentTarget.close) ev.currentTarget.close(); });
+
 /* ---------- arranque */
 const trae = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 Promise.all([trae('data/mapa.json'), trae('data/pueblos.json'), trae('data/juego.json', { cache: 'no-cache' }).catch(() => POR_DEFECTO), trae('data/cobros.json', { cache: 'no-cache' }).catch(() => null),
   trae('data/cobros-libro.json', { cache: 'no-cache' }).catch(() => null)]).then(([m, p, j, k, l]) => {
   montaMapa(m); montaPueblos(p); REAL = JUEGO = prepara(j, k, l);
+  MURO = (k && k.muro) || null; pintaMuro();
   mide(); $('carga').hidden = true; q.disabled = false; q.placeholder = 'Tomelloso, Lébor, Anca…';
   new ResizeObserver(() => { if (mide()) pide(); }).observe(cv);
   entrando = !CALMA; t0 = performance.now();

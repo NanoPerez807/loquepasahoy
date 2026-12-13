@@ -931,6 +931,11 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 .cas.libre{background:transparent;color:#fff;border:3px dashed rgba(255,255,255,.75);box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:170px}
 .cas.libre .cas-n{color:var(--sol)}
 .cas.libre p.cas-m{opacity:.9}
+.boton.pancarta{background:var(--tejado);color:#fff}
+.disco.pancarta{border-color:var(--tejado);background:radial-gradient(circle at 36% 30%,#fff 0 20%,#ffd6dc 21% 100%)}
+.cas-frase{position:relative;display:inline-block;margin:12px 0 2px;padding:7px 12px;border:3px solid var(--tinta);border-radius:16px;background:#fff;color:var(--tinta);font-weight:900;font-size:16px;line-height:1.2;transform:rotate(-1.5deg);box-shadow:0 3px 0 var(--tinta)}
+.cas-frase::after{content:'';position:absolute;left:18px;bottom:-11px;width:14px;height:11px;background:#fff;border:3px solid var(--tinta);border-top:0;border-right:0;transform:skewX(-35deg)}
+.muro-pegas li.pega-frase{grid-column:1/-1}.muro-pegas li.pega-frase a{background:#fff3c4}
 .muro-dlg{border:var(--borde);border-radius:18px;padding:20px 18px 18px;max-width:400px;width:calc(100% - 28px);color:var(--tinta);background:var(--carton);box-shadow:0 8px 0 var(--tinta)}
 .muro-dlg::backdrop{background:rgba(11,23,54,.62)}
 .muro-dlg h3{margin:0;font-weight:900;font-size:24px;line-height:1.1}
@@ -1061,6 +1066,8 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <button type="button" class="chip ir-pago" data-m="oroPueblos" hidden>Elige tus pueblos</button><p class="pronto mini" data-m="oroPueblos">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco diamante">10<small>€</small></span><div><h3>Pueblo de diamante <span class="etiqueta">Nuevo</span></h3><p>Por encima del oro: la casita de tu pueblo se vuelve de diamante, azul y brillante, en el mapa y en el tablero de los episodios. 10 puntos en el ranking. Si cae, su tumba es de diamante.</p>
           <button type="button" class="chip ir-pago" data-m="diamante" hidden>Haz de diamante a tu pueblo</button><p class="pronto mini" data-m="diamante">Muy pronto</p></div></li>
+        <li class="nuevo"><span class="disco pancarta">5<small>€</small></span><div><h3>Pancarta con tu frase <span class="etiqueta">Nuevo</span></h3><p>Escribe lo que quieras (hasta 25 letras) y sale en una pancarta junto a la casita de tu pueblo, en el mapa. Suma 5 puntos en el ranking.</p>
+          <button type="button" class="chip ir-pago" data-m="pancarta" hidden>Pon una pancarta en tu pueblo</button><p class="pronto mini" data-m="pancarta">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco paleta">1<small>€</small></span><div><h3>Color del tejado <span class="etiqueta">Nuevo</span></h3><p>Pinta el tejado de la casita de tu pueblo: azul, verde, morado, rosa o negro. 1 € cada voto y 1 punto en el ranking; lleva el color más votado.</p>
           <button type="button" class="chip ir-pago" data-m="color" hidden>Pinta el tejado de tu pueblo</button><p class="pronto mini" data-m="color">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco niveles" aria-hidden="true">▲</span><div><h3>Niveles de casita <span class="etiqueta">Nuevo</span></h3><p>Cada euro es un punto, y con los puntos la casita de tu pueblo crece en el mapa: huerto (3), piscina (10), chalet (25), mansión (50), palacio (100), castillo (250), rascacielos (500), catedral (750) y, a los 1.000 puntos, su propio cohete.</p>
@@ -1097,7 +1104,8 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; pack Nochevieja, 4; combo pueblo completo, 12; pueblo de honor, 22; oro para 3 pueblos, 3 para cada pueblo; Navidad para 3 pueblos, 4 para cada pueblo; el relevo, 1 para el pueblo caído y 3 para el que sigue en pie). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
           <li><b>Diamante y color del tejado.</b> Pueblo de diamante: 10 € cada uno, IVA incluido; la casita de tu pueblo se ve de diamante en este mapa y en el tablero de los episodios (10 puntos). Color del tejado: 1 € cada voto, IVA incluido; el tejado lleva el color más votado (si empatan, el que va antes: azul, verde, morado, rosa, negro) y cada voto es 1 punto. Si el pueblo cae, su tumba es de diamante y se queda con todo lo demás.</li>
           <li><b>Niveles de casita.</b> Con los puntos del ranking, la casita de cada pueblo crece en este mapa y en el tablero de los episodios: casa con huerto a los 3 puntos, piscina a los 10, chalet a los 25, mansión a los 50, palacio a los 100, castillo a los 250, rascacielos a los 500, catedral a los 750 y cohete a los 1.000. Es solo decorativo y no cambia el sorteo: el cohete no despega.</li>
-          <li><b>El muro de LQP.</b> Pones lo que quieras desde 1 €, IVA incluido, y te llevas una casilla en el muro de esta web, con tu nombre y tu mensaje si los escribes (los revisamos antes de publicarlos; sin nombre, sales como anónimo). Lo que se pone en una casilla suma para su nivel: bronce a partir de 5 € en total, plata a partir de 10 €, oro a partir de 25 € y leyenda a partir de 50 €. Cualquiera puede mejorar cualquier casilla. Pegatinas: 1 € cada una, IVA incluido (corona, árbol de Navidad, gafas de sol, fuego, estrella, corazón, cohete o trofeo); salen en la casilla y también suman. Cada euro es un punto: el top del mes y el histórico ordenan las casillas por sus puntos. No es del juego: no da puntos ni cambia el sorteo.</li>
+          <li><b>Pancarta con tu frase.</b> 5 €, IVA incluido. Escribes una frase de hasta 25 letras en la página de pago y sale en una pancarta junto a la casita (o la tumba) de tu pueblo en este mapa; suma 5 puntos en el ranking desde que pagas. Las frases se revisan antes de salir: nada de insultos, enlaces, datos personales ni marcas o equipos ajenos; si una frase no se puede publicar, te la cambiamos contigo o te devolvemos el dinero. No cambia el sorteo.</li>
+          <li><b>El muro de LQP.</b> Pones lo que quieras desde 1 €, IVA incluido, y te llevas una casilla en el muro de esta web, con tu nombre y tu mensaje si los escribes (los revisamos antes de publicarlos; sin nombre, sales como anónimo). Lo que se pone en una casilla suma para su nivel: bronce a partir de 5 € en total, plata a partir de 10 €, oro a partir de 25 € y leyenda a partir de 50 €. Cualquiera puede mejorar cualquier casilla. Pegatinas: 1 € cada una, IVA incluido (corona, árbol de Navidad, gafas de sol, fuego, estrella, corazón, cohete o trofeo); salen en la casilla y también suman. Pegatina con tu frase: 5 €, IVA incluido; escribes una frase de hasta 25 letras y sale en la casilla, con las mismas normas que las pancartas, y suma 5 puntos. Cada euro es un punto: el top del mes y el histórico ordenan las casillas por sus puntos. No es del juego: no da puntos ni cambia el sorteo.</li>
           <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
           <li data-eventos><b>Eventos y piques.</b> Son gratis y no se compran. Las catástrofes caen igual para todos con el sorteo. Los eventos buenos (milagro, escudo y fiesta) se sortean con la misma semilla pública entre los pueblos con papeletas, que salen de los likes de los comentarios, y los piques los decide el comentario con más likes. Ningún apoyo da papeletas, eventos ni piques, y los eventos no dan puntos.</li>
           <li><b>Tuneos.</b> Cada tuneo es un voto. En la cabeza, la casita lleva lo más votado: gorro, corona, boina, cigüeña, paraguas, limón, estrella o gorro de cotillón (si empatan, el que va antes en la tienda). Gafas, bigote, luces, flotador, vaca, nieve, árbol, uvas, serpentinas y reloj los lleva en cuanto tienen un voto. Cualquiera puede tunear cualquier pueblo. Si el pueblo cae, en este mapa su casita se convierte en una tumba que conserva sus tuneos y su oro (tumba dorada): lo pagado no se pierde.</li>
@@ -1287,7 +1295,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <li style="background:var(--brillo)"><b>Oro</b>25&nbsp;€</li>
       <li style="background:var(--tinta);color:#fff;border-color:var(--sol)"><b style="color:var(--sol)">Leyenda</b>50&nbsp;€</li>
     </ol>
-    <p class="muro-nota">Cada euro es un punto: todo lo que se pone en una casilla suma para subirla de nivel y para el top, y cualquiera puede mejorar la de otro. Y se puede decorar con pegatinas, a 1&nbsp;€ cada una, que también suman.</p>
+    <p class="muro-nota">Cada euro es un punto: todo lo que se pone en una casilla suma para subirla de nivel y para el top, y cualquiera puede mejorar la de otro. Y se puede decorar con pegatinas, a 1&nbsp;€ cada una, o con una pegatina con tu frase, a 5&nbsp;€, que también suman.</p>
     </div>
     <figure class="muro-ej" aria-label="Ejemplo de casilla">
       <div class="cas nv4"><span class="cas-ej">EJEMPLO</span><span class="cas-pegas" aria-hidden="true">🔥👑🏆</span><div class="cas-cab"><span class="cas-niv">Leyenda</span><span class="cas-pt"><b>50</b> puntos</span></div><p class="cas-n">Tu nombre aquí</p><p class="cas-m">«Tu mensaje para el canal»</p><div class="cas-bar" aria-hidden="true"><i style="width:100%"></i></div><p class="cas-falta">Nivel máximo</p></div>
@@ -1409,7 +1417,7 @@ const REDES = { tiktok: 'https://www.tiktok.com/@loquepasahoy.es', instagram: 'h
 const RED_NOMBRE = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube' };
 // Pueblos de oro: los enlaces de pago, el correo y los apoyos de cada pueblo van en data/juego.json (pago, correo, apoyos, vecinos, negocios).
 // Aquí solo están los precios. La página no cobra ni manda nada: enseña el texto que hay que pegar en el mensaje del pago y enlaza a la página de pago.
-const PRECIO = { oro: 3, vecino: 10, tuneo: 1, primer: 5, packTuneos: 4, packOro: 8, packNavidad: 3, flores: 1, negocio: 50, packTuneos3: 2.5, packTuneos10: 7.5, combo: 9, diamante: 10, color: 1, oroPueblos: 8, navidadPueblos: 8, relevo: 4, honor: 17, packNochevieja: 3 };
+const PRECIO = { oro: 3, vecino: 10, tuneo: 1, primer: 5, packTuneos: 4, packOro: 8, packNavidad: 3, flores: 1, negocio: 50, packTuneos3: 2.5, packTuneos10: 7.5, combo: 9, diamante: 10, color: 1, oroPueblos: 8, navidadPueblos: 8, relevo: 4, honor: 17, packNochevieja: 3, pancarta: 5 };
 const P3 = { oro: { m: 'oroPueblos', ref: 'OR3', pts: 3 }, navidad: { m: 'navidadPueblos', ref: 'NV3', pts: 4 } };   // «Para tus pueblos» (desde el 06-12): 3 unidades por pack, repartidas por turnos entre los pueblos elegidos (como el robot)
 const eur = (x) => (x % 1 ? x.toFixed(2).replace('.', ',') : String(x)) + ' €';
 const PACKS_T = [   // la cesta de tuneos (desde el 29-11): cuántos y a qué precio; las cosas, a elegir (pueden ser distintas o repetirse)
@@ -1427,7 +1435,7 @@ const META_CADA = 500, META_OTRA = ['Otra ronda', 'otra ronda de fuegos artifici
 const metaN = (k) => k < METAS.length ? METAS[k] : [METAS[METAS.length - 1][0] + META_CADA * (k - METAS.length + 1), META_OTRA[0], META_OTRA[1]];
 const metasDe = (p) => { let k = 0; while (p >= metaN(k)[0]) k++; return k; };        // cuántas metas lleva una provincia con p puntos (la siguiente es metaN(k))
 // Ranking: 1 € = 1 punto. Niveles de casita según los puntos. Comunidades por su código del INE (el campo «r» de cada provincia en mapa.json).
-const PTS = { tuneo: 1, oro: 3, vecino: 10, negocio: 50, primer: 5, navidad: 4, flores: 1, diamante: 10, color: 1 };
+const PTS = { tuneo: 1, oro: 3, vecino: 10, negocio: 50, primer: 5, navidad: 4, flores: 1, diamante: 10, color: 1, pancarta: 5 };
 const NIVELES = [[1, 'Casita'], [3, 'Casa con huerto'], [10, 'Casa con piscina'], [25, 'Chalet'], [50, 'Mansión'], [100, 'Palacio'], [250, 'Castillo'], [500, 'Rascacielos'], [750, 'Catedral'], [1000, 'Cohete']];   // desde el 01-12 se ven en el mapa (casa() y nivelDetras())
 const COLORES_T = { azul: ['#2f7bff', 'Azul'], verde: ['#22b35e', 'Verde'], morado: ['#8a4dff', 'Morado'], rosa: ['#ff5fa2', 'Rosa'], negro: ['#2a2d36', 'Negro'] };   // colores del tejado (1 € el voto: lleva el más votado)
 const COMUN = { '01': 'Andalucía', '02': 'Aragón', '03': 'Asturias', '04': 'Illes Balears', '05': 'Canarias', '06': 'Cantabria', '07': 'Castilla y León', '08': 'Castilla-La Mancha', '09': 'Cataluña',
@@ -1481,7 +1489,7 @@ let PUEBLOS = [], PROV = [], IDX = new Map(), MAPA = null, REAL = null, JUEGO = 
 let N_MUN = 0, TOTAL = 0, ALDEAS = 'cargando', ESPERA = null, T_ALDEAS = 0;   // municipios · cuántos juegan en total · aldeas: cargando | ok | error · lo que espera a que lleguen · cuándo llegaron
 const TODOS = { has: (c) => IDX.has(String(c)), get size() { return TOTAL || PUEBLOS.length; } };     // «apuntados»: "todos" en juego.json = juega todo el mapa
 let sel = -1, faseVista = '';
-let ORO = null, OROS = [], NEG = new Map(), TUMBA = new Uint8Array(0);
+let ORO = null, OROS = [], NEG = new Map(), PANC = new Map(), TUMBA = new Uint8Array(0);
 let DIAM = new Uint16Array(0), DIAS = [], TECHO = [], NIV = new Int8Array(0);               // diamantes por pueblo · índices de los de diamante · color del tejado · nivel de casita               // apoyos de oro por pueblo · índices de los dorados · negocios por pueblo
 let PUN = new Uint32Array(0), PRANK = [], PPOS = new Map(), RPROV = [], RCCAA = [], rkVista = 'pueblos', rkMas = false;   // puntos · ranking de pueblos y su puesto · provincias · comunidades
 let PROVR = new Map(), LIDER = new Set(), rkProv = -1;   // ranking de cada provincia (índice de PROV → sus pueblos con puntos, en orden) · el n.º 1 de cada una (lleva la medalla en el mapa) · la provincia que se ve en el ranking (-1: toda España)
@@ -1513,14 +1521,15 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
   J.pique = ult && ult.pique && ult.pique.a && ult.pique.b && !ult.pique.gana ? J.piques.get(String(ult.pique.a)).slice(-1)[0] : null;
   J.dia = J.dias.length ? J.dias[J.dias.length - 1].dia : 0;
   const pg = j.pago || {};
-  J.pago = J.demo ? { oro: 'demo{ref}', vecino: 'demo{ref}', tuneo: 'demo{ref}', negocio: '', primer: 'demo{ref}', packTuneos: 'demo{ref}', packOro: 'demo{ref}', packNavidad: 'demo{ref}', flores: 'demo{ref}', packTuneos3: 'demo{ref}', packTuneos10: 'demo{ref}', combo: 'demo{ref}', diamante: 'demo{ref}', color: 'demo{ref}', oroPueblos: 'demo{ref}', navidadPueblos: 'demo{ref}', relevo: 'demo{ref}', honor: 'demo{ref}', packNochevieja: 'demo{ref}' }
-    : { oro: enlace(pg.oro), vecino: enlace(pg.vecino), tuneo: enlace(pg.tuneo), negocio: enlace(pg.negocio), primer: enlace(pg.primer), packTuneos: enlace(pg.packTuneos), packOro: enlace(pg.packOro), packNavidad: enlace(pg.packNavidad), flores: enlace(pg.flores), packTuneos3: enlace(pg.packTuneos3), packTuneos10: enlace(pg.packTuneos10), combo: enlace(pg.combo), diamante: enlace(pg.diamante), color: enlace(pg.color), oroPueblos: enlace(pg.oroPueblos), navidadPueblos: enlace(pg.navidadPueblos), relevo: enlace(pg.relevo), honor: enlace(pg.honor), packNochevieja: enlace(pg.packNochevieja) };
-  for (const m of ['primer', 'packTuneos', 'packOro', 'packNavidad', 'flores', 'packTuneos3', 'packTuneos10', 'combo', 'diamante', 'color', 'oroPueblos', 'navidadPueblos', 'relevo', 'honor']) if (J.pago[m].indexOf('{ref}') < 0) J.pago[m] = '';   // sin {ref} no se sabría el pueblo
+  J.pago = J.demo ? { oro: 'demo{ref}', pancarta: 'demo{ref}', vecino: 'demo{ref}', tuneo: 'demo{ref}', negocio: '', primer: 'demo{ref}', packTuneos: 'demo{ref}', packOro: 'demo{ref}', packNavidad: 'demo{ref}', flores: 'demo{ref}', packTuneos3: 'demo{ref}', packTuneos10: 'demo{ref}', combo: 'demo{ref}', diamante: 'demo{ref}', color: 'demo{ref}', oroPueblos: 'demo{ref}', navidadPueblos: 'demo{ref}', relevo: 'demo{ref}', honor: 'demo{ref}', packNochevieja: 'demo{ref}' }
+    : { oro: enlace(pg.oro), pancarta: enlace(pg.pancarta), vecino: enlace(pg.vecino), tuneo: enlace(pg.tuneo), negocio: enlace(pg.negocio), primer: enlace(pg.primer), packTuneos: enlace(pg.packTuneos), packOro: enlace(pg.packOro), packNavidad: enlace(pg.packNavidad), flores: enlace(pg.flores), packTuneos3: enlace(pg.packTuneos3), packTuneos10: enlace(pg.packTuneos10), combo: enlace(pg.combo), diamante: enlace(pg.diamante), color: enlace(pg.color), oroPueblos: enlace(pg.oroPueblos), navidadPueblos: enlace(pg.navidadPueblos), relevo: enlace(pg.relevo), honor: enlace(pg.honor), packNochevieja: enlace(pg.packNochevieja) };
+  for (const m of ['primer', 'packTuneos', 'packOro', 'packNavidad', 'flores', 'packTuneos3', 'packTuneos10', 'combo', 'diamante', 'color', 'oroPueblos', 'navidadPueblos', 'relevo', 'honor', 'pancarta']) if (J.pago[m].indexOf('{ref}') < 0) J.pago[m] = '';   // sin {ref} no se sabría el pueblo
   J.primeros = new Map(); J.priDe = new Map();                          // primer plano: episodio (fecha) → pueblos · pueblo → episodios
   for (const d in (k && k.primeros) || {}) { const L = Array.isArray(k.primeros[d]) ? k.primeros[d].map(String) : []; J.primeros.set(d, L); for (const c of L) { if (!J.priDe.has(c)) J.priDe.set(c, []); J.priDe.get(c).push(d); } }
   if (J.pago.tuneo.indexOf('{ref}') < 0) J.pago.tuneo = '';          // sin {ref} no se sabría ni el pueblo ni la cosa: mejor «muy pronto»
   J.correo = typeof j.correo === 'string' && /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(j.correo.trim()) ? j.correo.trim() : '';
-  J.vecinos = new Map(); J.apoyos = new Map(); J.negocios = new Map();
+  J.vecinos = new Map(); J.apoyos = new Map(); J.negocios = new Map(); J.pancartas = new Map();   // pancartas (desde el 13-12): código → sus frases (revisadas), de cobros.json
+  for (const f of [j, k || {}]) for (const c in f.pancartas || {}) { const L = [].concat(f.pancartas[c]).map((x) => String(x || '').trim()).filter(Boolean); if (L.length) J.pancartas.set(String(c), (J.pancartas.get(String(c)) || []).concat(L)); }
   for (const f of [j, k || {}]) {
     for (const c in f.vecinos || {}) { const v = f.vecinos[c]; if (Array.isArray(v) && v.length) J.vecinos.set(String(c), (J.vecinos.get(String(c)) || []).concat(v.map(String))); }
     for (const c in f.apoyos || {}) { const n = Math.floor(+f.apoyos[c]); if (n > 0) J.apoyos.set(String(c), (J.apoyos.get(String(c)) || 0) + n); } }
@@ -1556,7 +1565,7 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
     for (const c in f.colores || {}) { const o = f.colores[c]; if (o && typeof o === 'object') for (const x in o) if (COLORES_T[x]) suma(c, PTS.color * Math.floor(+o[x])); }
     if (neg) for (const g of Array.isArray(f.negocios) ? f.negocios : []) if (g && g.c) suma(g.c, PTS.negocio); };
   de(j, true);
-  const TIPO = { ORO: 'oro', VEC: 'vecino', TUN: 'tuneo', PRI: 'primer', PNV: 'navidad', FLO: 'flores', NEG: 'negocio', DIA: 'diamante', COL: 'color' }, P = l && Array.isArray(l.pagos) ? l.pagos : null;
+  const TIPO = { ORO: 'oro', VEC: 'vecino', TUN: 'tuneo', PRI: 'primer', PNV: 'navidad', FLO: 'flores', NEG: 'negocio', DIA: 'diamante', COL: 'color', PAN: 'pancarta' }, P = l && Array.isArray(l.pagos) ? l.pagos : null;
   const honores = new Map();                                           // pueblo de honor (desde el 12-12): sus apuntes (vecino, oro, Navidad y tuneos) salen en «Últimos apoyos» en una sola línea por pago
   const noches = new Map();                                            // pack Nochevieja (desde el 13-12): sus 4 tuneos, también en una sola línea por pago
   if (P) for (const p of P) {
@@ -1702,6 +1711,7 @@ function refresca() {
   ORO.fill(0); OROS = []; NEG = new Map();
   for (const [c, n] of JUEGO.apoyos) { const i = IDX.get(c); if (i != null) { ORO[i] = Math.min(65535, n); OROS.push(i); } }
   for (const [c, L] of JUEGO.negocios) { const i = IDX.get(c); if (i != null) NEG.set(i, L); }
+  PANC = new Map(); for (const [c, L] of JUEGO.pancartas) { const i = IDX.get(c); if (i != null) PANC.set(i, L[L.length - 1]); }   // en el mapa, la última frase
   LOOK = new Array(PUEBLOS.length).fill(null); N_TUN = 0;
   for (const [c, v] of JUEGO.tuneos) { const i = IDX.get(c); if (i != null) { LOOK[i] = viste(v); N_TUN++; } }
   for (const [c, n] of JUEGO.flores) { const i = IDX.get(c); if (i != null) LOOK[i] = Object.assign(LOOK[i] || { cabeza: '' }, { flores: n }); }
@@ -2157,6 +2167,9 @@ function dibujaEn(c, w, h, fn) {             // pinta en un lienzo de la ficha c
 function rotulo(txt, x, y, fuente, relleno, halo) { cx.font = fuente; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
   if (halo) { cx.strokeStyle = halo; cx.lineWidth = 3.5; cx.strokeText(txt, x, y); } cx.fillStyle = relleno; cx.fillText(txt, x, y); }
 const rotNeg = (L) => { const t = L[0].n + (L.length > 1 ? ' +' + (L.length - 1) : ''); return t.length > 24 ? t.slice(0, 23).trim() + '…' : t; };      // cartel azul del negocio que apoya a su pueblo
+function pancartaDib(x, y, w, txt, f) {          // pancarta (desde el 13-12): tela roja con su frase, entre dos palos
+  cx.strokeStyle = '#7a4a1e'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(x + 5, y + 20); cx.lineTo(x + 5, y + 30); cx.moveTo(x + w - 5, y + 20); cx.lineTo(x + w - 5, y + 30); cx.stroke();
+  caja(x, y, w, 21, 3); cx.fillStyle = '#ff2e4d'; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = '#0b1736'; cx.stroke(); rotulo(txt, x + w / 2, y + 11, f, '#fff'); }
 function cartelNeg(x, y, w, txt, f, px, y0, y1) { cx.strokeStyle = '#5c6480'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(px, y0); cx.lineTo(px, y1); cx.stroke();
   caja(x, y, w, 21, 5); cx.fillStyle = '#0a56b0'; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = '#fff'; cx.stroke(); rotulo(txt, x + w / 2, y + 11, f, '#fff'); }
 function caja(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
@@ -2214,7 +2227,9 @@ function pinta(ahora) {
     cx.font = f; const w = Math.min(W - 12, cx.measureText(txt).width + 22); const ex = sobre(sel, h); let by = y - h * 0.52 - ex - 28 - 27 - 5; if (by < 6) by = y + h * 0.5 + 12;
     senalSel = { x: Math.max(6, Math.min(W - w - 6, x - w / 2)), y: by, w, h: 27, txt, f, casa: [x - h * (LOOK[sel] && LOOK[sel].vaca ? 1.5 : 1.3), y - h * 0.52 - ex - 30, x + h * 1.3, y + h * 1.35] };
     const L = NEG.get(sel); if (L) { const nt = rotNeg(L); cx.font = fNeg; const nw = cx.measureText(nt).width + 16, bajo = by > y ? by + 27 : y + h * 1.2 + 2;     // su negocio, debajo de la casita elegida
-      senalSel.neg = { x: Math.max(4, Math.min(W - nw - 4, x - nw / 2)), y: bajo + 8, w: nw, txt: nt, px: x, y0: bajo }; } }
+      senalSel.neg = { x: Math.max(4, Math.min(W - nw - 4, x - nw / 2)), y: bajo + 8, w: nw, txt: nt, px: x, y0: bajo }; }
+    const fr = PANC.get(sel); if (fr) { cx.font = fNeg; const pw = cx.measureText(fr).width + 18, yb = senalSel.neg ? senalSel.neg.y + 30 : (by > y ? by + 27 : y + h * 1.2 + 2) + 8;   // su pancarta, debajo
+      senalSel.pan = { x: Math.max(4, Math.min(W - pw - 4, x - pw / 2)), y: yb, w: pw, txt: fr }; } }
   const crece = (i) => { if (!entrando) return 1; const u = (te - PUEBLOS[i].d) / 260; if (u <= 0) return 0; if (u >= 1) return 1; const v = u - 1; return 1 + 2.7 * v * v * v + 1.7 * v * v; };
   if (VX.length < N) { VX = new Float32Array(N); VY = new Float32Array(N); VIS = new Int32Array(N); }
   let nv = 0; const mg = Math.max(20, hs * 2);
@@ -2236,7 +2251,7 @@ function pinta(ahora) {
       if (L) adorno(v[1], v[0], h, EST[v[2]], L, false, NIV[v[2]]); casa(v[1], v[0], h, EST[v[2]], o, TUMBA[v[2]], v[2]); if (L) adorno(v[1], v[0], h, EST[v[2]], L, true, NIV[v[2]]); }
     if (hs >= 7.5 && !entrando) for (const v of vis) { const i = v[2]; if (ORO[i]) insignia(v[1], v[0], hs * 1.18, ORO[i]); if (RELV[i]) banderin(v[1], v[0], hs * (ORO[i] || DIAM[i] ? 1.18 : PUEBLOS[i].a ? 0.84 : 1), RELV[i]); if (LIDER.has(i)) medalla(v[1], v[0], hs * (ORO[i] || DIAM[i] ? 1.18 : PUEBLOS[i].a ? 0.84 : 1)); }
     if (vista.k >= 5 && !anim) {                                                     // nombres de los vecinos, sin pisarse
-      const cxm = W / 2, cym = H / 2, puestos = [[0, H - 58, 172, H], [W * 0.36, 0, W, 50]]; if (senalSel) { puestos.push([senalSel.x - 4, senalSel.y - 4, senalSel.x + senalSel.w + 4, senalSel.y + senalSel.h + 4], senalSel.casa); const g = senalSel.neg; if (g) puestos.push([g.x - 3, g.y - 9, g.x + g.w + 3, g.y + 24]); }
+      const cxm = W / 2, cym = H / 2, puestos = [[0, H - 58, 172, H], [W * 0.36, 0, W, 50]]; if (senalSel) { puestos.push([senalSel.x - 4, senalSel.y - 4, senalSel.x + senalSel.w + 4, senalSel.y + senalSel.h + 4], senalSel.casa); const g = senalSel.neg; if (g) puestos.push([g.x - 3, g.y - 9, g.x + g.w + 3, g.y + 24]); const g2 = senalSel.pan; if (g2) puestos.push([g2.x - 3, g2.y - 3, g2.x + g2.w + 3, g2.y + 33]); }
       const casas = vis.map((v) => [v[1] - hs * (LOOK[v[2]] && LOOK[v[2]].vaca ? 1.3 : 0.62), v[0] - hs * 0.58 - sobre(v[2], hs), v[1] + hs * (LOOK[v[2]] && LOOK[v[2]].arbol ? 1.2 : 0.62), v[0] + hs * 0.56, v[2]]);                     // tampoco encima de otra casita
       for (const v of vis) { const L = NEG.get(v[2]); if (!L) continue; const txt = rotNeg(L);                                        // carteles de los negocios: encima de su casita y, si ahí estorban, debajo
         cx.font = fNeg; const tw = cx.measureText(txt).width + 16, y1 = v[0] - hs * 0.6, y2 = v[0] + hs * 0.62;
@@ -2245,6 +2260,12 @@ function pinta(ahora) {
           for (const c of [[y1 - 31, y1, y1 - 10], [y2 + 9, y2, y2 + 9]]) { const k = [xc - tw / 2 - 3, c[0] - 3, xc + tw / 2 + 3, c[0] + 24];
             if (k[1] < 0 || k[3] > H || v[1] < k[0] + 8 || v[1] > k[2] - 8 || puestos.some((p) => k[0] < p[2] && k[2] > p[0] && k[1] < p[3] && k[3] > p[1])) continue;
             cartelNeg(xc - tw / 2, c[0], tw, txt, fNeg, v[1], c[1], c[2]); puestos.push(k); puesto = true; break; } } }
+      for (const v of vis) { const fr = PANC.get(v[2]); if (!fr) continue;                                                    // pancartas: encima de su casita y, si ahí estorban, debajo
+        cx.font = fNeg; const tw = cx.measureText(fr).width + 18, ya = v[0] - hs * 0.6 - sobre(v[2], hs) - 34, yb = v[0] + hs * 0.62 + 8; let puesto = false;
+        for (const dx of [0, -tw / 3, tw / 3]) { if (puesto) break; const xc = Math.max(4 + tw / 2, Math.min(W - 4 - tw / 2, v[1] + dx));
+          for (const y0 of [ya, yb]) { const k = [xc - tw / 2 - 3, y0 - 3, xc + tw / 2 + 3, y0 + 33];
+            if (k[1] < 0 || k[3] > H || puestos.some((p) => k[0] < p[2] && k[2] > p[0] && k[1] < p[3] && k[3] > p[1])) continue;
+            pancartaDib(xc - tw / 2, y0, tw, fr, fNeg); puestos.push(k); puesto = true; break; } } }
       vis.sort((a, b) => Math.hypot(a[1] - cxm, a[0] - cym) - Math.hypot(b[1] - cxm, b[0] - cym));
       const f = '700 ' + (W > 500 ? 12.5 : 11.5) + 'px Montserrat, sans-serif'; cx.font = f; let n = 0;
       for (const v of vis) { if (n >= 16) break; const nombre = PUEBLOS[v[2]].n, tw = cx.measureText(nombre).width, x = v[1], y = v[0] + hs * 0.5 + 11;
@@ -2267,6 +2288,7 @@ function pinta(ahora) {
     const R = senalSel; caja(R.x, R.y, R.w, R.h, 6); cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = EST[m] === 1 ? '#8f96ab' : '#d90f1e'; cx.stroke();
     cx.save(); caja(R.x, R.y, R.w, R.h, 6); cx.clip(); rotulo(R.txt, R.x + R.w / 2, R.y + R.h / 2 + 1, R.f, '#101014'); cx.restore();
     if (R.neg) cartelNeg(R.neg.x, R.neg.y, R.neg.w, R.neg.txt, fNeg, R.neg.px, R.neg.y0, R.neg.y);
+    if (R.pan) pancartaDib(R.pan.x, R.pan.y, R.pan.w, R.pan.txt, fNeg);
   }
 }
 function pide() { if (!raf) raf = requestAnimationFrame(cuadro); }
@@ -2334,12 +2356,14 @@ function extrasFicha(t, e) {                 // pack de 3 oros y primer plano (e
   let h = '';
   if (J.pago.flores && e === 'eliminado') h += `<a class="boton flores" id="f-fpagar" target="_blank" rel="noopener" href="${esc(ref('flores', 'FLO-' + t.c))}"><span>Déjale flores</span><span class="precio">${PRECIO.flores} €</span></a>`;
   if (J.pago.diamante) h += `<a class="boton diamante" id="f-dpagar" target="_blank" rel="noopener" href="${esc(ref('diamante', 'DIA-' + t.c))}"><span>${DIAM[sel] ? 'Más diamante' : e === 'eliminado' ? 'Tumba de diamante' : 'Hazlo de diamante'}</span><span class="precio">${PRECIO.diamante} €</span></a>`;
+  if (J.pago.pancarta) h += `<a class="boton pancarta" id="f-npagar" target="_blank" rel="noopener" href="${esc(ref('pancarta', 'PAN-' + t.c))}"><span>Pon una pancarta</span><span class="precio">${PRECIO.pancarta} €</span></a>`;
   if (J.pago.packOro) h += `<a class="boton dorado" id="f-kpagar" target="_blank" rel="noopener" href="${esc(ref('packOro', 'PKO-' + t.c))}"><span>Pack de 3 oros</span><span class="precio">${PRECIO.packOro} €</span></a>`;
   if (J.pago.primer && hu) h += `<a class="boton blanco" id="f-ppagar" target="_blank" rel="noopener" href="${esc(ref('primer', 'PRI-' + t.c))}"><span>Primer plano</span><span class="precio">${PRECIO.primer} €</span></a>`;
   if (J.pago.negocio) h += `<a class="boton negocio" id="f-gpagar" target="_blank" rel="noopener" href="${esc(ref('negocio', 'NEG-' + t.c))}"><span>Apoyo de negocio</span><span class="precio">${PRECIO.negocio} €</span></a>`;
   if (!h) return '';
   let txt = J.pago.flores && e === 'eliminado' ? `<b>Flores:</b> ${PRECIO.flores} € cada ramo. Se ven junto a su tumba y suman 1 punto, también para su provincia. ` : '';
   txt += J.pago.diamante ? `<b>Diamante:</b> 10 puntos por ${PRECIO.diamante} €. ${e === 'eliminado' ? 'Su tumba se vuelve de diamante' : 'Su casita se vuelve de diamante, por encima del oro,'} en el mapa y en el tablero de los episodios. ` : '';
+  txt += J.pago.pancarta ? `<b>Pancarta:</b> escribe una frase de hasta 25 letras y sale en una pancarta junto a ${e === 'eliminado' ? 'su tumba' : 'su casita'} en el mapa. 5 puntos por ${PRECIO.pancarta} €. ` : '';
   txt += J.pago.packOro ? `<b>Pack de 3 oros:</b> 9 puntos por ${PRECIO.packOro} €. ` : '';
   if (ya) txt += `<b>${parte(t.n)} sale en primer plano</b> el ${ya.map(diaTexto).join(', el ')}. `;
   if (J.pago.primer && hu) txt += `<b>Primer plano:</b> ${parte(t.n)} sale de cerca en el episodio del ${diaTexto(hu[0])} (${hu[1] === 1 ? 'queda 1 hueco' : 'quedan ' + hu[1] + ' huecos'} de ${PRIMER.cupo}) y suma 5 puntos; en la página de pago puedes pedir más, para episodios seguidos. `;
@@ -2362,6 +2386,7 @@ function oroFicha(t, e) {                    // el bloque dorado de la ficha: cu
   if (vec) { const vu = [...vec.reduce((m, v) => m.set(v, (m.get(v) || 0) + 1), new Map())].map(([v, x]) => x > 1 ? v + ' (×' + x + ')' : v), L = vu.slice(0, 8).map((v) => [v, esc(v)]);   // el mismo nombre dos veces sale una, con «×2»
     const txt = vu.length > 8 ? L.map((v) => v[1]).join(', ') + ' y ' + (vu.length - 8) + ' más' : enumera(L);
     h += `<p class="oro-linea">${vec.length === 1 ? 'Vecino de honor' : 'Vecinos de honor'}: ${txt}${/[.!?…]$/.test(txt) ? '' : '.'}</p>`; }
+  { const pan = J.pancartas.get(t.c); if (pan) h += `<p class="oro-linea">${pan.length > 1 ? 'Sus pancartas' : 'Su pancarta'}: ${pan.slice(-3).map((x) => '«' + esc(x) + '»').join(', ')}${pan.length > 3 ? ' y ' + (pan.length - 3) + ' más' : ''}.</p>`; }
   if (neg) h += `<p class="oro-linea">Con el apoyo de ${enumera(neg.map((g) => [g.n, g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.n)}</a>` : '<b>' + esc(g.n) + '</b>']))}.</p>`;
   if (ofrece) {
     if (pagoModo && J.pago[pagoModo]) h += pagoHTML(t, e);
@@ -2380,7 +2405,7 @@ function abrePago() {                        // lleva la vista y el foco al pane
 }
 function pintaApoya() {                      // la sección «Haz de oro a tu pueblo»: botones de cada nivel y clasificación
   const J = JUEGO;
-  for (const b of document.querySelectorAll('.ir-pago')) { const m = b.dataset.m; b.hidden = !J.pago[m]; b.textContent = m === 'oro' ? 'Haz de oro a tu pueblo' : m === 'diamante' ? 'Haz de diamante a tu pueblo' : m === 'color' ? 'Pinta el tejado de tu pueblo' : m === 'vecino' ? 'Hazte vecino de honor' : m === 'packNavidad' ? 'Ponle la Navidad a tu pueblo' : m === 'packNochevieja' ? 'Ponle la Nochevieja a tu pueblo' : m === 'combo' ? 'Combo para tu pueblo' : m === 'honor' ? 'Hazlo pueblo de honor' : m === 'oroPueblos' ? 'Elige tus pueblos' : m === 'relevo' ? 'Pasa el relevo de tu pueblo' : m === 'flores' || m === 'negocio' ? 'Busca tu pueblo' : 'Tunea tu pueblo'; }   // generales: no nombran el pueblo que se esté mirando
+  for (const b of document.querySelectorAll('.ir-pago')) { const m = b.dataset.m; b.hidden = !J.pago[m]; b.textContent = m === 'oro' ? 'Haz de oro a tu pueblo' : m === 'diamante' ? 'Haz de diamante a tu pueblo' : m === 'pancarta' ? 'Pon una pancarta en tu pueblo' : m === 'color' ? 'Pinta el tejado de tu pueblo' : m === 'vecino' ? 'Hazte vecino de honor' : m === 'packNavidad' ? 'Ponle la Navidad a tu pueblo' : m === 'packNochevieja' ? 'Ponle la Nochevieja a tu pueblo' : m === 'combo' ? 'Combo para tu pueblo' : m === 'honor' ? 'Hazlo pueblo de honor' : m === 'oroPueblos' ? 'Elige tus pueblos' : m === 'relevo' ? 'Pasa el relevo de tu pueblo' : m === 'flores' || m === 'negocio' ? 'Busca tu pueblo' : 'Tunea tu pueblo'; }   // generales: no nombran el pueblo que se esté mirando
   for (const s of document.querySelectorAll('#apoya .pronto')) s.hidden = !!J.pago[s.dataset.m];
   { const A = $('ap-prov'), g = IDX.get(guardado.lee()), i = g != null ? g : sel, p = i != null && i >= 0 && PROV[PUEBLOS[i].p] ? PUEBLOS[i].p : -1;   // «N.º 1 de tu provincia»: la del pueblo guardado o la del que se mira
     A.textContent = p >= 0 ? 'Ver el ranking de ' + PROV[p].n : 'Ver el ranking de tu provincia'; A.dataset.rkprov = p; A.href = p >= 0 ? '#ranking-' + PROV[p].id : '#ranking'; }
@@ -2523,7 +2548,7 @@ function pintaFeed() {
       : e.t === 'honor' ? 'Se hace pueblo de honor' + (e.n > 1 ? ' (×' + e.n + ')' : '') + ': oro, la Navidad, 5 tuneos y ' + (nombreVec(e) ? esc(nombreVec(e)) + ' en los agradecimientos' : 'un vecino de honor')
       : e.t === 'primer' ? 'Saldrá en primer plano' + (JUEGO.priDe.get(e.c) ? ' el ' + diaTexto(JUEGO.priDe.get(e.c)[0]) : ' en un episodio') : e.t === 'navidad' ? (e.rep > 1 ? 'Navidad para ' + e.rep + ' pueblos: luces, nieve, árbol y estrella' : 'Se pone la Navidad: luces, nieve, árbol y estrella') + (e.n > 1 ? ' (x' + e.n + ')' : '') : e.t === 'flores' && e.pack === 'REL' ? (e.rel ? 'Pasa el relevo a ' + esc(nomDe(e.rel)) + ' y le dejan flores' : 'El relevo: le dejan flores') + (e.n > 1 ? ' (×' + e.n + ')' : '')
       : e.t === 'oro' && e.pack === 'REL' ? (e.rel ? 'Recibe el relevo de ' + esc(nomDe(e.rel)) + ': su banderín y ' : 'El relevo: recibe ') + (e.n > 1 ? e.n + ' apoyos' : 'un apoyo') + ' de oro'
-      : e.t === 'flores' ? (e.n > 1 ? 'Le dejan ' + e.n + ' ramos de flores' : 'Le dejan flores') : e.t === 'negocio' ? (((JUEGO.negocios.get(e.c) || [])[0] || {}).n ? 'Le apoya un negocio: ' + esc(JUEGO.negocios.get(e.c)[0].n) : 'Le apoya un negocio') + (e.n > 1 ? ' (×' + e.n + ')' : '') : e.t === 'tuneo' ? (e.pack ? 'Pack de tuneos: le ponen ' : 'Le ponen ') + COSAS[e.k].a + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'diamante' ? (e.n > 1 ? 'Recibe ' + e.n + ' diamantes' : 'Se vuelve de diamante') : e.t === 'color' ? 'Le pintan el tejado de ' + (COLORES_T[e.k] ? COLORES_T[e.k][1].toLowerCase() : 'color') + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'vecino' ? (e.n > 1 ? 'Estrena ' + e.n + ' vecinos de honor' : 'Estrena vecino de honor' + (nombreVec(e) ? ': ' + esc(nombreVec(e)) : '')) : (e.rep > 1 ? 'Oro para ' + e.rep + ' pueblos: recibe ' : e.pack ? 'Pack de oro: recibe ' : 'Recibe ') + (e.n > 1 ? e.n + ' apoyos' : 'un apoyo') + ' de oro';
+      : e.t === 'pancarta' ? 'Le ponen una pancarta' + (e.n > 1 ? ' (×' + e.n + ')' : '') : e.t === 'flores' ? (e.n > 1 ? 'Le dejan ' + e.n + ' ramos de flores' : 'Le dejan flores') : e.t === 'negocio' ? (((JUEGO.negocios.get(e.c) || [])[0] || {}).n ? 'Le apoya un negocio: ' + esc(JUEGO.negocios.get(e.c)[0].n) : 'Le apoya un negocio') + (e.n > 1 ? ' (×' + e.n + ')' : '') : e.t === 'tuneo' ? (e.pack ? 'Pack de tuneos: le ponen ' : 'Le ponen ') + COSAS[e.k].a + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'diamante' ? (e.n > 1 ? 'Recibe ' + e.n + ' diamantes' : 'Se vuelve de diamante') : e.t === 'color' ? 'Le pintan el tejado de ' + (COLORES_T[e.k] ? COLORES_T[e.k][1].toLowerCase() : 'color') + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'vecino' ? (e.n > 1 ? 'Estrena ' + e.n + ' vecinos de honor' : 'Estrena vecino de honor' + (nombreVec(e) ? ': ' + esc(nombreVec(e)) : '')) : (e.rep > 1 ? 'Oro para ' + e.rep + ' pueblos: recibe ' : e.pack ? 'Pack de oro: recibe ' : 'Recibe ') + (e.n > 1 ? e.n + ' apoyos' : 'un apoyo') + ' de oro';
     return `<li><button type="button" data-i="${i}"><span class="f-q">${parte(t.n)} <small>${parte(donde(t))}</small></span><span class="f-que">${que}</span><time datetime="${new Date(e.s * 1000).toISOString()}">${hace(e.s)}</time><span class="f-mas" aria-label="${puntosT(e.t === 'honor' || e.t === 'nochevieja' ? e.pts : PTS[e.t] * e.n)} más">+${miles(e.t === 'honor' || e.t === 'nochevieja' ? e.pts : PTS[e.t] * e.n)}</span></button></li>`; }).join('')
     : '<li class="vacio">Todavía no hay apoyos. El primero se pone el n.º 1.</li>';
 }
@@ -3593,7 +3618,7 @@ document.addEventListener('click', (ev) => {   // «Ver el ranking de Zamora» (
 
 function elige(i, desde) {
   const t = PUEBLOS[i]; sel = i; const quiere = pendiente, vale = estado(t.c) !== 'nojuega'; pendiente = '';
-  pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'packNochevieja' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'color' && quiere !== 'oroPueblos' && quiere !== 'relevo' && quiere !== 'honor' && JUEGO.pago[quiere] && vale ? quiere : '';
+  pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'packNochevieja' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'pancarta' && quiere !== 'color' && quiere !== 'oroPueblos' && quiere !== 'relevo' && quiere !== 'honor' && JUEGO.pago[quiere] && vale ? quiere : '';
   const rvp = rvPara, cae = estado(t.c) === 'eliminado'; rvPara = '';                 // «El relevo»: solo desde un pueblo caído (rvp: a quién, si venía en el enlace)
   relevo = quiere === 'relevo' && cae && !!JUEGO.pago.relevo; rvOtro = relevo && rvp && rvp !== t.c && rvVale(rvp) ? rvp : ''; $('rv-pista').hidden = true;
   if (quiere === 'relevo' && !cae && JUEGO.pago.relevo) { const P = $('rv-pista'); P.textContent = t.n + (vale ? ' sigue en pie' : ' no juega') + ': el relevo se pasa desde un pueblo que ha caído. Escribe el tuyo y elígelo en la lista.'; P.hidden = false; pendiente = 'relevo'; rvPara = rvp; }   // el siguiente que elija, también
@@ -4633,7 +4658,7 @@ $('car-ant').addEventListener('click', () => corre(-1)); $('car-sig').addEventLi
 car.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') { ev.preventDefault(); corre(1); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); corre(-1); } });
 
 /* ---------- el muro de LQP (desde el 13-12): casillas con nombre, mensaje, nivel y pegatinas (data/cobros.json «muro», sin importes) */
-const MURO_NUEVA = 'https://buy.stripe.com/3cIdR122h6Tbd1Nfc5dnW0q', MURO_MEJORA = 'https://buy.stripe.com/fZu28j8qFb9r6DpaVPdnW0r', MURO_PEGA = 'https://buy.stripe.com/dRmcMX9uJ3GZaTF2pjdnW0s';
+const MURO_FRASE = 'https://buy.stripe.com/14A8wHdKZa5n7Ht7JDdnW0w', MURO_NUEVA = 'https://buy.stripe.com/3cIdR122h6Tbd1Nfc5dnW0q', MURO_MEJORA = 'https://buy.stripe.com/fZu28j8qFb9r6DpaVPdnW0r', MURO_PEGA = 'https://buy.stripe.com/dRmcMX9uJ3GZaTF2pjdnW0s';
 const PEGAS = [['corona', '👑', 'Corona'], ['arbol', '🎄', 'Árbol de Navidad'], ['gafas', '😎', 'Gafas de sol'], ['fuego', '🔥', 'Fuego'], ['estrella', '⭐', 'Estrella'], ['corazon', '❤️', 'Corazón'], ['cohete', '🚀', 'Cohete'], ['trofeo', '🏆', 'Trofeo']];
 const NIVM = ['Básica', 'Bronce', 'Plata', 'Oro', 'Leyenda'], MESES_M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 let MURO = null, muroVista = 'top', muroTope = 24;
@@ -4645,7 +4670,7 @@ function pintaMuro() {
     const pt = +c.pt || 0, sube = MURO_UMB[nv + 1], pc = sube ? Math.max(4, Math.min(100, (pt - MURO_UMB[nv]) / (sube - MURO_UMB[nv]) * 100)) : 100;
     const ptsV = muroVista === 'top' ? `<b>${fmtP(c.pm || 0)}</b> ${(+c.pm || 0) === 1 ? 'punto' : 'puntos'} este mes` : `<b>${fmtP(pt)}</b> ${pt === 1 ? 'punto' : 'puntos'}`;
     return `<li class="cas nv${nv}">${pos ? `<span class="cas-pos${k < 3 ? ' med' + (k + 1) : ''}" aria-label="Puesto ${k + 1}">${k + 1}</span>` : ''}${pg ? `<span class="cas-pegas" role="img" aria-label="Pegatinas">${pg}</span>` : ''}<div class="cas-cab"><span class="cas-niv">${NIVM[nv]}</span><span class="cas-pt">${ptsV}</span></div>`
-      + `<p class="cas-n">${esc(muroNom(c))}${c.rev ? '<small>Su nombre y su mensaje salen muy pronto</small>' : ''}</p>${c.m ? `<p class="cas-m">«${esc(c.m)}»</p>` : ''}`
+      + `${(c.f || []).length ? `<p class="cas-frase">${esc(c.f[c.f.length - 1])}</p>` : ''}<p class="cas-n">${esc(muroNom(c))}${c.rev ? '<small>Su nombre y su mensaje salen muy pronto</small>' : ''}</p>${c.m ? `<p class="cas-m">«${esc(c.m)}»</p>` : ''}`
       + `<div class="cas-bar" aria-hidden="true"><i style="width:${pc.toFixed(0)}%"></i></div><p class="cas-falta">${sube ? `Le ${sube - pt === 1 ? 'falta 1 punto' : 'faltan ' + fmtP(sube - pt) + ' puntos'} para ${NIVM[nv + 1]}` : 'Nivel máximo'}</p>`
       + `<div class="cas-bot"><a class="chip" href="${MURO_MEJORA}?client_reference_id=MEC-${encodeURIComponent(i)}">Mejorar</a><button type="button" class="chip" data-pega="${esc(i)}">Pegatina</button></div></li>`; }).join('');
   // huecos libres: en el top, hasta el 3.º; en «Últimos», uno si no hay nadie (invitan a ponerse)
@@ -4664,7 +4689,8 @@ $('muro-lista').addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-pega]'); if (!b || !MURO) return;
   const i = b.dataset.pega, c = MURO.c[i] || {}, tiene = new Set(c.d || []);
   $('muro-dlg-sub').textContent = `Para la casilla de ${muroNom(c)}. 1 € cada una, y también suma para subirla de nivel.`;
-  $('muro-pegas').innerHTML = PEGAS.map(([k, e, n]) => `<li><a href="${MURO_PEGA}?client_reference_id=PEG-${encodeURIComponent(i)}-${k}"><span aria-hidden="true">${e}</span><b>${n}<small>${tiene.has(k) ? 'Ya la tiene' : '1 €'}</small></b></a></li>`).join('');
+  $('muro-pegas').innerHTML = PEGAS.map(([k, e, n]) => `<li><a href="${MURO_PEGA}?client_reference_id=PEG-${encodeURIComponent(i)}-${k}"><span aria-hidden="true">${e}</span><b>${n}<small>${tiene.has(k) ? 'Ya la tiene' : '1 €'}</small></b></a></li>`).join('')
+    + `<li class="pega-frase"><a href="${MURO_FRASE}?client_reference_id=PEF-${encodeURIComponent(i)}"><span aria-hidden="true">💬</span><b>Pegatina con tu frase<small>Escribe lo que quieras (hasta 25 letras) · 5 €, y suma 5 puntos</small></b></a></li>`;
   const d = $('muro-dlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });
 $('muro-dlg-x').addEventListener('click', () => { const d = $('muro-dlg'); if (d.close) d.close(); else d.removeAttribute('open'); });
 $('muro-dlg').addEventListener('click', (ev) => { if (ev.target === ev.currentTarget && ev.currentTarget.close) ev.currentTarget.close(); });

@@ -17,6 +17,9 @@ que van detrás); las 3 unidades de cada pack se reparten por turnos entre esos 
 «Pueblo de honor» (desde el 12-12, 17 €): vecino de honor + combo pueblo completo para el mismo pueblo (PDH-24057-vaca_gafas, las cosas como
 en el combo): un apunte VEC con la huella del pago (su nombre, como el de cualquier vecino de honor, espera a que alguien lo revise: --nombre
 HUELLA), uno ORO, uno PNV y los tuneos, todos con «pack» PDH y el importe en céntimos exactos.
+«Pack Nochevieja» (desde el 13-12, 3 €): 4 tuneos nuevos para el mismo pueblo, un voto de cada: las doce uvas, gorro de cotillón,
+serpentinas y el reloj de las campanadas (PNO-24057). Se apunta como 4 apuntes TUN con «pack» PNO y el importe en céntimos exactos
+(0,75 € cada uno): nada nuevo en cobros.json. Esas 4 cosas también se venden sueltas (TUN-24057-uvas) y valen en los packs a elegir.
 
 uso (desde la raíz del repo de la web):
   python3 .github/cobros.py --stripe              lee de Stripe los pagos nuevos (necesita la variable STRIPE_KEY, una clave restringida
@@ -36,10 +39,12 @@ RAIZ = os.environ.get('COBROS_RAIZ') or os.getcwd()
 F_LIBRO = os.path.join(RAIZ, 'data', 'cobros-libro.json')
 F_WEB = os.path.join(RAIZ, 'data', 'cobros.json')
 F_PUEBLOS = os.path.join(RAIZ, 'data', 'pueblos.json')
-PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000, 'PK3': 250, 'PKX': 750, 'CMB': 900, 'DIA': 1000, 'COL': 100, 'OR3': 800, 'NV3': 800, 'REL': 400, 'PDH': 1700}   # céntimos, IVA incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio · OR3 y NV3: oro y Navidad para 3 pueblos · REL: el relevo · PDH: pueblo de honor)
+PRECIO = {'TUN': 100, 'ORO': 300, 'VEC': 1000, 'PRI': 500, 'PKT': 400, 'PKO': 800, 'PNV': 300, 'FLO': 100, 'NEG': 5000, 'PK3': 250, 'PKX': 750, 'CMB': 900, 'DIA': 1000, 'COL': 100, 'OR3': 800, 'NV3': 800, 'REL': 400, 'PDH': 1700, 'PNO': 300}   # céntimos, IVA incluido (PKT: pack de 5 tuneos · PKO: pack de 3 oros · PRI: primer plano · PNV: pack Navidad · FLO: flores · NEG: apoyo de negocio · OR3 y NV3: oro y Navidad para 3 pueblos · REL: el relevo · PDH: pueblo de honor · PNO: pack Nochevieja)
 PRIMER = {'inicio': '2026-11-27', 'fin': '2026-12-31', 'cupo': 10, 'cierre_h': 14}   # primer plano: 10 por episodio; lo pagado antes de las 14:00 (Madrid) va al de ese día
-COSAS = ['gorro', 'luces', 'gafas', 'bigote', 'vaca', 'corona', 'boina', 'ciguena', 'paraguas', 'flotador', 'limon', 'nieve', 'arbol', 'estrella']   # el orden de la tienda
+COSAS = ['gorro', 'luces', 'gafas', 'bigote', 'vaca', 'corona', 'boina', 'ciguena', 'paraguas', 'flotador', 'limon', 'nieve', 'arbol', 'estrella',
+         'uvas', 'cotillon', 'serpentinas', 'reloj']   # el orden de la tienda (las 4 últimas, desde el 13-12: las de Nochevieja)
 NAVIDAD = ['luces', 'nieve', 'arbol', 'estrella']   # lo que lleva el pack Navidad (un voto de cada por pack)
+NOCHEVIEJA = ['uvas', 'cotillon', 'serpentinas', 'reloj']   # lo que lleva el pack Nochevieja (desde el 13-12, 3 €: un voto de cada por pack)
 COLORES = ['azul', 'verde', 'morado', 'rosa', 'negro']   # colores del tejado (desde el 01-12, 1 € cada voto: lleva el más votado). DIA: pueblo de diamante (10 €)
 PACK_T = {'PK3': 3, 'PKT': 5, 'PKX': 10}          # packs de tuneos A ELEGIR (desde el 29-11): votos por pack. En la referencia, las cosas van separadas
                                                    # por «_» y pueden repetirse (PK3-24057-vaca_gafas_vaca); «PKT-24057-vaca» = 5 votos de vaca, como siempre
@@ -51,7 +56,7 @@ RELEVO = {'FLO': 100, 'ORO': 300}                  # el relevo (desde el 08-12, 
 HONOR = {'VEC': 850, 'ORO': 255, 'PNV': 255}       # pueblo de honor (desde el 12-12, 17 €): vecino de honor + combo (oro + pack Navidad + 5 tuneos a elegir). Reparto
                                                    # del importe para el cuadre: lo de suelto (10 + 3 + 3 € y 4 € los 5 tuneos = 20 €) con un 15 % menos; los tuneos, lo que queda (3,40 €)
 NOMBRE_PACK = {'PK3': 'PACK DE 3 TUNEOS', 'PKT': 'PACK DE 5 TUNEOS', 'PKX': 'PACK DE 10 TUNEOS', 'CMB': 'COMBO PUEBLO COMPLETO', 'PKO': 'PACK DE 3 OROS',
-               'OR3': 'ORO PARA 3 PUEBLOS', 'NV3': 'NAVIDAD PARA 3 PUEBLOS', 'REL': 'RELEVO', 'PDH': 'PUEBLO DE HONOR'}
+               'OR3': 'ORO PARA 3 PUEBLOS', 'NV3': 'NAVIDAD PARA 3 PUEBLOS', 'REL': 'RELEVO', 'PDH': 'PUEBLO DE HONOR', 'PNO': 'PACK NOCHEVIEJA'}
 PRECIO_ID = {   # precio de Stripe → tipo (los precios se ven en la página de pago: no son secretos)
     'price_1UfpeN1p5e7gGFT3skohqbja': 'TUN', 'price_1Ufimc1p5e7gGFT3U79as1fQ': 'ORO', 'price_1Ufimg1p5e7gGFT3iGIFB8H7': 'VEC',
     'price_1UgB5f1p5e7gGFT3OTb4r2OM': 'PRI', 'price_1UgB5j1p5e7gGFT3y0CET0Lr': 'PKT', 'price_1UgB5l1p5e7gGFT39g5i9Psq': 'PKO',
@@ -59,7 +64,7 @@ PRECIO_ID = {   # precio de Stripe → tipo (los precios se ven en la página de
     'price_1Ugubv1p5e7gGFT3uIPBTfBK': 'PK3', 'price_1UgufI1p5e7gGFT3nImaeHAg': 'PKX', 'price_1UgufL1p5e7gGFT34RHWVfNI': 'CMB',
     'price_1UhxWp1p5e7gGFT3yhPvbvvq': 'DIA', 'price_1UhxWs1p5e7gGFT3IZKMyTwU': 'COL',
     'price_1UjUef1p5e7gGFT3Dvq9XWiQ': 'OR3', 'price_1UjUej1p5e7gGFT3TPer2jcp': 'NV3', 'price_1UkDZc1p5e7gGFT3zXSB2aZZ': 'REL',
-    'price_1UlfWM1p5e7gGFT3iRjExufE': 'PDH'}
+    'price_1UlfWM1p5e7gGFT3iRjExufE': 'PDH', 'price_1Um21a1p5e7gGFT3Tqm3Q18D': 'PNO'}
 GUIA = 'guia'   # las compras de la guía (su enlace de pago lleva metadata tipo «guia») no son del juego: no se apuntan
 GUIA_CUENTA = ('oferta19', 'normal40')   # desde el 30-11: de las guías a 19 € (las 3 primeras) y a 40 € se guarda SOLO la huella, en el libro
                                          # aparte («guia»), para que la web diga cuántas quedan a 19 € y para el cuadre (19 y 40 € también
@@ -314,6 +319,8 @@ def uno(base, t, c, resto, n, P=None):
                 dict(a, h=base['h'] + '+PDH:ORO', t='ORO', c=c, n=n, pack='PDH', cent=co),
                 dict(a, h=base['h'] + '+PDH:PNV', t='PNV', c=c, n=n, pack='PDH', cent=cn)] \
             + reparte(base, c, ks * n, cent - cv - co - cn, 'PDH', con_base=False)
+    if t == 'PNO':                                   # pack Nochevieja: un voto de cada cosa de Nochevieja (4 apuntes TUN, 0,75 € cada uno)
+        return reparte(base, c, NOCHEVIEJA * n, int(base.get('cent') or n * PRECIO[t]), t)
     if t == 'PKO':                                   # pack de 3 oros
         return [dict(base, t='ORO', c=c, n=3 * n, pack='PKO')]
     if t in ('PRI', 'PNV', 'FLO', 'ORO', 'DIA'):     # primer plano · pack Navidad · flores para un pueblo caído · oro · diamante
@@ -339,7 +346,7 @@ def apuntes(s, P, lineas=None, L=None):
     ref = (s.get('client_reference_id') or '').strip()
     h = huella(s['id'])
     base = {'h': h, 'creado': int(s.get('created') or 0)}
-    m = re.match(r'^(TUN|ORO|VEC|PRI|PKT|PKO|PNV|FLO|NEG|PK3|PKX|CMB|DIA|COL|OR3|NV3|REL|PDH)-(\d{11}|\d{5})(?:-([A-Za-z0-9_]+))?$', ref)      # 5 cifras: municipio · 11: aldea, pedanía, parroquia…
+    m = re.match(r'^(TUN|ORO|VEC|PRI|PKT|PKO|PNV|FLO|NEG|PK3|PKX|CMB|DIA|COL|OR3|NV3|REL|PDH|PNO)-(\d{11}|\d{5})(?:-([A-Za-z0-9_]+))?$', ref)      # 5 cifras: municipio · 11: aldea, pedanía, parroquia…
     if not m or m[2] not in P:
         return [dict(base, t='RARO', nota='referencia sin pueblo: revisar a mano en Stripe')]
     t, c, resto = m[1], m[2], m[3] or ''

@@ -915,6 +915,21 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 .muro-vacio{margin:6px 0 0;font-weight:800;font-size:17px}
 .muro-mas{margin-top:22px}
 .muro .nota{margin-top:26px;font-size:14px;opacity:.85}
+.cta-muro{position:relative;margin-top:16px;max-width:520px;width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 18px;border-radius:18px;background:var(--tinta);color:#fff;text-decoration:none;border:4px solid var(--sol);box-shadow:0 6px 0 var(--sol)}
+.cta-muro-t b{display:block;font-size:22px;font-weight:900;color:var(--sol);line-height:1.1}
+.cta-muro-t small{display:block;margin-top:3px;font-size:14.5px;font-weight:700;line-height:1.3}
+.cta-muro-new{position:absolute;top:-13px;left:16px;background:var(--tejado);color:#fff;font-weight:900;font-size:12px;letter-spacing:.1em;padding:3px 10px;border-radius:999px;border:2px solid #fff}
+.cta-muro-fl{flex:none;font-size:30px;margin-left:auto}
+.cta-muro:active{transform:translateY(3px);box-shadow:0 3px 0 var(--sol)}
+.muro-top{display:grid;gap:26px;align-items:center}
+@media (min-width:900px){.muro-top{grid-template-columns:1fr 380px}}
+.muro-ej{max-width:380px;margin:8px auto 0;width:100%}
+.muro-ej .cas{transform:rotate(-2deg)}
+.muro-ej .cas-ej{position:absolute;left:50%;top:-15px;transform:translateX(-50%);background:var(--tejado);color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:3px 12px;border-radius:999px;border:2px solid #fff;white-space:nowrap}
+.muro-ej figcaption{text-align:center;font-weight:800;font-size:14px;margin-top:16px;opacity:.9}
+.cas.libre{background:transparent;color:#fff;border:3px dashed rgba(255,255,255,.75);box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:170px}
+.cas.libre .cas-n{color:var(--sol)}
+.cas.libre p.cas-m{opacity:.9}
 .muro-dlg{border:var(--borde);border-radius:18px;padding:20px 18px 18px;max-width:400px;width:calc(100% - 28px);color:var(--tinta);background:var(--carton);box-shadow:0 8px 0 var(--tinta)}
 .muro-dlg::backdrop{background:rgba(11,23,54,.62)}
 .muro-dlg h3{margin:0;font-weight:900;font-size:24px;line-height:1.1}
@@ -923,8 +938,9 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 .muro-pegas a{display:flex;align-items:center;gap:10px;min-height:56px;border:var(--borde);border-radius:12px;padding:6px 10px;background:#fff;color:var(--tinta);text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.15;box-shadow:0 3px 0 var(--tinta)}
 .muro-pegas a span{font-size:27px;line-height:1}
 .muro-pegas a small{display:block;font-weight:700;font-size:12px;opacity:.7}
-.cab nav a.nav-muro{display:none}
-@media (min-width:680px){.cab nav a.nav-muro{display:block}}
+.cab nav a.nav-muro{background:var(--tejado);color:#fff;margin-left:4px}
+.cab nav a.nav-muro:hover{background:#ff5a72}
+@media (max-width:679px){.cab nav a:nth-child(3){display:none}}
 @media (prefers-reduced-motion:no-preference){.cas.nv4{animation:leyenda 2.6s ease-in-out infinite alternate}}
 @keyframes leyenda{to{box-shadow:0 5px 0 var(--sol),0 0 0 7px rgba(255,212,59,.45),0 0 44px rgba(255,212,59,.8)}}
 </style>
@@ -956,6 +972,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <h1 class="titulo"><span class="t1">El último</span> <span class="t2">pueblo en pie</span></h1>
       <p class="entrada" id="entrada">Comenta tu pueblo y tu provincia. Cada día caen catástrofes sobre España y el último pueblo que quede en pie gana.</p>
       <a class="cta-apoya" href="#apoya"><span class="cta-t"><b>¡Ayuda a tu pueblo!</b><small>Tunéalo, hazlo de oro o sal en el <span style="white-space:nowrap">episodio&nbsp;👉</span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
+      <a class="cta-muro" href="#muro"><span class="cta-muro-new">NUEVO</span><span class="cta-muro-t"><b>El muro de LQP</b><small>Apoya al canal con lo que quieras y sal con tu nombre, tu mensaje y tus pegatinas</small></span><span class="cta-muro-fl" aria-hidden="true">👉</span></a>
     </div>
 
     <div class="panel" id="panel">
@@ -1247,12 +1264,14 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
         <a class="chip" data-red="instagram" href="https://www.instagram.com/loquepasahoy.es">Instagram</a>
         <a class="chip" data-red="youtube" href="https://www.youtube.com/@loquepasa-hoy">YouTube</a>
       </div>
+      <p style="margin-top:18px">¿Te gustan? <a class="chip" href="#muro" style="margin-left:6px;background:var(--sol)">Apóyalos en el muro de LQP 👉</a></p>
     </div>
   </div>
 </section>
 
 <section class="sec muro" id="muro" aria-labelledby="muro-t">
   <div class="sec-in">
+    <div class="muro-top"><div>
     <h2 id="muro-t">El muro de LQP</h2>
     <p class="sub">Si te gustan los vídeos y quieres que siga haciéndolos, apóyame con lo que quieras, desde 1&nbsp;€. No tienes que comprar nada… pero te llevas tu casilla en este muro, con tu nombre y, si quieres, un mensaje.</p>
     <div class="muro-acc">
@@ -1267,6 +1286,12 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <li style="background:var(--tinta);color:#fff;border-color:var(--sol)"><b style="color:var(--sol)">Leyenda</b>50&nbsp;€</li>
     </ol>
     <p class="muro-nota">Cada euro es un punto: todo lo que se pone en una casilla suma para subirla de nivel y para el top, y cualquiera puede mejorar la de otro. Y se puede decorar con pegatinas, a 1&nbsp;€ cada una, que también suman.</p>
+    </div>
+    <figure class="muro-ej" aria-label="Ejemplo de casilla">
+      <div class="cas nv4"><span class="cas-ej">EJEMPLO</span><span class="cas-pegas" aria-hidden="true">🔥👑🏆</span><div class="cas-cab"><span class="cas-niv">Leyenda</span><span class="cas-pt"><b>50</b> puntos</span></div><p class="cas-n">Tu nombre aquí</p><p class="cas-m">«Tu mensaje para el canal»</p><div class="cas-bar" aria-hidden="true"><i style="width:100%"></i></div><p class="cas-falta">Nivel máximo</p></div>
+      <figcaption>Así puede quedar la tuya</figcaption>
+    </figure>
+    </div>
     <div class="muro-tabs" role="tablist" aria-label="Ver el muro">
       <button type="button" class="chip" role="tab" aria-selected="true" data-muro="top">Top del mes</button>
       <button type="button" class="chip" role="tab" aria-selected="false" data-muro="historico">Histórico</button>
@@ -1365,7 +1390,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <a href="https://www.youtube.com/@loquepasa-hoy">YouTube</a>
     </nav>
     <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad y la imagen del «Cara a cara» también se hacen en tu dispositivo y no se suben a ningún sitio, y el minijuego guarda tu récord solo en este navegador, igual que «El pueblo del día» guarda tus intentos y tu racha. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador, igual que los pueblos que eliges en «Para tus pueblos». El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viajan el pueblo o los pueblos que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
-    <p><b>Apoyos.</b> <a href="#condiciones">Condiciones de los apoyos</a>. Contacto por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</p>
+    <p><b>Apoyos.</b> <a href="#condiciones">Condiciones de los apoyos</a> · <a href="#muro">El muro de LQP</a>. Contacto por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</p>
     <p><b>Mapa.</b> Obra derivada de Equipamiento Geográfico de Referencia Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> <a href="https://www.ign.es">ign.es</a>, a través del paquete es-atlas. Pueblos, aldeas y parroquias: Nomenclátor Geográfico de Municipios y Entidades de Población (2026), © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
   </div>
 </footer>
@@ -4606,7 +4631,7 @@ $('car-ant').addEventListener('click', () => corre(-1)); $('car-sig').addEventLi
 car.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') { ev.preventDefault(); corre(1); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); corre(-1); } });
 
 /* ---------- el muro de LQP (desde el 13-12): casillas con nombre, mensaje, nivel y pegatinas (data/cobros.json «muro», sin importes) */
-const MURO_MEJORA = 'https://buy.stripe.com/fZu28j8qFb9r6DpaVPdnW0r', MURO_PEGA = 'https://buy.stripe.com/dRmcMX9uJ3GZaTF2pjdnW0s';
+const MURO_NUEVA = 'https://buy.stripe.com/3cIdR122h6Tbd1Nfc5dnW0q', MURO_MEJORA = 'https://buy.stripe.com/fZu28j8qFb9r6DpaVPdnW0r', MURO_PEGA = 'https://buy.stripe.com/dRmcMX9uJ3GZaTF2pjdnW0s';
 const PEGAS = [['corona', '👑', 'Corona'], ['arbol', '🎄', 'Árbol de Navidad'], ['gafas', '😎', 'Gafas de sol'], ['fuego', '🔥', 'Fuego'], ['estrella', '⭐', 'Estrella'], ['corazon', '❤️', 'Corazón'], ['cohete', '🚀', 'Cohete'], ['trofeo', '🏆', 'Trofeo']];
 const NIVM = ['Básica', 'Bronce', 'Plata', 'Oro', 'Leyenda'], MESES_M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 let MURO = null, muroVista = 'top', muroTope = 24;
@@ -4621,9 +4646,13 @@ function pintaMuro() {
       + `<p class="cas-n">${esc(muroNom(c))}${c.rev ? '<small>Su nombre y su mensaje salen en cuanto los revise</small>' : ''}</p>${c.m ? `<p class="cas-m">«${esc(c.m)}»</p>` : ''}`
       + `<div class="cas-bar" aria-hidden="true"><i style="width:${pc.toFixed(0)}%"></i></div><p class="cas-falta">${sube ? `Le ${sube - pt === 1 ? 'falta 1 punto' : 'faltan ' + fmtP(sube - pt) + ' puntos'} para ${NIVM[nv + 1]}` : 'Nivel máximo'}</p>`
       + `<div class="cas-bot"><a class="chip" href="${MURO_MEJORA}?client_reference_id=MEC-${encodeURIComponent(i)}">Mejorar</a><button type="button" class="chip" data-pega="${esc(i)}">Pegatina</button></div></li>`; }).join('');
-  $('muro-vacio').hidden = ids.length > 0; $('muro-mas').hidden = ids.length <= muroTope;
-  const [a, m] = String((M && M.mes) || '').split('-');
-  $('muro-cap').textContent = !ids.length ? '' : muroVista === 'top' ? `Los que más han apoyado en ${MESES_M[(+m || 1) - 1]} de ${a}` : muroVista === 'historico' ? 'Los que más han apoyado desde el principio' : 'Las casillas con movimiento más reciente';
+  // huecos libres: en el top, hasta el 3.º; en «Últimos», uno si no hay nadie (invitan a ponerse)
+  const libres = muroVista === 'ultimos' ? (ids.length ? 0 : 1) : Math.max(0, 3 - ids.length);
+  $('muro-lista').insertAdjacentHTML('beforeend', Array.from({ length: libres }, (_, j) => { const n = ids.length + j + 1;
+    return `<li class="cas libre">${pos ? `<span class="cas-pos${n <= 3 ? ' med' + n : ''}" aria-label="Puesto ${n}">${n}</span>` : ''}<p class="cas-n">${n === 1 ? '¿Quién será el primero?' : '¿Y aquí, tú?'}</p><p class="cas-m">${pos ? 'Este puesto está libre.' : 'El muro está esperando su primera casilla.'}</p><div class="cas-bot"><a class="chip" href="${MURO_NUEVA}?client_reference_id=MEC-nueva">Quiero mi casilla</a></div></li>`; }).join(''));
+  $('muro-vacio').hidden = true; $('muro-mas').hidden = ids.length <= muroTope;
+  const hoy = new Date(), [a, m] = String((M && M.mes) || `${hoy.getFullYear()}-${hoy.getMonth() + 1}`).split('-');
+  $('muro-cap').textContent = !ids.length && muroVista === 'ultimos' ? '' : muroVista === 'top' ? `Los que más han apoyado en ${MESES_M[(+m || 1) - 1]} de ${a}` : muroVista === 'historico' ? 'Los que más han apoyado desde el principio' : 'Las casillas con movimiento más reciente';
 }
 document.querySelectorAll('[data-muro]').forEach((b) => b.addEventListener('click', () => {
   muroVista = b.dataset.muro; muroTope = 24;

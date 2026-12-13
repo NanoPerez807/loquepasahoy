@@ -881,6 +881,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 /* ---------- el muro de LQP (desde el 13-12): apoyos libres desde 1 € con casilla, niveles y pegatinas; no es del juego */
 .muro{background:var(--suelo-2);color:#fff}
 .muro .sub{max-width:660px}
+.muro-kick{display:inline-block;background:var(--sol);color:var(--tinta);font-weight:900;font-size:13px;letter-spacing:.12em;padding:4px 12px;border-radius:999px;border:2px solid var(--tinta);margin-bottom:12px}
 .muro-acc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0 6px}
 .muro-acc small{font-weight:700;font-size:15px;opacity:.92}
 .muro-niv{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -972,7 +973,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <h1 class="titulo"><span class="t1">El último</span> <span class="t2">pueblo en pie</span></h1>
       <p class="entrada" id="entrada">Comenta tu pueblo y tu provincia. Cada día caen catástrofes sobre España y el último pueblo que quede en pie gana.</p>
       <a class="cta-apoya" href="#apoya"><span class="cta-t"><b>¡Ayuda a tu pueblo!</b><small>Tunéalo, hazlo de oro o sal en el <span style="white-space:nowrap">episodio&nbsp;👉</span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
-      <a class="cta-muro" href="#muro"><span class="cta-muro-new">NUEVO</span><span class="cta-muro-t"><b>El muro de LQP</b><small>Apoya al canal con lo que quieras y sal con tu nombre, tu mensaje y tus pegatinas</small></span><span class="cta-muro-fl" aria-hidden="true">👉</span></a>
+      <a class="cta-muro" href="#muro"><span class="cta-muro-new">NUEVO · EL MURO DE LQP</span><span class="cta-muro-t"><b>¿Quieres tu nombre en la web?</b><small>Apoya al canal con lo que quieras y presume de casilla: con tu nombre, tu mensaje y tus pegatinas</small></span><span class="cta-muro-fl" aria-hidden="true">👉</span></a>
     </div>
 
     <div class="panel" id="panel">
@@ -1272,10 +1273,11 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 <section class="sec muro" id="muro" aria-labelledby="muro-t">
   <div class="sec-in">
     <div class="muro-top"><div>
-    <h2 id="muro-t">El muro de LQP</h2>
-    <p class="sub">Si te gustan los vídeos y quieres que siga haciéndolos, apóyame con lo que quieras, desde 1&nbsp;€. No tienes que comprar nada… pero te llevas tu casilla en este muro, con tu nombre y, si quieres, un mensaje.</p>
+    <span class="muro-kick">EL MURO DE LQP</span>
+    <h2 id="muro-t">¿Quieres tu nombre en la web?</h2>
+    <p class="sub">Si te gustan los vídeos, apóyame con lo que quieras, desde 1&nbsp;€, y presume de casilla en este muro: con tu nombre, tu mensaje y tus pegatinas. Cuanto más pongas, más sube de nivel… y más arriba sales en el top.</p>
     <div class="muro-acc">
-      <a class="boton" id="muro-nueva" href="https://buy.stripe.com/3cIdR122h6Tbd1Nfc5dnW0q?client_reference_id=MEC-nueva">Quiero mi casilla</a>
+      <a class="boton" id="muro-nueva" href="https://buy.stripe.com/3cIdR122h6Tbd1Nfc5dnW0q?client_reference_id=MEC-nueva">¡Quiero mi casilla!</a>
       <small>Desde 1&nbsp;€: la cantidad la pones tú</small>
     </div>
     <ol class="muro-niv" aria-label="Niveles de las casillas">

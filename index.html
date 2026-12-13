@@ -931,7 +931,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 .cas.libre{background:transparent;color:#fff;border:3px dashed rgba(255,255,255,.75);box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:170px}
 .cas.libre .cas-n{color:var(--sol)}
 .cas.libre p.cas-m{opacity:.9}
-.boton.pancarta{background:var(--tejado);color:#fff}
+.boton.pancarta{background:var(--tejado);color:#fff}.boton.pancarta .precio{color:var(--tinta)}
 .disco.pancarta{border-color:var(--tejado);background:radial-gradient(circle at 36% 30%,#fff 0 20%,#ffd6dc 21% 100%)}
 .cas-frase{position:relative;display:inline-block;margin:12px 0 2px;padding:7px 12px;border:3px solid var(--tinta);border-radius:16px;background:#fff;color:var(--tinta);font-weight:900;font-size:16px;line-height:1.2;transform:rotate(-1.5deg);box-shadow:0 3px 0 var(--tinta)}
 .cas-frase::after{content:'';position:absolute;left:18px;bottom:-11px;width:14px;height:11px;background:#fff;border:3px solid var(--tinta);border-top:0;border-right:0;transform:skewX(-35deg)}
@@ -2356,7 +2356,7 @@ function extrasFicha(t, e) {                 // pack de 3 oros y primer plano (e
   let h = '';
   if (J.pago.flores && e === 'eliminado') h += `<a class="boton flores" id="f-fpagar" target="_blank" rel="noopener" href="${esc(ref('flores', 'FLO-' + t.c))}"><span>Déjale flores</span><span class="precio">${PRECIO.flores} €</span></a>`;
   if (J.pago.diamante) h += `<a class="boton diamante" id="f-dpagar" target="_blank" rel="noopener" href="${esc(ref('diamante', 'DIA-' + t.c))}"><span>${DIAM[sel] ? 'Más diamante' : e === 'eliminado' ? 'Tumba de diamante' : 'Hazlo de diamante'}</span><span class="precio">${PRECIO.diamante} €</span></a>`;
-  if (J.pago.pancarta) h += `<a class="boton pancarta" id="f-npagar" target="_blank" rel="noopener" href="${esc(ref('pancarta', 'PAN-' + t.c))}"><span>Pon una pancarta</span><span class="precio">${PRECIO.pancarta} €</span></a>`;
+  if (J.pago.pancarta) h += `<a class="boton pancarta" id="f-panpagar" target="_blank" rel="noopener" href="${esc(ref('pancarta', 'PAN-' + t.c))}"><span>Pon una pancarta</span><span class="precio">${PRECIO.pancarta} €</span></a>`;
   if (J.pago.packOro) h += `<a class="boton dorado" id="f-kpagar" target="_blank" rel="noopener" href="${esc(ref('packOro', 'PKO-' + t.c))}"><span>Pack de 3 oros</span><span class="precio">${PRECIO.packOro} €</span></a>`;
   if (J.pago.primer && hu) h += `<a class="boton blanco" id="f-ppagar" target="_blank" rel="noopener" href="${esc(ref('primer', 'PRI-' + t.c))}"><span>Primer plano</span><span class="precio">${PRECIO.primer} €</span></a>`;
   if (J.pago.negocio) h += `<a class="boton negocio" id="f-gpagar" target="_blank" rel="noopener" href="${esc(ref('negocio', 'NEG-' + t.c))}"><span>Apoyo de negocio</span><span class="precio">${PRECIO.negocio} €</span></a>`;
@@ -3461,7 +3461,7 @@ $('ficha').addEventListener('click', async (ev) => {
   const occ = ev.target.closest('#f-cc-ops li[data-i]'); if (occ && sel >= 0) { ccPon(PUEBLOS[+occ.dataset.i].c); return; }   // «Cara a cara»: un pueblo de la lista
   const o3 = ev.target.closest('#f-p3-ops li[data-i]'); if (o3 && sel >= 0) { p3Pon(PUEBLOS[+o3.dataset.i].c); return; }   // «Para tus pueblos»: un pueblo de la lista
   const orv = ev.target.closest('#f-rv-ops li[data-i]'); if (orv && sel >= 0) { rvPon(PUEBLOS[+orv.dataset.i].c); return; }   // «El relevo»: un pueblo de la lista
-  const b = ev.target.closest('button, #f-pagar, #f-tpagar, #f-p3pagar, #f-rvpagar, #f-nvpagar'); if (!b || sel < 0) return;
+  const b = ev.target.closest('button, #f-pagar, #f-tpagar, #f-p3pagar, #f-rvpagar, #f-nvpagar, #f-panpagar'); if (!b || sel < 0) return;
   const t = PUEBLOS[sel], aviso = (m) => { $('f-aviso').textContent = m; }, avisoPago = (m) => { $('f-pago-aviso').textContent = m; };
   const pideNombre = () => { avisoPago('Escribe primero el nombre que quieres que salga, con letras o números.'); $('f-nombre').focus(); };
   if (b.id === 'f-cc') { ccAbierto = true; ccOtro = ''; pintaFicha(false); abreCc(); }                       // «Cara a cara» (antes que lo del relevo: sus botones también son .rv-op)
@@ -3513,6 +3513,10 @@ $('ficha').addEventListener('click', async (ev) => {
     const av = $(b.id === 'f-ktpagar' || b.id === 'f-npagar' ? 'f-tuneo-aviso' : 'f-aviso');
     if (JUEGO.demo) { ev.preventDefault(); if (av) av.textContent = 'Vista de prueba: aquí se abriría la página de pago.'; }
     else if (av) av.textContent = 'La página de pago se abre aparte. Cuando termines, aparece aquí en unos minutos.';
+  } else if (b.id === 'f-panpagar') {
+    const av = $('f-aviso');
+    if (JUEGO.demo) { ev.preventDefault(); if (av) av.textContent = 'Vista de prueba: aquí se abriría la página de pago con la referencia PAN-' + t.c + '.'; }
+    else if (av) av.textContent = 'La página de pago se abre aparte: escribe allí tu frase (hasta 25 letras). Sale en el mapa muy pronto.';
   } else if (b.id === 'f-nvpagar') {
     if (JUEGO.demo) { ev.preventDefault(); $('f-tuneo-aviso').textContent = 'Vista de prueba: aquí se abriría la página de pago con la referencia PNO-' + t.c + '.'; }
     else $('f-tuneo-aviso').textContent = 'La página de pago se abre aparte. Cuando termines, las uvas, el cotillón, las serpentinas y el reloj aparecen en el mapa en unos minutos (como mucho, 24 horas).';

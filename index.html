@@ -1301,7 +1301,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     <ol class="muro-lista" id="muro-lista"></ol>
     <p class="muro-vacio" id="muro-vacio">Todavía no hay nadie en el muro. ¡Estrénalo tú!</p>
     <button type="button" class="chip muro-mas" id="muro-mas" hidden>Ver más casillas</button>
-    <p class="nota">Es un apoyo al canal: no cambia el juego ni el sorteo. Los nombres y los mensajes los reviso antes de que salgan; sin nombre, sales como anónimo.</p>
+    <p class="nota">Es un apoyo al canal: no cambia el juego ni el sorteo. Sin nombre, sales como anónimo.</p>
   </div>
   <dialog class="muro-dlg" id="muro-dlg" aria-labelledby="muro-dlg-t">
     <h3 id="muro-dlg-t">Pon una pegatina</h3>
@@ -4643,7 +4643,7 @@ function pintaMuro() {
     const pt = +c.pt || 0, sube = MURO_UMB[nv + 1], pc = sube ? Math.max(4, Math.min(100, (pt - MURO_UMB[nv]) / (sube - MURO_UMB[nv]) * 100)) : 100;
     const ptsV = muroVista === 'top' ? `<b>${fmtP(c.pm || 0)}</b> ${(+c.pm || 0) === 1 ? 'punto' : 'puntos'} este mes` : `<b>${fmtP(pt)}</b> ${pt === 1 ? 'punto' : 'puntos'}`;
     return `<li class="cas nv${nv}">${pos ? `<span class="cas-pos${k < 3 ? ' med' + (k + 1) : ''}" aria-label="Puesto ${k + 1}">${k + 1}</span>` : ''}${pg ? `<span class="cas-pegas" role="img" aria-label="Pegatinas">${pg}</span>` : ''}<div class="cas-cab"><span class="cas-niv">${NIVM[nv]}</span><span class="cas-pt">${ptsV}</span></div>`
-      + `<p class="cas-n">${esc(muroNom(c))}${c.rev ? '<small>Su nombre y su mensaje salen en cuanto los revise</small>' : ''}</p>${c.m ? `<p class="cas-m">«${esc(c.m)}»</p>` : ''}`
+      + `<p class="cas-n">${esc(muroNom(c))}${c.rev ? '<small>Su nombre y su mensaje salen muy pronto</small>' : ''}</p>${c.m ? `<p class="cas-m">«${esc(c.m)}»</p>` : ''}`
       + `<div class="cas-bar" aria-hidden="true"><i style="width:${pc.toFixed(0)}%"></i></div><p class="cas-falta">${sube ? `Le ${sube - pt === 1 ? 'falta 1 punto' : 'faltan ' + fmtP(sube - pt) + ' puntos'} para ${NIVM[nv + 1]}` : 'Nivel máximo'}</p>`
       + `<div class="cas-bot"><a class="chip" href="${MURO_MEJORA}?client_reference_id=MEC-${encodeURIComponent(i)}">Mejorar</a><button type="button" class="chip" data-pega="${esc(i)}">Pegatina</button></div></li>`; }).join('');
   // huecos libres: en el top, hasta el 3.º; en «Últimos», uno si no hay nadie (invitan a ponerse)

@@ -386,6 +386,23 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 .niv .disco{width:44px;height:44px;border-width:5px;font-size:15px;color:var(--tinta);box-shadow:none}
 .niv li>small{font-weight:600;font-size:13px;color:#d7d3ff;text-align:right}
 .niv li.tuyo>span:nth-child(2)::after{content:' · el tuyo';font-weight:600;color:var(--sol)}
+/* niveles de tumba (desde el 14-12): en el ranking, con su dibujo; y en la ficha de un caído, la escalera de las siete */
+.nivt li{grid-template-columns:44px 58px minmax(0,1fr) auto;gap:10px}
+.nivt canvas{width:58px;height:44px;border-radius:9px;background:#fbf0cf;border:2px solid rgba(255,255,255,.85)}
+.nivt li.tuyo>span:nth-child(3)::after{content:' · el tuyo';font-weight:600;color:var(--sol)}
+.nivt-mejor a{color:var(--sol);font-weight:800}
+@media (max-width:389px){.nivt li{grid-template-columns:40px 50px minmax(0,1fr);gap:4px 9px}.nivt .disco{width:40px;height:40px;font-size:13.5px}.nivt canvas{width:50px;height:38px}.nivt li>small{grid-column:3;text-align:left;margin-top:-4px}}
+.tb-niv{display:grid;gap:8px;width:100%}
+.tb-txt{font-size:15px;line-height:1.4}.tb-txt b{font-weight:900}
+.tb-esc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.tb-esc li{display:grid;justify-items:center;gap:1px;min-width:0;padding:3px 2px 4px;border:2px solid #e3e6ef;border-radius:10px;background:#fbf0cf}
+.tb-esc canvas{display:block;width:100%;max-width:64px;height:auto;aspect-ratio:64/54}
+.tb-esc .tb-p{font-weight:900;font-size:12.5px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tb-esc li.ahora{border-color:var(--tinta);background:#ffe58a;box-shadow:0 3px 0 var(--tinta)}
+.tb-esc li.sig{border:2px dashed var(--tinta)}
+.tb-esc li.luego{opacity:.7}
+.tb-letra{font-size:12.5px;line-height:1.35;color:#46506b}
+@media (min-width:560px){.tb-esc{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .esc li{align-items:start}.esc .e-t{display:grid;gap:2px;padding-top:2px}.esc .e-d{font-weight:500;font-size:13.5px;line-height:1.3;color:#ebe8ff}
 .esc .disco.largo{font-size:11px;letter-spacing:-.02em}.esc li.hecha .disco{background:var(--oro);border-color:#fff}
 .esc li{grid-template-columns:44px minmax(0,1fr)}.esc .e-w{font-size:13.5px;font-weight:800;color:var(--sol);line-height:1.3}
@@ -472,6 +489,7 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 .disco.diamante{border-color:#1ea7dc;background:linear-gradient(135deg,#ecfcff,#a4e9ff)}
 .disco.paleta{border-color:#8a4dff;background:radial-gradient(circle,#fff 0 54%,transparent 55%),conic-gradient(#2f7bff 0 20%,#22b35e 0 40%,#8a4dff 0 60%,#ff5fa2 0 80%,#2a2d36 0)}
 .disco.niveles{border-color:var(--tinta)}
+.disco.tumbas{border-color:#6b7286;background:radial-gradient(circle at 36% 30%,#fff 0 20%,#e4e7ef 21% 100%);font-size:21px;letter-spacing:.02em;color:#6b7286}
 .disco.medalla{border-color:#ff2e4d;background:radial-gradient(circle at 36% 32%,#fff6c4 0 16%,var(--sol) 17% 100%);color:var(--tinta)}
 .boton.diamante{background:linear-gradient(135deg,#dff8ff,#86ddff)}
 .colores{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -1059,7 +1077,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
   <div class="sec-in apoya-in">
     <div>
       <h2>Tunea tu pueblo o hazlo de oro</h2>
-      <p class="sub">Apoyas el canal y tu pueblo luce en el mapa. Nada de esto le salva, pero si cae, cae con estilo: su casita se convierte en una tumba que se queda con todo lo que le pusisteis (dorada o de diamante, si lo era).</p>
+      <p class="sub">Apoyas el canal y tu pueblo luce en el mapa. Nada de esto le salva, pero si cae, cae con estilo: su casita se convierte en una tumba que se queda con todo lo que le pusisteis (dorada o de diamante, si lo era) y que también crece con los puntos: de la lápida al Taj Mahal.</p>
       <p class="plazo" id="ap-plazo" hidden></p>
       <ul class="niveles">
         <li><span class="disco">1<small>€</small></span><div><h3>Tunea tu pueblo</h3><p>Gorro de Papá Noel, nieve en el tejado, un árbol de Navidad, gafas de sol, una vaca… para la casita de tu pueblo. 1 € cada cosa, o en packs con las que tú elijas (distintas o repetidas): <b>3 por 2,50 €, 5 por 4 € y 10 por 7,50 €</b>. Cada tuneo es un voto y 1 punto en el ranking, y la casita lleva lo que más se pida.</p>
@@ -1076,6 +1094,8 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <button type="button" class="chip ir-pago" data-m="color" hidden>Pinta el tejado de tu pueblo</button><p class="pronto mini" data-m="color">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco niveles" aria-hidden="true">▲</span><div><h3>Niveles de casita <span class="etiqueta">Nuevo</span></h3><p>Cada euro es un punto, y con los puntos la casita de tu pueblo crece en el mapa: huerto (3), piscina (10), chalet (25), mansión (50), palacio (100), castillo (250), rascacielos (500), catedral (750) y, a los 1.000 puntos, su propio cohete.</p>
           <a class="chip" href="#rk-niv-t">Ver los niveles</a></div></li>
+        <li class="nuevo"><span class="disco tumbas" aria-hidden="true">RIP</span><div><h3>Niveles de tumba <span class="etiqueta">Nuevo</span></h3><p>¿Tu pueblo ha caído? Su tumba también crece con los puntos: cipreses (3), panteón (10), mausoleo (25), pirámide (50), tres pirámides (100) y, a los 250 puntos, el Taj Mahal. Flores, tuneos, oro…: todo suma. No lo devuelve al juego: es para que descanse a lo grande.</p>
+          <a class="chip" href="#tumbas">Ver los niveles de tumba</a></div></li>
         <li class="nuevo"><span class="disco medalla" aria-hidden="true">1</span><div><h3>N.º 1 de tu provincia <span class="etiqueta">Nuevo</span></h3><p>Cada provincia tiene su propio ranking de pueblos. El que más puntos tiene lleva en su casita la medalla del n.º 1 de la provincia, en el mapa, hasta que otro de su provincia le pase.</p>
           <a class="chip" href="#ranking" id="ap-prov">Ver el ranking de tu provincia</a></div></li>
         <li><span class="disco">10<small>€</small></span><div><h3>Vecino de honor</h3><p>Tu nombre y tu pueblo salen en los agradecimientos de un episodio, y tu pueblo suma un apoyo de oro y 10 puntos en el ranking.</p>
@@ -1108,6 +1128,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; pack Nochevieja, 4; combo pueblo completo, 12; pueblo de honor, 22; oro para 3 pueblos, 3 para cada pueblo; Navidad para 3 pueblos, 4 para cada pueblo; el relevo, 1 para el pueblo caído y 3 para el que sigue en pie). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
           <li><b>Diamante y color del tejado.</b> Pueblo de diamante: 10 € cada uno, IVA incluido; la casita de tu pueblo se ve de diamante en este mapa y en el tablero de los episodios (10 puntos). Color del tejado: 1 € cada voto, IVA incluido; el tejado lleva el color más votado (si empatan, el que va antes: azul, verde, morado, rosa, negro) y cada voto es 1 punto. Si el pueblo cae, su tumba es de diamante y se queda con todo lo demás.</li>
           <li><b>Niveles de casita.</b> Con los puntos del ranking, la casita de cada pueblo crece en este mapa y en el tablero de los episodios: casa con huerto a los 3 puntos, piscina a los 10, chalet a los 25, mansión a los 50, palacio a los 100, castillo a los 250, rascacielos a los 500, catedral a los 750 y cohete a los 1.000. Es solo decorativo y no cambia el sorteo: el cohete no despega.</li>
+          <li><b>Niveles de tumba.</b> Si un pueblo cae, en este mapa su casita se convierte en una tumba que conserva lo que le pusisteis, y la tumba también crece con los puntos del ranking: lápida desde 1 punto, con cipreses a los 3, panteón a los 10, mausoleo a los 25, pirámide a los 50, tres pirámides a los 100 y el Taj Mahal a los 250. No se compra aparte: sale de los puntos. Es solo decorativo y solo se ve en este mapa (en el tablero de los episodios, la tumba sigue siendo una lápida); no devuelve el pueblo al juego ni cambia el sorteo.</li>
           <li><b>Pancarta con tu frase.</b> 5 €, IVA incluido. Escribes una frase de hasta 25 letras en la página de pago y sale en una pancarta junto a la casita (o la tumba) de tu pueblo en este mapa; suma 5 puntos en el ranking desde que pagas. Las frases se revisan antes de salir: nada de insultos, enlaces, datos personales ni marcas o equipos ajenos; si una frase no se puede publicar, te la cambiamos contigo o te devolvemos el dinero. No cambia el sorteo.</li>
           <li><b>El muro de LQP.</b> Pones lo que quieras desde 1 €, IVA incluido, y te llevas una casilla en el muro de esta web, con tu nombre y tu mensaje si los escribes (los revisamos antes de publicarlos; sin nombre, sales como anónimo). Lo que se pone en una casilla suma para su nivel: bronce a partir de 5 € en total, plata a partir de 10 €, oro a partir de 25 € y leyenda a partir de 50 €. Cualquiera puede mejorar cualquier casilla. Pegatinas: 1 € cada una, IVA incluido (corona, árbol de Navidad, gafas de sol, fuego, estrella, corazón, cohete o trofeo); salen en la casilla y también suman. Pegatina con tu frase: 5 €, IVA incluido; escribes una frase de hasta 25 letras y sale en la casilla, con las mismas normas que las pancartas, y suma 5 puntos. Cada euro es un punto: el top del mes y el histórico ordenan las casillas por sus puntos. No es del juego: no da puntos ni cambia el sorteo.</li>
           <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
@@ -1178,6 +1199,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <section class="rk-caja" aria-labelledby="rk-esc-t"><h3 id="rk-esc-t">Todas las metas</h3><img class="metas-img" src="media/metas.webp" alt="Así se ven las metas en el tablero de los episodios: el nombre de la provincia en letras gigantes, su bandera, la estatua de oro y fuegos artificiales" width="1080" height="600" loading="lazy"><p class="vecs-sub">Lo que consigue una provincia con los puntos de todos sus pueblos. Lo conseguido antes de las 14:00 sale en el episodio de ese día.</p><ol class="niv esc" id="rk-esc"></ol></section>
       <section class="rk-caja" aria-labelledby="rk-feed-t"><h3 id="rk-feed-t">Últimos apoyos</h3><ol class="feed" id="rk-feed"></ol></section>
       <section class="rk-caja" aria-labelledby="rk-niv-t"><h3 id="rk-niv-t">Niveles de casita</h3><ol class="niv" id="rk-niv"></ol></section>
+      <section class="rk-caja" id="tumbas" aria-labelledby="rk-nivt-t"><h3 id="rk-nivt-t">Niveles de tumba</h3><p class="vecs-sub">Si un pueblo cae, su casita se convierte en una tumba que se queda con todo lo que le pusisteis, y la tumba también crece con los puntos.</p><p class="vecs-sub nivt-mejor" id="rk-nivt-mejor" hidden></p><ol class="niv nivt" id="rk-nivt"></ol></section>
       <p class="rk-regla"><span data-sin-eventos>Los puntos no salvan a nadie: el sorteo es igual para todos.</span><span data-eventos>Los puntos no salvan a nadie: las catástrofes caen igual para todos. Los eventos buenos dependen de los comentarios, no del dinero.</span></p>
     </div>
   </div>
@@ -1446,6 +1468,13 @@ const metasDe = (p) => { let k = 0; while (p >= metaN(k)[0]) k++; return k; };  
 // Ranking: 1 € = 1 punto. Niveles de casita según los puntos. Comunidades por su código del INE (el campo «r» de cada provincia en mapa.json).
 const PTS = { tuneo: 1, oro: 3, vecino: 10, negocio: 50, primer: 5, navidad: 4, flores: 1, diamante: 10, color: 1, pancarta: 5 };
 const NIVELES = [[1, 'Casita'], [3, 'Casa con huerto'], [10, 'Casa con piscina'], [25, 'Chalet'], [50, 'Mansión'], [100, 'Palacio'], [250, 'Castillo'], [500, 'Rascacielos'], [750, 'Catedral'], [1000, 'Cohete']];   // desde el 01-12 se ven en el mapa (casa() y nivelDetras())
+// Niveles de tumba (desde el 14-12): un pueblo caído con puntos es una tumba, y la tumba también crece con los puntos (los mismos umbrales que la casita; desde los 250, el Taj Mahal).
+// [puntos, nombre, en una frase, en minúscula]. Lo de cada nivel se pinta detrás de la lápida (tumbaNivel()); lo que ocupa, en EXT_T (en alturas de casita, como extNivel()).
+const NIVELES_T = [[1, 'Lápida', 'una lápida', 'lápida'], [3, 'Lápida con cipreses', 'una lápida con cipreses', 'lápida con cipreses'], [10, 'Panteón', 'un panteón', 'panteón'], [25, 'Mausoleo', 'un mausoleo', 'mausoleo'],
+  [50, 'Pirámide', 'una pirámide', 'pirámide'], [100, 'Tres pirámides', 'tres pirámides', 'tres pirámides'], [250, 'Taj Mahal', 'el Taj Mahal', 'Taj Mahal']];
+const EXT_T = [{ arriba: 0.56, izq: 0.62, der: 0.62 }, { arriba: 0.74, izq: 0.62, der: 0.62 }, { arriba: 0.68, izq: 0.72, der: 0.72 }, { arriba: 0.97, izq: 0.69, der: 0.69 },
+  { arriba: 0.92, izq: 1.03, der: 1.03 }, { arriba: 0.86, izq: 1.2, der: 1.25 }, { arriba: 1.26, izq: 1.06, der: 1.06 }];
+const nivelT = (nv) => (nv == null || nv < 0 ? -1 : Math.min(nv, NIVELES_T.length - 1));   // nivel de casita (el de sus puntos) → nivel de tumba
 const COLORES_T = { azul: ['#2f7bff', 'Azul'], verde: ['#22b35e', 'Verde'], morado: ['#8a4dff', 'Morado'], rosa: ['#ff5fa2', 'Rosa'], negro: ['#2a2d36', 'Negro'] };   // colores del tejado (1 € el voto: lleva el más votado)
 const COMUN = { '01': 'Andalucía', '02': 'Aragón', '03': 'Asturias', '04': 'Illes Balears', '05': 'Canarias', '06': 'Cantabria', '07': 'Castilla y León', '08': 'Castilla-La Mancha', '09': 'Cataluña',
   10: 'Comunitat Valenciana', 11: 'Extremadura', 12: 'Galicia', 13: 'Comunidad de Madrid', 14: 'Región de Murcia', 15: 'Navarra', 16: 'País Vasco', 17: 'La Rioja', 18: 'Ceuta', 19: 'Melilla' };
@@ -1492,6 +1521,9 @@ function huecoPrimer() {                     // el próximo episodio con hueco p
   return null;
 }
 const puntosT = (n) => miles(n) + (n === 1 ? ' punto' : ' puntos'), nivelDe = (p) => { let k = -1; for (let i = 0; i < NIVELES.length; i++) if (p >= NIVELES[i][0]) k = i; return k; };
+const tumbaDe = (i) => (i != null && i >= 0 && EST[i] === 2 && TUMBA[i] ? Math.max(0, nivelT(NIV[i])) : -1);   // su nivel de tumba (-1: sigue en pie o son ruinas, sin nada pagado)
+const nvDib = (i, e) => (e !== 2 ? NIV[i] : TUMBA[i] && nivelT(NIV[i]) >= 1 ? 20 + nivelT(NIV[i]) : -1);   // para encuadre(): el nivel de la casita o, si es una tumba con algo detrás, 20 + su nivel de tumba
+const nivNom = (i) => { const k = tumbaDe(i); return k >= 0 ? NIVELES_T[k][3] : EST[i] !== 2 && NIV[i] >= 0 ? minus(NIVELES[NIV[i]][1]) : ''; };   // «chalet» o, si ha caído, «mausoleo»
 const pueblos = (n) => miles(n) + (n === 1 ? ' pueblo' : ' pueblos'), caen = (n) => (n === 1 ? 'cae ' : 'caen ') + miles(n), apoyosT = (n) => (n === 1 ? '1 apoyo' : miles(n) + ' apoyos');
 
 let PUEBLOS = [], PROV = [], IDX = new Map(), MAPA = null, REAL = null, JUEGO = null, EST = null;
@@ -1728,13 +1760,13 @@ function refresca() {
   for (const [c, n] of JUEGO.diamantes) { const i = IDX.get(c); if (i != null) { DIAM[i] = Math.min(65535, n); DIAS.push(i); } }
   for (const [c, v] of JUEGO.colores) { const i = IDX.get(c); if (i == null) continue; let b = '', bv = 0; for (const k of Object.keys(COLORES_T)) if ((v[k] || 0) > bv) { bv = v[k]; b = k; } TECHO[i] = b; }   // el más votado (si empatan, el que va antes)
   RELV = new Uint16Array(PUEBLOS.length); for (const [c, M] of JUEGO.relevos) { const i = IDX.get(c); if (i != null) RELV[i] = Math.min(65535, M.size); }   // el banderín del relevo: cuántos pueblos caídos se lo han pasado
-  TUMBA = new Uint8Array(PUEBLOS.length);   // un caído con algún apoyo pagado no se queda en ruinas: es una tumba (dorada si era de oro; de diamante, si lo era) que conserva sus tuneos
-  for (let i = 0; i < PUEBLOS.length; i++) if (EST[i] === 2 && (ORO[i] || DIAM[i] || TECHO[i] || LOOK[i] || NEG.has(i) || JUEGO.priDe.has(PUEBLOS[i].c))) TUMBA[i] = 1;
+  TUMBA = new Uint8Array(PUEBLOS.length);   // un caído con algún apoyo pagado no se queda en ruinas: es una tumba (dorada si era de oro; de diamante, si lo era) que conserva sus tuneos y crece con sus puntos (NIVELES_T)
+  for (let i = 0; i < PUEBLOS.length; i++) if (EST[i] === 2 && (ORO[i] || DIAM[i] || TECHO[i] || LOOK[i] || NEG.has(i) || PANC.has(i) || JUEGO.priDe.has(PUEBLOS[i].c) || JUEGO.puntos.get(PUEBLOS[i].c) > 0)) TUMBA[i] = 1;
   ranking();
   if (pagoModo && !JUEGO.pago[pagoModo]) pagoModo = '';
   if (tunea && !JUEGO.pago.tuneo) { tunea = false; tuneoCosa = ''; cesta = []; }
   if (relevo && !JUEGO.pago.relevo) { relevo = false; rvOtro = ''; }
-  cv.setAttribute('aria-label', 'Mapa de España con una casita por cada pueblo, aldea, pedanía o parroquia.' + (OROS.length ? ' Las doradas son pueblos de oro.' : '') + (DIAS.length ? ' Las azules brillantes son de diamante.' : '') + ' Con los puntos, las casitas crecen: piscina, chalet, palacio, castillo…' + (LIDER.size ? ' El n.º 1 de cada provincia lleva una medalla.' : '') + (JUEGO.relevos.size ? ' Las que llevan un banderín verde han recibido el relevo de pueblos caídos.' : '') + (N_TUN ? ' Algunas van tuneadas, con gorro, gafas o hasta una vaca.' : '') + ' Usa el buscador para encontrar el tuyo.');
+  cv.setAttribute('aria-label', 'Mapa de España con una casita por cada pueblo, aldea, pedanía o parroquia.' + (OROS.length ? ' Las doradas son pueblos de oro.' : '') + (DIAS.length ? ' Las azules brillantes son de diamante.' : '') + ' Con los puntos, las casitas crecen: piscina, chalet, palacio, castillo…, y las tumbas de los pueblos caídos también: panteón, mausoleo, pirámide…' + (LIDER.size ? ' El n.º 1 de cada provincia lleva una medalla.' : '') + (JUEGO.relevos.size ? ' Las que llevan un banderín verde han recibido el relevo de pueblos caídos.' : '') + (N_TUN ? ' Algunas van tuneadas, con gorro, gafas o hasta una vaca.' : '') + ' Usa el buscador para encontrar el tuyo.');
   document.documentElement.classList.toggle('eventos', !!JUEGO.eventos);
   pintaPanel(); pintaPique(); pintaFicha(false); tic(); pide();
 }
@@ -1813,7 +1845,7 @@ function sumaAldeas(A) {                    // data/aldeas.json (lo escribe web-
   EST = new Uint8Array(PUEBLOS.length); ORO = new Uint16Array(PUEBLOS.length); VX = new Float32Array(PUEBLOS.length); VY = new Float32Array(PUEBLOS.length); VIS = new Int32Array(PUEBLOS.length);
   for (const e of document.querySelectorAll('[data-total]')) e.textContent = miles(TOTAL);
   refresca();
-  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.honor) pendiente = 'honor'; else if (ESPERA.nv) pendiente = 'packNochevieja'; else if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } else if (ESPERA.pap) pendiente = 'papeletas'; else if (ESPERA.cc) { pendiente = 'cara'; ccPara = ESPERA.cco || ''; } elige(g, 'hash'); } }
+  if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.honor) pendiente = 'honor'; else if (ESPERA.nv) pendiente = 'packNochevieja'; else if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } else if (ESPERA.pap) pendiente = 'papeletas'; else if (ESPERA.tumba) pendiente = 'tumba'; else if (ESPERA.cc) { pendiente = 'cara'; ccPara = ESPERA.cco || ''; } elige(g, 'hash'); } }
   ESPERA = null;
   if (!lista.hidden && document.activeElement === q && norm(q.value)) abreLista(busca(q.value));
 }
@@ -1838,10 +1870,11 @@ function mide() {
 }
 function casa(x, y, h, e, oro, tb, i) {     // casita con detalle (cuando se ve de cerca); oro = apoyos de oro; tb = caído con apoyos (tumba); i = su índice: diamante, color del tejado y nivel
   const dia = i != null && DIAM[i] > 0, dor = oro > 0, nv = i != null && e !== 2 && i < NIV.length ? NIV[i] : -1, tc = i != null && e !== 2 ? TECHO[i] : '';
-  const c = dia ? COL_DIA[e === 2 ? 1 : 0] : dor ? COL_ORO[e === 2 ? 1 : 0] : COL[e], roof = tc ? COLORES_T[tc][0] : c[1], X = extNivel(nv);
+  const tk = e === 2 && tb && i != null && i < NIV.length ? nivelT(NIV[i]) : -1;   // si es una tumba, su nivel (por sus puntos): lo que lleva detrás de la lápida
+  const c = dia ? COL_DIA[e === 2 ? 1 : 0] : dor ? COL_ORO[e === 2 ? 1 : 0] : COL[e], roof = tc ? COLORES_T[tc][0] : c[1], X = extNivel(tk >= 1 ? 20 + tk : nv);
   cx.fillStyle = 'rgba(11,23,54,.2)'; cx.beginPath(); cx.ellipse(x + (X.der - X.izq) * h * 0.5, y + h * 0.5, h * Math.max(0.56, (X.izq + X.der) * 0.5), h * 0.15, 0, 0, 6.3); cx.fill();
   cx.lineJoin = 'round'; cx.lineWidth = Math.max(1, h * 0.085); cx.strokeStyle = '#0b1736';
-  if (e === 2 && tb) { tumba(x, y, h, dor, dia); return; }
+  if (e === 2 && tb) { tumba(x, y, h, dor, dia, tk); return; }
   if (e === 2) {                            // en ruinas: muros rotos, cascotes y un poco de humo
     cx.fillStyle = c[0]; cx.beginPath(); cx.moveTo(x - h * 0.44, y + h * 0.5); cx.lineTo(x - h * 0.44, y - h * 0.06); cx.lineTo(x - h * 0.27, y + h * 0.12); cx.lineTo(x - h * 0.15, y - h * 0.02); cx.lineTo(x - h * 0.06, y + h * 0.31);
     cx.lineTo(x + h * 0.14, y + h * 0.35); cx.lineTo(x + h * 0.22, y + h * 0.15); cx.lineTo(x + h * 0.44, y + h * 0.27); cx.lineTo(x + h * 0.44, y + h * 0.5); cx.closePath(); cx.fill();
@@ -1868,6 +1901,7 @@ function casa(x, y, h, e, oro, tb, i) {     // casita con detalle (cuando se ve 
   else if (dor && h >= 8) destello(x + wx + h * 0.2, top - h * 0.42, h * 0.21, h);
 }
 function extNivel(nv) {                       // lo que ocupa la casita según su nivel, en alturas de casita (para encuadrarla y para que los nombres no la pisen)
+  if (nv >= 20) return Object.assign({}, EXT_T[Math.min(nv - 20, EXT_T.length - 1)]);   // una tumba con su nivel (nvDib(): 20 + el nivel de tumba)
   const X = { arriba: 0.56, izq: 0.62, der: 0.62 };
   if (nv >= 1) X.der = 0.94;
   if (nv >= 2) X.izq = 1.04;
@@ -1921,7 +1955,8 @@ function destello(sx, sy, r, h, col) {    // destello de cuatro puntas (el brill
   cx.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, d = k % 2 ? r * 0.34 : r; if (k) cx.lineTo(sx + Math.cos(a) * d, sy + Math.sin(a) * d); else cx.moveTo(sx + d, sy); }
   cx.closePath(); cx.fillStyle = col || '#fff'; cx.fill(); cx.lineWidth = Math.max(1, h * 0.05); cx.strokeStyle = TINTA; cx.stroke();
 }
-function tumba(x, y, h, dor, dia) {         // pueblo caído con apoyos: su lápida en un montículo (dorada si era de oro; de diamante, si lo era), con «RIP»; los tuneos se le ponen encima
+function tumba(x, y, h, dor, dia, k) {      // pueblo caído con apoyos: su lápida en un montículo (dorada si era de oro; de diamante, si lo era), con «RIP»; los tuneos se le ponen encima. k: su nivel de tumba (lo de detrás)
+  if (k >= 1) tumbaNivel(x, y, h, dor, dia, k);
   const r = h * 0.3, ys = y + h * 0.02, yb = y + h * 0.5, lw = Math.max(1, h * 0.085);
   cx.lineWidth = lw; cx.strokeStyle = TINTA;
   cx.fillStyle = '#62a04c'; cx.beginPath(); cx.ellipse(x, yb, h * 0.5, h * 0.12, 0, 0, 6.3); cx.fill(); cx.stroke();
@@ -1943,6 +1978,87 @@ function lucesT(x, y, h, lw) {              // las luces de Navidad, alrededor d
   const col = ['#ff2e4d', '#ffd43b', '#2fd47a', '#3a8bff', '#ff9a1f', '#d65bff'], rb = Math.max(1.2, h * 0.055);
   for (let k = 0; k < 6; k++) { const a = Math.PI + (k + 0.5) * Math.PI / 6; cx.fillStyle = col[k]; cx.beginPath(); cx.arc(x + Math.cos(a) * r, ys + Math.sin(a) * r, rb, 0, 6.3); cx.fill(); cx.lineWidth = Math.max(0.8, h * 0.025); cx.strokeStyle = TINTA; cx.stroke(); }
   cx.lineWidth = lw; cx.strokeStyle = TINTA;
+}
+// ----- niveles de tumba (desde el 14-12): lo que lleva una tumba detrás de la lápida según sus puntos (NIVELES_T). La lápida, el montículo y los tuneos van delante, como siempre.
+const PIEDRA_T = { piedra: ['#eef0f5', '#c3c9d8'], arena: ['#f6d77f', '#d9a644'], marmol: ['#fdfdff', '#d9dde9'] };
+const colT = (dor, dia, base) => (dia ? ['#d6f7ff', '#74d6fa'] : dor ? ['#ffe07a', '#f0aa0a'] : PIEDRA_T[base]);   // dorado si era de oro y de diamante si lo era, como su lápida
+function tumbaNivel(x, y, h, dor, dia, k) {
+  const lw = Math.max(1, h * 0.065);
+  cx.save(); cx.lineJoin = 'round'; cx.lineCap = 'round'; cx.lineWidth = lw; cx.strokeStyle = TINTA;
+  if (k === 1) { cipres(x - h * 0.4, y + h * 0.44, h, 1.1, lw); cipres(x + h * 0.41, y + h * 0.44, h, 0.98, lw); }
+  else if (k === 2) panteon(x, y, h, colT(dor, dia, 'piedra'), lw);
+  else if (k === 3) mausoleo(x, y, h, colT(dor, dia, 'piedra'), lw);
+  else if (k === 4) piramide(x, y + h * 0.5, h * 0.98, h * 1.36, colT(dor, dia, 'arena'), lw, h);
+  else if (k === 5) { const c = colT(dor, dia, 'arena'); piramide(x - h * 0.74, y + h * 0.45, h * 0.42, h * 0.72, c, lw, h); piramide(x + h * 0.74, y + h * 0.46, h * 0.47, h * 0.9, c, lw, h); piramide(x, y + h * 0.5, h * 0.86, h * 1.3, c, lw, h); }
+  else if (k >= 6) tajMahal(x, y, h, colT(dor, dia, 'marmol'), lw);
+  cx.restore();
+}
+function cipres(px, yb, h, alto, lw) {        // un ciprés de cementerio: alto y en punta, con la sombra a la derecha
+  const w = h * 0.13, top = yb - h * alto;
+  const forma = () => { cx.beginPath(); cx.moveTo(px, top); cx.bezierCurveTo(px + w * 1.35, top + h * alto * 0.3, px + w * 1.2, yb - h * 0.12, px + w * 0.4, yb); cx.lineTo(px - w * 0.4, yb); cx.bezierCurveTo(px - w * 1.2, yb - h * 0.12, px - w * 1.35, top + h * alto * 0.3, px, top); cx.closePath(); };
+  forma(); cx.fillStyle = '#2f8f55'; cx.fill();
+  if (h >= 10) { cx.save(); forma(); cx.clip(); cx.fillStyle = '#1f6a3e'; cx.fillRect(px + w * 0.25, top, w * 1.4, yb - top); cx.restore(); }
+  forma(); cx.lineWidth = lw; cx.strokeStyle = TINTA; cx.stroke();
+}
+function panteon(x, y, h, c, lw) {            // panteón: un templo con su escalinata, columnas y frontón
+  const yb = y + h * 0.5;
+  cx.fillStyle = c[1]; cx.beginPath(); cx.rect(x - h * 0.68, yb - h * 0.13, h * 1.36, h * 0.13); cx.fill(); cx.stroke();          // la escalinata
+  cx.fillStyle = c[0]; cx.beginPath(); cx.rect(x - h * 0.62, yb - h * 0.2, h * 1.24, h * 0.07); cx.fill(); cx.stroke();
+  cx.fillStyle = '#5d6789'; cx.fillRect(x - h * 0.56, y - h * 0.2, h * 1.12, h * 0.5);                                               // dentro, en sombra
+  cx.fillStyle = c[0]; for (const dx of [-0.58, -0.37, 0.37, 0.58]) { cx.beginPath(); cx.rect(x + dx * h - h * 0.045, y - h * 0.2, h * 0.09, h * 0.5); cx.fill(); cx.stroke(); }   // las columnas
+  cx.beginPath(); cx.rect(x - h * 0.64, y - h * 0.3, h * 1.28, h * 0.1); cx.fill(); cx.stroke();                                    // el arquitrabe
+  cx.beginPath(); cx.moveTo(x - h * 0.68, y - h * 0.3); cx.lineTo(x, y - h * 0.62); cx.lineTo(x + h * 0.68, y - h * 0.3); cx.closePath(); cx.fill(); cx.stroke();   // el frontón
+  if (h >= 14) { cx.fillStyle = c[1]; cx.beginPath(); cx.arc(x, y - h * 0.41, h * 0.05, 0, 6.3); cx.fill(); cx.stroke(); }          // un medallón
+}
+function mausoleo(x, y, h, c, lw) {           // mausoleo: de piedra, con ventanas y su cúpula
+  const yb = y + h * 0.5;
+  cx.fillStyle = c[1]; cx.beginPath(); cx.rect(x - h * 0.64, yb - h * 0.12, h * 1.28, h * 0.12); cx.fill(); cx.stroke();          // el zócalo
+  cx.fillStyle = c[0]; cx.fillRect(x - h * 0.55, y - h * 0.27, h * 1.1, h * 0.65); cx.fillStyle = c[1]; cx.fillRect(x + h * 0.33, y - h * 0.27, h * 0.22, h * 0.65);   // el cuerpo y su lado en sombra
+  cx.beginPath(); cx.rect(x - h * 0.55, y - h * 0.27, h * 1.1, h * 0.65); cx.stroke();
+  if (h >= 11) { cx.fillStyle = '#4a5578'; for (const sg of [-1, 1]) { const wx = x + sg * h * 0.43; cx.beginPath(); cx.moveTo(wx - h * 0.055, y + h * 0.12); cx.lineTo(wx - h * 0.055, y - h * 0.05); cx.arc(wx, y - h * 0.05, h * 0.055, Math.PI, 0); cx.lineTo(wx + h * 0.055, y + h * 0.12); cx.closePath(); cx.fill(); } }   // las ventanas
+  cx.fillStyle = c[0]; cx.beginPath(); cx.rect(x - h * 0.61, y - h * 0.35, h * 1.22, h * 0.08); cx.fill(); cx.stroke();         // la cornisa
+  cx.beginPath(); cx.rect(x - h * 0.3, y - h * 0.45, h * 0.6, h * 0.1); cx.fill(); cx.stroke();                                     // el tambor
+  const cup = () => { cx.beginPath(); cx.moveTo(x - h * 0.3, y - h * 0.45); cx.arc(x, y - h * 0.45, h * 0.3, Math.PI, 0); cx.closePath(); };
+  cup(); cx.fill(); if (h >= 10) { cx.save(); cup(); cx.clip(); cx.fillStyle = c[1]; cx.beginPath(); cx.ellipse(x + h * 0.3, y - h * 0.45, h * 0.19, h * 0.4, 0, 0, 6.3); cx.fill(); cx.restore(); }
+  cup(); cx.stroke();                                                                                                                  // la cúpula
+  cx.beginPath(); cx.moveTo(x, y - h * 0.75); cx.lineTo(x, y - h * 0.87); cx.stroke();
+  cx.fillStyle = c[0]; cx.beginPath(); cx.arc(x, y - h * 0.9, h * 0.04, 0, 6.3); cx.fill(); cx.stroke();                            // el remate
+}
+function piramide(px, yb, w, alto, c, lw, h) { // una pirámide de Egipto: la cara de la izquierda al sol, la de la derecha en sombra, y sus hiladas
+  const ay = yb - alto, sx = px + w * 0.24, tri = () => { cx.beginPath(); cx.moveTo(px - w, yb); cx.lineTo(px, ay); cx.lineTo(px + w, yb); cx.closePath(); };
+  cx.fillStyle = c[0]; tri(); cx.fill();
+  cx.fillStyle = c[1]; cx.beginPath(); cx.moveTo(sx, yb); cx.lineTo(px, ay); cx.lineTo(px + w, yb); cx.closePath(); cx.fill();
+  if (h >= 12) { cx.save(); tri(); cx.clip(); cx.strokeStyle = 'rgba(11,23,54,.22)'; cx.lineWidth = Math.max(0.6, h * 0.018); cx.beginPath();
+    for (let k = 1; k < 6; k++) { const yy = yb - alto * k / 6; cx.moveTo(px - w, yy); cx.lineTo(px + w, yy); } cx.stroke(); cx.restore(); }
+  cx.lineWidth = lw; cx.strokeStyle = TINTA; tri(); cx.stroke(); cx.beginPath(); cx.moveTo(px, ay); cx.lineTo(sx, yb); cx.stroke();   // el contorno y la arista
+}
+function tajMahal(x, y, h, c, lw) {           // el Taj Mahal (el mausoleo más famoso del mundo): plataforma, minaretes, el cuerpo con su gran arco, cupulitas y la cúpula de cebolla
+  const yb = y + h * 0.5, arco = (ax, w, y0, y1) => { cx.beginPath(); cx.moveTo(ax - w, y1); cx.lineTo(ax - w, y0 + w * 0.9); cx.quadraticCurveTo(ax - w * 0.95, y0 + w * 0.15, ax, y0); cx.quadraticCurveTo(ax + w * 0.95, y0 + w * 0.15, ax + w, y0 + w * 0.9); cx.lineTo(ax + w, y1); cx.closePath(); cx.fill(); };   // arco apuntado
+  cx.fillStyle = c[1]; cx.beginPath(); cx.rect(x - h * 1.02, yb - h * 0.1, h * 2.04, h * 0.1); cx.fill(); cx.stroke();           // la plataforma
+  for (const sg of [-1, 1]) { const mx = x + sg * h * 0.9;                                                                          // dos de sus cuatro minaretes (los otros, detrás)
+    cx.fillStyle = c[0]; cx.beginPath(); cx.rect(mx - h * 0.05, y - h * 0.5, h * 0.1, h * 0.9); cx.fill(); cx.stroke();
+    for (const by of [-0.38, -0.12]) { cx.beginPath(); cx.rect(mx - h * 0.075, y + by * h, h * 0.15, h * 0.045); cx.fill(); cx.stroke(); }
+    cx.beginPath(); cx.moveTo(mx - h * 0.07, y - h * 0.5); cx.quadraticCurveTo(mx - h * 0.075, y - h * 0.62, mx, y - h * 0.67); cx.quadraticCurveTo(mx + h * 0.075, y - h * 0.62, mx + h * 0.07, y - h * 0.5); cx.closePath(); cx.fill(); cx.stroke(); }
+  cx.fillStyle = c[0]; cx.fillRect(x - h * 0.6, y - h * 0.42, h * 1.2, h * 0.82); cx.fillStyle = c[1]; cx.fillRect(x + h * 0.4, y - h * 0.42, h * 0.2, h * 0.82);   // el cuerpo y su lado en sombra
+  cx.beginPath(); cx.rect(x - h * 0.6, y - h * 0.42, h * 1.2, h * 0.82); cx.stroke();
+  cx.fillStyle = '#4a5578'; arco(x, h * 0.18, y - h * 0.37, y + h * 0.4);                                                           // el gran arco de la entrada
+  if (h >= 12) for (const sg of [-1, 1]) { arco(x + sg * h * 0.42, h * 0.07, y - h * 0.32, y - h * 0.1); arco(x + sg * h * 0.42, h * 0.07, y - h * 0.02, y + h * 0.26); }   // los arcos de los lados
+  cx.fillStyle = c[0];
+  for (const sg of [-1, 1]) { const dx = x + sg * h * 0.44; cx.beginPath(); cx.moveTo(dx - h * 0.1, y - h * 0.42); cx.quadraticCurveTo(dx - h * 0.11, y - h * 0.56, dx, y - h * 0.61); cx.quadraticCurveTo(dx + h * 0.11, y - h * 0.56, dx + h * 0.1, y - h * 0.42); cx.closePath(); cx.fill(); cx.stroke(); }   // las cupulitas
+  cx.beginPath(); cx.rect(x - h * 0.25, y - h * 0.5, h * 0.5, h * 0.08); cx.fill(); cx.stroke();                                    // el tambor
+  const ceb = () => { cx.beginPath(); cx.moveTo(x - h * 0.25, y - h * 0.5); cx.bezierCurveTo(x - h * 0.45, y - h * 0.6, x - h * 0.36, y - h * 0.9, x, y - h * 1.05); cx.bezierCurveTo(x + h * 0.36, y - h * 0.9, x + h * 0.45, y - h * 0.6, x + h * 0.25, y - h * 0.5); cx.closePath(); };
+  ceb(); cx.fill(); if (h >= 10) { cx.save(); ceb(); cx.clip(); cx.fillStyle = c[1]; cx.beginPath(); cx.ellipse(x + h * 0.34, y - h * 0.68, h * 0.2, h * 0.42, 0, 0, 6.3); cx.fill(); cx.restore(); }
+  ceb(); cx.stroke();                                                                                                                  // la cúpula de cebolla
+  cx.beginPath(); cx.moveTo(x, y - h * 1.05); cx.lineTo(x, y - h * 1.16); cx.stroke();
+  cx.fillStyle = '#ffd43b'; cx.beginPath(); cx.arc(x, y - h * 1.18, h * 0.035, 0, 6.3); cx.fill(); cx.stroke();                    // el remate, dorado
+}
+function tbMini(c, k, i, w, alto) {           // un nivel de tumba en pequeño, para la escalera de niveles (dorado o de diamante, si lo es el pueblo); todos a la misma escala, para que se vea cómo crece
+  const dor = i != null && i >= 0 && ORO[i] > 0, dia = i != null && i >= 0 && DIAM[i] > 0;
+  dibujaEn(c, w, alto, () => {
+    let h = 99; for (const E of EXT_T) h = Math.min(h, (w - 4) / (E.izq + E.der), (alto - 7) / (E.arriba + 0.65));   // la escala que deja caber la más grande
+    const X = EXT_T[Math.max(0, k)], x = w / 2 + (X.izq - X.der) * h / 2, y = alto - 2 - h * 0.65;
+    cx.fillStyle = 'rgba(11,23,54,.2)'; cx.beginPath(); cx.ellipse(x + (X.der - X.izq) * h * 0.5, y + h * 0.5, h * Math.max(0.56, (X.izq + X.der) * 0.5), h * 0.15, 0, 0, 6.3); cx.fill();
+    cx.lineJoin = 'round'; tumba(x, y, h, dor, dia, k); });
 }
 function insignia(x, y, h, n) {             // cuántos apoyos de oro lleva (de cerca)
   const r = Math.max(7.5, Math.min(11, h * 0.44)), bx = x + h * 0.56, by = y + h * 0.4, t = n > 99 ? '99+' : String(n);
@@ -1975,11 +2091,14 @@ function viste(v) {                         // lo que lleva según los votos
   return L;
 }
 const conCosa = (L, k) => { const R = Object.assign({ cabeza: '' }, L || {}); if (k) { if (COSAS[k].g === 'cabeza') R.cabeza = k; else R[k] = true; } return R; };
-const sobre = (i, h) => { const L = LOOK[i], n = EST[i] !== 2 && i < NIV.length ? extNivel(NIV[i]).arriba - 0.56 : 0; return Math.max(n * h, L && L.cabeza && EST[i] !== 2 ? COSAS[L.cabeza].alto * h + Math.min(n, 0.62) * h : 0); };   // lo que asoma por encima del tejado (con su nivel)
+const sobre = (i, h) => { const L = LOOK[i];
+  if (EST[i] === 2) { const k = TUMBA[i] && i < NIV.length ? nivelT(NIV[i]) : -1; return Math.max(k >= 1 ? (EXT_T[k].arriba - 0.56) * h : 0, L && L.cabeza ? (COSAS[L.cabeza].alto - 0.24) * h : 0); }   // una tumba: lo de su nivel y lo de la cabeza, que va en la lápida
+  const n = i < NIV.length ? extNivel(NIV[i]).arriba - 0.56 : 0; return Math.max(n * h, L && L.cabeza ? COSAS[L.cabeza].alto * h + Math.min(n, 0.62) * h : 0); };   // lo que asoma por encima del tejado (con su nivel)
 function adorno(x, y, h, e, L, delante, nv) {   // se pinta en dos veces: lo de detrás antes que la casita y lo de delante después (nv: su nivel; de mansión para arriba, el tejado está un piso más alto)
-  if (!L) return; const lw = Math.max(1, h * 0.075), ruina = e === 2, up = !ruina && nv >= 4 ? h * 0.3 : 0;
+  if (!L) return; const lw = Math.max(1, h * 0.075), ruina = e === 2, up = !ruina && nv >= 4 ? h * 0.3 : 0, tras = ruina && nivelT(nv) >= 1;   // tras: tumba con algo de su nivel detrás (el árbol, delante, para que no lo tape)
   cx.lineJoin = 'round'; cx.lineCap = 'round'; cx.strokeStyle = TINTA; cx.lineWidth = lw;
-  if (!delante) { if (L.flotador) flotador(x, y, h, lw, false); if (L.arbol) arbol(x, y, h, lw); return; }
+  if (!delante) { if (L.flotador) flotador(x, y, h, lw, false); if (L.arbol && !tras) arbol(x, y, h, lw); return; }
+  if (L.arbol && tras) arbol(x, y, h, lw);
   if (L.vaca) vaca(x, y, h, lw);
   if (!ruina) { if (L.nieve) nieve(x, y - up, h, lw); if (L.reloj) reloj(x, y - up - h * 0.17, h * 0.12, h, lw); if (L.luces) luces(x, y - up, h, lw); }
   else { if (L.nieve) nieveT(x, y, h, lw); if (L.reloj) reloj(x, y - h * 0.07, h * 0.09, h, lw); if (L.luces) lucesT(x, y, h, lw); }   // caído con apoyos: todo se queda en su tumba
@@ -2261,7 +2380,8 @@ function pinta(ahora) {
     if (hs >= 7.5 && !entrando) for (const v of vis) { const i = v[2]; if (ORO[i]) insignia(v[1], v[0], hs * 1.18, ORO[i]); if (RELV[i]) banderin(v[1], v[0], hs * (ORO[i] || DIAM[i] ? 1.18 : PUEBLOS[i].a ? 0.84 : 1), RELV[i]); if (LIDER.has(i)) medalla(v[1], v[0], hs * (ORO[i] || DIAM[i] ? 1.18 : PUEBLOS[i].a ? 0.84 : 1)); }
     if (vista.k >= 5 && !anim) {                                                     // nombres de los vecinos, sin pisarse
       const cxm = W / 2, cym = H / 2, puestos = [[0, H - 58, 172, H], [W * 0.36, 0, W, 50]]; if (senalSel) { puestos.push([senalSel.x - 4, senalSel.y - 4, senalSel.x + senalSel.w + 4, senalSel.y + senalSel.h + 4], senalSel.casa); const g = senalSel.neg; if (g) puestos.push([g.x - 3, g.y - 9, g.x + g.w + 3, g.y + 24]); const g2 = senalSel.pan; if (g2) puestos.push([g2.x - 3, g2.y - 3, g2.x + g2.w + 3, g2.y + 33]); }
-      const casas = vis.map((v) => [v[1] - hs * (LOOK[v[2]] && LOOK[v[2]].vaca ? 1.3 : 0.62), v[0] - hs * 0.58 - sobre(v[2], hs), v[1] + hs * (LOOK[v[2]] && LOOK[v[2]].arbol ? 1.2 : 0.62), v[0] + hs * 0.56, v[2]]);                     // tampoco encima de otra casita
+      const casas = vis.map((v) => { const k = EST[v[2]] === 2 && TUMBA[v[2]] ? nivelT(NIV[v[2]]) : -1, X = k >= 1 ? EXT_T[k] : null;   // las tumbas con nivel (una pirámide) ocupan más
+        return [v[1] - hs * Math.max(X ? X.izq : 0, LOOK[v[2]] && LOOK[v[2]].vaca ? 1.3 : 0.62), v[0] - hs * 0.58 - sobre(v[2], hs), v[1] + hs * Math.max(X ? X.der : 0, LOOK[v[2]] && LOOK[v[2]].arbol ? 1.2 : 0.62), v[0] + hs * 0.56, v[2]]; });   // tampoco encima de otra casita
       for (const v of vis) { const L = NEG.get(v[2]); if (!L) continue; const txt = rotNeg(L);                                        // carteles de los negocios: encima de su casita y, si ahí estorban, debajo
         cx.font = fNeg; const tw = cx.measureText(txt).width + 16, y1 = v[0] - hs * 0.6, y2 = v[0] + hs * 0.62;
         const lado = Math.max(0, tw / 2 - 13); let puesto = false;
@@ -2384,7 +2504,7 @@ function oroFicha(t, e) {                    // el bloque dorado de la ficha: cu
   let h = '';
   const pt = PUN[sel], pos = PPOS.get(sel), kn = nivelDe(pt);
   if (pt) { const a = pos > 0 ? PRANK[pos - 1] : -1;
-    h += `<p class="oro-estado"><b>${puntosT(pt)} en el ranking</b> (${minus(NIVELES[kn][1])}). ${pos === 0 ? (PRANK.length > 1 ? 'Va el n.º 1 de España: si nadie le pasa, sale con corona en los episodios.' : 'Es el único con puntos: de momento, el n.º 1 de España.')
+    h += `<p class="oro-estado"><b>${puntosT(pt)} en el ranking</b>${nivNom(sel) ? ' (' + nivNom(sel) + ')' : ''}. ${pos === 0 ? (PRANK.length > 1 ? 'Va el n.º 1 de España: si nadie le pasa, sale con corona en los episodios.' : 'Es el único con puntos: de momento, el n.º 1 de España.')
       : 'Va el ' + (pos + 1) + '.º de España' + (ofrece ? ': con ' + miles(PUN[a] - pt + 1) + ' € adelanta a ' + esc(PUEBLOS[a].n) : '') + '.'}${n ? ' Lleva ' + apoyosT(n) + ' de oro.' : ''}${DIAM[sel] ? ' Es de diamante' + (DIAM[sel] > 1 ? ' (×' + DIAM[sel] + ')' : '') + '.' : ''}${e === 'eliminado' && n ? ' Cayó, pero con estilo: sus ruinas son doradas.' : ''}</p>`; }
   else if (ofrece && (J.pago.oro || J.pago.tuneo || J.pago.vecino)) h += `<p class="oro-estado"><b>Sin puntos todavía.</b> Con 1 € entra en el ranking${PRANK.length ? ', en el puesto ' + miles(PRANK.length + 1) : ' y se pone el n.º 1 de España'}.</p>`;
   { const pr = (pt || ofrece) && (J.pago.oro || J.pago.tuneo || J.pago.vecino || pt) ? provTexto(sel, ofrece) : ''; if (pr) h += `<p class="oro-linea">${MEDALLA}${pr}${rkLink(t.p)}</p>`; }   // y en su provincia
@@ -2433,7 +2553,10 @@ function waTexto(i) {                         // lo que se manda por WhatsApp pa
   const meta = PROV[t.p] ? ' Y a la provincia de ' + PROV[t.p].n + ' le faltan ' + puntosT(sg[0] - pp) + ' para su siguiente meta: ' + sg[2] + '.' : '';
   let frase, cierre = 'Súmale puntos aquí: ';
   const PN = deProv(t), L = PROVR.get(t.p) || [], kp = L.indexOf(i), u = L[0], falta = u != null ? PUN[u] - pt + 1 : 1;   // su provincia: el n.º 1 lleva la medalla
-  if (!pt) frase = PN && falta <= PROV_MAX ? '¿Ponemos a ' + t.n + ' el n.º 1 de ' + PN + ' en El último pueblo en pie? ' + (u == null ? 'Ningún pueblo de la provincia tiene puntos: con 1 € ya lo es.' : 'Con ' + miles(falta) + ' € se pone el primero de la provincia y se lleva la medalla del mapa.')
+  const kt = EST[i] === 2 ? tumbaDe(i) : -2, sgT = kt > -2 ? NIVELES_T[kt + 1] : null;   // si ha caído: su tumba (desde el 14-12) y, si le falta poco, la siguiente
+  if (kt > -2 && pos !== 0 && !(PN && kp === 0)) frase = kt < 0 ? t.n + ' ha caído en El último pueblo en pie. ¿Le hacemos una tumba como se merece? Con 1 € ya tiene su lápida; con 10, un panteón.'
+    : t.n + ' ha caído en El último pueblo en pie, pero descansa en ' + NIVELES_T[kt][2] + ' (' + puntosT(pt) + ').' + (sgT && sgT[0] - pt <= PROV_MAX ? ' Con ' + miles(sgT[0] - pt) + ' € más, ' + sgT[2] + '.' : '');
+  else if (!pt) frase = PN && falta <= PROV_MAX ? '¿Ponemos a ' + t.n + ' el n.º 1 de ' + PN + ' en El último pueblo en pie? ' + (u == null ? 'Ningún pueblo de la provincia tiene puntos: con 1 € ya lo es.' : 'Con ' + miles(falta) + ' € se pone el primero de la provincia y se lleva la medalla del mapa.')
     : '¿Metemos a ' + t.n + ' en el ranking de El último pueblo en pie? Con 1 € ya entra' + (PRANK.length ? ' en el puesto ' + miles(PRANK.length + 1) : ' y se pone el n.º 1') + '.';
   else if (pos === 0) { frase = '¡' + t.n + ' va el n.º 1 de España en El último pueblo en pie, con ' + puntosT(pt) + '! Si nadie le pasa, sale con corona en los episodios.'; cierre = 'Que no nos adelanten: '; }
   else if (PN && kp === 0) { frase = '¡' + t.n + ' va el n.º 1 de ' + PN + ' en El último pueblo en pie, con ' + puntosT(pt) + ', y lleva la medalla en el mapa!'; cierre = 'Que no nos la quiten: '; }
@@ -2447,7 +2570,7 @@ function hace(s) { const d = Math.max(0, Date.now() / 1000 - s), h = Math.round(
   return d < 90 ? 'ahora mismo' : d < 3570 ? 'hace ' + Math.round(d / 60) + ' min' : d < 84600 ? 'hace ' + h + (h === 1 ? ' hora' : ' horas') : d < 172800 ? 'ayer' : 'el ' + f.getDate() + ' de ' + MESES[f.getMonth()]; }
 function casitaRk(c, i, corona) {             // la casita de un pueblo como está en el mapa (el n.º 1, con corona en la cabeza; el n.º 1 de su provincia, con su medalla)
   const M = corona ? conCosa(LOOK[i], 'corona') : LOOK[i], e = EST[i], o = ORO[i], md = LIDER.has(i);
-  dibujaEn(c, 118, 92, () => { const { x, y, h } = encuadre(M, o, 118, 92, 46, e !== 2 ? NIV[i] : -1, md, RELV[i]); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, TUMBA[i], i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (RELV[i]) banderin(x, y, h, RELV[i]); if (md) medalla(x, y, h); });
+  dibujaEn(c, 118, 92, () => { const { x, y, h } = encuadre(M, o, 118, 92, 46, nvDib(i, e), md, RELV[i]); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, TUMBA[i], i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (RELV[i]) banderin(x, y, h, RELV[i]); if (md) medalla(x, y, h); });
 }
 function pintaRanking() {
   const V = rkVista, pue = V === 'pueblos', fem = !pue, o_ = fem ? '.ª' : '.º', pv = pue && rkProv >= 0 && rkProv < PROV.length ? rkProv : -1, PN = pv >= 0 ? PROV[pv].n : '';
@@ -2455,7 +2578,7 @@ function pintaRanking() {
   const S = $('rk-prov');                                                  // el desplegable de provincias (solo en «Pueblos»), por orden alfabético
   if (S.options.length < 2 && PROV.length) S.insertAdjacentHTML('beforeend', PROV.map((p, k) => [p.n, k]).sort((a, b) => a[0].localeCompare(b[0], 'es')).map(([n, k]) => `<option value="${k}">${esc(n)}</option>`).join(''));
   S.value = String(pv); $('rk-filtro').hidden = !pue;
-  const nv = (i) => (NIV[i] >= 0 ? minus(NIVELES[NIV[i]][1]) : ''), cae = (i) => (EST[i] === 2 ? 'caído con estilo' : '');
+  const nv = (i) => nivNom(i), cae = (i) => (EST[i] === 2 ? 'caído con estilo' : '');   // el nivel de su casita o, si ha caído, el de su tumba
   const filas = pue ? (pv >= 0 ? PROVR.get(pv) || [] : PRANK).map((i) => { const t = PUEBLOS[i], mu = t.a ? PUEBLOS[t.m].n : '';   // en una provincia no se repite su nombre: el municipio (si es aldea) y el nivel
       return pv >= 0 ? { i, n: t.n, sub: mu || nv(i), lin: [mu, nv(i), cae(i)].filter(Boolean).join(' · '), pts: PUN[i] } : { i, n: t.n, sub: donde(t), lin: [donde(t), nv(i), cae(i)].filter(Boolean).join(' · '), pts: PUN[i] }; })
     : (V === 'provincias' ? RPROV : RCCAA).map((o) => { const m = V === 'provincias' ? metasDe(o.pts) : 0, sub = (o.pue === 1 ? PUEBLOS[o.mejor].n : pueblos(o.pue)) + (m ? ' · ' + (m === 1 ? '1 meta' : m + ' metas') : '');
@@ -2525,8 +2648,10 @@ function pintaTu() {                           // la tarjeta de tu pueblo (el gu
     else { const a = PRANK[pos - 1]; h += `<p>Con <b>${miles(PUN[a] - pt + 1)} €</b> adelanta a ${esc(PUEBLOS[a].n)}${pos === 1 ? ' y se pone el n.º 1' : ''}.</p>`; } }
   else h += `<p>Sin puntos todavía. Con <b>1 €</b> entra en el ranking${n ? ', en el puesto ' + miles(n + 1) : ' y se pone el n.º 1 de España'}.</p>`;
   { const pr = provTexto(i, ofrece); if (pr) h += `<p class="tu-prov">${MEDALLA}${pr}${rkLink(t.p)}</p>`; }
-  h += `<div class="tu-niv"><p>${kn >= 0 ? 'Su casita es <b>' + minus(NIVELES[kn][1]) + '</b>. ' : ''}${sig ? 'Con ' + puntosT(sig[0] - pt) + ' más, ' + minus(sig[1]) + '.' : 'Ya tiene su cohete: el nivel más alto.'}</p>`
-    + `<div class="barra" aria-hidden="true"><i style="width:${sig ? Math.round(100 * pt / sig[0]) : 100}%"></i></div></div>`;
+  { const cayo = EST[i] === 2, kt = cayo ? tumbaDe(i) : -1, sgT = cayo ? NIVELES_T[kt + 1] : null, S = cayo ? sgT : sig;   // si ha caído, su nivel de tumba (sin nada pagado, ruinas)
+    h += `<div class="tu-niv"><p>${cayo ? (kt >= 0 ? 'Su tumba: <b>' + NIVELES_T[kt][2] + '</b>. ' : 'Ha caído: sus ruinas pueden ser una tumba. ') + (sgT ? 'Con ' + puntosT(sgT[0] - pt) + ' más, ' + sgT[2] + '.' : 'Tiene el Taj Mahal: la tumba más alta.')
+      : (kn >= 0 ? 'Su casita es <b>' + minus(NIVELES[kn][1]) + '</b>. ' : '') + (sig ? 'Con ' + puntosT(sig[0] - pt) + ' más, ' + minus(sig[1]) + '.' : 'Ya tiene su cohete: el nivel más alto.')}</p>`
+      + `<div class="barra" aria-hidden="true"><i style="width:${S ? Math.round(100 * pt / S[0]) : 100}%"></i></div></div>`; }
   const pp = RPROV.findIndex((o) => o.k === t.p), r = PROV[t.p].r, pc = RCCAA.findIndex((o) => o.k === r);
   if (pp >= 0) h += `<p>${esc(PROV[t.p].n)} va la ${pp + 1}.ª de ${RPROV.length === 1 ? 'la única provincia con puntos' : miles(RPROV.length) + ' provincias'}${pc >= 0 && COMUN[r] && RCCAA.length > 1 ? ', y ' + esc(COMUN[r]) + ' la ' + (pc + 1) + '.ª de ' + RCCAA.length + ' comunidades' : ''}.</p>`;
   h += `<p class="tu-meta">${metaTexto(t.p)} <a href="#rk-esc-t">Ver las metas</a></p>`;
@@ -2561,15 +2686,22 @@ function pintaFeed() {
     return `<li><button type="button" data-i="${i}"><span class="f-q">${parte(t.n)} <small>${parte(donde(t))}</small></span><span class="f-que">${que}</span><time datetime="${new Date(e.s * 1000).toISOString()}">${hace(e.s)}</time><span class="f-mas" aria-label="${puntosT(e.t === 'honor' || e.t === 'nochevieja' ? e.pts : PTS[e.t] * e.n)} más">+${miles(e.t === 'honor' || e.t === 'nochevieja' ? e.pts : PTS[e.t] * e.n)}</span></button></li>`; }).join('')
     : '<li class="vacio">Todavía no hay apoyos. El primero se pone el n.º 1.</li>';
 }
-function pintaNiveles() {
-  const c = NIVELES.map(() => 0); for (const i of PRANK) c[nivelDe(PUN[i])]++;
-  const g = IDX.get(guardado.lee()), mio = g != null ? nivelDe(PUN[g]) : -2;
+function pintaNiveles() {                      // las dos escaleras: niveles de casita (los pueblos en pie) y, desde el 14-12, niveles de tumba (los caídos), con cuántos hay en cada uno
+  const c = NIVELES.map(() => 0), ct = NIVELES_T.map(() => 0);
+  for (const i of PRANK) { if (EST[i] !== 2) c[nivelDe(PUN[i])]++; else { const k = tumbaDe(i); if (k >= 0) ct[k]++; } }
+  const g = IDX.get(guardado.lee()), cg = g != null && EST[g] === 2, mio = g != null && !cg ? nivelDe(PUN[g]) : -2, miot = cg ? tumbaDe(g) : -2;
   $('rk-niv').innerHTML = NIVELES.map(([p, n], k) => `<li${k === mio ? ' class="tuyo"' : ''}><span class="disco" aria-hidden="true">${p}</span><span>${n}<span class="oculto">, desde ${puntosT(p)}</span></span><small>${c[k] ? pueblos(c[k]) : ''}</small></li>`).join('');
+  const T = $('rk-nivt'); if (!T) return;
+  T.innerHTML = NIVELES_T.map(([p, n], k) => `<li${k === miot ? ' class="tuyo"' : ''}><span class="disco" aria-hidden="true">${p}</span><canvas data-tb="${k}" width="58" height="44" aria-hidden="true"></canvas><span>${n}<span class="oculto">, desde ${puntosT(p)}</span></span><small>${ct[k] ? pueblos(ct[k]) : ''}</small></li>`).join('');
+  for (const m of T.querySelectorAll('canvas')) tbMini(m, +m.dataset.tb, -1, 58, 44);
+  const b = PRANK.find((i) => EST[i] === 2 && TUMBA[i]), B = $('rk-nivt-mejor');   // la mejor tumba: la del caído con más puntos
+  B.hidden = b == null; B.innerHTML = b == null ? '' : `La mejor tumba, de momento: <a href="#pueblo-${PUEBLOS[b].c}">${esc(PUEBLOS[b].n)}</a>, con ${NIVELES_T[tumbaDe(b)][2]} (${puntosT(PUN[b])}).`;
 }
 function llevaTexto(L) {
   if (!L) return 'Todavía no lleva nada.';
-  const P = (L.cabeza ? [L.cabeza] : []).concat(ORDEN_COSAS.filter((k) => COSAS[k].g !== 'cabeza' && L[k]));
-  return 'Lleva ' + enumera(P.map((k) => [COSAS[k].a, esc(COSAS[k].a)])) + '.';
+  const P = (L.cabeza ? [L.cabeza] : []).concat(ORDEN_COSAS.filter((k) => COSAS[k].g !== 'cabeza' && L[k])).map((k) => [COSAS[k].a, esc(COSAS[k].a)]);
+  if (L.flores) { const f = L.flores === 1 ? 'un ramo de flores' : miles(L.flores) + ' ramos de flores'; P.push([f, f]); }   // un caído con flores (antes salía «Lleva .» si solo tenía flores)
+  return P.length ? 'Lleva ' + enumera(P) + '.' : 'Todavía no lleva nada.';
 }
 function votoTexto(t, k) {                   // cómo está la votación de lo elegido
   const v = JUEGO.tuneos.get(t.c) || {}, n = v[k] || 0, L = LOOK[sel];
@@ -2624,15 +2756,26 @@ function nvTarjeta(t, e) {                      // el pack Nochevieja (desde el 
     + `<b class="nv-b">Pack Nochevieja<span class="etiqueta">Nuevo</span></b><span class="precio">${eur(PRECIO.packNochevieja)}</span>`
     + `<small class="nv-s">Las doce uvas, gorro de cotillón, serpentinas y el reloj de las campanadas: 4 tuneos.${cab ? ' El gorro, si es lo más votado.' : ''}${fin ? ' ' + fin : ''}</small></a>`;
 }
+function tbEscala(i) {                         // los niveles de tumba en la ficha de un pueblo caído: qué tumba tiene, cuánto le falta para la siguiente y las siete, dibujadas (desde el 14-12)
+  const k = tumbaDe(i), pt = PUN[i] || 0, sig = NIVELES_T[k + 1];
+  const txt = k < 0 ? 'Si alguien le pone algo, sus ruinas se convierten en una tumba, y la tumba crece con los puntos: con 1, una lápida; a los 10, un panteón; a los 50, una pirámide de Egipto…'
+    : `Su tumba crece con los puntos, como las casitas. Ahora tiene <b>${NIVELES_T[k][2]}</b>${pt ? ' (' + puntosT(pt) + ')' : ''}. ${sig ? `Con <b>${puntosT(sig[0] - pt)} más</b>, ${sig[2]}.` : 'Es la tumba más alta de todas.'}`;
+  return `<div class="tb-niv"><p class="tb-txt">${txt}</p><ol class="tb-esc" aria-label="Niveles de tumba">`
+    + NIVELES_T.map(([p, , a, m], j) => `<li class="${j < k ? 'ya' : j === k ? 'ahora' : j === k + 1 ? 'sig' : 'luego'}"${j === k ? ' aria-current="true"' : ''}><canvas data-tb="${j}" width="64" height="54" aria-hidden="true"></canvas>`
+      + `<span class="tb-p" aria-hidden="true">${miles(p)}</span><span class="oculto">${m.charAt(0).toUpperCase() + m.slice(1)}, desde ${puntosT(p)}${j === k ? ': la que tiene' : ''}.</span></li>`).join('')
+    + `</ol><p class="tb-letra">Sale de los puntos del ranking: flores, tuneos, oro, pancarta… todo suma. Solo decorativo: no lo devuelve al juego ni cambia el sorteo.</p></div>`;
+}
 function tuneoFicha(t, e) {                  // el bloque de los tuneos: la casita con lo que lleva y, abierta, la tienda (1 € cada cosa)
   const J = JUEGO, L = LOOK[sel], T = parte(t.n), puede = e !== 'nojuega' && !!J.pago.tuneo;
   if (!L && !puede && e === 'nojuega') return '';
+  const cayo = e === 'eliminado', tk = cayo ? tumbaDe(sel) : -1, que = !cayo ? 'La casita de ' : tk >= 0 ? 'La tumba de ' : 'Las ruinas de ';   // si ha caído: su tumba (con su nivel) o sus ruinas
   const v = J.tuneos.get(t.c) || {}, votos = ORDEN_COSAS.filter((k) => v[k]).sort((a, b) => v[b] - v[a]).map((k) => COSAS[k].c + ' ' + miles(v[k])), ver = tunea && puede ? lookCesta(L) : L;
-  const desc = 'La casita de ' + t.n + '. ' + (tunea && cesta.length ? 'Así le queda con ' + [...new Set(cesta)].map((k) => COSAS[k].a).join(', ') + '. ' : '') + llevaTexto(L);
+  const desc = que + t.n + (tk >= 0 ? ': ' + NIVELES_T[tk][2] : '') + '. ' + (tunea && cesta.length ? 'Así le queda con ' + [...new Set(cesta)].map((k) => COSAS[k].a).join(', ') + '. ' : '') + llevaTexto(L);
   let h = `<div class="tuneo" id="f-tuneo" tabindex="-1" role="group" aria-labelledby="f-tuneo-t"><div class="tuneo-cab"><canvas class="tuneo-casa" id="f-tcasa" width="132" height="102" role="img" aria-label="${esc(desc)}"></canvas>
-    <div><h3 id="f-tuneo-t">${tunea && puede ? 'Tunea ' + T : 'La casita de ' + T}</h3><p class="tuneo-lleva">${L || (tunea && puede) || !puede ? llevaTexto(L) : 'Todavía no lleva nada. ¿Un gorro de Papá Noel? ¿Una vaca?'}</p>${votos.length && (tunea || votos.length > 1) ? `<p class="tuneo-votos">Votos: ${esc(votos.join(', '))}.</p>` : ''}</div></div>`;
+    <div><h3 id="f-tuneo-t">${tunea && puede ? 'Tunea ' + T : que + T}</h3><p class="tuneo-lleva">${L || (tunea && puede) || !puede ? llevaTexto(L) : cayo ? 'Todavía no tiene tumba: solo ruinas.' : 'Todavía no lleva nada. ¿Un gorro de Papá Noel? ¿Una vaca?'}</p>${votos.length && (tunea || votos.length > 1) ? `<p class="tuneo-votos">Votos: ${esc(votos.join(', '))}.</p>` : ''}</div></div>`;
+  if (cayo && !(tunea && puede)) h += tbEscala(sel);
   if (!puede) return h + (e !== 'nojuega' && !J.pago.tuneo ? '<p class="pronto mini">Tuneos, muy pronto</p>' : '') + '</div>';
-  if (!tunea) return h + `<button type="button" class="boton tuneo-abre" id="f-tunea"><span>${L ? 'Tunéala más' : 'Tunea su casita'}</span><span class="precio">${PRECIO.tuneo} €</span></button>${J.pago.packNavidad && e !== 'eliminado' ? `<a class="boton navidad largo" id="f-npagar" target="_blank" rel="noopener" href="${esc(J.demo ? '#juego' : J.pago.packNavidad.split('{ref}').join('PNV-' + t.c))}"><span>Pack Navidad: luces, nieve, árbol y estrella</span><span class="precio">${PRECIO.packNavidad} €</span></a>` : ''}${nvTarjeta(t, e)}<p class="aviso" id="f-tuneo-aviso" role="status"></p></div>`;
+  if (!tunea) return h + `<button type="button" class="boton tuneo-abre" id="f-tunea"><span>${L ? 'Tunéala más' : cayo ? 'Tunea su tumba' : 'Tunea su casita'}</span><span class="precio">${PRECIO.tuneo} €</span></button>${J.pago.packNavidad && e !== 'eliminado' ? `<a class="boton navidad largo" id="f-npagar" target="_blank" rel="noopener" href="${esc(J.demo ? '#juego' : J.pago.packNavidad.split('{ref}').join('PNV-' + t.c))}"><span>Pack Navidad: luces, nieve, árbol y estrella</span><span class="precio">${PRECIO.packNavidad} €</span></a>` : ''}${nvTarjeta(t, e)}<p class="aviso" id="f-tuneo-aviso" role="status"></p></div>`;
   const P = packDe(tuneoPack), cae = e === 'eliminado', OP = PACKS_T.filter((x) => J.pago[x.m] && !(conCombo(x.p) && cae)), hon = P.p === 'honor';
   h += `<p class="tuneo-sub">Elige cuántos y toca las cosas: pueden ser distintas o repetirse. Cada una es un voto y 1 punto, y lleva lo que más se pida.</p>`
     + `<div class="tpacks" role="group" aria-label="Cuántos tuneos">` + OP.map((x) => `<button type="button" class="tpack${conCombo(x.p) ? ' ' + x.p : ''}" data-p="${x.p}" aria-pressed="${x.p === P.p}"><b>${x.p === 'combo' ? 'Combo' : x.p === 'honor' ? 'De honor' : x.n === 1 ? '1 tuneo' : x.n + ' tuneos'}</b><span>${eur(PRECIO[x.m])}</span><small>${x.p === 'combo' ? 'oro + Navidad + 5' : x.p === 'honor' ? 'el combo + tu nombre' : x.n === 1 ? 'el que elijas' : eur(PRECIO[x.m] / x.n) + ' cada uno'}</small></button>`).join('') + '</div>'
@@ -2656,7 +2799,9 @@ function tuneoFicha(t, e) {                  // el bloque de los tuneos: la casi
     <p class="aviso" id="f-tuneo-aviso" role="status"></p><button type="button" class="chip" id="f-tuneo-cerrar">Ahora no</button></div>`;
 }
 function encuadre(L, o, w, alto, max, nv, med, rv) { // tamaño y sitio de una casita para que quepa entera con lo que lleva y con su nivel (en px del lienzo); med: lleva la medalla de n.º 1 de su provincia; rv: el banderín del relevo
-  const X = extNivel(nv == null ? -1 : nv), a = L && L.cabeza ? COSAS[L.cabeza].alto : 0, arriba = Math.max(X.arriba, 0.56 + Math.max(a, o ? 0.15 : 0) + (X.arriba > 0.56 && X.arriba < 1.5 ? X.arriba - 0.56 : 0), rv ? 0.9 : 0, L && L.serpentinas ? 0.7 + (X.arriba > 0.56 && X.arriba < 1.5 ? X.arriba - 0.56 : 0) : 0), izq = Math.max(X.izq, L && L.vaca ? 1.44 : L && L.flotador ? 0.74 : 0.62, med ? 0.9 : 0, rv ? 1.24 : 0, L && L.serpentinas ? 0.72 : 0);
+  const n = nv == null ? -1 : nv, X = extNivel(n), a = L && L.cabeza ? COSAS[L.cabeza].alto : 0, sube = n < 20 && X.arriba > 0.56 && X.arriba < 1.5 ? X.arriba - 0.56 : 0;   // n ≥ 20: tumba con nivel (nvDib): lo de la cabeza va en la lápida, más abajo que en un tejado
+  const arriba = n >= 20 ? Math.max(X.arriba, 0.3 + a, o ? 0.52 : 0, rv ? 0.9 : 0, L && L.serpentinas ? 0.56 : 0)
+    : Math.max(X.arriba, 0.56 + Math.max(a, o ? 0.15 : 0) + sube, rv ? 0.9 : 0, L && L.serpentinas ? 0.7 + sube : 0), izq = Math.max(X.izq, L && L.vaca ? 1.44 : L && L.flotador ? 0.74 : 0.62, med ? 0.9 : 0, rv ? 1.24 : 0, L && L.serpentinas ? 0.72 : 0);
   const der = Math.max(X.der, o ? 0.84 : L && L.flotador ? 0.74 : 0.62, L && L.arbol ? 1.22 : 0, L && L.serpentinas ? 0.72 : 0), abajo = Math.max(L && L.flotador ? 0.72 : 0.6, med ? 0.74 : 0, L && L.uvas ? 0.66 : 0), h = Math.min(max, (w - 10) / (izq + der), (alto - 8) / (arriba + abajo));
   return { h, x: 5 + izq * h + (w - 10 - (izq + der) * h) / 2, y: 4 + arriba * h + (alto - 8 - (arriba + abajo) * h) / 2 };
 }
@@ -2664,9 +2809,10 @@ function pintaTuneos() {                     // pinta la casita del pueblo (con 
   const c = $('f-tcasa'); if (!c || sel < 0) return;
   const t = PUEBLOS[sel], puede = estado(t.c) !== 'nojuega' && !!JUEGO.pago.tuneo, L = tunea && puede ? lookCesta(LOOK[sel]) : LOOK[sel], e = EST[sel], o = tunea && puede && conCombo(tuneoPack) ? Math.max(ORO[sel] || 0, 1) : ORO[sel];
   const md = LIDER.has(sel);
-  dibujaEn(c, 132, 102, () => { const { x, y, h } = encuadre(L, o, 132, 102, 54, e !== 2 ? NIV[sel] : -1, md, RELV[sel]); if (L) adorno(x, y, h, e, L, false, NIV[sel]); casa(x, y, h, e, o, TUMBA[sel], sel); if (L) adorno(x, y, h, e, L, true, NIV[sel]); if (RELV[sel]) banderin(x, y, h, RELV[sel]); if (md) medalla(x, y, h); });
+  dibujaEn(c, 132, 102, () => { const { x, y, h } = encuadre(L, o, 132, 102, 54, nvDib(sel, e), md, RELV[sel]); if (L) adorno(x, y, h, e, L, false, NIV[sel]); casa(x, y, h, e, o, TUMBA[sel], sel); if (L) adorno(x, y, h, e, L, true, NIV[sel]); if (RELV[sel]) banderin(x, y, h, RELV[sel]); if (md) medalla(x, y, h); });
   const nv = $('f-nvcasa');
-  if (nv) { const M = nocheviejaEn(sel); dibujaEn(nv, 66, 50, () => { const { x, y, h } = encuadre(M, ORO[sel], 66, 50, 28, e !== 2 ? NIV[sel] : -1, md, RELV[sel]); adorno(x, y, h, e, M, false, NIV[sel]); casa(x, y, h, e, ORO[sel], TUMBA[sel], sel); adorno(x, y, h, e, M, true, NIV[sel]); if (RELV[sel]) banderin(x, y, h, RELV[sel]); if (md) medalla(x, y, h); }); }
+  if (nv) { const M = nocheviejaEn(sel); dibujaEn(nv, 66, 50, () => { const { x, y, h } = encuadre(M, ORO[sel], 66, 50, 28, nvDib(sel, e), md, RELV[sel]); adorno(x, y, h, e, M, false, NIV[sel]); casa(x, y, h, e, ORO[sel], TUMBA[sel], sel); adorno(x, y, h, e, M, true, NIV[sel]); if (RELV[sel]) banderin(x, y, h, RELV[sel]); if (md) medalla(x, y, h); }); }
+  for (const m of document.querySelectorAll('#f-tuneo canvas[data-tb]')) tbMini(m, +m.dataset.tb, TUMBA[sel] ? sel : -1, 64, 54);   // los niveles de tumba (si ha caído), dorados o de diamante si lo es
   for (const b of document.querySelectorAll('#f-tuneo .cosa')) { const k = b.dataset.k, M = conCosa(null, k);
     dibujaEn(b.querySelector('canvas'), 56, 46, () => { const { x, y, h } = encuadre(M, 0, 56, 46, 30); adorno(x, y, h, 0, M, false); casa(x, y, h, 0, 0); adorno(x, y, h, 0, M, true); }); }
 }
@@ -2765,7 +2911,7 @@ function dibujaPostal(c, i, ancho, fmt) {     // pinta la postal en el lienzo c 
     loma(); g.lineWidth = 6; g.strokeStyle = TINTA; g.stroke();
     // la casita, como en el mapa: nivel, oro o diamante, color del tejado y tuneos (o su tumba, o sus ruinas)
     const L = LOOK[i], o = ORO[i], nv = NIV[i];
-    const md = LIDER.has(i), E = encuadre(L, o, AN, Math.max(80, suelo - hueco + 8), alta ? 290 : 236, es !== 2 ? nv : -1, md), h = E.h, hx = M + E.x, hy = suelo - h * 0.5;
+    const md = LIDER.has(i), E = encuadre(L, o, AN, Math.max(80, suelo - hueco + 8), alta ? 290 : 236, nvDib(i, es), md), h = E.h, hx = M + E.x, hy = suelo - h * 0.5;
     if (L) adorno(hx, hy, h, es, L, false, nv); casa(hx, hy, h, es, o, TUMBA[i], i); if (L) adorno(hx, hy, h, es, L, true, nv); if (RELV[i]) banderin(hx, hy, h, RELV[i]); if (md) medalla(hx, hy, h);
     copos(24, hueco - 30, suelo - 10, 3, 7);
     // cabecera: el logo y el juego
@@ -2906,7 +3052,7 @@ function p3Ficha(t, e) {                       // el bloque de la ficha: cerrado
 }
 function casitaP3(c, i, ver) {                 // la casita de uno de tus pueblos: como está en el mapa y, mientras se elige, cómo le quedaría lo elegido
   const e = EST[i], md = LIDER.has(i), o = ver === 'oro' ? Math.max(ORO[i] || 0, 1) : ORO[i], M = ver === 'navidad' && e !== 2 ? navidadEn(i) : LOOK[i], tb = TUMBA[i] || (e === 2 && o ? 1 : 0);
-  dibujaEn(c, 66, 50, () => { const { x, y, h } = encuadre(M, o, 66, 50, 26, e !== 2 ? NIV[i] : -1, md, RELV[i]); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, tb, i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (RELV[i]) banderin(x, y, h, RELV[i]); if (md) medalla(x, y, h); });
+  dibujaEn(c, 66, 50, () => { const { x, y, h } = encuadre(M, o, 66, 50, 26, nvDib(i, e), md, RELV[i]); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, tb, i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (RELV[i]) banderin(x, y, h, RELV[i]); if (md) medalla(x, y, h); });
 }
 function pintaP3() {                           // la miniatura (cerrado: su casita tal y como está, entre dos casitas por elegir) o las casitas de la lista (abierto)
   const m = $('f-p3mini');
@@ -2914,7 +3060,7 @@ function pintaP3() {                           // la miniatura (cerrado: su casi
     dibujaEn(m, 120, 66, () => {
       for (const x of [19, 101]) { casa(x, 48, 17, 1, 0, 0); cx.fillStyle = '#ffd43b'; cx.strokeStyle = TINTA; cx.lineWidth = 1.6; cx.beginPath(); cx.arc(x + 9, 30, 6.2, 0, 6.3); cx.fill(); cx.stroke();
         cx.beginPath(); cx.moveTo(x + 9, 26.8); cx.lineTo(x + 9, 33.2); cx.moveTo(x + 5.8, 30); cx.lineTo(x + 12.2, 30); cx.lineWidth = 1.9; cx.stroke(); }
-      const E = encuadre(L, o, 70, 62, 30, e !== 2 ? NIV[i] : -1, md), x = E.x + 25, y = E.y + 2;
+      const E = encuadre(L, o, 70, 62, 30, nvDib(i, e), md), x = E.x + 25, y = E.y + 2;
       if (L) adorno(x, y, E.h, e, L, false, NIV[i]); casa(x, y, E.h, e, o, TUMBA[i], i); if (L) adorno(x, y, E.h, e, L, true, NIV[i]); if (RELV[i]) banderin(x, y, E.h, RELV[i]); if (md) medalla(x, y, E.h); });
   }
   for (const c of document.querySelectorAll('#f-p3-caja .p3-casa')) casitaP3(c, +c.dataset.i, pueblos3 ? p3Que : '');
@@ -3003,7 +3149,7 @@ function rvCasita(c, i, ver) {                 // una casita del bloque: como es
   const M = ver === 'flores' ? Object.assign({ cabeza: '' }, LOOK[i] || {}, { flores: ((LOOK[i] && LOOK[i].flores) || 0) + 1 }) : LOOK[i];
   const o = ver === 'oro' ? (ORO[i] || 0) + 1 : ORO[i], tb = TUMBA[i] || (e === 2 && (o || ver === 'flores') ? 1 : 0);
   const rv = ver === 'oro' ? RELV[i] + ((JUEGO.relevos.get(PUEBLOS[i].c) || new Map()).has(caido) ? 0 : 1) : RELV[i];
-  dibujaEn(c, 66, 50, () => { const { x, y, h } = encuadre(M, o, 66, 50, 26, e !== 2 ? NIV[i] : -1, md, rv); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, tb, i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (rv) banderin(x, y, h, rv); if (md) medalla(x, y, h); });
+  dibujaEn(c, 66, 50, () => { const { x, y, h } = encuadre(M, o, 66, 50, 26, nvDib(i, e), md, rv); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, tb, i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (rv) banderin(x, y, h, rv); if (md) medalla(x, y, h); });
 }
 function pintaRv() {                            // la miniatura (cerrado: su tumba con flores, una flecha y una casita en pie con el banderín) o las casitas del bloque abierto
   const m = $('f-rvmini');
@@ -3263,12 +3409,12 @@ function ccFicha(t, e) {                        // el bloque de la ficha: cerrad
 }
 function ccCasita(c, i, w, h) {                 // una casita tal y como está en el mapa (nivel, oro, tuneos, tumba o ruinas, banderín y medalla)
   const e = EST[i], md = LIDER.has(i), L = LOOK[i], o = ORO[i];
-  dibujaEn(c, w, h, () => { const E = encuadre(L, o, w, h, h * 0.52, e !== 2 ? NIV[i] : -1, md, RELV[i]); if (L) adorno(E.x, E.y, E.h, e, L, false, NIV[i]); casa(E.x, E.y, E.h, e, o, TUMBA[i], i); if (L) adorno(E.x, E.y, E.h, e, L, true, NIV[i]); if (RELV[i]) banderin(E.x, E.y, E.h, RELV[i]); if (md) medalla(E.x, E.y, E.h); });
+  dibujaEn(c, w, h, () => { const E = encuadre(L, o, w, h, h * 0.52, nvDib(i, e), md, RELV[i]); if (L) adorno(E.x, E.y, E.h, e, L, false, NIV[i]); casa(E.x, E.y, E.h, e, o, TUMBA[i], i); if (L) adorno(E.x, E.y, E.h, e, L, true, NIV[i]); if (RELV[i]) banderin(E.x, E.y, E.h, RELV[i]); if (md) medalla(E.x, E.y, E.h); });
 }
 function pintaCc() {                            // la miniatura (cerrado: su casita, el VS y la del rival) y las casitas del bloque abierto; con el rival elegido, la imagen para compartir
   const m = $('f-ccmini');
   if (m && sel >= 0) { const i = sel, e = EST[i], L = LOOK[i], o = ORO[i];
-    dibujaEn(m, 120, 66, () => { const E = encuadre(L, o, 54, 64, 27, e !== 2 ? NIV[i] : -1, false);
+    dibujaEn(m, 120, 66, () => { const E = encuadre(L, o, 54, 64, 27, nvDib(i, e), false);
       if (L) adorno(E.x + 2, E.y + 1, E.h, e, L, false, NIV[i]); casa(E.x + 2, E.y + 1, E.h, e, o, TUMBA[i], i); if (L) adorno(E.x + 2, E.y + 1, E.h, e, L, true, NIV[i]);
       casa(97, 41, 21, 0, 0, 0); rotulo('VS', 64, 34, '900 17px Montserrat, sans-serif', '#ffd43b', TINTA); }); }
   for (const c of document.querySelectorAll('#f-cc-caja .p3-casa')) ccCasita(c, +c.dataset.i, 66, 50);
@@ -3361,7 +3507,7 @@ function ccImagen(a, b, de) {                   // la imagen del reto (1080 × 1
       const pv = donde(X.t), pvs = Math.min(27, Math.floor(27 * 380 / pMide(pv, 27, 800))); pT(pv, xc, sy + sh + 42, pvs, 800, TINTA);
       const i = X.i, es = EST[i], L = LOOK[i], o = ORO[i], nv = NIV[i], md = LIDER.has(i), pie = A1 - 100, top = sy + sh + 62;
       g.fillStyle = 'rgba(11,23,54,.18)'; g.beginPath(); g.ellipse(xc, pie + 8, 170, 26, 0, 0, 6.3); g.fill();
-      const E = encuadre(L, o, 380, Math.max(80, pie - top + 20), 150, es !== 2 ? nv : -1, md, RELV[i]), hh = E.h, hx = xc - 190 + E.x, hy = pie - hh * 0.5;
+      const E = encuadre(L, o, 380, Math.max(80, pie - top + 20), 150, nvDib(i, es), md, RELV[i]), hh = E.h, hx = xc - 190 + E.x, hy = pie - hh * 0.5;
       if (L) adorno(hx, hy, hh, es, L, false, nv); casa(hx, hy, hh, es, o, TUMBA[i], i); if (L) adorno(hx, hy, hh, es, L, true, nv); if (RELV[i]) banderin(hx, hy, hh, RELV[i]); if (md) medalla(hx, hy, hh);
       const st = (X.gana ? '¡Ha ganado!' : X.cae ? 'Cayó el día ' + X.cae : 'En pie').toLocaleUpperCase('es'), ss = 30, pw = pMide(st, ss, 900) + 56, ph = 56, px = xc - pw / 2, py = A1 - 76;
       g.fillStyle = TINTA; caja(px, py + 5, pw, ph, 28); g.fill(); g.fillStyle = X.gana ? '#ffc526' : X.cae ? TINTA : '#19c592'; caja(px, py, pw, ph, 28); g.fill(); g.lineWidth = 5; g.strokeStyle = X.cae ? '#ffffff' : TINTA; g.stroke();
@@ -3651,7 +3797,7 @@ function elige(i, desde) {
   if (quiere === 'minijuego') { q.blur(); const r = mjPend; mjPend = 0; mjAbre(i, r); }      // el minijuego con este pueblo (r: el reto, si viene de un enlace de reto)
   else if (quiere === 'packNochevieja' && JUEGO.pago.packNochevieja && vale) { q.blur(); if (cae) { const P = $('nv-pista'); P.textContent = t.n + ' ya ha caído: el pack Nochevieja es para los pueblos que siguen en pie. Escribe otro y elígelo en la lista.'; P.hidden = false; pendiente = 'packNochevieja'; } else abreNv(); }
   else if (pagoModo) { q.blur(); abrePago(); }
-  else if (tunea) { q.blur(); abreTuneo(); }
+  else if (tunea || quiere === 'tumba') { q.blur(); abreTuneo(); }   // #tumba-…: el bloque de su casita o su tumba, con los niveles de tumba si ha caído
   else if (postal) { q.blur(); abrePostal(); }
   else if (pueblos3) { q.blur(); abreP3(); }
   else if (relevo) { q.blur(); abreRv(); }
@@ -4478,7 +4624,7 @@ function advFin(A) {                             // el resultado: el pueblo, su 
     + '<p class="adv-letra">Juego gratis: no tiene premios ni cambia nada del sorteo. Tus intentos y tu racha se guardan solo en este navegador.</p>';
 }
 function advCasa() {                             // la casita del pueblo del día, tal y como está en el mapa
-  const c = $('adv-casa'), A = AD; if (!c || !A) return; const i = A.i, e = EST[i] || 0, L = LOOK[i], o = ORO[i], md = LIDER.has(i), nv = e !== 2 ? NIV[i] : -1;
+  const c = $('adv-casa'), A = AD; if (!c || !A) return; const i = A.i, e = EST[i] || 0, L = LOOK[i], o = ORO[i], md = LIDER.has(i), nv = nvDib(i, e);
   dibujaEn(c, 150, 104, () => { const E = encuadre(L, o, 150, 104, 46, nv, md, RELV[i]); if (L) adorno(E.x, E.y, E.h, e, L, false, NIV[i]); casa(E.x, E.y, E.h, e, o, TUMBA[i], i); if (L) adorno(E.x, E.y, E.h, e, L, true, NIV[i]); if (RELV[i]) banderin(E.x, E.y, E.h, RELV[i]); if (md) medalla(E.x, E.y, E.h); });
 }
 function advMapa() {                             // España con los intentos (de colores, según lo cerca que estaban) y, al acabar, la casita del pueblo del día
@@ -4651,6 +4797,8 @@ function leeHash() {
     if (i != null && (!o || IDX.has(o) || ALDEAS !== 'cargando')) { ccPara = o; ccAbreEn(i); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], cc: true, cco: o }; }
   else if (h === 'cara') { ccPara = ''; pideCc(false); }
   else if (h === 'adivina') { if (!AD) advAbre(); }                                    // «El pueblo del día»
+  else if ((m = /^tumba-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tumba'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tumba: true }; }   // la tumba de un pueblo (niveles de tumba, desde el 14-12)
+  else if (h === 'tumbas') { const S = $('tumbas'); if (S) setTimeout(() => S.scrollIntoView({ block: 'start', behavior: 'auto' }), 80); }   // la caja «Niveles de tumba» del ranking
   else if ((m = /^ranking-(\d{2})$/.exec(h))) { const k = PROV.findIndex((p) => p.id === m[1]); if (k >= 0) verProv(k); }   // enlace directo al ranking de una provincia (código INE: #ranking-49 es Zamora)
   else if ((m = /^demo-(inscripcion|cerrado|listo|jugando|final)$/.exec(h))) demo(m[1]);
 }

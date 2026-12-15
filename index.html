@@ -477,8 +477,8 @@ a.rkp{font-weight:800;text-underline-offset:3px}
 .cta-apoya{margin-top:18px;max-width:520px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 16px 16px 22px;border-radius:22px;background:linear-gradient(135deg,#ffd43b,#ff9f1c);color:#0b1736;border:4px solid #0b1736;box-shadow:0 7px 0 #0b1736,0 18px 40px rgba(255,159,28,.45);font-weight:900;font-size:21px;line-height:1.15;text-align:left;text-decoration:none;animation:latido 1.8s ease-in-out infinite}
 .cta-apoya .cta-t b{display:block;font-size:27px;letter-spacing:-.01em}
 .cta-apoya .cta-t small{display:block;margin-top:4px;font-size:16px;font-weight:700}
-.cta-apoya .precio{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:#ff2e4d;color:#fff;border:4px solid #0b1736;font-size:15px;font-weight:800;transform:rotate(-8deg)}
-.cta-apoya .precio b{font-size:34px;line-height:1}
+.cta-apoya .precio,.cta-muro .precio{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:#ff2e4d;color:#fff;border:4px solid #0b1736;font-size:15px;font-weight:800;transform:rotate(-8deg)}
+.cta-apoya .precio b,.cta-muro .precio b{font-size:34px;line-height:1}
 @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.cta-apoya{animation:none}}
 .disco.combo{border-color:var(--oro)}
@@ -938,12 +938,22 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 .cas.honor{background:linear-gradient(160deg,#ff6b7d,var(--tejado));color:#fff}.cas.honor .cas-niv{background:var(--sol);color:var(--tinta)}
 .cas-motivo{margin:10px 0 0;font-size:13.5px;font-weight:800;line-height:1.3}
 .muro .nota{margin-top:26px;font-size:14px;opacity:.85}
-.cta-muro{position:relative;margin-top:16px;max-width:520px;width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 18px;border-radius:18px;background:var(--tinta);color:#fff;text-decoration:none;border:4px solid var(--sol);box-shadow:0 6px 0 var(--sol)}
-.cta-muro-t b{display:block;font-size:22px;font-weight:900;color:var(--sol);line-height:1.1}
-.cta-muro-t small{display:block;margin-top:3px;font-size:14.5px;font-weight:700;line-height:1.3}
+.cta-muro{position:relative;margin-top:24px;max-width:520px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 16px 16px 22px;border-radius:22px;background:linear-gradient(135deg,#8cf0ff,#19b3df);color:var(--tinta);text-decoration:none;text-align:left;border:4px solid var(--tinta);box-shadow:0 7px 0 var(--tinta),0 18px 40px rgba(25,179,223,.45);animation:latido 1.8s ease-in-out infinite}
+.cta-muro-t b{display:block;font-size:27px;font-weight:900;line-height:1.1;letter-spacing:-.01em}
+.cta-muro-t small{display:block;margin-top:4px;font-size:16px;font-weight:700;line-height:1.3}
 .cta-muro-new{position:absolute;top:-13px;left:16px;background:var(--tejado);color:#fff;font-weight:900;font-size:12px;letter-spacing:.1em;padding:3px 10px;border-radius:999px;border:2px solid #fff}
-.cta-muro-fl{flex:none;font-size:30px;margin-left:auto}
-.cta-muro:active{transform:translateY(3px);box-shadow:0 3px 0 var(--sol)}
+.cta-muro .precio b{font-size:31px}
+@media (max-width:379px){.cta-muro .precio{width:86px;height:86px}.cta-muro .precio b{font-size:27px}.cta-muro-t b{font-size:23px}.cta-muro-t small{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.cta-muro{animation:none}}
+/* «¿Tu pueblo ya ha caído?» (desde el 16-12): para los que ya no tienen pueblo en pie, el relevo y las flores a la vista */
+.cta-caido{margin-top:16px;max-width:520px;width:100%;padding:14px 16px 16px 18px;border-radius:18px;background:var(--carton);color:var(--tinta);border:4px solid var(--tinta);box-shadow:0 6px 0 var(--tinta)}
+.cai-t b{display:block;font-size:22px;font-weight:900;line-height:1.1}
+.cai-t small{display:block;margin-top:3px;font-size:15px;font-weight:700;line-height:1.3}
+.cai-bot{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cai-b{flex:1 1 190px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:8px 12px 8px 14px;border:3px solid var(--tinta);border-radius:14px;background:#c9f5e6;color:var(--tinta);font:inherit;font-weight:900;font-size:16px;line-height:1.15;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--tinta)}
+.cai-b.flor{background:#ff9cc2}
+.cai-b span{flex:none;font-weight:800;font-size:14px;background:#fff;border:2px solid var(--tinta);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.cai-b:active{transform:translateY(2px);box-shadow:0 2px 0 var(--tinta)}
 .muro-top{display:grid;gap:26px;align-items:center}
 @media (min-width:900px){.muro-top{grid-template-columns:1fr 380px}}
 .muro-ej{max-width:380px;margin:8px auto 0;width:100%}
@@ -1000,7 +1010,8 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <h1 class="titulo"><span class="t1">El último</span> <span class="t2">pueblo en pie</span></h1>
       <p class="entrada" id="entrada">Comenta tu pueblo y tu provincia. Cada día caen catástrofes sobre España y el último pueblo que quede en pie gana.</p>
       <a class="cta-apoya" href="#apoya"><span class="cta-t"><b>¡Ayuda a tu pueblo!</b><small>Tunéalo, hazlo de oro o sal en el <span style="white-space:nowrap">episodio&nbsp;👉</span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
-      <a class="cta-muro" href="#muro"><span class="cta-muro-new">NUEVO · EL MURO DE LQP</span><span class="cta-muro-t"><b>¿Quieres tu nombre en la web?</b><small>Apoya al canal con lo que quieras y presume de casilla: con tu nombre, tu mensaje y tus pegatinas</small></span><span class="cta-muro-fl" aria-hidden="true">👉</span></a>
+      <div class="cta-caido" id="cta-caido" hidden><p class="cai-t"><b id="cai-t">¿Tu pueblo ya ha caído?</b><small>Pásale el relevo o déjale flores</small></p><div class="cai-bot"><button type="button" class="cai-b" data-caido="relevo">Pásale el relevo<span id="cai-p-relevo">4&nbsp;€</span></button><button type="button" class="cai-b flor" data-caido="flores">Déjale flores<span id="cai-p-flores">1&nbsp;€</span></button></div></div>
+      <a class="cta-muro" href="#muro"><span class="cta-muro-new">NUEVO · EL MURO DE LQP</span><span class="cta-muro-t"><b>¿Quieres tu nombre en la web?</b><small>Apoya al canal y presume de casilla: con tu nombre, tu mensaje y tus pegatinas</small></span><span class="precio">¡desde<b>1&nbsp;€!</b></span></a>
     </div>
 
     <div class="panel" id="panel">
@@ -1043,6 +1054,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <p class="postal-pista" id="p3-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Para tus pueblos», eliges los otros dos.</p>
       <button type="button" class="postal-cta rv-cta" id="rv-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 22.5V2.2" fill="none" stroke="#0b1736" stroke-width="2.2" stroke-linecap="round"/><path d="M6.7 3.3h13.6l-3.5 4.5 3.5 4.5H6.7z" fill="#19c592" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="rv-cta-t">Tu pueblo ha caído: pásale el relevo</span><small>A un pueblo que siga en pie: flores para el tuyo y el banderín del relevo en la casita del otro.</small></span></button>
       <p class="postal-pista" id="nv-pista" hidden>Escribe tu pueblo y elígelo en la lista: su pack Nochevieja sale en la tienda de su casita.</p>
+      <p class="postal-pista" id="fl-pista" hidden>Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «Déjale flores».</p>
       <p class="postal-pista" id="rv-pista" hidden>Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «El relevo».</p>
     </form>
 
@@ -1311,7 +1323,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     <h2 id="muro-t">¿Quieres tu nombre en la web?</h2>
     <p class="sub">Si te gustan los vídeos, apóyame con lo que quieras, desde 1&nbsp;€, y presume de casilla en este muro: con tu nombre, tu mensaje y tus pegatinas. Cuanto más pongas, más sube de nivel… y más arriba sales en el top.</p>
     <div class="muro-acc">
-      <a class="boton" id="muro-nueva" href="https://buy.stripe.com/3cIdR122h6Tbd1Nfc5dnW0q?client_reference_id=MEC-nueva">¡Quiero mi casilla!</a>
+      <a class="boton" id="muro-nueva" href="#muro" data-pago-muro="nueva" data-ref="MEC-nueva">¡Quiero mi casilla!</a>
       <small>Desde 1&nbsp;€: la cantidad la pones tú</small>
     </div>
     <ol class="muro-niv" aria-label="Niveles de las casillas">
@@ -3201,6 +3213,20 @@ function pideRv(enfoca) {                       // «El relevo» sin pueblo: el 
   P.textContent = o != null ? 'Escribe tu pueblo (el que ha caído) y elígelo en la lista: se abre el relevo para ' + PUEBLOS[o].n + '.' : 'Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «El relevo».';
   P.hidden = false; scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
 }
+function pideFl(enfoca) {                       // «Déjale flores» sin pueblo: el que se mira o el guardado, si han caído (su ficha, en el botón de las flores); si no, al buscador
+  if (!JUEGO || !JUEGO.pago.flores) return;
+  for (const g of [sel, IDX.get(guardado.lee())]) if (g != null && g >= 0 && estado(PUEBLOS[g].c) === 'eliminado') { pendiente = 'flores'; elige(g, 'mio'); return; }
+  pendiente = 'flores'; $('fl-pista').textContent = 'Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «Déjale flores».'; $('fl-pista').hidden = false;
+  scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
+}
+function pintaCaido() {                         // arriba (desde el 16-12): «¿Tu pueblo ya ha caído? Pásale el relevo o déjale flores» para los que ya no tienen pueblo en pie
+  const B = $('cta-caido'), J = JUEGO, rv = !!(J && J.pago.relevo), fl = !!(J && J.pago.flores), g = J ? IDX.get(guardado.lee()) : null, e = g != null ? estado(PUEBLOS[g].c) : '';
+  const on = !!J && fase() === 'jugando' && (rv || fl) && e !== 'enpie';   // con un pueblo guardado que sigue en pie, no (para ese está «¡Ayuda a tu pueblo!»)
+  B.hidden = !on; if (!on) return;
+  B.querySelector('[data-caido="relevo"]').hidden = !rv; B.querySelector('[data-caido="flores"]').hidden = !fl;
+  $('cai-p-relevo').textContent = PRECIO.relevo + '\u00a0€'; $('cai-p-flores').textContent = PRECIO.flores + '\u00a0€';
+  $('cai-t').textContent = e === 'eliminado' ? PUEBLOS[g].n + ' ha caído' : '¿Tu pueblo ya ha caído?';
+}
 function pintaRvCta() {                         // bajo el buscador: si tu pueblo guardado ha caído, «pásale el relevo»
   const b = $('rv-cta'), g = IDX.get(guardado.lee()), ok = g != null && !!JUEGO.pago.relevo && estado(PUEBLOS[g].c) === 'eliminado';
   b.hidden = !ok; if (ok) $('rv-cta-t').textContent = PUEBLOS[g].n + ' ha caído: pásale el relevo';
@@ -3568,7 +3594,7 @@ document.addEventListener('click', (ev) => { const L = $('f-cc-ops'); if (L && !
 
 function pintaFicha(conGolpe) {
   const F = $('ficha'), S = $('sello');
-  pintaApoya(); pintaRvCta(); pintaPapCta(); pintaCcCta();
+  pintaApoya(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta();
   $('pista').innerHTML = sel < 0 ? (TOTAL ? '<b>' + miles(TOTAL) + '</b> pueblos, aldeas y parroquias, una casita cada uno. Toca el mapa o escribe el tuyo.' : 'Todos los pueblos de España, una casita cada uno. Toca el mapa o escribe el tuyo.') : 'Toca otra casita para ver cómo va ese pueblo.';
   encajaPista();
   if (sel < 0) { F.hidden = true; S.hidden = true; mono('abajo'); return; }
@@ -3690,7 +3716,7 @@ $('ficha').addEventListener('click', async (ev) => {
     const mio = guardado.lee() === t.c;
     if (!guardado.pon(mio ? null : t.c)) { aviso('Este navegador no deja guardar datos. Usa «' + $('f-compartir').textContent + '» y guarda el enlace.'); return; }
     b.textContent = mio ? 'Guardar como mi pueblo' : 'Dejar de guardarlo';
-    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles(); pintaRvCta(); pintaPapCta(); pintaCcCta();
+    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta();
   } else if (b.id === 'f-mj') mjAbre(sel, 0);
   else if (b.id === 'f-postal') { postal = true; pintaFicha(false); abrePostal(); }
   else if (b.id === 'f-postal-cerrar') { postal = false; pintaFicha(false); if ($('f-postal')) $('f-postal').focus({ preventScroll: true }); }
@@ -3747,6 +3773,10 @@ for (const b of document.querySelectorAll('.ir-pago')) b.addEventListener('click
   scrollTo({ top: $('buscar').getBoundingClientRect().top + scrollY - 10, behavior: CALMA ? 'auto' : 'smooth' }); q.focus({ preventScroll: true });
   if (sel >= 0) abreLista(busca(q.value));                                                       // el que se estaba mirando sale el primero: un toque si es el suyo, o escribe otro
 });
+document.querySelectorAll('[data-caido]').forEach((b) => b.addEventListener('click', () => {   // «¿Tu pueblo ya ha caído?»: el relevo y las flores
+  if (!JUEGO || !JUEGO.pago[b.dataset.caido]) return;
+  if (b.dataset.caido === 'relevo') { rvPara = ''; pideRv(true); } else pideFl(true);
+}));
 const vaBuscar = () => { scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); q.focus({ preventScroll: true }); };
 $('postal-cta').addEventListener('click', () => {              // «Haz la postal de Navidad»: la del pueblo que se mira, la del guardado o, si no hay, al buscador
   if (!JUEGO) return;
@@ -3780,6 +3810,9 @@ function elige(i, desde) {
   pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'packNochevieja' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'pancarta' && quiere !== 'color' && quiere !== 'oroPueblos' && quiere !== 'relevo' && quiere !== 'honor' && JUEGO.pago[quiere] && vale ? quiere : '';
   const rvp = rvPara, cae = estado(t.c) === 'eliminado'; rvPara = '';                 // «El relevo»: solo desde un pueblo caído (rvp: a quién, si venía en el enlace)
   relevo = quiere === 'relevo' && cae && !!JUEGO.pago.relevo; rvOtro = relevo && rvp && rvp !== t.c && rvVale(rvp) ? rvp : ''; $('rv-pista').hidden = true;
+  $('fl-pista').hidden = true;                                                     // «Déjale flores» (desde el 16-12): si ha caído, a su botón; si no, una pista y el siguiente que elija
+  if (quiere === 'flores' && JUEGO.pago.flores) { if (cae) requestAnimationFrame(() => { const f = $('f-fpagar'); if (f) { f.scrollIntoView({ block: 'center', behavior: CALMA ? 'auto' : 'smooth' }); f.focus({ preventScroll: true }); } });
+    else { const P = $('fl-pista'); P.textContent = t.n + (vale ? ' sigue en pie' : ' no juega') + ': las flores son para los pueblos que han caído. Escribe el tuyo y elígelo en la lista.'; P.hidden = false; pendiente = 'flores'; } }
   if (quiere === 'relevo' && !cae && JUEGO.pago.relevo) { const P = $('rv-pista'); P.textContent = t.n + (vale ? ' sigue en pie' : ' no juega') + ': el relevo se pasa desde un pueblo que ha caído. Escribe el tuyo y elígelo en la lista.'; P.hidden = false; pendiente = 'relevo'; rvPara = rvp; }   // el siguiente que elija, también
   tunea = (quiere === 'tuneo' || quiere === 'packNavidad' || quiere === 'combo' || quiere === 'color' || quiere === 'honor') && !!JUEGO.pago.tuneo && vale; tuneoCosa = ''; cesta = [];
   tuneoPack = conCombo(quiere) && JUEGO.pago[quiere] && estado(t.c) !== 'eliminado' ? quiere : '1';   // el combo y el pueblo de honor, solo para los que siguen en pie
@@ -4790,6 +4823,7 @@ function leeHash() {
     if (i != null) { if (JUEGO.pago.relevo && estado(PUEBLOS[i].c) === 'eliminado') rvAbreEn(i); else { pendiente = 'relevo'; elige(i, 'hash'); } } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], rv: true, rvo: m[2] || '' }; }
   else if ((m = /^relevo-a-(\d{5}|\d{11})$/.exec(h))) { rvPara = m[1]; pideRv(false); }       // «pásale el relevo a…»: falta saber cuál es el pueblo caído
   else if (h === 'relevo') { rvPara = ''; pideRv(false); }
+  else if (h === 'flores') pideFl(false);                                          // «Déjale flores» (desde el 16-12)
   else if ((m = /^papeletas-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]);       // «Papeletas gratis» de un pueblo (el enlace de «Pide likes por WhatsApp»)
     if (i != null) { if (papVale(PUEBLOS[i], estado(PUEBLOS[i].c))) papAbreEn(i); else { pendiente = 'papeletas'; elige(i, 'hash'); } } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], pap: true }; }
   else if (h === 'papeletas') pidePap(false);
@@ -4819,7 +4853,10 @@ $('car-ant').addEventListener('click', () => corre(-1)); $('car-sig').addEventLi
 car.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') { ev.preventDefault(); corre(1); } else if (ev.key === 'ArrowLeft') { ev.preventDefault(); corre(-1); } });
 
 /* ---------- el muro de LQP (desde el 13-12): casillas con nombre, mensaje, nivel y pegatinas (data/cobros.json «muro», sin importes) */
-const MURO_FRASE = 'https://buy.stripe.com/14A8wHdKZa5n7Ht7JDdnW0w', MURO_NUEVA = 'https://buy.stripe.com/3cIdR122h6Tbd1Nfc5dnW0q', MURO_MEJORA = 'https://buy.stripe.com/fZu28j8qFb9r6DpaVPdnW0r', MURO_PEGA = 'https://buy.stripe.com/dRmcMX9uJ3GZaTF2pjdnW0s';
+// Sus enlaces de pago NO van escritos en la página (desde el 16-12): había robots que seguían el «¡Quiero mi casilla!» y abrían páginas de pago a horas raras
+// (33 de las 43 del 14 y el 15). Aquí solo va el final de cada enlace; la dirección entera, con su client_reference_id de siempre, se arma al pulsar (muroPaga).
+const MURO_PAGO = { frase: '14A8wHdKZa5n7Ht7JDdnW0w', nueva: '3cIdR122h6Tbd1Nfc5dnW0q', mejora: 'fZu28j8qFb9r6DpaVPdnW0r', pega: 'dRmcMX9uJ3GZaTF2pjdnW0s' };
+const muroPaga = (k, ref) => { const id = MURO_PAGO[k]; if (id && ref) location.assign('https://' + ['buy', 'stripe', 'com'].join('.') + '/' + id + '?client_reference_id=' + encodeURIComponent(ref)); };
 const PEGAS = [['corona', '👑', 'Corona'], ['arbol', '🎄', 'Árbol de Navidad'], ['gafas', '😎', 'Gafas de sol'], ['fuego', '🔥', 'Fuego'], ['estrella', '⭐', 'Estrella'], ['corazon', '❤️', 'Corazón'], ['cohete', '🚀', 'Cohete'], ['trofeo', '🏆', 'Trofeo']];
 const NIVM = ['Básica', 'Bronce', 'Plata', 'Oro', 'Leyenda'], MESES_M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 let MURO = null, muroVista = 'top', muroTope = 24;
@@ -4834,7 +4871,7 @@ function casMuro(M, i, k, pos, vista) {    // una casilla del muro; las de honor
     : `<div class="cas-bar" aria-hidden="true"><i style="width:${pc.toFixed(0)}%"></i></div><p class="cas-falta">${sube ? `Le ${sube - pt === 1 ? 'falta 1 punto' : 'faltan ' + fmtP(sube - pt) + ' puntos'} para ${NIVM[nv + 1]}` : 'Nivel máximo'}</p>`;
   return `<li class="cas ${c.rg ? 'honor' : 'nv' + nv}">${pos ? `<span class="cas-pos${k < 3 ? ' med' + (k + 1) : ''}" aria-label="Puesto ${k + 1}">${k + 1}</span>` : ''}${pg ? `<span class="cas-pegas" role="img" aria-label="Pegatinas">${pg}</span>` : ''}<div class="cas-cab">${cab}</div>`
     + `${(c.f || []).length ? `<p class="cas-frase">${esc(c.f[c.f.length - 1])}</p>` : ''}<p class="cas-n">${esc(muroNom(c))}${c.rev ? '<small>Su nombre y su mensaje salen muy pronto</small>' : ''}</p>${c.m ? `<p class="cas-m">«${esc(c.m)}»</p>` : ''}`
-    + pie + `<div class="cas-bot"><a class="chip" href="${MURO_MEJORA}?client_reference_id=MEC-${encodeURIComponent(i)}">Mejorar</a><button type="button" class="chip" data-pega="${esc(i)}">Pegatina</button></div></li>`;
+    + pie + `<div class="cas-bot"><a class="chip" href="#muro" data-pago-muro="mejora" data-ref="MEC-${esc(i)}">Mejorar</a><button type="button" class="chip" data-pega="${esc(i)}">Pegatina</button></div></li>`;
 }
 function pintaMuro() {
   const M = MURO && MURO.c ? MURO : null, ids = M ? (M[muroVista] || []).filter((i) => M.c[i]) : [], pos = muroVista !== 'ultimos';
@@ -4844,7 +4881,7 @@ function pintaMuro() {
   // huecos libres: en el top, hasta el 3.º; en «Últimos», uno si no hay nadie (invitan a ponerse)
   const libres = muroVista === 'ultimos' ? (ids.length ? 0 : 1) : Math.max(0, 3 - ids.length);
   $('muro-lista').insertAdjacentHTML('beforeend', Array.from({ length: libres }, (_, j) => { const n = ids.length + j + 1;
-    return `<li class="cas libre">${pos ? `<span class="cas-pos${n <= 3 ? ' med' + n : ''}" aria-label="Puesto ${n}">${n}</span>` : ''}<p class="cas-n">${n === 1 ? '¿Quién será el primero?' : '¿Y aquí, tú?'}</p><p class="cas-m">${pos ? 'Este puesto está libre.' : 'El muro está esperando su primera casilla.'}</p><div class="cas-bot"><a class="chip" href="${MURO_NUEVA}?client_reference_id=MEC-nueva">Quiero mi casilla</a></div></li>`; }).join(''));
+    return `<li class="cas libre">${pos ? `<span class="cas-pos${n <= 3 ? ' med' + n : ''}" aria-label="Puesto ${n}">${n}</span>` : ''}<p class="cas-n">${n === 1 ? '¿Quién será el primero?' : '¿Y aquí, tú?'}</p><p class="cas-m">${pos ? 'Este puesto está libre.' : 'El muro está esperando su primera casilla.'}</p><div class="cas-bot"><a class="chip" href="#muro" data-pago-muro="nueva" data-ref="MEC-nueva">Quiero mi casilla</a></div></li>`; }).join(''));
   $('muro-vacio').hidden = true; $('muro-mas').hidden = ids.length <= muroTope;
   const hoy = new Date(), [a, m] = String((M && M.mes) || `${hoy.getFullYear()}-${hoy.getMonth() + 1}`).split('-');
   $('muro-cap').textContent = !ids.length && muroVista === 'ultimos' ? '' : muroVista === 'top' ? `Los que más han apoyado en ${MESES_M[(+m || 1) - 1]} de ${a}` : muroVista === 'historico' ? 'Los que más han apoyado desde el principio' : 'Las casillas con movimiento más reciente';
@@ -4857,11 +4894,14 @@ $('muro').addEventListener('click', (ev) => {     // «Pegatina» de cualquier c
   const b = ev.target.closest('[data-pega]'); if (!b || !MURO) return;
   const i = b.dataset.pega, c = MURO.c[i] || {}, tiene = new Set(c.d || []);
   $('muro-dlg-sub').textContent = `Para la casilla de ${muroNom(c)}. 1 € cada una, y también suma para subirla de nivel.`;
-  $('muro-pegas').innerHTML = PEGAS.map(([k, e, n]) => `<li><a href="${MURO_PEGA}?client_reference_id=PEG-${encodeURIComponent(i)}-${k}"><span aria-hidden="true">${e}</span><b>${n}<small>${tiene.has(k) ? 'Ya la tiene' : '1 €'}</small></b></a></li>`).join('')
-    + `<li class="pega-frase"><a href="${MURO_FRASE}?client_reference_id=PEF-${encodeURIComponent(i)}"><span aria-hidden="true">💬</span><b>Pegatina con tu frase<small>Escribe lo que quieras (hasta 25 letras) · 5 €, y suma 5 puntos</small></b></a></li>`;
+  $('muro-pegas').innerHTML = PEGAS.map(([k, e, n]) => `<li><a href="#muro" data-pago-muro="pega" data-ref="PEG-${esc(i)}-${k}"><span aria-hidden="true">${e}</span><b>${n}<small>${tiene.has(k) ? 'Ya la tiene' : '1 €'}</small></b></a></li>`).join('')
+    + `<li class="pega-frase"><a href="#muro" data-pago-muro="frase" data-ref="PEF-${esc(i)}"><span aria-hidden="true">💬</span><b>Pegatina con tu frase<small>Escribe lo que quieras (hasta 25 letras) · 5 €, y suma 5 puntos</small></b></a></li>`;
   const d = $('muro-dlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });
 $('muro-dlg-x').addEventListener('click', () => { const d = $('muro-dlg'); if (d.close) d.close(); else d.removeAttribute('open'); });
 $('muro-dlg').addEventListener('click', (ev) => { if (ev.target === ev.currentTarget && ev.currentTarget.close) ev.currentTarget.close(); });
+document.addEventListener('click', (ev) => {   // los pagos del muro (casilla nueva, «Mejorar», pegatinas y frase): la página de pago se abre al pulsar
+  const a = ev.target.closest('[data-pago-muro]'); if (!a) return; ev.preventDefault(); muroPaga(a.dataset.pagoMuro, a.dataset.ref);
+});
 
 /* ---------- arranque */
 const trae = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });

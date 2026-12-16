@@ -2424,6 +2424,15 @@
    "t": "ORO",
    "c": "37110",
    "n": 1
+  },
+  {
+   "h": "f9a469180ef0f0c449cee0a2",
+   "creado": 1797422151,
+   "t": "MEC",
+   "cas": "f9a469180e",
+   "nueva": true,
+   "cent": 300,
+   "revisar": true
   }
  ],
  "guia": {

@@ -1909,10 +1909,11 @@ function evParte(d) {                         // la línea pequeña de cada día
   const L = [], ev = d.evento, q = d.pique;
   if (ev && ev.codigo) { const n = esc(nomDe(ev.codigo, ev.nombre)), p = ev.papeletas ? ' (' + papT(ev.papeletas) + ')' : '';
     L.push(ev.tipo === 'milagro' ? 'Milagro: vuelve ' + n + p : ev.tipo === 'escudo' ? 'Escudo para ' + n + p + ' en el día ' + (d.dia + 1) : 'Fiesta en ' + n + p); }
-  if (d.escudo_usado && d.escudo_usado.salvado) L.push('¡El escudo salvó a ' + esc(nomDe(d.escudo_usado.codigo)) + '!');
+  if (d.escudo_usado && d.escudo_usado.salvado) L.push('¡El escudo salvó a ' + esc(nomDe(d.escudo_usado.codigo, d.escudo_usado.nombre)) + '!');
   if (q && q.a && q.b) L.push('Pique: ' + esc(nomDe(q.a, q.an)) + ' contra ' + esc(nomDe(q.b, q.bn)) + (q.gana === 'a' ? ' (gana ' + esc(nomDe(q.a, q.an)) + ')' : q.gana === 'b' ? ' (gana ' + esc(nomDe(q.b, q.bn)) + ')' : q.gana === 'empate' ? ' (empate)' : ''));
   const P = d.papeletas ? Object.entries(d.papeletas).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)) : [];
-  if (P.length) L.push('Papeletas: ' + P.map(([c, n]) => esc(nomDe(c)) + ' ' + miles(n)).join(' · '));
+  const NP = d.nombres_papeletas || {};       // las aldeas llegan con data/aldeas.json, después: cada día trae sus nombres (a_web.py, encargo 25)
+  if (P.length) L.push('Papeletas: ' + P.map(([c, n]) => esc(nomDe(c, NP[c])) + ' ' + miles(n)).join(' · '));
   return L.length ? '<small>' + L.join('<br>') + '</small>' : '';
 }
 function pintaPique() {
@@ -1927,7 +1928,7 @@ function pintaPique() {
   const prev = J.dias.length > 1 ? J.dias[J.dias.length - 2].pique : null, A = $('pq-ayer');
   A.hidden = !(prev && prev.gana);
   if (prev && prev.gana) A.textContent = 'Pique del día ' + (J.dias.length - 1) + ': ' + (prev.gana === 'empate' ? 'empate entre ' + nomDe(prev.a, prev.an) + ' y ' + nomDe(prev.b, prev.bn) + ' (copa de cartón para los dos).'
-    : 'ganó ' + nomDe(prev.gana === 'a' ? prev.a : prev.b) + ' contra ' + nomDe(prev.gana === 'a' ? prev.b : prev.a) + '.');
+    : 'ganó ' + nomDe(prev.gana === 'a' ? prev.a : prev.b, prev.gana === 'a' ? prev.an : prev.bn) + ' contra ' + nomDe(prev.gana === 'a' ? prev.b : prev.a, prev.gana === 'a' ? prev.bn : prev.an) + '.');
 }
 function eventosFicha(t) {                    // lo que le ha pasado a este pueblo con los eventos y los piques
   const J = JUEGO; if (!J.eventos) return '';
@@ -3513,7 +3514,7 @@ function papEjemplo(caido) {                    // un evento que se llevó un pu
 function papTabla(t, S) {                       // las papeletas del último día: las 10 primeras (y la de este pueblo, si va más abajo), con su barra
   const { d, P, tot } = S, max = P[0][1], k = P.findIndex((x) => x[0] === t.c);
   const fila = (x) => { const i = IDX.get(x[0]), u = i != null ? PUEBLOS[i] : null, cae = !!u && estado(u.c) === 'eliminado';
-    return `<li${x[0] === t.c ? ' class="tuyo"' : ''}><span class="pb-pos">${S.pos(x[1])}</span><span class="pb-n">${esc(nomDe(x[0]))}${u ? '<small>' + esc(donde(u)) + (cae ? ' · ha caído' : '') + '</small>' : ''}</span><b>${miles(x[1])}</b><i style="--w:${(x[1] / max).toFixed(3)}"></i></li>`; };
+    return `<li${x[0] === t.c ? ' class="tuyo"' : ''}><span class="pb-pos">${S.pos(x[1])}</span><span class="pb-n">${esc(nomDe(x[0], (d.nombres_papeletas || {})[x[0]]))}${u ? '<small>' + esc(donde(u)) + (cae ? ' · ha caído' : '') + '</small>' : ''}</span><b>${miles(x[1])}</b><i style="--w:${(x[1] / max).toFixed(3)}"></i></li>`; };
   const v = d.evento, ev = v && v.codigo ? ' ' + (v.tipo === 'milagro' ? 'Milagro: volvió ' : v.tipo === 'escudo' ? 'Escudo para ' : 'Fiesta en ') + '<b>' + esc(nomDe(v.codigo, v.nombre)) + '</b>'
     + (v.papeletas ? ' (' + papT(v.papeletas) + ')' : '') + (v.tipo === 'escudo' ? ', para el día ' + (d.dia + 1) : '') + '.' : '';
   return `<div class="pap-dia"><p class="pap-dia-t">Las papeletas del día ${d.dia}</p><p class="pap-dia-s">${papT(tot)} entre ${pueblos(P.length)}, de los comentarios del episodio del día ${d.dia - 1}.${ev}</p>`

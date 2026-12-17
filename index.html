@@ -1031,6 +1031,71 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 @media (max-width:679px){.cab nav a:nth-child(3){display:none}}
 @media (prefers-reduced-motion:no-preference){.cas.nv4{animation:leyenda 2.6s ease-in-out infinite alternate}}
 @keyframes leyenda{to{box-shadow:0 5px 0 var(--sol),0 0 0 7px rgba(255,212,59,.45),0 0 44px rgba(255,212,59,.8)}}
+/* ---------- encargo 24 (17-12): «apoyar» y el muro arriba y bien a la vista */
+.cab nav a.nav-apoya{background:linear-gradient(135deg,#ffd43b,#ff9f1c);color:var(--tinta);margin-left:4px;font-weight:900}
+.cab nav a.nav-apoya:hover{background:#fff}
+@media (max-width:379px){.cab nav a.nav-apoya,.cab nav a.nav-muro{margin-left:2px}}
+/* el destello que cruza la tarjeta de apoyar cada pocos segundos */
+.cta-apoya{position:relative;overflow:hidden}
+.cta-apoya::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:destello 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes destello{0%,58%{left:-40%}100%{left:130%}}
+.promesa{display:flex;flex-wrap:wrap;gap:7px 8px;margin-top:14px;max-width:520px}
+.promesa li{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 7px;border-radius:999px;background:#fff;color:var(--tinta);border:2px solid var(--tinta);box-shadow:0 3px 0 var(--tinta);font-size:14px;line-height:1.15}
+.promesa li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--cesped) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.6 9.4l2.9 2.9 6-6.3' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.promesa b{font-weight:900}
+@media (max-width:359px){.promesa li{font-size:13px;padding:4px 9px 4px 6px}}
+/* la tira «Los últimos que han aparecido» */
+.tira{margin-top:22px;max-width:520px;width:100%;border-radius:18px;background:var(--tinta);color:#fff;border:3px solid var(--tinta);box-shadow:0 6px 0 rgba(11,23,54,.45);overflow:hidden}
+.tira-cab{display:flex;align-items:center;gap:8px;padding:9px 14px 7px;font-weight:900;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--sol)}
+.tira-cab i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tejado);box-shadow:0 0 0 0 rgba(255,46,77,.7);animation:pulso 1.6s ease-out infinite}
+@keyframes pulso{to{box-shadow:0 0 0 10px rgba(255,46,77,0)}}
+.tira-vent{overflow:hidden;padding:0 0 11px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.tira-l{display:flex;gap:10px;width:max-content;padding:0 14px}
+.tira-l.mueve{animation:cinta var(--dur,30s) linear infinite}
+.tira:hover .tira-l,.tira:focus-within .tira-l{animation-play-state:paused}
+@keyframes cinta{to{transform:translateX(calc(-50% + 4px))}}   /* dos copias, el separador y 14 px de margen a cada lado: así empalma justo */
+.tira-l li{flex:none}
+.tira-l .tira-sep{width:0}
+.tira-l a,.tira-l button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 13px 6px 7px;border:2px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:600;font-size:14.5px;line-height:1.2;text-align:left;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tira-l a:hover,.tira-l button:hover{background:rgba(255,255,255,.18);border-color:var(--sol)}
+.tira-l b{font-weight:900;color:var(--sol)}
+.tira-l time{font-size:12.5px;font-weight:700;color:#c9c4ff}
+.tira-ico{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sol);color:var(--tinta);font-weight:900;font-size:15px;line-height:1}
+.tira-l a .tira-ico{background:var(--tejado);color:#fff}
+@media (prefers-reduced-motion:reduce){.cta-apoya::after{display:none}.tira-cab i{animation:none}.tira-vent{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+/* arriba de #apoya: así de fácil, desde 1 € */
+.ap-ya{position:relative;border:4px solid var(--tinta);border-radius:26px;padding:22px 18px 20px;background:radial-gradient(130% 90% at 100% 0,#ff9f1c 0,#ffd43b 52%,#fff3c4 100%);box-shadow:0 8px 0 var(--tinta)}
+.apoya .sec-in.ap-ya{padding:22px 18px 20px;margin-bottom:46px}
+.ap-ya-kick{display:inline-block;background:var(--tejado);color:#fff;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:2px solid var(--tinta);transform:rotate(-2deg)}
+.ap-ya-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.ap-ya-t{font-weight:900;font-size:clamp(27px,7.4vw,44px);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.ap-ya-t span{display:block;margin-top:6px;font-size:.62em;color:var(--tejado)}
+.ap-ya-precio{flex:none;display:flex;align-items:flex-start;justify-content:center;width:clamp(116px,32vw,170px);aspect-ratio:1;padding-top:clamp(14px,4.2vw,22px);border-radius:50%;background:var(--tejado);color:#fff;border:5px solid var(--tinta);box-shadow:0 6px 0 var(--tinta);transform:rotate(-8deg);animation:latido 1.8s ease-in-out infinite}
+.ap-ya-precio b{font-weight:900;font-size:clamp(72px,21vw,112px);line-height:1;letter-spacing:-.04em}
+.ap-ya-precio span{font-weight:900;font-size:clamp(30px,8.5vw,46px);line-height:1;margin:clamp(8px,2.6vw,14px) 0 0 4px}
+.ap-ya-pasos{counter-reset:paso;display:grid;gap:9px;margin-top:20px}
+.ap-ya-pasos li{counter-increment:paso;display:grid;grid-template-columns:36px 1fr;column-gap:11px;align-items:center;font-size:16.5px;font-weight:600;line-height:1.3}
+.ap-ya-pasos li>span{min-width:0}
+.ap-ya-pasos li::before{content:counter(paso);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tinta);color:var(--sol);font-weight:900;font-size:18px}
+.ap-ya-pasos b{font-weight:900}
+.ap-ya-pasos small{display:block;margin-top:2px;font-size:13px;font-weight:600;opacity:.8}
+.ap-ya-bot{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.ap-ya-bot .boton{flex:1 1 220px;justify-content:space-between;min-height:58px;font-size:17.5px;font-weight:900;text-align:left}
+.ap-ya-bot .boton span{flex:none;padding:4px 10px;border-radius:999px;background:var(--tinta);color:var(--sol);font-size:14.5px;white-space:nowrap}
+.ap-ya-pueblo{background:#fff}
+.ap-ya-muro{background:var(--tejado);color:#fff}
+.ap-ya .tira{max-width:none}
+.ap-ya-mas{margin-top:14px;font-weight:800;font-size:15px}
+.ap-ya-mas a{text-underline-offset:3px}
+@media (max-width:429px){.ap-ya-bot .boton{font-size:16.5px;padding:0 14px 0 16px}}
+@media (max-width:379px){.apoya .sec-in.ap-ya{padding:18px 14px 18px}.ap-ya-kick{font-size:11.5px;letter-spacing:.06em}.ap-ya-t{font-size:25px}.ap-ya-precio{width:100px;padding-top:12px;border-width:4px}.ap-ya-precio b{font-size:64px}.ap-ya-precio span{font-size:27px;margin-top:8px}.promesa li{font-size:12.5px}}
+@media (min-width:900px){.ap-ya-cab{justify-content:flex-start;gap:36px}.ap-ya-pasos{grid-template-columns:repeat(3,1fr);gap:14px}.apoya .sec-in.ap-ya{padding:30px 34px 26px}}
+@media (prefers-reduced-motion:reduce){.ap-ya-precio{animation:none}}
+/* el parte de catástrofes, ahora debajo de #apoya: los dos últimos días y el resto al pulsar */
+.parte-sec{background:var(--suelo);padding-top:40px;padding-bottom:40px}
+.parte-sec .parte{max-width:720px}
+#parte-lista.corto li:nth-child(n+3){display:none}
+.parte-mas{margin-top:14px}
 </style>
 </head>
 <body>
@@ -1047,7 +1112,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     <a href="#ranking">Ranking</a>
     <a href="#videos">Vídeos</a>
     <a href="#marcas">Marcas</a>
-    <a href="#apoya">Apoyar</a>
+    <a class="nav-apoya" href="#apoya">Apoyar</a>
     <a class="nav-muro" href="#muro">Muro</a>
     <a class="nav-tienda" href="tienda/">Tienda</a>
   </nav>
@@ -1060,8 +1125,17 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <h1 class="titulo"><span class="t1">El último</span> <span class="t2">pueblo en pie</span></h1>
       <p class="entrada" id="entrada">Comenta tu pueblo y tu provincia. Cada día caen catástrofes sobre España y el último pueblo que quede en pie gana.</p>
       <a class="cta-apoya" href="#apoya"><span class="cta-t"><b>¡Ayuda a tu pueblo!</b><small>Tunéalo, hazlo de oro o sal en el <span style="white-space:nowrap">episodio&nbsp;👉</span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
+      <!-- Encargo 24 (17-12): lo fácil que es aparecer. Todo comprobado: los enlaces de pago son de Stripe, sin cuenta; el robot apunta cada pago en 0–4 min
+           (medido con los commits del libro del 15 y el 16-12) y Pages publica en ~1 min; los nombres del muro y de los vecinos salen cuando se revisan. -->
+      <ul class="promesa" aria-label="Así de fácil">
+        <li><b>Pagas en 1&nbsp;minuto</b></li><li><b>Sin registrarte</b></li><li><b>En la web en unos 5&nbsp;min</b></li>
+      </ul>
       <div class="cta-caido" id="cta-caido" hidden><p class="cai-t"><b id="cai-t">¿Tu pueblo ya ha caído?</b><small>Pásale el relevo o déjale flores</small></p><div class="cai-bot"><button type="button" class="cai-b" data-caido="relevo">Pásale el relevo<span id="cai-p-relevo">4&nbsp;€</span></button><button type="button" class="cai-b flor" data-caido="flores">Déjale flores<span id="cai-p-flores">1&nbsp;€</span></button></div></div>
       <a class="cta-muro" href="#muro"><span class="cta-muro-new">NUEVO · EL MURO DE LQP</span><span class="cta-muro-t"><b>¿Quieres tu nombre en la web?</b><small>Apoya al canal y presume de casilla: con tu nombre, tu mensaje y tus pegatinas</small></span><span class="precio">¡desde<b>1&nbsp;€!</b></span></a>
+      <div class="tira" data-tira hidden>
+        <p class="tira-cab"><i aria-hidden="true"></i>Los últimos que han aparecido</p>
+        <div class="tira-vent"><ul class="tira-l"></ul></div>
+      </div>
     </div>
 
     <div class="panel" id="panel">
@@ -1129,16 +1203,32 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     </div>
 
     <article class="ficha" id="ficha" aria-live="polite" tabindex="-1" hidden></article>
-
-    <section class="parte" id="parte" aria-labelledby="parte-t" hidden>
-      <h2 id="parte-t">Parte de catástrofes</h2>
-      <ol id="parte-lista"></ol>
-    </section>
   </div>
   <noscript><p class="entrada" style="margin:20px auto 0">El mapa y el buscador necesitan JavaScript. Actívalo y recarga la página.</p></noscript>
 </section>
 
 <section class="sec apoya" id="apoya">
+  <div class="sec-in ap-ya">
+    <p class="ap-ya-kick">Así de fácil</p>
+    <div class="ap-ya-cab">
+      <p class="ap-ya-t">Tu pueblo o tu nombre, en la web <span>desde</span></p>
+      <p class="ap-ya-precio" aria-label="desde 1 euro"><b>1</b><span>€</span></p>
+    </div>
+    <ol class="ap-ya-pasos">
+      <li><span><b>Eliges</b> tu pueblo o tu casilla del muro</span></li>
+      <li><span><b>Pagas en 1&nbsp;minuto</b>, sin registrarte</span></li>
+      <li><span><b>En unos 5&nbsp;minutos</b> ya se ve en la web<small>Los nombres y los mensajes, en cuanto los revisamos</small></span></li>
+    </ol>
+    <div class="ap-ya-bot">
+      <button type="button" class="boton ap-ya-pueblo" id="ap-ya-pueblo">Tunea tu pueblo<span>1&nbsp;€</span></button>
+      <a class="boton ap-ya-muro" href="#muro">Tu nombre en el muro<span>desde 1&nbsp;€</span></a>
+    </div>
+    <div class="tira" data-tira hidden>
+      <p class="tira-cab"><i aria-hidden="true"></i>Los últimos que han aparecido</p>
+      <div class="tira-vent"><ul class="tira-l"></ul></div>
+    </div>
+    <p class="ap-ya-mas"><a href="#muro">Ver el muro</a> · <a href="#rk-feed-t">Ver los últimos apoyos</a></p>
+  </div>
   <div class="sec-in apoya-in">
     <div>
       <h2>Tunea tu pueblo o hazlo de oro</h2>
@@ -1224,6 +1314,62 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <div class="cartel-patas" aria-hidden="true"><i></i><i></i></div>
     </div>
   </div>
+</section>
+<section class="sec parte-sec" id="parte-sec" hidden>
+  <div class="sec-in">
+    <section class="parte" id="parte" aria-labelledby="parte-t" hidden>
+      <h2 id="parte-t">Parte de catástrofes</h2>
+      <ol id="parte-lista"></ol>
+      <button type="button" class="chip parte-mas" id="parte-mas" aria-controls="parte-lista" aria-expanded="false" hidden>Ver todo el parte</button>
+    </section>
+  </div>
+</section>
+<section class="sec muro" id="muro" aria-labelledby="muro-t">
+  <div class="sec-in">
+    <div class="muro-top"><div>
+    <span class="muro-kick">EL MURO DE LQP</span>
+    <h2 id="muro-t">¿Quieres tu nombre en la web?</h2>
+    <p class="sub">Si te gustan los vídeos, apóyame con lo que quieras, desde 1&nbsp;€, y presume de casilla en este muro: con tu nombre, tu mensaje y tus pegatinas. Cuanto más pongas, más sube de nivel… y más arriba sales en el top.</p>
+    <div class="muro-acc">
+      <a class="boton" id="muro-nueva" href="#muro" data-pago-muro="nueva" data-ref="MEC-nueva">¡Quiero mi casilla!</a>
+      <small>Desde 1&nbsp;€: la cantidad la pones tú</small>
+    </div>
+    <ol class="muro-niv" aria-label="Niveles de las casillas">
+      <li><b>Básica</b>desde 1&nbsp;€</li>
+      <li style="background:linear-gradient(160deg,#ffecd9,#f0a868)"><b>Bronce</b>5&nbsp;€ en total</li>
+      <li style="background:linear-gradient(160deg,#fff,#cbd6e8)"><b>Plata</b>10&nbsp;€</li>
+      <li style="background:var(--brillo)"><b>Oro</b>25&nbsp;€</li>
+      <li style="background:var(--tinta);color:#fff;border-color:var(--sol)"><b style="color:var(--sol)">Leyenda</b>50&nbsp;€</li>
+    </ol>
+    <p class="muro-nota">Cada euro es un punto: todo lo que se pone en una casilla suma para subirla de nivel y para el top, y cualquiera puede mejorar la de otro. Y se puede decorar con pegatinas, a 1&nbsp;€ cada una, o con una pegatina con tu frase, a 5&nbsp;€, que también suman.</p>
+    </div>
+    <figure class="muro-ej" aria-label="Ejemplo de casilla">
+      <div class="cas nv4"><span class="cas-ej">EJEMPLO</span><span class="cas-pegas" aria-hidden="true">🔥👑🏆</span><div class="cas-cab"><span class="cas-niv">Leyenda</span><span class="cas-pt"><b>50</b> puntos</span></div><p class="cas-n">Tu nombre aquí</p><p class="cas-m">«Tu mensaje para el canal»</p><div class="cas-bar" aria-hidden="true"><i style="width:100%"></i></div><p class="cas-falta">Nivel máximo</p></div>
+      <figcaption>Así puede quedar la tuya</figcaption>
+    </figure>
+    </div>
+    <div class="muro-honor" id="muro-honor" hidden>
+      <h3>Casillas de honor</h3>
+      <p class="muro-honor-s">Son premios de LQP: el regalo no suma puntos; solo suman los apoyos.</p>
+      <ol class="muro-lista" id="muro-honor-lista"></ol>
+    </div>
+    <div class="muro-tabs" role="tablist" aria-label="Ver el muro">
+      <button type="button" class="chip" role="tab" aria-selected="true" data-muro="top">Top del mes</button>
+      <button type="button" class="chip" role="tab" aria-selected="false" data-muro="historico">Histórico</button>
+      <button type="button" class="chip" role="tab" aria-selected="false" data-muro="ultimos">Últimos</button>
+    </div>
+    <p class="muro-cap" id="muro-cap" aria-live="polite"></p>
+    <ol class="muro-lista" id="muro-lista"></ol>
+    <p class="muro-vacio" id="muro-vacio">Todavía no hay nadie en el muro. ¡Estrénalo tú!</p>
+    <button type="button" class="chip muro-mas" id="muro-mas" hidden>Ver más casillas</button>
+    <p class="nota">Es un apoyo al canal: no cambia el juego ni el sorteo. Sin nombre, sales como anónimo.</p>
+  </div>
+  <dialog class="muro-dlg" id="muro-dlg" aria-labelledby="muro-dlg-t">
+    <h3 id="muro-dlg-t">Pon una pegatina</h3>
+    <p id="muro-dlg-sub"></p>
+    <ul class="muro-pegas" id="muro-pegas"></ul>
+    <button type="button" class="chip" id="muro-dlg-x">Cerrar</button>
+  </dialog>
 </section>
 <!-- TIENDA (merch): aviso que lleva a tienda/. OCULTO con «hidden» (aquí, en la cinta de arriba y en el enlace «Tienda» del menú) hasta el lanzamiento entero; lo decidió el usuario el 02-12-2026. NO quitar el «hidden» sin que él lo diga (lo quita merch/web/lanzar.sh). La carpeta tienda/ se copia desde merch/web/tienda/ ese día. -->
 <section class="sec tienda" id="tienda" aria-labelledby="tienda-t">
@@ -1369,53 +1515,6 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
   </div>
 </section>
 
-<section class="sec muro" id="muro" aria-labelledby="muro-t">
-  <div class="sec-in">
-    <div class="muro-top"><div>
-    <span class="muro-kick">EL MURO DE LQP</span>
-    <h2 id="muro-t">¿Quieres tu nombre en la web?</h2>
-    <p class="sub">Si te gustan los vídeos, apóyame con lo que quieras, desde 1&nbsp;€, y presume de casilla en este muro: con tu nombre, tu mensaje y tus pegatinas. Cuanto más pongas, más sube de nivel… y más arriba sales en el top.</p>
-    <div class="muro-acc">
-      <a class="boton" id="muro-nueva" href="#muro" data-pago-muro="nueva" data-ref="MEC-nueva">¡Quiero mi casilla!</a>
-      <small>Desde 1&nbsp;€: la cantidad la pones tú</small>
-    </div>
-    <ol class="muro-niv" aria-label="Niveles de las casillas">
-      <li><b>Básica</b>desde 1&nbsp;€</li>
-      <li style="background:linear-gradient(160deg,#ffecd9,#f0a868)"><b>Bronce</b>5&nbsp;€ en total</li>
-      <li style="background:linear-gradient(160deg,#fff,#cbd6e8)"><b>Plata</b>10&nbsp;€</li>
-      <li style="background:var(--brillo)"><b>Oro</b>25&nbsp;€</li>
-      <li style="background:var(--tinta);color:#fff;border-color:var(--sol)"><b style="color:var(--sol)">Leyenda</b>50&nbsp;€</li>
-    </ol>
-    <p class="muro-nota">Cada euro es un punto: todo lo que se pone en una casilla suma para subirla de nivel y para el top, y cualquiera puede mejorar la de otro. Y se puede decorar con pegatinas, a 1&nbsp;€ cada una, o con una pegatina con tu frase, a 5&nbsp;€, que también suman.</p>
-    </div>
-    <figure class="muro-ej" aria-label="Ejemplo de casilla">
-      <div class="cas nv4"><span class="cas-ej">EJEMPLO</span><span class="cas-pegas" aria-hidden="true">🔥👑🏆</span><div class="cas-cab"><span class="cas-niv">Leyenda</span><span class="cas-pt"><b>50</b> puntos</span></div><p class="cas-n">Tu nombre aquí</p><p class="cas-m">«Tu mensaje para el canal»</p><div class="cas-bar" aria-hidden="true"><i style="width:100%"></i></div><p class="cas-falta">Nivel máximo</p></div>
-      <figcaption>Así puede quedar la tuya</figcaption>
-    </figure>
-    </div>
-    <div class="muro-honor" id="muro-honor" hidden>
-      <h3>Casillas de honor</h3>
-      <p class="muro-honor-s">Son premios de LQP: el regalo no suma puntos; solo suman los apoyos.</p>
-      <ol class="muro-lista" id="muro-honor-lista"></ol>
-    </div>
-    <div class="muro-tabs" role="tablist" aria-label="Ver el muro">
-      <button type="button" class="chip" role="tab" aria-selected="true" data-muro="top">Top del mes</button>
-      <button type="button" class="chip" role="tab" aria-selected="false" data-muro="historico">Histórico</button>
-      <button type="button" class="chip" role="tab" aria-selected="false" data-muro="ultimos">Últimos</button>
-    </div>
-    <p class="muro-cap" id="muro-cap" aria-live="polite"></p>
-    <ol class="muro-lista" id="muro-lista"></ol>
-    <p class="muro-vacio" id="muro-vacio">Todavía no hay nadie en el muro. ¡Estrénalo tú!</p>
-    <button type="button" class="chip muro-mas" id="muro-mas" hidden>Ver más casillas</button>
-    <p class="nota">Es un apoyo al canal: no cambia el juego ni el sorteo. Sin nombre, sales como anónimo.</p>
-  </div>
-  <dialog class="muro-dlg" id="muro-dlg" aria-labelledby="muro-dlg-t">
-    <h3 id="muro-dlg-t">Pon una pegatina</h3>
-    <p id="muro-dlg-sub"></p>
-    <ul class="muro-pegas" id="muro-pegas"></ul>
-    <button type="button" class="chip" id="muro-dlg-x">Cerrar</button>
-  </dialog>
-</section>
 
 <section class="sec guia" id="guia">
   <div class="sec-in guia-in">
@@ -1746,6 +1845,7 @@ const enPie = () => { if (JUEGO.todos) return Math.max(0, JUEGO.apuntados.size -
 const sinCifra = () => JUEGO.todos && !TOTAL;                     // juegan todos, pero las aldeas todavía no han llegado: mejor no dar una cifra a medias
 const donde = (t) => (t.a ? PUEBLOS[t.m].n + ' · ' : '') + PROV[t.p].n;   // «Totana · Murcia» para una aldea; «Murcia» para un municipio
 
+let parteTodo = false;                  // el parte entero (true) o solo los dos últimos días
 function pintaPanel() {
   const f = fase(), J = JUEGO, E = $('p-estado'), T = $('p-texto');
   $('reloj').hidden = f !== 'inscripcion';
@@ -1761,7 +1861,9 @@ function pintaPanel() {
     : 'Cada día caen catástrofes sobre España y los pueblos caen al azar. El último que quede en pie gana.';
   $('paso-plazo').textContent = f === 'inscripcion' ? 'Tienes hasta ' + J.cierre_texto + '.' : 'Las inscripciones de esta edición ya están cerradas.';
   const P = $('parte'), L = $('parte-lista');
-  P.hidden = !(J.dias.length && (f === 'jugando' || f === 'final'));
+  P.hidden = !(J.dias.length && (f === 'jugando' || f === 'final')); $('parte-sec').hidden = P.hidden;
+  const PM = $('parte-mas'), nd = J.dias.length; PM.hidden = nd <= 2;   // desde el 17-12 (encargo 24): los dos últimos días a la vista y el resto con «Ver todo el parte»
+  PM.textContent = parteTodo ? 'Ver solo los dos últimos días' : 'Ver todo el parte (' + nd + ' días)'; PM.setAttribute('aria-expanded', String(parteTodo)); L.classList.toggle('corto', !parteTodo);
   L.innerHTML = J.dias.slice().reverse().map((d) => `<li><b>${esc(d.dia)}</b><div>${esc(d.titulo || 'Catástrofe')}${J.eventos ? evParte(d) : ''}</div><span>${caen((d.caidos || []).length)}</span></li>`).join('');
 }
 function plazoEpisodio() {                     // en la tienda: cuánto falta para las 14:00 (lo pagado antes sale en el episodio de ese día)
@@ -2701,7 +2803,7 @@ function pintaRanking() {
   L.hidden = !resto.length; L.setAttribute('start', '4');
   L.innerHTML = resto.map((f, k) => `<li><button type="button" ${ir(f)} aria-label="${etiqueta(f, k + 3)}"><span class="r-n" aria-hidden="true">${k + 4}</span><span class="r-p" aria-hidden="true">${parte(f.n)}${f.lin ? `<small>${parte(f.lin)}</small>` : ''}</span><b aria-hidden="true">${miles(f.pts)}</b></button></li>`).join('');
   const M = $('rk-mas'); M.hidden = filas.length <= 10; M.textContent = rkMas ? 'Ver menos' : 'Ver los ' + Math.min(50, filas.length) + ' primeros'; M.setAttribute('aria-expanded', String(rkMas));
-  pintaTu(); pintaVecinos(); pintaMetas(); pintaFeed(); pintaNiveles();
+  pintaTu(); pintaVecinos(); pintaMetas(); pintaFeed(); pintaTira(); pintaNiveles();
 }
 function pintaMetas() {                       // las provincias con más puntos: metas cumplidas y lo que les falta para la siguiente
   const L = RPROV.slice(0, 6), E = $('rk-metas'); if (!E) return;
@@ -2784,6 +2886,42 @@ function pintaFeed() {
       : e.t === 'pancarta' ? 'Le ponen una pancarta' + (e.n > 1 ? ' (×' + e.n + ')' : '') : e.t === 'flores' ? (e.n > 1 ? 'Le dejan ' + e.n + ' ramos de flores' : 'Le dejan flores') : e.t === 'negocio' ? (((JUEGO.negocios.get(e.c) || [])[0] || {}).n ? 'Le apoya un negocio: ' + esc(JUEGO.negocios.get(e.c)[0].n) : 'Le apoya un negocio') + (e.n > 1 ? ' (×' + e.n + ')' : '') : e.t === 'tuneo' ? (e.pack ? 'Pack de tuneos: le ponen ' : 'Le ponen ') + COSAS[e.k].a + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'diamante' ? (e.n > 1 ? 'Recibe ' + e.n + ' diamantes' : 'Se vuelve de diamante') : e.t === 'color' ? 'Le pintan el tejado de ' + (COLORES_T[e.k] ? COLORES_T[e.k][1].toLowerCase() : 'color') + (e.n > 1 ? ' (' + votosT(e.n) + ')' : '') : e.t === 'vecino' ? (e.n > 1 ? 'Estrena ' + e.n + ' vecinos de honor' : 'Estrena vecino de honor' + (nombreVec(e) ? ': ' + esc(nombreVec(e)) : '')) : (e.rep > 1 ? 'Oro para ' + e.rep + ' pueblos: recibe ' : e.pack ? 'Pack de oro: recibe ' : 'Recibe ') + (e.n > 1 ? e.n + ' apoyos' : 'un apoyo') + ' de oro';
     return `<li><button type="button" data-i="${i}"><span class="f-q">${parte(t.n)} <small>${parte(donde(t))}</small></span><span class="f-que">${que}</span><time datetime="${new Date(e.s * 1000).toISOString()}">${hace(e.s)}</time><span class="f-mas" aria-label="${puntosT(e.t === 'honor' || e.t === 'nochevieja' ? e.pts : PTS[e.t] * e.n)} más">+${miles(e.t === 'honor' || e.t === 'nochevieja' ? e.pts : PTS[e.t] * e.n)}</span></button></li>`; }).join('')
     : '<li class="vacio">Todavía no hay apoyos. El primero se pone el n.º 1.</li>';
+}
+/* ---------- la tira «Los últimos que han aparecido» (encargo 24, 17-12): arriba, junto a las tarjetas, y en #apoya. Sale SOLO de lo que ya se ve en la web:
+   «Últimos apoyos» (el libro del robot) y las casillas del muro (cobros.json), con los nombres ya revisados. Nada inventado y nada de quien paga que no
+   se publique ya. Sin las casillas de honor (son regalos de LQP, no apoyos) y sin nada en el modo de prueba (demo). */
+function tiraTexto(e) {
+  const t = PUEBLOS[IDX.get(e.c)], P = '<b>' + parte(t.n) + '</b>', n = e.n > 1 ? ' (×' + e.n + ')' : '';
+  switch (e.t) {
+    case 'tuneo': return P + ' estrena ' + COSAS[e.k].a + n;
+    case 'oro': return e.pack === 'REL' ? P + ' recibe el relevo' + (e.rel ? ' de ' + esc(nomDe(e.rel)) : '') : P + (e.n > 1 ? ' suma ' + e.n + ' apoyos de oro' : ' ya es de oro');
+    case 'diamante': return P + (e.n > 1 ? ' suma ' + e.n + ' diamantes' : ' ahora es de diamante');
+    case 'vecino': return P + ' estrena vecino de honor' + (e.n === 1 && nombreVec(e) ? ': ' + esc(nombreVec(e)) : n);
+    case 'navidad': return P + ' se pone la Navidad' + n;
+    case 'nochevieja': return P + ' se pone la Nochevieja' + n;
+    case 'honor': return P + ' es pueblo de honor';
+    case 'flores': return e.pack === 'REL' ? P + ' pasa el relevo' + (e.rel ? ' a <b>' + esc(nomDe(e.rel)) + '</b>' : '') : 'Flores para ' + P + n;
+    case 'negocio': return P + ': le apoya un negocio';
+    case 'pancarta': return P + ' estrena pancarta';
+    case 'color': return P + ' pinta el tejado de ' + (COLORES_T[e.k] ? COLORES_T[e.k][1].toLowerCase() : 'color') + n;
+    case 'primer': return P + ' saldrá en primer plano';
+    case 'meta': return '<b>' + esc(PROV[e.p].n) + '</b> consigue una meta: ' + metaN(e.k)[1];
+  }
+  return '';
+}
+function pintaTira() {
+  const T = document.querySelectorAll('[data-tira]'); if (!T.length || !JUEGO) return;
+  const L = JUEGO.demo ? [] : JUEGO.feed.concat(JUEGO.metasF || []).filter((e) => IDX.has(e.c) && (e.t !== 'oro' || e.pack !== 'REL'))   // el relevo, una vez (desde el pueblo que lo pasa)
+    .map((e) => ({ s: e.s, h: tiraTexto(e), i: IDX.get(e.c), ico: e.t === 'meta' ? '★' : e.t === 'diamante' ? '◆' : e.t === 'flores' ? '✿' : '+' })).filter((x) => x.h);
+  const M = MURO && MURO.c && !JUEGO.demo ? MURO : null;
+  if (M) for (const id of M.ultimos || []) { const c = M.c[id]; if (!c || c.rg || !(c.s > 0)) continue;
+    L.push({ s: c.s, h: c.n ? '<b>' + esc(c.n) + '</b> ya está en el muro' : c.rev ? 'Casilla nueva en el muro' : '<b>Un anónimo</b> ya está en el muro', m: id, ico: '♥' }); }
+  L.sort((a, b) => b.s - a.s); const V = L.filter((x, k) => !k || x.h !== L[k - 1].h).slice(0, 10);   // dos pagos iguales seguidos, una vez
+  const li = (x, k) => `<li><${x.m ? `a href="#muro"` : `button type="button" data-i="${x.i}"`}${k ? ' tabindex="-1"' : ''}><span class="tira-ico" aria-hidden="true">${x.ico}</span><span>${x.h}</span><time datetime="${new Date(x.s * 1000).toISOString()}">${hace(x.s)}</time></${x.m ? 'a' : 'button'}></li>`;
+  for (const t of T) { t.hidden = !V.length; if (!V.length) continue;
+    const U = t.querySelector('.tira-l'), h = V.map((x) => li(x, 0)).join(''), mueve = !CALMA && V.length > 1;
+    U.innerHTML = h + (mueve ? '<li class="tira-sep" aria-hidden="true"></li>' + V.map((x) => li(x, 1)).join('').replace(/<li>/g, '<li aria-hidden="true">') : '');   // la segunda copia, para que la cinta no se corte
+    U.classList.toggle('mueve', mueve); U.style.setProperty('--dur', Math.max(18, V.length * 5.5) + 's'); }
 }
 function pintaNiveles() {                      // las dos escaleras: niveles de casita (los pueblos en pie) y, desde el 14-12, niveles de tumba (los caídos), con cuántos hay en cada uno
   const c = NIVELES.map(() => 0), ct = NIVELES_T.map(() => 0);
@@ -3867,6 +4005,13 @@ document.querySelectorAll('[data-caido]').forEach((b) => b.addEventListener('cli
   if (b.dataset.caido === 'relevo') { rvPara = ''; pideRv(true); } else pideFl(true);
 }));
 const vaBuscar = () => { scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); q.focus({ preventScroll: true }); };
+document.addEventListener('click', (ev) => {   // la tira «Los últimos que han aparecido»: un pueblo abre su ficha (como en «Últimos apoyos»); una casilla lleva al muro
+  const b = ev.target.closest('[data-tira] button[data-i]'); if (b && PUEBLOS.length) elige(+b.dataset.i, 'ranking');
+});
+$('ap-ya-pueblo').addEventListener('click', () => {   // «Tunea tu pueblo» de arriba de #apoya: lo mismo que el botón «Tunea tu pueblo» de la lista
+  const b = document.querySelector('#apoya .ir-pago[data-m="tuneo"]'); if (b && JUEGO && JUEGO.pago.tuneo) b.click(); else vaBuscar();
+});
+$('parte-mas').addEventListener('click', () => { parteTodo = !parteTodo; pintaPanel(); if (!parteTodo) $('parte').scrollIntoView({ block: 'nearest', behavior: CALMA ? 'auto' : 'smooth' }); });
 $('postal-cta').addEventListener('click', () => {              // «Haz la postal de Navidad»: la del pueblo que se mira, la del guardado o, si no hay, al buscador
   if (!JUEGO) return;
   if (sel >= 0 && estado(PUEBLOS[sel].c) !== 'nojuega') { if (!postal) { postal = true; pintaFicha(false); } abrePostal(); return; }
@@ -5778,7 +5923,7 @@ const trae = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw new Error(u + 
 Promise.all([trae('data/mapa.json'), trae('data/pueblos.json'), trae('data/juego.json', { cache: 'no-cache' }).catch(() => POR_DEFECTO), trae('data/cobros.json', { cache: 'no-cache' }).catch(() => null),
   trae('data/cobros-libro.json', { cache: 'no-cache' }).catch(() => null)]).then(([m, p, j, k, l]) => {
   montaMapa(m); montaPueblos(p); REAL = JUEGO = prepara(j, k, l);
-  MURO = (k && k.muro) || null; pintaMuro();
+  MURO = (k && k.muro) || null; pintaMuro(); pintaTira();
   mide(); $('carga').hidden = true; q.disabled = false; q.placeholder = 'Tomelloso, Lébor, Anca…';
   new ResizeObserver(() => { if (mide()) pide(); }).observe(cv);
   entrando = !CALMA; t0 = performance.now();

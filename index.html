@@ -2894,8 +2894,8 @@ function tiraTexto(e) {
   const t = PUEBLOS[IDX.get(e.c)], P = '<b>' + parte(t.n) + '</b>', n = e.n > 1 ? ' (×' + e.n + ')' : '';
   switch (e.t) {
     case 'tuneo': return P + ' estrena ' + COSAS[e.k].a + n;
-    case 'oro': return e.pack === 'REL' ? P + ' recibe el relevo' + (e.rel ? ' de ' + esc(nomDe(e.rel)) : '') : P + (e.n > 1 ? ' suma ' + e.n + ' apoyos de oro' : ' ya es de oro');
-    case 'diamante': return P + (e.n > 1 ? ' suma ' + e.n + ' diamantes' : ' ahora es de diamante');
+    case 'oro': return e.pack === 'REL' ? P + ' recibe el relevo' + (e.rel ? ' de ' + esc(nomDe(e.rel)) : '') : P + (e.n > 1 ? ' suma ' + e.n + ' apoyos de oro' : ' se hace de oro');
+    case 'diamante': return P + (e.n > 1 ? ' suma ' + e.n + ' diamantes' : ' se hace de diamante');
     case 'vecino': return P + ' estrena vecino de honor' + (e.n === 1 && nombreVec(e) ? ': ' + esc(nombreVec(e)) : n);
     case 'navidad': return P + ' se pone la Navidad' + n;
     case 'nochevieja': return P + ' se pone la Nochevieja' + n;

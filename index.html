@@ -789,6 +789,48 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
 .uv-fila i{width:17px;height:17px;border:2px solid var(--tinta);border-radius:50%;background:#5c6480}
 .uv-fila .uv-clavada{background:#3ddc84}.uv-fila .uv-bien{background:#ffd43b}.uv-fila .uv-justa,.uv-fila .uv-pelos{background:#ffad5c}
 .uvf{background:linear-gradient(160deg,#0e0b3d,#5a1f8f)}
+/* ---------- «Los pueblos de tu familia» (gratis, desde el 17-12-2026): botón bajo el buscador y la lista a pantalla completa, con las piezas de «El pueblo del día» (.adv, .adv-caja, .adv-cab, .adv-in, .adv-busca) */
+.fam-cta .pc-ico{background:#ffb3c1}
+.fam-cta:not([hidden])~.postal-cta{margin-top:10px}
+html.fam-abierto,html.fam-abierto body{overflow:hidden}
+.fam-llega{padding:10px 12px;border:2px dashed var(--sol);border-radius:12px;background:rgba(11,23,54,.3);font-weight:700;font-size:15px;line-height:1.4}
+.fam-sug{display:flex;flex-wrap:wrap;gap:8px}
+.fam-sug .chip{flex-direction:column;align-items:flex-start;gap:0;min-height:44px;max-width:100%;padding:4px 14px;border-radius:14px;font-size:14.5px;line-height:1.2;text-align:left}
+.fam-sug .chip small{font-weight:600;font-size:11.5px;color:#3f4768}
+.fam-tabla{display:grid;gap:10px;border:var(--borde);border-radius:16px;padding:14px 10px 12px;background:#fff;color:var(--tinta);box-shadow:0 5px 0 #05091c}
+.fam-tabla h3{padding:0 2px;font-weight:900;font-size:19px;line-height:1.15}
+.fam-tabla h3 small{display:block;margin-top:2px;font-weight:700;font-size:13px;color:#3f4768}
+.fam-lista{display:grid;gap:8px}
+.fam-lista>li{display:grid;grid-template-columns:28px 66px minmax(0,1fr) 44px;gap:6px 8px;align-items:center;padding:6px 6px 8px;border:2px solid var(--tinta);border-radius:12px;background:#fffdf5}
+.fam-lista>li.cae{background:#ffeef1}
+.fam-lista>li.gan{background:#fff3c4}
+.fam-pos{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sol);border:2px solid var(--tinta);font-weight:900;font-size:14px;line-height:1}
+.fam-lista>li.cae .fam-pos{background:#fff}
+.fam-casa{width:66px;height:50px;border-radius:8px;background:radial-gradient(ellipse 80% 30% at 50% 82%,#e9cf86 0 98%,transparent 100%),#fbf0cf}
+.fam-n{min-width:0;font-weight:900;font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.fam-n>small{display:block;margin-top:1px;font-weight:600;font-size:12.5px;color:#3f4768}
+.fam-va{display:block;margin-top:4px;font-weight:600;font-size:12.5px;line-height:1.3;color:#3f4768}
+.fam-est{display:inline-block;margin-right:5px;padding:2px 8px 1px;border:2px solid var(--tinta);border-radius:999px;background:var(--cesped);font-weight:900;font-size:11px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--tinta)}
+.fam-est.cae{background:#ff8a99}.fam-est.gan{background:var(--brillo)}
+.fam-lista .chip.fam-quita{min-height:40px;min-width:40px;padding:0;font-size:14px}
+.fam-de{grid-column:2/-1;width:100%;min-width:0;height:40px;margin:0;border:2px solid #9aa2bd;border-radius:10px;padding:0 10px;font-weight:700;font-size:16px;color:var(--tinta);background:#fff;-webkit-appearance:none;appearance:none}
+.fam-de::placeholder{color:#6a7190;font-weight:600;opacity:1}
+.fam-de:focus-visible{outline:3px solid var(--sol);outline-offset:0;box-shadow:none;border-color:var(--tinta)}
+.fam-veredicto{padding:11px 13px;border-radius:12px;background:var(--tinta);color:#fff;font-weight:700;font-size:15.5px;line-height:1.4;text-align:center;text-wrap:balance}
+.fam-veredicto b{color:var(--sol);font-weight:900}
+.fam-uno{padding:0 2px;font-weight:700;font-size:14.5px;line-height:1.4;color:#3f4768}
+.fam-bot{display:grid;gap:8px;justify-items:center}
+.fam-bot .boton{width:100%}
+.fam-bot .aviso{font-weight:700;font-size:14px;line-height:1.4;color:#fff;overflow-wrap:anywhere}
+.fam-bot .aviso:empty{display:none}
+.fam-tienda{display:grid;gap:9px;border:var(--borde);border-radius:16px;padding:14px 12px;background:var(--carton);color:var(--tinta)}
+.fam-tienda h3{font-weight:900;font-size:17px;line-height:1.2}
+.fam-tienda p{font-size:14.5px;line-height:1.4}
+.fam-tienda .boton.largo{justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:8px 12px 8px 16px;font-size:15px;text-align:left}
+.fam-tienda .boton.rv{background:var(--cesped)}
+.fam-tienda .fam-pie{font-size:12.5px;line-height:1.45;color:#3f4768}
+.fam-letra{font-size:12.5px;line-height:1.5;color:#ebe8ff}
+@media (max-width:359px){.fam-lista>li{grid-template-columns:24px 54px minmax(0,1fr) 40px;gap:6px 6px;padding:5px 5px 7px}.fam-casa{width:54px;height:41px}.fam-pos{width:24px;height:24px;font-size:12.5px}}
 
 /* ---------- «El pueblo del día» (juego diario gratis, desde el 07-12-2026): botón bajo el buscador y el juego a pantalla completa */
 .adv-cta .pc-ico{background:var(--mar)}
@@ -1052,7 +1094,8 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <p class="oculto" id="q-estado" role="status" aria-live="polite"></p>
       <button type="button" class="postal-cta pap-cta" id="pap-cta" data-eventos hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8.3 1.9h7.4v10.2H8.3z" fill="#fff" stroke="#0b1736" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.2 4.9h3.6M10.2 7.6h3.6" stroke="#0b1736" stroke-width="1.3" stroke-linecap="round"/><path d="M3.6 10.6h16.8v10.6H3.6z" fill="#19b3df" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10.6h9.2" stroke="#0b1736" stroke-width="2.7" stroke-linecap="round"/><path d="M8.6 15.9h6.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="pc-t"><span id="pap-cta-t">Papeletas gratis: comenta tu pueblo</span><small id="pap-cta-txt">Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.</small></span></button>
       <p class="postal-pista" id="pap-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Papeletas gratis».</p>
-      <button type="button" class="postal-cta uv-cta" id="uv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 6.2c.2-1.9 1.2-3.3 3-4" fill="none" stroke="#0b1736" stroke-width="1.6" stroke-linecap="round"/><path d="M12.6 4.4c1.6-1.6 4.2-1.7 5.6-.6-1.2 1.7-3.6 2.1-5.6.6z" fill="#3ddc84" stroke="#0b1736" stroke-width="1.2" stroke-linejoin="round"/><g fill="#bde25a" stroke="#0b1736" stroke-width="1.3"><circle cx="6.7" cy="9.3" r="2.9"/><circle cx="12" cy="9.3" r="2.9"/><circle cx="17.3" cy="9.3" r="2.9"/><circle cx="9.35" cy="14" r="2.9"/><circle cx="14.65" cy="14" r="2.9"/><circle cx="12" cy="18.7" r="2.9"/></g></svg></span><span class="pc-t">Minijuego: ¡las doce uvas!<small>Gratis. Una en cada campanada… y ojo con los cuartos.</small></span><span class="etiqueta">Nuevo</span></button>
+      <button type="button" class="postal-cta fam-cta" id="fam-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="30" height="26" viewBox="0 0 30 26"><path d="M1.6 15.2 6.4 10.4l4.8 4.8v8.4H1.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.8 15.2l4.8-4.8 4.8 4.8v8.4h-9.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.4 12.8 15 7.2l5.6 5.6v10.8H9.4z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.3 23.6v-4.6h3.4v4.6z" fill="#0b1736"/><path d="M15 5.2s-3.3-1.9-3.3-3.6c0-1.6 2.1-2.1 3.3-.8 1.2-1.3 3.3-.8 3.3.8 0 1.7-3.3 3.6-3.3 3.6z" fill="#ff2e4d" stroke="#0b1736" stroke-width="1.1" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="fam-cta-t">Los pueblos de tu familia</span><small id="fam-cta-txt">Gratis. El de tus padres, tus abuelos, tu pareja… ¿Cuál aguanta más? Mándalo al grupo.</small></span><span class="etiqueta">Nuevo</span></button>
+      <button type="button" class="postal-cta uv-cta" id="uv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 6.2c.2-1.9 1.2-3.3 3-4" fill="none" stroke="#0b1736" stroke-width="1.6" stroke-linecap="round"/><path d="M12.6 4.4c1.6-1.6 4.2-1.7 5.6-.6-1.2 1.7-3.6 2.1-5.6.6z" fill="#3ddc84" stroke="#0b1736" stroke-width="1.2" stroke-linejoin="round"/><g fill="#bde25a" stroke="#0b1736" stroke-width="1.3"><circle cx="6.7" cy="9.3" r="2.9"/><circle cx="12" cy="9.3" r="2.9"/><circle cx="17.3" cy="9.3" r="2.9"/><circle cx="9.35" cy="14" r="2.9"/><circle cx="14.65" cy="14" r="2.9"/><circle cx="12" cy="18.7" r="2.9"/></g></svg></span><span class="pc-t">Minijuego: ¡las doce uvas!<small>Gratis. Una en cada campanada… y ojo con los cuartos.</small></span></button>
       <p class="postal-pista" id="uv-pista" hidden>Escribe tu pueblo y elígelo en la lista: empiezan las uvas.</p>
       <button type="button" class="postal-cta cc-cta" id="cc-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M2.6 13.3 6.5 8.6l3.9 4.7v7.4H2.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.6 13.3l3.9-4.7 3.9 4.7v7.4h-7.8z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 1.8 10.4 8.6h3.2l-2.4 6.6" fill="none" stroke="#0b1736" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="cc-cta-t">Cara a cara: tu pueblo contra el de un colega</span><small id="cc-cta-txt">Gratis. ¿Cuál aguanta más? Compáralos y rétale por WhatsApp.</small></span></button>
       <p class="postal-pista" id="cc-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Cara a cara».</p>
@@ -1454,6 +1497,29 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
   </div>
 </div>
 
+<div class="adv fam" id="fam" role="dialog" aria-modal="true" aria-labelledby="fam-t" hidden>
+  <div class="adv-caja">
+    <div class="adv-cab"><div><p>Gratis · para el grupo de la familia</p><h2 id="fam-t">Los pueblos de tu familia</h2></div>
+      <button type="button" class="mj-x" id="fam-x" aria-label="Cerrar «Los pueblos de tu familia»"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="adv-in" id="fam-in" tabindex="-1">
+      <p class="adv-sub">Añade el pueblo de cada uno (el de tus padres, tus abuelos, tu pareja, el tuyo…) y mirad cuál aguanta más. Caben 8.</p>
+      <p class="fam-llega" id="fam-llega" hidden></p>
+      <form class="adv-busca" id="fam-form" autocomplete="off">
+        <label for="fam-q" id="fam-ql">Añade el primer pueblo</label>
+        <div class="adv-fila"><input id="fam-q" type="text" inputmode="search" enterkeyhint="go" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Escribe su nombre" role="combobox" aria-expanded="false" aria-controls="fam-ops" aria-autocomplete="list"><button type="submit" class="boton" id="fam-mete">Añadir</button></div>
+        <ul class="lista" id="fam-ops" role="listbox" aria-label="Pueblos" hidden></ul>
+        <p class="aviso" id="fam-aviso" role="status"></p>
+      </form>
+      <div class="fam-sug" id="fam-sug" role="group" aria-label="Para añadir de un toque" hidden></div>
+      <div class="fam-tabla" id="fam-tabla" hidden></div>
+      <div class="fam-bot" id="fam-bot" hidden><button type="button" class="boton wa" id="fam-manda">Mándalo al grupo de la familia</button><button type="button" class="chip" id="fam-bajar" hidden>Descargar la imagen</button><p class="aviso" id="fam-aviso2" role="status"></p></div>
+      <div class="fam-tienda" id="fam-tienda" hidden></div>
+      <p class="fam-letra">Gratis. Solo junta y compara: no da puntos, no cambia el sorteo y no salva a nadie; quién aguanta más lo decide el sorteo de cada día. La lista, y de quién es cada pueblo si lo escribes, se guarda solo en este navegador. La imagen se hace en tu móvil y el enlace que se manda lleva solo los pueblos, sin los nombres.</p>
+      <p class="oculto" id="fam-vivo" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
 <footer class="pie">
   <div class="pie-in">
     <a class="logo" href="#juego" aria-label="LO QUE PASA: ir al principio"><i aria-hidden="true">LQP</i><span>LO QUE PASA</span></a>
@@ -1464,6 +1530,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     </nav>
     <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad y la imagen del «Cara a cara» también se hacen en tu dispositivo y no se suben a ningún sitio, y el minijuego guarda tu récord solo en este navegador, igual que «El pueblo del día» guarda tus intentos y tu racha. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador, igual que los pueblos que eliges en «Para tus pueblos». El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viajan el pueblo o los pueblos que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
     <p><b>Apoyos.</b> <a href="#condiciones">Condiciones de los apoyos</a> · <a href="#muro">El muro de LQP</a>. Contacto por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</p>
+    <p><b>Los pueblos de tu familia.</b> La lista y, si lo escribes, de quién es cada pueblo se guardan solo en este navegador. La imagen se hace en tu dispositivo y no se sube a ningún sitio, y el enlace que se manda lleva solo los pueblos, sin los nombres.</p>
     <p><b>Mapa.</b> Obra derivada de Equipamiento Geográfico de Referencia Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> <a href="https://www.ign.es">ign.es</a>, a través del paquete es-atlas. Pueblos, aldeas y parroquias: Nomenclátor Geográfico de Municipios y Entidades de Población (2026), © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
   </div>
 </footer>
@@ -3614,7 +3681,7 @@ document.addEventListener('click', (ev) => { const L = $('f-cc-ops'); if (L && !
 
 function pintaFicha(conGolpe) {
   const F = $('ficha'), S = $('sello');
-  pintaApoya(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta();
+  pintaApoya(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta(); pintaFamCta();
   $('pista').innerHTML = sel < 0 ? (TOTAL ? '<b>' + miles(TOTAL) + '</b> pueblos, aldeas y parroquias, una casita cada uno. Toca el mapa o escribe el tuyo.' : 'Todos los pueblos de España, una casita cada uno. Toca el mapa o escribe el tuyo.') : 'Toca otra casita para ver cómo va ese pueblo.';
   encajaPista();
   if (sel < 0) { F.hidden = true; S.hidden = true; mono('abajo'); return; }
@@ -3650,7 +3717,7 @@ function pintaFicha(conGolpe) {
   F.innerHTML = `<div class="senal" data-e="${e}"><div class="senal-cartel"${t.n.length > 22 ? ' style="font-size:19px"' : ''}>${T.replace(/\//g, '/<wbr>')}</div><div class="senal-prov">${esc(pv)}</div>${ORO[sel] ? `<div class="senal-oro">${DESTELLO}Pueblo de oro</div>` : ''}${LIDER.has(sel) && PROV[t.p] ? `<div class="senal-oro senal-n1">${MEDALLA}N.º 1 de ${esc(PROV[t.p].n)}</div>` : ''}<div class="senal-patas"><i></i><i></i></div></div>
     <h2>${h}</h2>${cuerpo}${eventosFicha(t)}${papFicha(t, e)}${rvFicha(t, e)}${tuneoFicha(t, e)}${oroFicha(t, e)}${p3Ficha(t, e)}${postalFicha(t, e)}${ccFicha(t, e)}${mjFicha(t)}${uvFicha(t)}<hr class="sep">
     <div class="fila"><button type="button" class="boton blanco" id="f-guardar">${mio ? 'Dejar de guardarlo' : 'Guardar como mi pueblo'}</button>
-    <button type="button" class="boton blanco" id="f-compartir">${navigator.share ? 'Compartir' : 'Copiar enlace'}</button>${e !== 'nojuega' && !JUEGO.demo ? `<a class="boton wa" href="${esc(waHref(sel))}" target="_blank" rel="noopener">Pide apoyo por WhatsApp</a>` : ''}</div>
+    <button type="button" class="boton blanco" id="f-compartir">${navigator.share ? 'Compartir' : 'Copiar enlace'}</button>${e !== 'nojuega' && !JUEGO.demo ? `<a class="boton wa" href="${esc(waHref(sel))}" target="_blank" rel="noopener">Pide apoyo por WhatsApp</a>` : ''}${famHay() && ccVale(t.c) ? `<button type="button" class="boton blanco" id="f-fam">${famTiene(t.c) ? 'Ver los pueblos de tu familia' : 'Añadir a los pueblos de tu familia'}</button>` : ''}</div>
     <p class="aviso" id="f-aviso" role="status"></p>`;
   F.hidden = false; pintaTuneos(); pintaPostal(); pintaP3(); pintaRv(); pintaCc(); mjMini(); uvMini();
   S.textContent = SELLO[e]; S.dataset.e = e; S.hidden = false;
@@ -3672,6 +3739,7 @@ $('ficha').addEventListener('click', async (ev) => {
   else if (b.id === 'f-cc-reta') ccReta();
   else if (b.id === 'f-cc-bajar') ccBaja();
   else if (b.id === 'f-cc-ver') { const k = IDX.get(ccOtro); if (k != null) elige(k, 'ranking'); }
+  else if (b.id === 'f-fam') famDesdeFicha(t);                                                                 // «Los pueblos de tu familia»: lo añade (si no estaba) y abre la lista
   else if (b.id === 'f-pap') { papAbierto = true; papFrase = -1; pintaFicha(false); abrePap(); }                 // «Papeletas gratis»
   else if (b.id === 'f-pap-cerrar') { papAbierto = false; pintaFicha(false); if ($('f-pap')) $('f-pap').focus({ preventScroll: true }); }
   else if (b.id === 'f-pap-otra') { const F = papFrases(t, estado(t.c), papCuando()); papFrase = (papFrase + 1) % F.length; const o = $('f-pap-texto'), c = $('f-pap-copiar'); if (o) o.textContent = F[papFrase]; if (c) c.textContent = 'Copiar'; $('f-pap-aviso').textContent = ''; }
@@ -3847,7 +3915,7 @@ function elige(i, desde) {
   const medio = Math.max(t.a ? 7 : 12, Math.min(250, radioVecinos(i) * 1.75));      // con las aldeas hay sitios con casitas a 200 m: se acerca más
   vuela(t.x, t.y, Math.min(W, H * 1.15) / base / 2 / medio);
   pintaFicha(true);
-  if (!AD && location.hash !== '#pueblo-' + t.c && !(quiere === 'minijuego' && mjHash(location.hash, t.c)) && !(quiere === 'uvas' && uvHash(location.hash, t.c))) location.hash = 'pueblo-' + t.c;   // con «El pueblo del día» abierto (#adivina), la dirección no cambia
+  if (!AD && !FAM && location.hash !== '#pueblo-' + t.c && !(quiere === 'minijuego' && mjHash(location.hash, t.c)) && !(quiere === 'uvas' && uvHash(location.hash, t.c))) location.hash = 'pueblo-' + t.c;   // con «El pueblo del día» abierto (#adivina), la dirección no cambia
   $('uv-pista').hidden = true;
   if (quiere === 'minijuego') { q.blur(); const r = mjPend; mjPend = 0; mjAbre(i, r); }      // el minijuego con este pueblo (r: el reto, si viene de un enlace de reto)
   else if (quiere === 'uvas') { q.blur(); const r = uvPend; uvPend = null; uvAbre(i, r); }   // «Las doce uvas» con este pueblo (r: el reto, si viene de un enlace)
@@ -5281,6 +5349,292 @@ document.addEventListener('keydown', (ev) => {
 });
 new ResizeObserver(() => { if (AD) advMapa(); }).observe($('adv-mapa'));
 
+/* ---------- «Los pueblos de tu familia» (desde el 17-12): el pueblo de cada uno (padres, abuelos, pareja…), hasta FAM_MAX, ordenados por quién aguanta más
+   (lo decide el sorteo de cada día; a igualdad, más puntos y luego como se añadieron), con su casita tal y como está en el mapa y, si se escribe, de quién es.
+   «Mándalo al grupo de la familia» comparte una imagen (1080 × 1350) con el enlace #familia-<c>-<c>…, que solo lleva los pueblos: quien lo abre los suma a su
+   lista (los nombres de quién es cada uno no viajan). Debajo, lo que tiene sentido para esos pueblos con los productos y enlaces de siempre (el relevo de
+   un caído a uno en pie, «Para tus pueblos» o el tuneo): nada nuevo en Stripe, en el robot ni en el cuadre. No es un producto: gratis, no da puntos ni
+   cambia el sorteo. La lista se guarda solo en este navegador (localStorage «lqp-familia»: [[código, de quién], …]). Enlaces: #familia y #familia-13082-24057… */
+const FAM_MAX = 8;
+let FAM = null, famL = [], famLeida = false, famLlega = '', famOps = [], famAct = -1, famImg = null, famImgDe = '', famPintado = '', FAM_CV = null, famT = 0, famVuelve = null;
+const famLimpia = (s) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+const famMem = {   // [[código, de quién], …]
+  lee() { try { const L = JSON.parse(localStorage.getItem('lqp-familia') || '[]'), V = []; if (Array.isArray(L)) for (const x of L) if (Array.isArray(x) && /^(\d{5}|\d{11})$/.test(x[0]) && !V.some((v) => v[0] === x[0])) V.push([x[0], famLimpia(x[1])]); return V.slice(0, FAM_MAX); } catch (e) { return []; } },
+  pon(L) { try { if (L.length) localStorage.setItem('lqp-familia', JSON.stringify(L.slice(0, FAM_MAX))); else localStorage.removeItem('lqp-familia'); } catch (e) { /* sin almacenamiento: la lista dura lo que la página abierta */ } } };
+const famCarga = () => { if (!famLeida) { famL = famMem.lee(); famLeida = true; } };
+const famHay = () => !!JUEGO && ccHay();
+const famTiene = (c) => { famCarga(); return famL.some((x) => x[0] === c); };
+const famEnPie = (X) => !X.cae;                  // en pie (o el ganador)
+const famNom = (X) => X.t.n + (X.de ? ' (' + X.de + ')' : '');
+function famDatos() {                            // los de la lista que ya se pueden mirar (las aldeas, cuando lleguen), en orden, con su puesto (pu)
+  famCarga(); const D = [];
+  famL.forEach(([c, de], k) => { const i = IDX.get(c); if (i != null && ccVale(c)) D.push(Object.assign(ccDe(i), { de, k })); });
+  D.sort((a, b) => ccAguante(b, a) || b.pts - a.pts || a.k - b.k);
+  D.forEach((X, k) => { X.pu = k && !ccAguante(D[k - 1], X) ? D[k - 1].pu : k + 1; });   // los que empatan en aguante (los que siguen en pie, todos), el mismo puesto
+  return D;
+}
+function famFallo(D) {                           // el veredicto: { a: lo grande, b: el porqué } (se lee «a: b»)
+  const n = D.length; if (n < 2) return null;
+  const A = D[0], P = D.filter(famEnPie), nom = (L) => enumera(L.map((X) => [X.t.n, famNom(X)])), sorteo = '¿Cuál cae antes? Lo decide el sorteo de cada día.';
+  if (A.gana) return { a: 'Gana ' + famNom(A), b: 'es el último pueblo en pie de España.' };
+  if (!P.length) { const M = D.filter((X) => X.cae === A.cae);
+    return { a: fase() === 'final' ? 'Ninguno ha ganado' : 'Han caído todos', b: (M.length > 1 ? 'los que más aguantaron fueron ' + nom(M) + ', que cayeron' : 'el que más aguantó fue ' + famNom(A) + ', que cayó') + ' el día ' + A.cae + '.' }; }
+  if (P.length === 1) return { a: 'De momento gana ' + famNom(A), b: 'es el único que sigue en pie.' };
+  if (P.length === n) return { a: 'De momento, empate', b: (n === 2 ? 'los dos siguen' : 'los ' + n + ' siguen') + ' en pie. ' + sorteo };
+  return { a: 'Siguen en pie ' + P.length + ' de ' + n, b: nom(P) + '. ' + sorteo };
+}
+function famSugiere() {                          // para añadir de un toque: tu pueblo guardado, el que mirabas y los de «Para tus pueblos» (los que no están ya)
+  const S = [], pon = (c, por) => { if (c && IDX.has(c) && ccVale(c) && !S.some((s) => s.c === c) && !famL.some((x) => x[0] === c)) S.push({ c, por }); };
+  pon(guardado.lee(), 'Tu pueblo'); if (sel >= 0) pon(PUEBLOS[sel].c, 'El que mirabas'); for (const c of misPueblos.lee()) pon(c, 'De «Para tus pueblos»');
+  return S.slice(0, 4);
+}
+const famFilaHTML = (X) => {                     // una fila: el puesto, la casita, el nombre, cómo va, quitar y «¿De quién es?»
+  const J = JUEGO, cae = !famEnPie(X), d = cae ? J.caidos.get(X.t.c) : null, est = X.gana ? 'Ganador' : cae ? 'Cayó el día ' + X.cae : 'En pie';
+  const va = X.gana ? 'el último pueblo en pie' : cae ? (d && d.titulo ? d.titulo : '') : X.mil ? 'volvió con un milagro el día ' + X.mil.dia : J.dia ? 'aguanta ' + diasT(J.dia) : '';
+  return `<li class="${X.gana ? 'gan' : cae ? 'cae' : ''}"><span class="fam-pos" aria-hidden="true">${X.pu}</span><canvas class="fam-casa" data-i="${X.i}" width="66" height="50" aria-hidden="true"></canvas>`
+    + `<span class="fam-n"><span class="oculto">${X.pu}.º: </span>${parte(X.t.n)}<small>${parte(donde(X.t))}</small><span class="fam-va"><span class="fam-est${X.gana ? ' gan' : cae ? ' cae' : ''}">${esc(est)}</span>${esc(va)}</span></span>`
+    + `<button type="button" class="chip fam-quita" data-c="${X.t.c}" aria-label="Quitar ${esc(X.t.n)} de la lista">✕</button>`
+    + `<input class="fam-de" data-c="${X.t.c}" type="text" maxlength="20" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(X.de)}" placeholder="¿De quién? (papá, la abuela…)" aria-label="De quién es ${esc(X.t.n)}"></li>`;
+};
+function famPinta() {                            // toda la lista: el aviso, el buscador, los atajos, las filas con el veredicto, «Mándalo» y lo de los apoyos
+  if (!FAM) return; famCarga();
+  if (ALDEAS === 'ok') { const v = famL.filter((x) => IDX.has(x[0])); if (v.length !== famL.length) { famL = v; famMem.pon(famL); } }   // un código que no existe (un enlace mal copiado), fuera
+  const J = JUEGO, D = famDatos(), F = famFallo(D), n = famL.length, lleno = n >= FAM_MAX, T = $('fam-tabla');
+  const f = document.activeElement, fc = f && f.classList && f.classList.contains('fam-de') && T.contains(f) ? [f.dataset.c, f.selectionStart, f.selectionEnd] : null;   // si se está escribiendo de quién es, se sigue escribiendo
+  const ll = $('fam-llega'); ll.hidden = !famLlega; ll.textContent = famLlega;
+  $('fam-ql').textContent = lleno ? 'Ya están los ' + FAM_MAX + ': quita alguno para añadir otro' : n ? 'Añade otro pueblo (llevas ' + n + ' de ' + FAM_MAX + ')' : 'Añade el primer pueblo';
+  $('fam-q').disabled = lleno; $('fam-mete').disabled = lleno;
+  const S = lleno ? [] : famSugiere(), G = $('fam-sug'); G.hidden = !S.length;
+  G.innerHTML = S.map((s) => `<button type="button" class="chip fam-op" data-c="${s.c}"><span>+ ${parte(PUEBLOS[IDX.get(s.c)].n)}</span><small>${esc(s.por)}</small></button>`).join('');
+  T.hidden = !D.length && !(n && ALDEAS === 'cargando');
+  let h = `<h3>¿Cuál aguanta más?<small>${fase() === 'final' ? 'El juego ha terminado.' : J.dia && !sinCifra() ? 'Día ' + J.dia + ': quedan ' + pueblos(enPie()) + ' en pie en toda España.' : ''}</small></h3>`;
+  if (D.length) h += '<ol class="fam-lista">' + D.map(famFilaHTML).join('') + '</ol>';
+  if (n > D.length && ALDEAS === 'cargando') h += '<p class="fam-uno">Un segundo: estoy cargando las aldeas y faltan por salir.</p>';
+  h += F ? `<p class="fam-veredicto" id="fam-ver"><b>${esc(F.a)}:</b> ${esc(F.b)}</p>` : D.length === 1 ? '<p class="fam-uno">Añade al menos otro pueblo para ver cuál aguanta más.</p>' : '';
+  T.innerHTML = h;
+  for (const c of T.querySelectorAll('.fam-casa')) ccCasita(c, +c.dataset.i, 66, 50);
+  $('fam-bot').hidden = !D.length; $('fam-bajar').hidden = PUEDE_FOTO || !D.length;
+  famTienda(D);
+  if (fc) { const el = T.querySelector('.fam-de[data-c="' + fc[0] + '"]'); if (el) { el.focus({ preventScroll: true }); try { el.setSelectionRange(fc[1], fc[2]); } catch (e) { /* nada */ } } }
+  famImagenLuego();
+}
+function famVer() {                              // al escribir de quién es: el veredicto y lo de los apoyos (las filas no se rehacen, para no perder lo que se escribe)
+  const D = famDatos(), F = famFallo(D), v = $('fam-ver'); if (v && F) v.innerHTML = `<b>${esc(F.a)}:</b> ${esc(F.b)}`; famTienda(D);
+}
+function famTienda(D) {                          // lo que tiene sentido para estos pueblos, con los productos y enlaces de siempre (solo mientras se juega)
+  const B = $('fam-tienda'), J = JUEGO, P = D.filter(famEnPie), C = D.filter((X) => !famEnPie(X)), it = [];
+  if (fase() === 'jugando' && D.length) {
+    if (J.pago.relevo && C.length) { const a = C[0], b = P[0];
+      it.push(b ? `<p><b>${esc(famNom(a))}</b> ha caído, pero puede pasarle su relevo a <b>${esc(famNom(b))}</b>, que sigue en pie: flores para ${esc(a.t.n)} y el banderín del relevo en la casita de ${esc(b.t.n)}.</p><a class="boton largo rv" href="#relevo-${a.t.c}-${b.t.c}"><span>Pasar el relevo</span><span class="precio">${eur(PRECIO.relevo)}</span></a>`
+        : `<p>Han caído todos, pero <b>${esc(famNom(a))}</b> puede pasar su relevo a un pueblo que siga en pie (el de un amigo, el de al lado…): flores para ${esc(a.t.n)} y el banderín del relevo en el otro.</p><a class="boton largo rv" href="#relevo-${a.t.c}"><span>Pasar el relevo</span><span class="precio">${eur(PRECIO.relevo)}</span></a>`); }
+    const nav = !!J.pago.navidadPueblos, oro = !!J.pago.oroPueblos;
+    if ((nav || oro) && P.length >= 2) { const T3 = P.slice(0, 3);
+      it.push(`<p>${nav && oro ? 'La Navidad o el oro' : nav ? 'La Navidad' : 'El oro'} para ${enumera(T3.map((X) => [X.t.n, '<b>' + esc(X.t.n) + '</b>']))}, en un solo pago${T3.length === 3 ? ' (por separado serían ' + eur(3 * PRECIO.oro) + ')' : ''}.</p>`
+        + `<a class="boton largo" href="#tuspueblos-${T3[0].t.c}" data-fam-p3="${T3.map((X) => X.t.c).join(' ')}"><span>${nav && oro ? 'Elegir Navidad u oro' : nav ? 'Elegir la Navidad' : 'Elegir el oro'}</span><span class="precio">${eur(nav && oro ? Math.min(PRECIO.navidadPueblos, PRECIO.oroPueblos) : nav ? PRECIO.navidadPueblos : PRECIO.oroPueblos)}</span></a>`); }
+    else if (P.length === 1 && !C.length && J.pago.tuneo) { const a = P[0];
+      it.push(`<p>¿Le ponéis algo a <b>${esc(famNom(a))}</b>? Un gorro, unas gafas, la Navidad…</p><a class="boton largo" href="#tunea-${a.t.c}"><span>Tunear ${esc(a.t.n)}</span><span class="precio">desde ${eur(PRECIO.tuneo)}</span></a>`); }
+  }
+  B.hidden = !it.length; B.innerHTML = it.length ? '<h3>¿Un detalle para vuestros pueblos?</h3>' + it.slice(0, 2).join('') + '<p class="fam-pie">IVA incluido. Solo decorativo: no salva a nadie ni cambia el sorteo. Solo para mayores de 18 años.</p>' : '';
+}
+function pintaFamCta() {                         // bajo el buscador: el botón (con lista, cuántos siguen en pie) y, con la lista abierta, la lista otra vez (llegan datos nuevos o las aldeas)
+  const b = $('fam-cta'), on = famHay(); b.hidden = !on;
+  if (!on) { if (FAM) famCierra(false); return; }
+  const D = famDatos(), n = D.length, P = D.filter(famEnPie).length;
+  $('fam-cta-t').textContent = n ? 'Los pueblos de tu familia (' + n + ')' : 'Los pueblos de tu familia';
+  $('fam-cta-txt').textContent = n < 2 ? 'Gratis. El de tus padres, tus abuelos, tu pareja… ¿Cuál aguanta más? Mándalo al grupo.' : fase() === 'final' ? 'El juego ha terminado: mira cuál aguantó más.'
+    : !P ? 'Han caído todos. Mira cuál aguantó más y mándalo al grupo.' : P === n ? 'Siguen en pie los ' + n + '. ¿Cuál cae antes? Mándalo al grupo.' : 'Siguen en pie ' + P + ' de ' + n + '. Míralo y mándalo al grupo.';
+  if (FAM) famPinta();
+}
+function famAnade(c) {                           // a la lista (si cabe y juega), y se guarda en este navegador
+  famCarga(); const av = $('fam-aviso'), i = IDX.get(c);
+  if (i == null || !ccVale(c)) return false;
+  if (famL.some((x) => x[0] === c)) { av.textContent = PUEBLOS[i].n + ' ya está en la lista.'; return false; }
+  if (famL.length >= FAM_MAX) { av.textContent = 'Ya están los ' + FAM_MAX + ': quita alguno para añadir ' + PUEBLOS[i].n + '.'; return false; }
+  famL.push([c, '']); famMem.pon(famL); return true;
+}
+function famPon(i) {                             // desde el buscador o un atajo
+  const t = PUEBLOS[i]; if (!t || !famAnade(t.c)) return false;
+  $('fam-q').value = ''; famLista(''); $('fam-aviso').textContent = ''; famLlega = ''; famPinta();
+  const n = famL.length; setTimeout(() => { $('fam-vivo').textContent = t.n + ' añadido. ' + (n < FAM_MAX ? 'Llevas ' + n + ' de ' + FAM_MAX + '.' : 'Ya están los ' + FAM_MAX + '.'); }, 60);
+  return true;
+}
+function famQuita(c) {
+  const k = famL.findIndex((x) => x[0] === c); if (k < 0) return; const i = IDX.get(c);
+  famL.splice(k, 1); famMem.pon(famL); famPinta();
+  $('fam-vivo').textContent = (i != null ? PUEBLOS[i].n : 'El pueblo') + ' ya no está en la lista.'; $('fam-in').focus({ preventScroll: true });
+}
+function famLista(v) {                           // las sugerencias del buscador: cualquier pueblo que juegue y no esté ya
+  const L = $('fam-ops'), I = $('fam-q');
+  if (!norm(v)) { L.hidden = true; L.innerHTML = ''; I.setAttribute('aria-expanded', 'false'); I.removeAttribute('aria-activedescendant'); famOps = []; famAct = -1; return; }
+  const res = busca(v); famOps = res.filter((i) => ccVale(PUEBLOS[i].c) && !famL.some((x) => x[0] === PUEBLOS[i].c)).slice(0, 6); famAct = -1;
+  L.innerHTML = famOps.length ? famOps.map((i, n) => `<li role="option" id="fam-op-${n}" data-i="${i}" aria-selected="false">${esc(PUEBLOS[i].n)}<span>${esc(donde(PUEBLOS[i]))}</span></li>`).join('')
+    : '<li class="nada" role="presentation">' + (ALDEAS === 'cargando' ? 'Todavía estoy cargando las aldeas. Espera un segundo.' : res.length ? 'Ese ya está en la lista.' : 'No encuentro ningún pueblo con ese nombre.') + '</li>';
+  L.hidden = false; L.scrollTop = 0; I.setAttribute('aria-expanded', 'true'); I.removeAttribute('aria-activedescendant');
+}
+function famMarca(n) {
+  const L = $('fam-ops'), I = $('fam-q'); if (!famOps.length) return; famAct = (n + famOps.length) % famOps.length;
+  [...L.querySelectorAll('[role=option]')].forEach((li, k) => { li.setAttribute('aria-selected', k === famAct ? 'true' : 'false'); if (k === famAct) li.scrollIntoView({ block: 'nearest' }); });
+  I.setAttribute('aria-activedescendant', 'fam-op-' + famAct);
+}
+function famEnvia() {                            // «Añadir» o Intro: el marcado, el único o el que se llama exactamente así (si hay varios, que elija)
+  const v = $('fam-q').value, av = $('fam-aviso');
+  if (famL.length >= FAM_MAX) { av.textContent = 'Ya están los ' + FAM_MAX + ': quita alguno para añadir otro.'; return; }
+  if (!norm(v)) { av.textContent = 'Escribe el nombre de un pueblo y elígelo en la lista.'; $('fam-q').focus(); return; }
+  if (!famOps.length) famLista(v);
+  if (!famOps.length) { av.textContent = 'No encuentro ese pueblo, o ya está en la lista.'; return; }
+  const qn = norm(v), i = famOps[Math.max(0, famAct)], t = PUEBLOS[i], exacto = t.k === qn || t.kc === qn.replace(/ /g, '') || (t.ks && t.ks.includes(qn)) || (t.al && t.al.includes(qn));
+  if (famAct < 0 && famOps.length > 1 && !exacto) { av.textContent = 'Hay varios que se llaman así: elige uno de la lista.'; famMarca(0); return; }
+  if (famPon(i) && famL.length < FAM_MAX) $('fam-q').focus({ preventScroll: true });
+}
+function famAbre() {                             // abre la lista (con #familia en la dirección: «atrás» la cierra)
+  if (!famHay()) return;
+  if (MJ) mjCierra(false); if (UV) uvCierra(false); if (AD) advCierra(false);
+  famCarga();
+  if (!FAM) famVuelve = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+  FAM = { empuja: FAM ? FAM.empuja : false };
+  $('fam').hidden = false; document.documentElement.classList.add('fam-abierto');
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = true;
+  if (location.hash !== '#familia') { location.hash = 'familia'; FAM.empuja = true; }
+  $('fam-q').value = ''; famLista(''); $('fam-aviso').textContent = ''; $('fam-aviso2').textContent = ''; famPinta(); $('fam-in').scrollTop = 0;
+  if (!famL.length && matchMedia('(hover: hover) and (pointer: fine)').matches) $('fam-q').focus({ preventScroll: true });   // con ratón, a escribir; en el móvil, sin sacar el teclado de golpe
+  else $('fam-in').focus({ preventScroll: true });
+}
+function famCierra(conHash) {                    // conHash: quita el #familia de la dirección (al cerrar con la ✕ o con Escape)
+  const F = FAM; if (!F) return; FAM = null; famLlega = ''; clearTimeout(famT);
+  $('fam').hidden = true; famLista(''); $('fam-vivo').textContent = ''; document.documentElement.classList.remove('fam-abierto');
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = false;
+  if (conHash && location.hash === '#familia') { if (F.empuja) history.back(); else try { history.replaceState(null, '', location.href.split('#')[0] + (sel >= 0 ? '#pueblo-' + PUEBLOS[sel].c : '')); } catch (e) { /* nada */ } }
+  pintaFamCta(); const v = $('f-fam'); if (v && sel >= 0) v.textContent = famTiene(PUEBLOS[sel].c) ? 'Ver los pueblos de tu familia' : 'Añadir a los pueblos de tu familia';
+  const f = famVuelve && document.contains(famVuelve) ? famVuelve : $('fam-cta'); famVuelve = null; if (f && !f.hidden) f.focus({ preventScroll: true });
+}
+function famDesdeFicha(t) {                      // el botón de la ficha: lo añade (si no estaba) y abre la lista
+  const ya = famTiene(t.c); famAbre(); if (!FAM || ya) return;
+  if (famAnade(t.c)) { famPinta(); setTimeout(() => { $('fam-vivo').textContent = t.n + ' añadido a los pueblos de tu familia.'; }, 60); }
+}
+function famDeEnlace(C) {                        // #familia-<c>-<c>…: los pueblos que te han pasado se suman a tu lista (los que ya estaban se quedan como estaban, con su nombre)
+  if (!famHay()) return; famCarga();
+  const vale = (c) => (IDX.has(c) ? ccVale(c) : c.length === 11 && ALDEAS === 'cargando' && IDX.has(c.slice(0, 5)));   // una aldea, mientras llegan las aldeas, si su municipio existe
+  let ya = 0; const nuevos = [];
+  for (const c of C) { if (famL.some((x) => x[0] === c)) ya++; else if (!nuevos.includes(c) && vale(c)) nuevos.push(c); }
+  const caben = nuevos.slice(0, Math.max(0, FAM_MAX - famL.length)), sobran = nuevos.length - caben.length;
+  if (caben.length) { famL = famL.concat(caben.map((c) => [c, ''])); famMem.pon(famL); }
+  famLlega = caben.length ? 'Te han pasado ' + (caben.length === 1 ? 'un pueblo: ya está' : caben.length + ' pueblos: ya están') + ' en tu lista. ¿Falta el tuyo? Añádelo, escribe de quién es cada uno y vuelve a mandarla.' : ya ? 'Esos pueblos ya estaban en tu lista.' : '';
+  if (sobran) famLlega += (famLlega ? ' ' : '') + (sobran === 1 ? 'Uno no cabe' : sobran + ' no caben') + ': como mucho, ' + FAM_MAX + '. Quita alguno para hacerles sitio.';
+  try { history.replaceState(null, '', location.href.split('#')[0] + '#familia'); } catch (e) { /* nada */ }
+  if (FAM) famPinta(); else famAbre();
+}
+const famClave = (D) => D.map((X) => X.t.c + ':' + X.de + ':' + X.cae + ':' + X.pts + ':' + X.pu).join('|') + '|' + JUEGO.dia + (JUEGO.demo ? '|d' : '');
+function famImagenLuego() {                      // con «compartir» de fotos (el móvil), la imagen se rehace un poco después de cada cambio: al tocar «Mándalo» ya está hecha
+  clearTimeout(famT); if (!PUEDE_FOTO) return; const D = famDatos(); if (!D.length) { famImg = null; famImgDe = ''; return; }
+  const de = famClave(D); if (famImgDe === de && (famImg || famPintado === de)) return;
+  famImg = null; famImgDe = de; famT = setTimeout(() => { if (FAM && famImgDe === de) famImagen(famDatos(), de); }, 300);
+}
+const famCorta = (s, max, px, peso) => { if (pMide(s, px, peso) <= max) return s; let t = s; while (t.length > 1 && pMide(t + '…', px, peso) > max) t = t.slice(0, -1); return t.trimEnd() + '…'; };
+function famFila(X, x, y, w, h) {                // una fila de la imagen: el puesto, la casita tal y como está en el mapa, el nombre (y de quién es) y cómo va
+  const g = cx, cae = !famEnPie(X), i = X.i, ancha = w > 700, r = Math.round(Math.min(ancha ? 28 : 23, h * (ancha ? 0.25 : 0.15)));
+  g.fillStyle = '#05091c'; caja(x, y + 6, w, h, 20); g.fill();
+  g.fillStyle = X.gana ? '#fff3c4' : cae ? '#ffe3e8' : '#ffffff'; caja(x, y, w, h, 20); g.fill(); g.lineWidth = 4; g.strokeStyle = TINTA; g.stroke();
+  const bh = h - 16, bw = Math.round(Math.min(bh * (ancha ? 1.36 : 1.05), w * (ancha ? 0.3 : 0.42))), bx = ancha ? x + 30 + 2 * r : x + 8, by = y + 8;   // la casita, en su loma
+  g.save(); caja(bx, by, bw, bh, 12); g.clip(); g.fillStyle = '#fbf0cf'; g.fillRect(bx, by, bw, bh);
+  g.fillStyle = '#e9cf86'; g.beginPath(); g.ellipse(bx + bw / 2, by + bh * 0.84, bw * 0.42, bh * 0.16, 0, 0, 6.3); g.fill();
+  const es = EST[i], L = LOOK[i], o = ORO[i], md = LIDER.has(i), E = encuadre(L, o, bw, bh, bh * 0.58, nvDib(i, es), md, RELV[i]), hx = bx + E.x, hy = by + E.y;
+  if (L) adorno(hx, hy, E.h, es, L, false, NIV[i]); casa(hx, hy, E.h, es, o, TUMBA[i], i); if (L) adorno(hx, hy, E.h, es, L, true, NIV[i]); if (RELV[i]) banderin(hx, hy, E.h, RELV[i]); if (md) medalla(hx, hy, E.h);
+  g.restore();
+  const ox = ancha ? x + 16 + r : x + 6, oy = ancha ? y + h / 2 : y + 6;   // el puesto: a la izquierda o, en las estrechas, de pegatina en la esquina (fuera de la casita y de su medalla)
+  g.beginPath(); g.arc(ox, oy, r, 0, 6.3); g.fillStyle = cae ? '#ffffff' : '#ffd43b'; g.fill(); g.lineWidth = 3.5; g.strokeStyle = TINTA; g.stroke();
+  pT(String(X.pu), ox, oy + r * 0.38, Math.round(r * 1.1), 900, TINTA);
+  const st = (X.gana ? '¡Ganador!' : cae ? 'Cayó el día ' + X.cae : 'En pie').toLocaleUpperCase('es'), ss = Math.round(Math.min(26, Math.max(17, h * (ancha ? 0.2 : 0.12)))), pw = pMide(st, ss, 900) + 32, ph = ss + 20;
+  const tx = bx + bw + 18, tw = (ancha ? x + w - 34 - pw : x + w - 16) - tx, [lin, ns] = mjAjusta(X.t.n, tw, Math.round(Math.min(46, h * (ancha ? 0.33 : 0.2))), 18, 900);
+  const sz = Math.round(Math.min(26, Math.max(16, h * (ancha ? 0.19 : 0.12)))), sub = famCorta((X.de ? X.de + ' · ' : '') + donde(X.t), tw, sz, 700), lh = ns * 1.04;
+  const alto = lin.length * lh + 6 + sz + (ancha ? 0 : 14 + ph), ty = y + (h - alto) / 2;
+  lin.forEach((l, k) => pT(l, tx, ty + k * lh + ns * 0.8, ns, 900, TINTA, 'left'));
+  pT(sub, tx, ty + lin.length * lh + 6 + sz * 0.8, sz, 700, '#4a5270', 'left');
+  const px = ancha ? x + w - 16 - pw : tx, py = ancha ? y + (h - ph) / 2 : ty + alto - ph;   // cómo va: a la derecha o, en las estrechas, debajo del nombre
+  g.fillStyle = X.gana ? '#ffc526' : cae ? TINTA : '#19c592'; caja(px, py, pw, ph, ph / 2); g.fill(); g.lineWidth = 3; g.strokeStyle = TINTA; g.stroke();
+  pT(st, px + pw / 2, py + ph / 2 + ss * 0.36, ss, 900, cae ? '#ffffff' : TINTA);
+}
+function famImagen(D, de) {                      // la imagen para el grupo (1080 × 1350, como la postal): la cabecera, los pueblos (en dos columnas si son más de 4) y el veredicto
+  const c = FAM_CV || (FAM_CV = document.createElement('canvas')), W = 1080, H = 1350, M = 56, AN = W - 2 * M, MX = W / 2;
+  c.width = W; c.height = H; const g = c.getContext('2d'), antes = cx; cx = g;
+  const J = JUEGO, F = famFallo(D), n = D.length, demo = !!J.demo, dos = n > 4;
+  try {
+    g.fillStyle = TINTA; g.fillRect(0, 0, W, H);
+    const y0 = demo ? 58 : 0, logoY = y0 + 76;
+    if (demo) { g.fillStyle = '#d90f1e'; g.fillRect(0, 0, W, 50); pT('VISTA DE PRUEBA · DATOS INVENTADOS', MX, 35, 26, 900, '#ffffff'); }
+    g.beginPath(); g.arc(M + 44, logoY, 44, 0, 6.3); g.fillStyle = '#ffd43b'; g.fill(); g.beginPath(); g.arc(M + 71, logoY - 15.5, 7.8, 0, 6.3); g.fillStyle = '#ff2e4d'; g.fill();
+    pT('LQP', M + 41, logoY + 12, 32, 900, TINTA); pT('LO QUE PASA', M + 104, logoY + 12, 34, 900, '#ffffff', 'left'); pT('EL ÚLTIMO PUEBLO EN PIE', W - M, logoY + 10, 24, 800, '#ffd43b', 'right');
+    let y = logoY + 66;   // el título: en dos líneas y grande; con más de 4 pueblos, en una
+    const T1 = 'LOS PUEBLOS', T2 = 'DE MI FAMILIA';
+    if (!dos) { const ts = Math.min(108, Math.floor((AN - 30) * 100 / Math.max(pMide(T1, 100, 900), pMide(T2, 100, 900))));
+      for (const t of [T1, T2]) { pT(t, MX, y + ts * 0.78, ts, 900, '#ffd43b', 'center', ts * 0.17, ts * 0.08); y += ts; } y += 6; }
+    else { const T = T1 + ' ' + T2, ts = Math.min(80, Math.floor((AN - 30) * 100 / pMide(T, 100, 900))); pT(T, MX, y + ts * 0.78, ts, 900, '#ffd43b', 'center', ts * 0.17, ts * 0.08); y += ts + 6; }
+    pT(fase() === 'final' ? '¿Cuál aguantó más? El juego ha terminado' : J.dia ? '¿Cuál aguanta más? Día ' + J.dia + ' de catástrofes' : '¿Cuál aguanta más?', MX, y + 34, 32, 800, '#ffffff'); y += dos ? 72 : 62;
+    // de abajo arriba, el pie y el veredicto; los pueblos, en el hueco de en medio
+    const pieH = 124, pieT = H - 40 - pieH, vt = F ? (/^Gana /.test(F.a) ? '¡' + F.a + '!' : F.a).toLocaleUpperCase('es') : '';
+    const vz = F ? Math.min(54, Math.floor((AN - 20) * 54 / pMide(vt, 54, 900))) : 0, vL = F ? reparte(F.b.charAt(0).toUpperCase() + F.b.slice(1), AN - 40, 27, 700).slice(0, 2) : [];
+    const verH = F ? vz + 18 + vL.length * 34 : 0, top = y + 4, bot = pieT - verH - (F ? 34 : 20), cols = dos ? 2 : 1, filas = Math.ceil(n / cols), gap = 14, cw = dos ? (AN - gap) / 2 : AN;
+    const rh = Math.max(60, Math.min(dos ? 210 : 170, Math.floor((bot - top - gap * (filas - 1)) / filas)));
+    const ry0 = top + Math.max(0, Math.floor((bot - top - filas * rh - gap * (filas - 1)) / 2));
+    D.forEach((X, k) => { const f = Math.floor(k / cols), col = k % cols, solo = dos && f === filas - 1 && n % 2;   // si son impares, el último, centrado
+      famFila(X, solo ? M + (AN - cw) / 2 : M + col * (cw + gap), ry0 + f * (rh + gap), cw, rh); });
+    if (F) { const vy = pieT - verH - 18; pT(vt, MX, vy + vz * 0.82, vz, 900, '#ffd43b', 'center', vz * 0.14); vL.forEach((l, k) => pT(l, MX, vy + vz + 18 + 22 + k * 34, 27, 700, '#ffffff')); }
+    g.fillStyle = '#05091c'; caja(M, pieT + 9, AN, pieH, 26); g.fill(); g.fillStyle = '#ffd43b'; caja(M, pieT, AN, pieH, 26); g.fill(); g.lineWidth = 6; g.strokeStyle = '#ffffff'; g.stroke();
+    pT('¿Y los pueblos de tu familia? Míralo gratis en', MX, pieT + pieH * 0.38, 30, 800, TINTA); pT('loquepasahoy.es', MX, pieT + pieH * 0.8, 60, 900, TINTA);
+  } finally { cx = antes; }
+  famPintado = de;
+  if (!c.toBlob) return;
+  c.toBlob((bl) => { if (famImgDe !== de || !bl) return; try { famImg = new File([bl], 'pueblos-de-mi-familia.jpg', { type: 'image/jpeg' }); } catch (e) { famImg = null; } }, 'image/jpeg', 0.9);
+}
+const famUrl = (D) => location.href.split('#')[0] + '#familia-' + D.map((X) => X.t.c).join('-');
+function famTexto(D) {                           // lo que se manda: cada pueblo con cómo va (y de quién es, si se ha escrito), el veredicto y el enlace
+  const J = JUEGO, F = famFallo(D), lin = (X) => (X.gana ? '🏆 ' : X.cae ? '💀 ' : '🏠 ') + famNom(X) + ': ' + (X.gana ? '¡ha ganado!' : X.cae ? 'cayó el día ' + X.cae : X.mil ? 'en pie (volvió con un milagro)' : 'sigue en pie');
+  return '👪 Los pueblos de mi familia en El último pueblo en pie' + (J.dia && fase() !== 'final' ? ' (día ' + J.dia + ')' : '') + ':\n' + D.map(lin).join('\n') + (F ? '\n' + F.a + ': ' + F.b : '') + '\n¿Falta el tuyo? Añádelo aquí: ' + famUrl(D);
+}
+async function famManda() {                      // con la imagen si el móvil deja; si no, el texto con el enlace (o WhatsApp en el ordenador)
+  const D = famDatos(); if (!D.length) return; const de = famClave(D), txt = famTexto(D), av = $('fam-aviso2');
+  if (!navigator.share) { window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener'); av.textContent = 'Se abre WhatsApp con la lista. Si no, este es el enlace: ' + famUrl(D); return; }
+  try { if (famImg && famImgDe === de && PUEDE_FOTO) await navigator.share({ files: [famImg], text: txt }); else await navigator.share({ text: txt }); av.textContent = ''; }
+  catch (err) { if (err && err.name === 'AbortError') return; av.textContent = await copia(txt) ? 'Copiado: pégalo en el grupo de la familia.' : 'No se ha podido compartir. El enlace es ' + famUrl(D); }
+}
+function famBaja() {                             // sin «compartir» con fotos (el ordenador): descarga la imagen
+  const D = famDatos(); if (!D.length) return; const de = famClave(D);
+  if (famPintado !== de || !FAM_CV) { famImgDe = de; famImagen(D, de); }
+  const a = document.createElement('a'); a.href = FAM_CV.toDataURL('image/jpeg', 0.92); a.download = 'pueblos-de-mi-familia.jpg'; document.body.appendChild(a); a.click(); a.remove();
+  $('fam-aviso2').textContent = 'Descargada. Mándala al grupo con el enlace: ' + famUrl(D);
+}
+$('fam-cta').addEventListener('click', () => { if (JUEGO) famAbre(); });
+$('fam-form').addEventListener('submit', (ev) => { ev.preventDefault(); famEnvia(); });
+$('fam').addEventListener('input', (ev) => {
+  const el = ev.target;
+  if (el.id === 'fam-q') { $('fam-aviso').textContent = ''; famLista(el.value); }
+  else if (el.classList.contains('fam-de')) { const x = famL.find((y) => y[0] === el.dataset.c); if (!x) return; x[1] = famLimpia(el.value); famMem.pon(famL); famVer(); famImagenLuego(); }   // de quién es: se guarda al escribir
+});
+$('fam').addEventListener('keydown', (ev) => {
+  const el = ev.target;
+  if (el.id === 'fam-q') { if (ev.key === 'ArrowDown') { ev.preventDefault(); if (!famOps.length) famLista(el.value); famMarca(famAct + 1); } else if (ev.key === 'ArrowUp') { ev.preventDefault(); famMarca(famAct - 1); } }
+  else if (el.classList.contains('fam-de') && ev.key === 'Enter') { ev.preventDefault(); el.blur(); }
+});
+$('fam').addEventListener('click', (ev) => {
+  if (!FAM) return; if (!ev.target.closest('.adv-busca')) famLista('');                   // tocar fuera cierra las sugerencias
+  const li = ev.target.closest('#fam-ops li[data-i]'); if (li) { if (famPon(+li.dataset.i) && famL.length < FAM_MAX) $('fam-q').focus({ preventScroll: true }); return; }
+  const p3 = ev.target.closest('[data-fam-p3]'); if (p3) { misPueblos.pon(p3.dataset.famP3.split(' ')); if (JUEGO.pago.navidadPueblos) p3Que = 'navidad'; return; }   // «Para tus pueblos» con estos: y el enlace sigue a #tuspueblos-…
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.id === 'fam-x') famCierra(true);
+  else if (b.id === 'fam-manda') famManda();
+  else if (b.id === 'fam-bajar') famBaja();
+  else if (b.classList.contains('fam-op')) { const i = IDX.get(b.dataset.c); if (i != null && famPon(i)) $('fam-in').focus({ preventScroll: true }); }
+  else if (b.classList.contains('fam-quita')) famQuita(b.dataset.c);
+});
+document.addEventListener('keydown', (ev) => {
+  if (!FAM) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); if (!$('fam-ops').hidden) famLista(''); else famCierra(true); return; }
+  if (ev.key === 'Tab') {                        // el foco no sale de la lista mientras está abierta
+    const F = [...$('fam').querySelectorAll('button, input, a[href]')].filter((el) => !el.closest('[hidden]') && !el.disabled); if (!F.length) return;
+    const a = F[0], z = F[F.length - 1], f = document.activeElement;
+    if (!$('fam').contains(f)) { ev.preventDefault(); a.focus(); } else if (ev.shiftKey && (f === a || f === $('fam-in'))) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && f === z) { ev.preventDefault(); a.focus(); }
+  }
+});
+
 /* ---------- vistas de prueba (datos inventados, solo para ver cómo quedará cada fase) */
 function demo(f) {
   let a = 20261126; const rnd = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -5314,6 +5668,7 @@ function leeHash() {
   if (MJ && !mjHash(location.hash, MJ.c)) mjCierra(false);   // «atrás» (u otro enlace) con el minijuego abierto: se cierra
   if (AD && h !== 'adivina') advCierra(false);               // lo mismo con «El pueblo del día»
   if (UV && !uvHash(location.hash, UV.c)) uvCierra(false);   // y con «Las doce uvas»
+  if (FAM && !/^familia(-|$)/.test(h)) famCierra(false);    // y con «Los pueblos de tu familia»
   if ((m = /^pueblo-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { if (i !== sel) elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1] }; }
   else if ((m = /^tunea-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tuneo'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tunea: true }; }     // enlace directo a la tienda de un pueblo
   else if ((m = /^honor-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'honor'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], honor: true }; }     // el pueblo de honor de un pueblo (en su tienda)
@@ -5344,6 +5699,8 @@ function leeHash() {
     if (i != null && (!o || IDX.has(o) || ALDEAS !== 'cargando')) { ccPara = o; ccAbreEn(i); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], cc: true, cco: o }; }
   else if (h === 'cara') { ccPara = ''; pideCc(false); }
   else if (h === 'adivina') { if (!AD) advAbre(); }                                    // «El pueblo del día»
+  else if (h === 'familia') { if (!FAM) famAbre(); }                                   // «Los pueblos de tu familia»
+  else if ((m = /^familia((?:-(?:\d{5}|\d{11})){1,12})$/.exec(h))) famDeEnlace(m[1].slice(1).split('-'));   // la lista que te han pasado: se suma a la tuya
   else if ((m = /^tumba-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tumba'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tumba: true }; }   // la tumba de un pueblo (niveles de tumba, desde el 14-12)
   else if (h === 'tumbas') { const S = $('tumbas'); if (S) setTimeout(() => S.scrollIntoView({ block: 'start', behavior: 'auto' }), 80); }   // la caja «Niveles de tumba» del ranking
   else if ((m = /^ranking-(\d{2})$/.exec(h))) { const k = PROV.findIndex((p) => p.id === m[1]); if (k >= 0) verProv(k); }   // enlace directo al ranking de una provincia (código INE: #ranking-49 es Zamora)

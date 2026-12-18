@@ -789,6 +789,31 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
 .uv-fila i{width:17px;height:17px;border:2px solid var(--tinta);border-radius:50%;background:#5c6480}
 .uv-fila .uv-clavada{background:#3ddc84}.uv-fila .uv-bien{background:#ffd43b}.uv-fila .uv-justa,.uv-fila .uv-pelos{background:#ffad5c}
 .uvf{background:linear-gradient(160deg,#0e0b3d,#5a1f8f)}
+/* ---------- «El villancico de tu pueblo» (gratis, desde el 18-12-2026 hasta Reyes): botón bajo el buscador, bloque en la ficha y la ventana, con las piezas de los minijuegos (.mj, .mj-caja, .mj-x, .mj-panel, .mjf). Lo demás, en villancico.js */
+.vi-cta{background:#ffd43b}
+@media (hover:hover){.vi-cta:hover{background:#ffdf6b}}
+.vi-cta .pc-ico{background:#d90f1e}
+.vi-cta .pc-t small{color:#2f3759}
+.vi-cta:not([hidden])~.postal-cta{margin-top:10px}
+.vi-caja{background:linear-gradient(#0d0a38 0 35%,#2b2794 50%,#dbe6ff 62%,#b7c8f5)}
+.vi-cv{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vi-cv:focus{outline:0}
+.vi .mj-panel{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:calc(100% - 74px);gap:9px;padding:14px 14px 12px}
+.vi .mj-panel>.boton{width:100%;max-width:320px}
+.vi .mj-panel .boton[disabled]{opacity:.7;cursor:default}
+.vi-de{display:grid;gap:5px;width:100%;max-width:320px;text-align:left}
+.vi-de>span{font-weight:800;font-size:15px}
+.vi-de small{font-weight:600;font-size:13px;color:#3f4768}
+.vi-de input{width:100%;min-width:0;height:46px;margin:0;border:var(--borde);border-radius:12px;padding:0 12px;font-weight:700;font-size:16px;color:var(--tinta);background:#fff;-webkit-appearance:none;appearance:none}
+.vi-de input::placeholder{color:#6a7190;font-weight:600;opacity:1}
+.vi-de input:focus-visible{outline:3px solid var(--sol);outline-offset:0;box-shadow:none}
+.vi-mas{flex-wrap:wrap}
+.vi-mas .chip{min-height:40px;text-decoration:none}
+.vi .mj-panel .vi-nota{font-weight:800;font-size:19px}
+.vi-barra{width:100%;max-width:260px;height:16px;border:var(--borde);border-radius:99px;background:#fff;overflow:hidden}
+.vi-barra i{display:block;height:100%;background:#ffd43b;transform:scaleX(0);transform-origin:0 50%}
+.vif{background:linear-gradient(160deg,#8a0f2a,#d90f1e)}
+.vif .mjf-mini{background:#2b2794}
 /* ---------- «Los pueblos de tu familia» (gratis, desde el 17-12-2026): botón bajo el buscador y la lista a pantalla completa, con las piezas de «El pueblo del día» (.adv, .adv-caja, .adv-cab, .adv-in, .adv-busca) */
 .fam-cta .pc-ico{background:#ffb3c1}
 .fam-cta:not([hidden])~.postal-cta{margin-top:10px}
@@ -1166,9 +1191,11 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
         <ul class="lista" id="q-lista" role="listbox" aria-label="Pueblos" hidden></ul>
       </div>
       <p class="oculto" id="q-estado" role="status" aria-live="polite"></p>
+      <button type="button" class="postal-cta vi-cta" id="vi-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 44 44"><path d="M11.5 31.5c-3.6-.8-5.4-4.6-3.6-7.6-3-2.6-1.4-7.6 2.6-8.2.4-4 5-6.2 8.4-4 2.6-3.4 8-3 10 .6 4.2-.6 7.4 3.2 6 7.2 2.8 2.2 2.6 6.4-.4 8.2.2 3.6-3.2 6-6.6 5-2.4 2.6-6.8 2.8-9.2.4-2.6 1.2-6 .6-7.2-1.6z" fill="#fff" stroke="#0b1736" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="21" cy="24" rx="8.6" ry="10" fill="#4a4366" stroke="#0b1736" stroke-width="2.2"/><circle cx="17.8" cy="21.4" r="2.1" fill="#fff"/><circle cx="24.2" cy="21.4" r="2.1" fill="#fff"/><circle cx="18.2" cy="21.6" r=".95" fill="#0b1736"/><circle cx="24.6" cy="21.6" r=".95" fill="#0b1736"/><ellipse cx="21" cy="28.6" rx="3.2" ry="3.6" fill="#ff7d93" stroke="#0b1736" stroke-width="1.5"/><path d="M12.8 16.6c.4-7 15.8-7 16.4 0z" fill="#2f7bff" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/><circle cx="21" cy="10.4" r="2.5" fill="#ffd43b" stroke="#0b1736" stroke-width="1.5"/><path d="M36.5 14V4.5l5.5-1.5v8.5" fill="none" stroke="#ffd43b" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="34.6" cy="14.4" rx="2.6" ry="2" fill="#ffd43b"/><ellipse cx="40.1" cy="11.9" rx="2.6" ry="2" fill="#ffd43b"/></svg></span><span class="pc-t"><span id="vi-cta-t">El villancico de tu pueblo</span><small>Gratis. Te lo cantan sus vecinos (fatal) y te llevas el vídeo para el WhatsApp.</small></span><span class="etiqueta">Nuevo</span></button>
+      <p class="postal-pista" id="vi-pista" hidden>Escribe tu pueblo y elígelo en la lista: sus vecinos empiezan a cantar.</p>
       <button type="button" class="postal-cta pap-cta" id="pap-cta" data-eventos hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8.3 1.9h7.4v10.2H8.3z" fill="#fff" stroke="#0b1736" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.2 4.9h3.6M10.2 7.6h3.6" stroke="#0b1736" stroke-width="1.3" stroke-linecap="round"/><path d="M3.6 10.6h16.8v10.6H3.6z" fill="#19b3df" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10.6h9.2" stroke="#0b1736" stroke-width="2.7" stroke-linecap="round"/><path d="M8.6 15.9h6.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="pc-t"><span id="pap-cta-t">Papeletas gratis: comenta tu pueblo</span><small id="pap-cta-txt">Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.</small></span></button>
       <p class="postal-pista" id="pap-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Papeletas gratis».</p>
-      <button type="button" class="postal-cta fam-cta" id="fam-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="30" height="26" viewBox="0 0 30 26"><path d="M1.6 15.2 6.4 10.4l4.8 4.8v8.4H1.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.8 15.2l4.8-4.8 4.8 4.8v8.4h-9.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.4 12.8 15 7.2l5.6 5.6v10.8H9.4z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.3 23.6v-4.6h3.4v4.6z" fill="#0b1736"/><path d="M15 5.2s-3.3-1.9-3.3-3.6c0-1.6 2.1-2.1 3.3-.8 1.2-1.3 3.3-.8 3.3.8 0 1.7-3.3 3.6-3.3 3.6z" fill="#ff2e4d" stroke="#0b1736" stroke-width="1.1" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="fam-cta-t">Los pueblos de tu familia</span><small id="fam-cta-txt">Gratis. El de tus padres, tus abuelos, tu pareja… ¿Cuál aguanta más? Mándalo al grupo.</small></span><span class="etiqueta">Nuevo</span></button>
+      <button type="button" class="postal-cta fam-cta" id="fam-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="30" height="26" viewBox="0 0 30 26"><path d="M1.6 15.2 6.4 10.4l4.8 4.8v8.4H1.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.8 15.2l4.8-4.8 4.8 4.8v8.4h-9.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.4 12.8 15 7.2l5.6 5.6v10.8H9.4z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.3 23.6v-4.6h3.4v4.6z" fill="#0b1736"/><path d="M15 5.2s-3.3-1.9-3.3-3.6c0-1.6 2.1-2.1 3.3-.8 1.2-1.3 3.3-.8 3.3.8 0 1.7-3.3 3.6-3.3 3.6z" fill="#ff2e4d" stroke="#0b1736" stroke-width="1.1" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="fam-cta-t">Los pueblos de tu familia</span><small id="fam-cta-txt">Gratis. El de tus padres, tus abuelos, tu pareja… ¿Cuál aguanta más? Mándalo al grupo.</small></span></button>
       <button type="button" class="postal-cta uv-cta" id="uv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 6.2c.2-1.9 1.2-3.3 3-4" fill="none" stroke="#0b1736" stroke-width="1.6" stroke-linecap="round"/><path d="M12.6 4.4c1.6-1.6 4.2-1.7 5.6-.6-1.2 1.7-3.6 2.1-5.6.6z" fill="#3ddc84" stroke="#0b1736" stroke-width="1.2" stroke-linejoin="round"/><g fill="#bde25a" stroke="#0b1736" stroke-width="1.3"><circle cx="6.7" cy="9.3" r="2.9"/><circle cx="12" cy="9.3" r="2.9"/><circle cx="17.3" cy="9.3" r="2.9"/><circle cx="9.35" cy="14" r="2.9"/><circle cx="14.65" cy="14" r="2.9"/><circle cx="12" cy="18.7" r="2.9"/></g></svg></span><span class="pc-t">Minijuego: ¡las doce uvas!<small>Gratis. Una en cada campanada… y ojo con los cuartos.</small></span></button>
       <p class="postal-pista" id="uv-pista" hidden>Escribe tu pueblo y elígelo en la lista: empiezan las uvas.</p>
       <button type="button" class="postal-cta cc-cta" id="cc-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M2.6 13.3 6.5 8.6l3.9 4.7v7.4H2.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.6 13.3l3.9-4.7 3.9 4.7v7.4h-7.8z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 1.8 10.4 8.6h3.2l-2.4 6.6" fill="none" stroke="#0b1736" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="cc-cta-t">Cara a cara: tu pueblo contra el de un colega</span><small id="cc-cta-txt">Gratis. ¿Cuál aguanta más? Compáralos y rétale por WhatsApp.</small></span></button>
@@ -1573,6 +1600,15 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
   </div>
 </div>
 
+<div class="mj vi" id="vi" role="dialog" aria-modal="true" aria-label="El villancico de tu pueblo" hidden>
+  <div class="mj-caja vi-caja">
+    <canvas class="vi-cv" id="vi-cv" width="720" height="1280" tabindex="-1" role="img" aria-label="Una plaza nevada, de noche, con el cartel del pueblo y su casita. Cantan un abuelo con una zambomba, una abuela con una botella de anís, una niña con una pandereta y una oveja; debajo va la letra, con un patito de goma que salta de palabra en palabra."></canvas>
+    <button type="button" class="mj-x" id="vi-x" aria-label="Cerrar el villancico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <div class="mj-panel" id="vi-panel" hidden></div>
+    <p class="oculto" id="vi-vivo" aria-live="polite"></p>
+  </div>
+</div>
+
 <div class="adv" id="adv" role="dialog" aria-modal="true" aria-labelledby="adv-t" hidden>
   <div class="adv-caja">
     <div class="adv-cab"><div><p id="adv-num">Juego diario · gratis</p><h2 id="adv-t">El pueblo del día</h2></div>
@@ -1629,6 +1665,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     </nav>
     <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad y la imagen del «Cara a cara» también se hacen en tu dispositivo y no se suben a ningún sitio, y el minijuego guarda tu récord solo en este navegador, igual que «El pueblo del día» guarda tus intentos y tu racha. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador, igual que los pueblos que eliges en «Para tus pueblos». El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viajan el pueblo o los pueblos que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
     <p><b>Apoyos.</b> <a href="#condiciones">Condiciones de los apoyos</a> · <a href="#muro">El muro de LQP</a>. Contacto por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</p>
+    <p><b>El villancico de tu pueblo.</b> La canción y el vídeo se hacen en tu dispositivo y no se suben a ningún sitio. A quién se lo dedicas no se guarda ni va en el enlace: solo sale en tu vídeo.</p>
     <p><b>Los pueblos de tu familia.</b> La lista y, si lo escribes, de quién es cada pueblo se guardan solo en este navegador. La imagen se hace en tu dispositivo y no se sube a ningún sitio, y el enlace que se manda lleva solo los pueblos, sin los nombres.</p>
     <p><b>Mapa.</b> Obra derivada de Equipamiento Geográfico de Referencia Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> <a href="https://www.ign.es">ign.es</a>, a través del paquete es-atlas. Pueblos, aldeas y parroquias: Nomenclátor Geográfico de Municipios y Entidades de Población (2026), © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
   </div>
@@ -2045,6 +2082,7 @@ function sumaAldeas(A) {                    // data/aldeas.json (lo escribe web-
   for (const [c, L] of Object.entries(APODOS)) { const g = IDX.get(c); if (g != null) claves(PUEBLOS[g], (PUEBLOS[g].al || []).concat(L)); }
   TOTAL = A.total || PUEBLOS.length; ALDEAS = 'ok'; T_ALDEAS = performance.now(); MUNK = null;
   EST = new Uint8Array(PUEBLOS.length); ORO = new Uint16Array(PUEBLOS.length); VX = new Float32Array(PUEBLOS.length); VY = new Float32Array(PUEBLOS.length); VIS = new Int32Array(PUEBLOS.length);
+  if (ESPERA && ESPERA.vi && sel < 0 && IDX.has(ESPERA.c)) { pendiente = 'villancico'; viEnlace = true; }      // el enlace del villancico de una aldea: elige(), aquí abajo, lo abre
   for (const e of document.querySelectorAll('[data-total]')) e.textContent = miles(TOTAL);
   refresca();
   if (ESPERA && sel < 0) { const g = IDX.get(ESPERA.c); if (g != null) { if (ESPERA.honor) pendiente = 'honor'; else if (ESPERA.nv) pendiente = 'packNochevieja'; else if (ESPERA.tunea) pendiente = 'tuneo'; else if (ESPERA.postal) pendiente = 'postal'; else if (ESPERA.p3) pendiente = 'oroPueblos'; else if (ESPERA.rv) { pendiente = 'relevo'; rvPara = ESPERA.rvo || ''; } else if (ESPERA.minijuego) { pendiente = 'minijuego'; mjPend = ESPERA.reto || 0; } else if (ESPERA.uvas) { pendiente = 'uvas'; uvPend = ESPERA.ur || null; } else if (ESPERA.pap) pendiente = 'papeletas'; else if (ESPERA.tumba) pendiente = 'tumba'; else if (ESPERA.cc) { pendiente = 'cara'; ccPara = ESPERA.cco || ''; } elige(g, 'hash'); } }
@@ -3196,7 +3234,8 @@ function dibujaPostal(c, i, ancho, fmt) {     // pinta la postal en el lienzo c 
   } finally { cx = antes; }
 }
 function postalAlt(t, e) { return 'La postal: ' + POSTAL_FEL[postalFel] + ' desde ' + t.n + ' (' + donde(t) + '), con su casita en la nieve. ' + postalEstado(t, e) + ' ' + POSTAL_FRASES[postalFra] + ' Al pie: ¿Sobrevivirá tu pueblo? Búscalo en loquepasahoy.es.'; }
-function postalFicha(t, e) {                  // el bloque de la postal en la ficha: cerrado, una miniatura y el botón; abierto, la postal, las opciones y compartir
+function postalFicha(t, e) { return viFicha(t) + postalCaja(t, e); }          // delante, hasta Reyes, el bloque de «El villancico de tu pueblo»
+function postalCaja(t, e) {                   // el bloque de la postal en la ficha: cerrado, una miniatura y el botón; abierto, la postal, las opciones y compartir
   if (e === 'nojuega') return '';
   const T = parte(t.n);
   if (!postal) return `<div class="postal" id="f-postal-caja"><div class="postal-cab"><canvas class="postal-mini" id="f-pmini" width="84" height="105" aria-hidden="true"></canvas><div><h3>Postal de Navidad de ${T}</h3><p>Gratis, con su casita tal y como está en el mapa, para WhatsApp o tus historias.</p></div></div>`
@@ -3583,7 +3622,7 @@ const COPA = '<svg class="cc-copa" width="17" height="17" viewBox="0 0 24 24" ar
 const CC_ICO = [[/calcetin/, '🧦'], [/retumbar|gigante/, '🦶'], [/albondiga/, '🧆'], [/lagrima/, '😢'], [/escano/, '🪑'], [/cerveza/, '🍺'], [/bogavante/, '🦞'], [/thunder|espada|rayo|tormenta/, '⚡'],
   [/paella/, '🥘'], [/chancla/, '🩴'], [/\bbolas?\b/, '🐉'], [/mago|bruja/, '🧙'], [/zombi/, '🧟'], [/hacia arriba|gravedad|espacio/, '🚀'], [/meteor|asteroide/, '☄️'], [/volcan|\blava\b/, '🌋'],
   [/tsunami|\bolas?\b|inunda|diluvio/, '🌊'], [/fuego|incendio|llamas/, '🔥'], [/nieve|hielo|helad|congela/, '❄️'], [/tornado|huracan|viento/, '🌪️'], [/lluvia|granizo/, '🌧️'], [/alien|ovni|marcian/, '🛸'],
-  [/dinosaurio/, '🦖'], [/robot/, '🤖'], [/terremoto|temblor/, '🫨'], [/croqueta|fabrica/, '🏭'], [/paloma/, '🕊️'], [/cocido|garbanzo/, '🍲']];   // un dibujo por catástrofe, según el título del episodio (lo que no se reconozca, 💥)
+  [/dinosaurio/, '🦖'], [/robot/, '🤖'], [/terremoto|temblor/, '🫨'], [/croqueta|fabrica/, '🏭'], [/paloma/, '🕊️'], [/cocido|garbanzo/, '🍲'], [/pulpo/, '🐙'], [/fregad/, '🧹']];   // un dibujo por catástrofe, según el título del episodio (lo que no se reconozca, 💥)
 const ccIco = (d) => { const s = norm(d.titulo || ''); for (const [r, e] of CC_ICO) if (r.test(s)) return e; return '💥'; };
 const diasT = (n) => (n === 1 ? '1 día' : miles(n) + ' días');
 function ccDe(i) {                              // lo que se compara de un pueblo: el día que cayó (0: sigue en pie), sus puntos y su puesto en el ranking y sus papeletas de todos los días
@@ -3820,7 +3859,7 @@ document.addEventListener('click', (ev) => { const L = $('f-cc-ops'); if (L && !
 
 function pintaFicha(conGolpe) {
   const F = $('ficha'), S = $('sello');
-  pintaApoya(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta(); pintaFamCta();
+  pintaApoya(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta(); pintaFamCta(); pintaViCta();
   $('pista').innerHTML = sel < 0 ? (TOTAL ? '<b>' + miles(TOTAL) + '</b> pueblos, aldeas y parroquias, una casita cada uno. Toca el mapa o escribe el tuyo.' : 'Todos los pueblos de España, una casita cada uno. Toca el mapa o escribe el tuyo.') : 'Toca otra casita para ver cómo va ese pueblo.';
   encajaPista();
   if (sel < 0) { F.hidden = true; S.hidden = true; mono('abajo'); return; }
@@ -3943,9 +3982,10 @@ $('ficha').addEventListener('click', async (ev) => {
     const mio = guardado.lee() === t.c;
     if (!guardado.pon(mio ? null : t.c)) { aviso('Este navegador no deja guardar datos. Usa «' + $('f-compartir').textContent + '» y guarda el enlace.'); return; }
     b.textContent = mio ? 'Guardar como mi pueblo' : 'Dejar de guardarlo';
-    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta();
+    aviso(mio ? 'Ya no está guardado.' : 'Guardado en este navegador. La próxima vez irás directo a ' + t.n + '.'); pintaTu(); pintaNiveles(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta(); pintaViCta();
   } else if (b.id === 'f-mj') mjAbre(sel, 0);
   else if (b.id === 'f-uv') uvAbre(sel, null);
+  else if (b.id === 'f-vi') viAbre(sel, false);
   else if (b.id === 'f-postal') { postal = true; pintaFicha(false); abrePostal(); }
   else if (b.id === 'f-postal-cerrar') { postal = false; pintaFicha(false); if ($('f-postal')) $('f-postal').focus({ preventScroll: true }); }
   else if (b.classList.contains('pfel')) { postalFel = Math.min(POSTAL_FEL.length - 1, Math.max(0, +b.dataset.v || 0)); repintaPostal('#f-postal-caja .pfel[data-v="' + postalFel + '"]'); }
@@ -4042,7 +4082,7 @@ document.addEventListener('click', (ev) => {   // «Ver el ranking de Zamora» (
 
 function elige(i, desde) {
   const t = PUEBLOS[i]; sel = i; const quiere = pendiente, vale = estado(t.c) !== 'nojuega'; pendiente = '';
-  pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'packNochevieja' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'pancarta' && quiere !== 'color' && quiere !== 'oroPueblos' && quiere !== 'relevo' && quiere !== 'honor' && JUEGO.pago[quiere] && vale ? quiere : '';
+  pagoModo = quiere && quiere !== 'tuneo' && quiere !== 'packNavidad' && quiere !== 'packNochevieja' && quiere !== 'combo' && quiere !== 'flores' && quiere !== 'negocio' && quiere !== 'diamante' && quiere !== 'pancarta' && quiere !== 'color' && quiere !== 'villancico' && quiere !== 'oroPueblos' && quiere !== 'relevo' && quiere !== 'honor' && JUEGO.pago[quiere] && vale ? quiere : '';
   const rvp = rvPara, cae = estado(t.c) === 'eliminado'; rvPara = '';                 // «El relevo»: solo desde un pueblo caído (rvp: a quién, si venía en el enlace)
   relevo = quiere === 'relevo' && cae && !!JUEGO.pago.relevo; rvOtro = relevo && rvp && rvp !== t.c && rvVale(rvp) ? rvp : ''; $('rv-pista').hidden = true;
   $('fl-pista').hidden = true;                                                     // «Déjale flores» (desde el 16-12): si ha caído, a su botón; si no, una pista y el siguiente que elija
@@ -4061,9 +4101,10 @@ function elige(i, desde) {
   const medio = Math.max(t.a ? 7 : 12, Math.min(250, radioVecinos(i) * 1.75));      // con las aldeas hay sitios con casitas a 200 m: se acerca más
   vuela(t.x, t.y, Math.min(W, H * 1.15) / base / 2 / medio);
   pintaFicha(true);
-  if (!AD && !FAM && location.hash !== '#pueblo-' + t.c && !(quiere === 'minijuego' && mjHash(location.hash, t.c)) && !(quiere === 'uvas' && uvHash(location.hash, t.c))) location.hash = 'pueblo-' + t.c;   // con «El pueblo del día» abierto (#adivina), la dirección no cambia
-  $('uv-pista').hidden = true;
-  if (quiere === 'minijuego') { q.blur(); const r = mjPend; mjPend = 0; mjAbre(i, r); }      // el minijuego con este pueblo (r: el reto, si viene de un enlace de reto)
+  if (!AD && !FAM && location.hash !== '#pueblo-' + t.c && !(quiere === 'minijuego' && mjHash(location.hash, t.c)) && !(quiere === 'uvas' && uvHash(location.hash, t.c)) && !(quiere === 'villancico' && viHash(location.hash, t.c))) location.hash = 'pueblo-' + t.c;   // con «El pueblo del día» abierto (#adivina), la dirección no cambia
+  $('uv-pista').hidden = true; $('vi-pista').hidden = true; const viE = viEnlace; viEnlace = false;
+  if (quiere === 'villancico') { q.blur(); viAbre(i, viE); }                                 // «El villancico de tu pueblo» con este pueblo (viE: si viene de un enlace)
+  else if (quiere === 'minijuego') { q.blur(); const r = mjPend; mjPend = 0; mjAbre(i, r); }      // el minijuego con este pueblo (r: el reto, si viene de un enlace de reto)
   else if (quiere === 'uvas') { q.blur(); const r = uvPend; uvPend = null; uvAbre(i, r); }   // «Las doce uvas» con este pueblo (r: el reto, si viene de un enlace)
   else if (quiere === 'packNochevieja' && JUEGO.pago.packNochevieja && vale) { q.blur(); if (cae) { const P = $('nv-pista'); P.textContent = t.n + ' ya ha caído: el pack Nochevieja es para los pueblos que siguen en pie. Escribe otro y elígelo en la lista.'; P.hidden = false; pendiente = 'packNochevieja'; } else abreNv(); }
   else if (pagoModo) { q.blur(); abrePago(); }
@@ -5270,6 +5311,67 @@ $('uv-cv').addEventListener('contextmenu', (ev) => ev.preventDefault());
 document.addEventListener('visibilitychange', () => { if (document.hidden) uvCorta(); });
 new ResizeObserver(() => { if (UV) uvMide(); }).observe($('uv-cv'));
 
+/* ---------- «El villancico de tu pueblo» (gratis, desde el 18-12-2026 hasta Reyes)
+   Tres vecinos y una oveja cantan un villancico con una letra hecha para ese pueblo, y queda el vídeo para mandarlo. Todo está en villancico.js y en data/voz.json, que
+   solo se descargan al abrir la ventana. Aquí, el botón, el bloque de la ficha, los enlaces y lo que la página le presta (viApi): la casita tal y como está en el mapa,
+   cómo va el pueblo y la línea de la tienda. No guarda nada. Enlaces: #villancico (el pueblo que se mira o el guardado; si no, al buscador) · #villancico-13082 */
+const viVale = () => Date.now() < UV_FIN && ccHay();
+const viHash = (h, c) => h === '#villancico-' + c;
+const VI_SVG = '<svg class="mjf-mini" viewBox="0 0 96 84" aria-hidden="true"><path d="M0 62q24-9 48-5t48-3v30H0z" fill="#fff"/><g fill="#fff"><circle cx="10" cy="12" r="1.2"/><circle cx="30" cy="7" r="1"/><circle cx="84" cy="10" r="1.2"/><circle cx="90" cy="34" r="1"/><circle cx="7" cy="38" r="1"/></g><g transform="translate(13 21) scale(1.28)">' + $('vi-cta').querySelector('svg').innerHTML + '</g></svg>';
+let VI = null, viMod = null, viBajando = null, viVuelve = null, viEnlace = false;
+function viPueblo(i) {                          // lo que canta la letra: cómo se llama, si cayó (qué día) o si sigue en pie
+  const t = PUEBLOS[i], e = estado(t.c), d = JUEGO.caidos.get(t.c), cae = e === 'eliminado';
+  return { n: t.n, c: t.c, caso: e === 'ganador' ? 'gana' : cae ? 'cayo' : 'enpie', dia: cae && d ? d.dia : 0, ico: cae ? (d ? ccIco(d) : '💥') : '🎉',
+    rot: e === 'ganador' ? '¡El último pueblo en pie!' : cae ? (d ? 'Cayó el día ' + d.dia : 'Ha caído') + ' de El último pueblo en pie' : JUEGO.dia ? 'Sigue en pie: ' + (JUEGO.dia === 1 ? '1 día' : JUEGO.dia + ' días') + ' de catástrofes' : 'Sigue en pie' };
+}
+function viCasita(g, i, x, y, w, h) {           // su casita (o su tumba) tal y como está en el mapa, con los pies en el suelo
+  const antes = cx, e = EST[i], md = LIDER.has(i), L = LOOK[i], o = ORO[i], nv = NIV[i]; cx = g; g.save();
+  try { const E = encuadre(L, o, w, h, h * 0.5, nvDib(i, e), md, RELV[i]); g.translate(x + E.x, y + h - 8 - E.h * 0.5); if (L) adorno(0, 0, E.h, e, L, false, nv); casa(0, 0, E.h, e, o, TUMBA[i], i); if (L) adorno(0, 0, E.h, e, L, true, nv); if (RELV[i]) banderin(0, 0, E.h, RELV[i]); if (md) medalla(0, 0, E.h); }
+  finally { g.restore(); cx = antes; }
+}
+function viCompra(i) {                          // al acabar, una línea con lo que tiene sentido para ese pueblo (los enlaces de siempre: nada nuevo de pago)
+  const J = JUEGO, t = PUEBLOS[i], e = estado(t.c), L = LOOK[i]; if (!J || J.demo || !J.pago) return '';
+  if (e === 'enpie' && J.pago.packNavidad && !(L && L.luces && L.nieve && L.arbol)) return `<p class="mj-letra">¿Y con su casita iluminada? <a href="${esc(J.pago.packNavidad.split('{ref}').join('PNV-' + t.c))}" target="_blank" rel="noopener">Pack Navidad para ${parte(t.n)}</a>, ${eur(PRECIO.packNavidad)}, IVA incluido: luces, nieve y árbol en el mapa y en su villancico. Solo decorativo: no cambia el sorteo. Solo para mayores de 18 años.</p>`;
+  if (e === 'eliminado' && J.pago.relevo) return `<p class="mj-letra">En el juego, ${parte(t.n)} ya ha caído. <a href="#relevo-${t.c}">Pásale su relevo a un pueblo que siga en pie</a>: ${eur(PRECIO.relevo)}, IVA incluido. No salva a nadie ni cambia el sorteo. Solo para mayores de 18 años.</p>`;
+  return '';
+}
+const viApi = () => ({ esc, parte, calma: CALMA, pueblo: viPueblo, casita: viCasita, compra: viCompra, otro: () => { viCierra(true); pendiente = 'villancico'; $('vi-pista').hidden = false; scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: 'auto' }); q.value = ''; $('q-borrar').hidden = true; q.focus({ preventScroll: true }); } });
+const viBaja = () => viBajando || (viBajando = new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'villancico.js'; s.onload = () => (window.LQP_VILLANCICO ? ok() : mal(new Error('villancico.js'))); s.onerror = () => { s.remove(); mal(new Error('villancico.js')); }; document.head.appendChild(s); }).then(() => { viMod = viMod || window.LQP_VILLANCICO(viApi()); }, (e) => { viBajando = null; throw e; }));
+function viAbre(i, deEnlace) {                  // abre la ventana con un pueblo (deEnlace: viene de un enlace #villancico-…)
+  if (i == null || i < 0 || !PUEBLOS[i] || !viVale()) return;
+  if (MJ) mjCierra(false); if (UV) uvCierra(false); if (AD) advCierra(false); if (FAM) famCierra(false);
+  const t = PUEBLOS[i], yo = { i, c: t.c, empuja: VI ? VI.empuja : false }; if (!VI) viVuelve = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+  VI = yo; $('vi').hidden = false; document.documentElement.classList.add('mj-abierto');
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = true;
+  if (!viHash(location.hash, t.c)) { location.hash = 'villancico-' + t.c; yo.empuja = true; }   // «atrás» la cierra
+  const P = $('vi-panel'); P.innerHTML = `<h2>El villancico de ${parte(t.n)}</h2><p>Buscando a los vecinos…</p>`; P.hidden = false; $('vi-x').focus({ preventScroll: true });
+  viBaja().then(() => { if (VI === yo) viMod.abre(i, deEnlace); }, (e) => { if (VI === yo) P.innerHTML = `<h2>El villancico de ${parte(t.n)}</h2><p>No se ha podido cargar. Mira la conexión, ciérralo y prueba otra vez.</p>`; if (window.console) console.error(e); });
+}
+function viCierra(conHash) {                    // conHash: quita el #villancico de la dirección (al cerrar con la ✕ o con Escape)
+  const M = VI; if (!M) return; VI = null; if (viMod) viMod.cierra();
+  $('vi').hidden = true; document.documentElement.classList.remove('mj-abierto');
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = false;
+  if (conHash && viHash(location.hash, M.c)) { if (M.empuja) history.back(); else try { history.replaceState(null, '', location.href.split('#')[0] + '#pueblo-' + M.c); } catch (e) { /* nada */ } }
+  const f = viVuelve && document.contains(viVuelve) ? viVuelve : $('f-vi'); viVuelve = null; if (f) f.focus({ preventScroll: true });
+}
+function pideVillancico(enfoca) {               // sin pueblo elegido: el que se mira, el guardado o, si no hay, al buscador
+  if (!viVale()) return; if (sel >= 0) { viAbre(sel, false); return; }
+  const g = IDX.get(guardado.lee()); pendiente = 'villancico'; viEnlace = false; if (g != null) { elige(g, 'mio'); return; }
+  $('vi-pista').hidden = false; scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
+}
+function viFicha(t) {                           // el bloque de la ficha de cada pueblo (hasta Reyes)
+  if (!viVale() || !ccVale(t.c)) return ''; const T = parte(t.n);
+  return `<div class="mjf vif" id="f-vi-caja">${VI_SVG}<div><h3>El villancico de ${T}</h3><p>Te lo cantan sus vecinos, fatal, pero con su propia letra. Al acabar, el vídeo es tuyo.</p></div><button type="button" class="boton mjf-abre" id="f-vi"><span>¡Que canten!</span><span class="precio">Gratis</span></button></div>`;
+}
+function pintaViCta() { const b = $('vi-cta'); b.hidden = !viVale(); const g = IDX.get(guardado.lee()), i = sel >= 0 ? sel : g != null ? g : -1; $('vi-cta-t').textContent = 'El villancico de ' + (i >= 0 && ccVale(PUEBLOS[i].c) ? PUEBLOS[i].n : 'tu pueblo'); }
+$('vi-cta').addEventListener('click', () => { if (JUEGO) pideVillancico(true); });
+$('vi-x').addEventListener('click', () => viCierra(true));
+document.addEventListener('keydown', (ev) => {
+  if (!VI) return; if (ev.key === 'Escape') { ev.preventDefault(); viCierra(true); return; } if (ev.key !== 'Tab') return;   // el foco no sale de la ventana mientras está abierta
+  const F = [...$('vi').querySelectorAll('button, a[href], input')].filter((el) => !el.closest('[hidden]') && !el.disabled); if (!F.length) return; const a = F[0], z = F[F.length - 1], f = document.activeElement;
+  if (!$('vi').contains(f)) { ev.preventDefault(); a.focus(); } else if (ev.shiftKey && f === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && f === z) { ev.preventDefault(); a.focus(); }
+});
+
 /* ---------- «El pueblo del día» (juego diario gratis, desde el 07-12-2026). Cada día, un municipio de 10.000 habitantes o más (ADV_LISTA: la escribe
    web-src/adivina.py). Se adivina en 6 intentos: de cada uno se dice a cuántos km está el pueblo del día y hacia dónde. Pistas: la población desde
    el principio; con 2 fallos, la comunidad; con 4, la provincia, y con 5, cómo se escribe. No tiene premios ni nada de pago, y no toca el sorteo.
@@ -5815,6 +5917,7 @@ function leeHash() {
   if (AD && h !== 'adivina') advCierra(false);               // lo mismo con «El pueblo del día»
   if (UV && !uvHash(location.hash, UV.c)) uvCierra(false);   // y con «Las doce uvas»
   if (FAM && !/^familia(-|$)/.test(h)) famCierra(false);    // y con «Los pueblos de tu familia»
+  if (VI && !viHash(location.hash, VI.c)) viCierra(false);   // y con «El villancico de tu pueblo»
   if ((m = /^pueblo-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { if (i !== sel) elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1] }; }
   else if ((m = /^tunea-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tuneo'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tunea: true }; }     // enlace directo a la tienda de un pueblo
   else if ((m = /^honor-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'honor'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], honor: true }; }     // el pueblo de honor de un pueblo (en su tienda)
@@ -5831,6 +5934,8 @@ function leeHash() {
   else if ((m = /^uvas-(\d{5}|\d{11})(?:-(\d{1,2})-(\d{1,4}))?$/.exec(h))) { if (!UV && uvVale()) { const i = IDX.get(m[1]), r = m[2] ? { u: Math.min(12, +m[2]), p: Math.min(1200, +m[3]) } : null;   // «Las doce uvas» con un pueblo (y el reto de un amigo)
     if (i != null) { pendiente = 'uvas'; uvPend = r; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], uvas: true, ur: r }; } }
   else if (h === 'uvas') { if (!UV) pideUvas(false); }
+  else if ((m = /^villancico-(\d{5}|\d{11})$/.exec(h))) { if (!VI && viVale()) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'villancico'; viEnlace = true; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], vi: true }; } }   // «El villancico» de un pueblo
+  else if (h === 'villancico') { if (!VI) pideVillancico(false); }
   else if ((m = /^tuspueblos-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'oroPueblos'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], p3: true }; }   // «Para tus pueblos» con un pueblo
   else if (h === 'tuspueblos') pideP3(false);
   else if ((m = /^relevo-(\d{5}|\d{11})(?:-(\d{5}|\d{11}))?$/.exec(h))) { rvPara = m[2] || ''; const i = IDX.get(m[1]);   // «El relevo» de un pueblo caído (y a quién, si viene)

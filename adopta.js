@@ -270,7 +270,7 @@ function ventana(A) {
     return `<div class="ado-caja ado-antes"><h3>Tus pueblos adoptados</h3>${L.slice().reverse().slice(0, 8).map((x) => `<p><b>${parte(x.t.n)}</b> (${parte(A.donde(x.t))}): ${x.gana ? '¡ha ganado!' : x.cae ? 'cayó el día ' + x.cae + (x.n ? '; aguantó ' + cats(x.n) + ' contigo' : '') : 'sigue en pie'}</p>`).join('')}${m.n ? `<p>Tu récord: <b>${cats(m.n)}</b> con ${parte(m.t.n)}.</p>` : ''}</div>`;
   }
   function pintaMio() {
-    const X = A.mio(), J = A.J(), in_ = $('ado-in'); if (!X || X.i < 0) return; const t = X.t, T = parte(t.n), d = X.d, n = A.enPie(), juega = A.hay(); V.i = X.i;
+    const X = A.mio(), J = A.J(), in_ = $('ado-in'); if (!X || X.i < 0) return; const t = X.t, T = parte(t.n), d = X.d, n = A.enPie(), juega = A.juega ? A.juega() : A.hay(), nuevos = A.hay(); V.i = X.i;   // nuevos: se puede adoptar otro (cerrado desde el 19-12, encargo 26)
     const rec = V.nuevo && !X.cae && !X.gana;   // recién adoptado
     cab('Tu pueblo adoptado', rec ? '¡Ya tienes pueblo!' : X.gana ? '¡Ha ganado!' : X.cae ? 'Ha caído' : 'Sigue en pie');
     const tit = X.gana ? `¡${T} es el último pueblo en pie!` : X.cae ? `${T} ha caído` : rec ? `¡Enhorabuena! ${T} es tuyo` : `${T} sigue en pie`;
@@ -279,12 +279,12 @@ function ventana(A) {
     const eti = X.gana ? ['gana', 'Ganador'] : X.cae ? ['cae', 'Descanse en paz'] : ['pie', 'En pie'];
     let h = `<h3 class="ado-h" id="ado-h" tabindex="-1">${tit}</h3><p class="ado-p">${txt}</p>${V.sinMemoria ? '<p class="ado-nota">Este navegador no deja guardar nada: al cerrar la página se olvida de cuál es el tuyo.</p>' : ''}`;
     const tarjeta = `<div style="position:relative"><article class="ado-carta" id="ado-carta" aria-labelledby="ado-n"><div class="ado-foto"><canvas id="ado-cv" aria-hidden="true"></canvas><span class="ado-pegata ${eti[0]}">${eti[1]}</span></div><div class="ado-datos">${cartel(X.i, X.gana ? 'ganador' : X.cae ? 'eliminado' : 'enpie')}${cifras(X.i, X)}</div></article></div>`;
-    const mapa = `<div class="ado-acc"><button type="button" class="chip" id="ado-ver">Verlo en el mapa</button>${!X.cae && !X.gana && juega ? '<button type="button" class="chip" id="ado-cambia">Cambiar de pueblo</button>' : ''}</div>`;
+    const mapa = `<div class="ado-acc"><button type="button" class="chip" id="ado-ver">Verlo en el mapa</button>${!X.cae && !X.gana && nuevos ? '<button type="button" class="chip" id="ado-cambia">Cambiar de pueblo</button>' : ''}</div>`;
     const presume = `<section class="ado-caja" aria-labelledby="ado-pr"><h3 id="ado-pr"${rec ? ' class="oculto"' : ''}>${X.cae ? 'Cuéntalo' : 'Presume de pueblo'}</h3><div class="ado-pre${rec ? ' gran' : ''}"><button type="button" class="ado-mini" id="ado-mini" aria-label="Ver el certificado en grande"><img id="ado-img" alt="Certificado de adopción de ${esc(t.n)}" width="168" height="210"></button>`
       + `<label class="ado-de" for="ado-de"><span>¿A nombre de quién?</span><input id="ado-de" type="text" maxlength="22" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${rec ? 'Marta' : 'Marta, los primos…'}" value="${esc(V.nombre)}"><small>Sale en tu certificado. No se guarda.</small></label></div>`
       + `<button type="button" class="boton wa" id="ado-manda">${A.foto ? 'Mandar el certificado' : 'Contarlo por WhatsApp'}</button><a class="chip" id="ado-baja" href="#adopta" download>Guardar la imagen</a><p class="aviso" id="ado-pr-av" role="status"></p></section>`;
     if (rec) h += presume + mapa;                    // lo primero, su certificado; la tarjeta ya la acaba de ver
-    else { h += tarjeta; if (X.cae && juega) h += `<div class="ado-acc"><button type="button" class="boton" id="ado-nuevo" style="width:100%;background:#3ddc84">${CORAZON}<span>Adopta otro: quedan ${miles(n)}</span></button></div>`; h += mapa;
+    else { h += tarjeta; if (X.cae && nuevos) h += `<div class="ado-acc"><button type="button" class="boton" id="ado-nuevo" style="width:100%;background:#3ddc84">${CORAZON}<span>Adopta otro: quedan ${miles(n)}</span></button></div>`; h += mapa;
       if (X.cae && juega && !J.demo && J.pago.flores) h += `<section class="ado-caja"><div class="ado-filas"><a class="ado-op" id="ado-flor" target="_blank" rel="noopener" href="${esc(J.pago.flores.split('{ref}').join('FLO-' + t.c))}"><canvas data-mini="flores" aria-hidden="true"></canvas><span>Déjale flores<small>Se ven junto a su tumba, en el mapa.</small></span><span class="precio">${A.eur(A.PRECIO.flores)}</span></a></div><p class="aviso" id="ado-cu-av" role="status"></p><p class="ado-letra">IVA incluido. No lo devuelven al juego. Solo para mayores de 18 años.</p></section>`;
       h += presume; }
     if (!X.cae && !X.gana && juega) h += cuida(X);
@@ -332,7 +332,7 @@ function ventana(A) {
   /* ---------- abrir, cerrar y los toques */
   async function abre(o) {                           // o.para: el que viene en el enlace de alguien (o.de 'enlace') o el de la ficha que se mira (o.de 'ficha') · o.nuevo: recién adoptado en la ficha · o.otro: a elegir, sin pasar por el que cayó
     const yo = V = { vista: 'carga', i: -1, o: o || {}, nombre: V ? V.nombre : '', frase: 0, com: false };
-    cab('Gratis · hasta la final', 'Adopta un pueblo'); $('ado-in').innerHTML = '<p class="adv-sub">Un segundo: estoy buscando los pueblos que siguen en pie…</p>';
+    cab(A.hay() ? 'Gratis · hasta la final' : 'Tu pueblo adoptado', A.hay() ? 'Adopta un pueblo' : 'Un segundo…'); $('ado-in').innerHTML = '<p class="adv-sub">Un segundo: estoy buscando los pueblos que siguen en pie…</p>';
     await Promise.race([vecinos(), new Promise((r) => setTimeout(r, 2500))]); if (V !== yo) return; muestra();
   }
   function muestra() {                               // lo que toca enseñar según lo que haya

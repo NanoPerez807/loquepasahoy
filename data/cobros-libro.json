@@ -2490,5 +2490,14 @@
    "3a5c7f83590ee1bc3c0ae7ec",
    "16a934801c6563d99d0c6ebb"
   ]
- }
+ },
+ "regalos": [
+  {
+   "cas": "2f6ba00004",
+   "motivo": "Ganador del primer mes",
+   "nombre": "Keaton Batman Calvo",
+   "creado": 1797703996,
+   "mensaje": "YO SOY BATAMAN"
+  }
+ ]
 }

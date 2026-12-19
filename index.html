@@ -814,6 +814,28 @@ html.mj-abierto,html.mj-abierto body{overflow:hidden}
 .vi-barra i{display:block;height:100%;background:#ffd43b;transform:scaleX(0);transform-origin:0 50%}
 .vif{background:linear-gradient(160deg,#8a0f2a,#d90f1e)}
 .vif .mjf-mini{background:#2b2794}
+/* ---------- «Adopta un pueblo» (gratis, desde el 19-12-2026): botón bajo el buscador, botón en «¿Tu pueblo ya ha caído?», bloque en la ficha y la ventana (con las piezas de «El pueblo del día»: .adv, .adv-caja…). Lo de dentro, en adopta.js */
+.ado-cta{background:#3ddc84}
+@media (hover:hover){.ado-cta:hover{background:#6be8a3}}
+.ado-cta .pc-ico{background:#fff}
+.ado-cta .pc-t small{color:#1d3a52}
+.ado-cta:not([hidden])~.postal-cta{margin-top:10px}
+.cai-b.ado{flex-basis:100%;background:#3ddc84}
+.cai-b.ado i{flex:none;display:grid;width:26px}
+.cai-b.ado b{flex:1;min-width:0;font-weight:900;overflow-wrap:anywhere}
+.p3.adof{background:linear-gradient(90deg,var(--tejado) 0 50%,#3ddc84 50%) top/100% 8px no-repeat,#fff}
+.p3-mini.ado-fmini{background:radial-gradient(ellipse 84% 30% at 50% 86%,#7fd98f 0 98%,transparent 100%),#dff3fd}
+.boton.ado-abre{background:#3ddc84}
+html.ado-abierto,html.ado-abierto body{overflow:hidden}
+/* bajo el buscador: lo último, en grande; lo de antes, en fichas pequeñas de dos en dos (desde el 19-12: con nueve botones grandes el mapa quedaba a cuatro pantallas) */
+.ctas-t{margin-top:18px;color:#fff;font-weight:800;font-size:15.5px;line-height:1.3}
+.ctas-mas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:9px}
+#buscar .ctas-mas .postal-cta{margin-top:0;min-height:60px;gap:8px;padding:7px 7px 7px 7px;font-size:14px;line-height:1.16}
+.ctas-mas .pc-t{overflow-wrap:anywhere}
+.ctas-mas .pc-t small{display:none}
+.ctas-mas .pc-ico{width:35px;height:35px}
+.ctas-mas .pc-ico svg{width:22px;height:22px}
+@media (max-width:359px){.ctas-mas{gap:8px}#buscar .ctas-mas .postal-cta{gap:6px;padding:6px 5px;font-size:13px}.ctas-mas .pc-ico{width:29px;height:29px}.ctas-mas .pc-ico svg{width:18px;height:18px}}
 /* ---------- «Los pueblos de tu familia» (gratis, desde el 17-12-2026): botón bajo el buscador y la lista a pantalla completa, con las piezas de «El pueblo del día» (.adv, .adv-caja, .adv-cab, .adv-in, .adv-busca) */
 .fam-cta .pc-ico{background:#ffb3c1}
 .fam-cta:not([hidden])~.postal-cta{margin-top:10px}
@@ -864,7 +886,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 .adv-caja{position:relative;display:flex;flex-direction:column;width:100%;height:100%;max-width:600px;overflow:hidden;background:var(--suelo)}
 @media (min-width:640px) and (min-height:640px){.adv-caja{height:calc(100% - 32px);max-height:980px;border:var(--borde);border-radius:22px;box-shadow:0 8px 0 #05091c}}
 .adv-in{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;color:#fff}
-.adv-in:focus{outline:0}
+.adv-in:focus{outline:0;box-shadow:none}
 .adv-cab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px 9px 14px;background:var(--suelo-2);border-bottom:3px solid var(--tinta);color:#fff}
 .adv-cab .mj-x{position:static;flex:none}
 .adv-cab p{font-weight:800;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--sol)}
@@ -1023,7 +1045,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 /* «¿Tu pueblo ya ha caído?» (desde el 16-12): para los que ya no tienen pueblo en pie, el relevo y las flores a la vista */
 .cta-caido{margin-top:16px;max-width:520px;width:100%;padding:14px 16px 16px 18px;border-radius:18px;background:var(--carton);color:var(--tinta);border:4px solid var(--tinta);box-shadow:0 6px 0 var(--tinta)}
 .cai-t b{display:block;font-size:22px;font-weight:900;line-height:1.1}
-.cai-t small{display:block;margin-top:3px;font-size:15px;font-weight:700;line-height:1.3}
+.cai-t small{display:block;text-wrap:balance;margin-top:3px;font-size:15px;font-weight:700;line-height:1.3}
 .cai-bot{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .cai-b{flex:1 1 190px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:8px 12px 8px 14px;border:3px solid var(--tinta);border-radius:14px;background:#c9f5e6;color:var(--tinta);font:inherit;font-weight:900;font-size:16px;line-height:1.15;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--tinta)}
 .cai-b.flor{background:#ff9cc2}
@@ -1155,7 +1177,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <ul class="promesa" aria-label="Así de fácil">
         <li><b>Pagas en 1&nbsp;minuto</b></li><li><b>Sin registrarte</b></li><li><b>En la web en unos 5&nbsp;min</b></li>
       </ul>
-      <div class="cta-caido" id="cta-caido" hidden><p class="cai-t"><b id="cai-t">¿Tu pueblo ya ha caído?</b><small>Pásale el relevo o déjale flores</small></p><div class="cai-bot"><button type="button" class="cai-b" data-caido="relevo">Pásale el relevo<span id="cai-p-relevo">4&nbsp;€</span></button><button type="button" class="cai-b flor" data-caido="flores">Déjale flores<span id="cai-p-flores">1&nbsp;€</span></button></div></div>
+      <div class="cta-caido" id="cta-caido" hidden><p class="cai-t"><b id="cai-t">¿Tu pueblo ya ha caído?</b><small>Adopta otro, pásale el relevo o déjale flores</small></p><div class="cai-bot"><button type="button" class="cai-b ado" id="cai-ado" hidden><i aria-hidden="true"><svg width="26" height="24" viewBox="0 0 26 24"><path d="M13 22.2C5 16.2 1.6 12.2 1.6 7.7a6 6 0 0 1 11.4-2.5 6 6 0 0 1 11.4 2.5c0 4.5-3.4 8.5-11.4 14.5z" fill="#ff2e4d" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/></svg></i><b id="cai-ado-t">Adopta uno que siga en pie</b><span id="cai-ado-p">Gratis</span></button><button type="button" class="cai-b" data-caido="relevo">Pásale el relevo<span id="cai-p-relevo">4&nbsp;€</span></button><button type="button" class="cai-b flor" data-caido="flores">Déjale flores<span id="cai-p-flores">1&nbsp;€</span></button></div></div>
       <a class="cta-muro" href="#muro"><span class="cta-muro-new">NUEVO · EL MURO DE LQP</span><span class="cta-muro-t"><b>¿Quieres tu nombre en la web?</b><small>Apoya al canal y presume de casilla: con tu nombre, tu mensaje y tus pegatinas</small></span><span class="precio">¡desde<b>1&nbsp;€!</b></span></a>
       <div class="tira" data-tira hidden>
         <p class="tira-cab"><i aria-hidden="true"></i>Los últimos que han aparecido</p>
@@ -1191,25 +1213,30 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
         <ul class="lista" id="q-lista" role="listbox" aria-label="Pueblos" hidden></ul>
       </div>
       <p class="oculto" id="q-estado" role="status" aria-live="polite"></p>
-      <button type="button" class="postal-cta vi-cta" id="vi-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 44 44"><path d="M11.5 31.5c-3.6-.8-5.4-4.6-3.6-7.6-3-2.6-1.4-7.6 2.6-8.2.4-4 5-6.2 8.4-4 2.6-3.4 8-3 10 .6 4.2-.6 7.4 3.2 6 7.2 2.8 2.2 2.6 6.4-.4 8.2.2 3.6-3.2 6-6.6 5-2.4 2.6-6.8 2.8-9.2.4-2.6 1.2-6 .6-7.2-1.6z" fill="#fff" stroke="#0b1736" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="21" cy="24" rx="8.6" ry="10" fill="#4a4366" stroke="#0b1736" stroke-width="2.2"/><circle cx="17.8" cy="21.4" r="2.1" fill="#fff"/><circle cx="24.2" cy="21.4" r="2.1" fill="#fff"/><circle cx="18.2" cy="21.6" r=".95" fill="#0b1736"/><circle cx="24.6" cy="21.6" r=".95" fill="#0b1736"/><ellipse cx="21" cy="28.6" rx="3.2" ry="3.6" fill="#ff7d93" stroke="#0b1736" stroke-width="1.5"/><path d="M12.8 16.6c.4-7 15.8-7 16.4 0z" fill="#2f7bff" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/><circle cx="21" cy="10.4" r="2.5" fill="#ffd43b" stroke="#0b1736" stroke-width="1.5"/><path d="M36.5 14V4.5l5.5-1.5v8.5" fill="none" stroke="#ffd43b" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="34.6" cy="14.4" rx="2.6" ry="2" fill="#ffd43b"/><ellipse cx="40.1" cy="11.9" rx="2.6" ry="2" fill="#ffd43b"/></svg></span><span class="pc-t"><span id="vi-cta-t">El villancico de tu pueblo</span><small>Gratis. Te lo cantan sus vecinos (fatal) y te llevas el vídeo para el WhatsApp.</small></span><span class="etiqueta">Nuevo</span></button>
+      <!-- las pistas de los botones de abajo («Escribe tu pueblo y elígelo en la lista…»), aquí, pegadas al buscador, para que se vean -->
       <p class="postal-pista" id="vi-pista" hidden>Escribe tu pueblo y elígelo en la lista: sus vecinos empiezan a cantar.</p>
-      <button type="button" class="postal-cta pap-cta" id="pap-cta" data-eventos hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8.3 1.9h7.4v10.2H8.3z" fill="#fff" stroke="#0b1736" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.2 4.9h3.6M10.2 7.6h3.6" stroke="#0b1736" stroke-width="1.3" stroke-linecap="round"/><path d="M3.6 10.6h16.8v10.6H3.6z" fill="#19b3df" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10.6h9.2" stroke="#0b1736" stroke-width="2.7" stroke-linecap="round"/><path d="M8.6 15.9h6.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="pc-t"><span id="pap-cta-t">Papeletas gratis: comenta tu pueblo</span><small id="pap-cta-txt">Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.</small></span></button>
       <p class="postal-pista" id="pap-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Papeletas gratis».</p>
-      <button type="button" class="postal-cta fam-cta" id="fam-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="30" height="26" viewBox="0 0 30 26"><path d="M1.6 15.2 6.4 10.4l4.8 4.8v8.4H1.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.8 15.2l4.8-4.8 4.8 4.8v8.4h-9.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.4 12.8 15 7.2l5.6 5.6v10.8H9.4z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.3 23.6v-4.6h3.4v4.6z" fill="#0b1736"/><path d="M15 5.2s-3.3-1.9-3.3-3.6c0-1.6 2.1-2.1 3.3-.8 1.2-1.3 3.3-.8 3.3.8 0 1.7-3.3 3.6-3.3 3.6z" fill="#ff2e4d" stroke="#0b1736" stroke-width="1.1" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="fam-cta-t">Los pueblos de tu familia</span><small id="fam-cta-txt">Gratis. El de tus padres, tus abuelos, tu pareja… ¿Cuál aguanta más? Mándalo al grupo.</small></span></button>
-      <button type="button" class="postal-cta uv-cta" id="uv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 6.2c.2-1.9 1.2-3.3 3-4" fill="none" stroke="#0b1736" stroke-width="1.6" stroke-linecap="round"/><path d="M12.6 4.4c1.6-1.6 4.2-1.7 5.6-.6-1.2 1.7-3.6 2.1-5.6.6z" fill="#3ddc84" stroke="#0b1736" stroke-width="1.2" stroke-linejoin="round"/><g fill="#bde25a" stroke="#0b1736" stroke-width="1.3"><circle cx="6.7" cy="9.3" r="2.9"/><circle cx="12" cy="9.3" r="2.9"/><circle cx="17.3" cy="9.3" r="2.9"/><circle cx="9.35" cy="14" r="2.9"/><circle cx="14.65" cy="14" r="2.9"/><circle cx="12" cy="18.7" r="2.9"/></g></svg></span><span class="pc-t">Minijuego: ¡las doce uvas!<small>Gratis. Una en cada campanada… y ojo con los cuartos.</small></span></button>
       <p class="postal-pista" id="uv-pista" hidden>Escribe tu pueblo y elígelo en la lista: empiezan las uvas.</p>
-      <button type="button" class="postal-cta cc-cta" id="cc-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M2.6 13.3 6.5 8.6l3.9 4.7v7.4H2.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.6 13.3l3.9-4.7 3.9 4.7v7.4h-7.8z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 1.8 10.4 8.6h3.2l-2.4 6.6" fill="none" stroke="#0b1736" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="cc-cta-t">Cara a cara: tu pueblo contra el de un colega</span><small id="cc-cta-txt">Gratis. ¿Cuál aguanta más? Compáralos y rétale por WhatsApp.</small></span></button>
       <p class="postal-pista" id="cc-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Cara a cara».</p>
-      <button type="button" class="postal-cta" id="postal-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3.5 5.2 12.6h3.3L4 19.5h16l-4.5-6.9h3.3z" fill="#19c592" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.6 19.5h2.8v3h-2.8z" fill="#c48a43" stroke="#0b1736" stroke-width="1.4"/><circle cx="12" cy="3.4" r="2.1" fill="#ffd43b" stroke="#0b1736" stroke-width="1.2"/></svg></span><span class="pc-t">Haz la postal de Navidad de tu pueblo<small>Gratis, con su casita tal y como está en el mapa.</small></span></button>
       <p class="postal-pista" id="postal-pista" hidden>Escribe tu pueblo y elígelo en la lista: se abre su postal.</p>
-      <button type="button" class="postal-cta mj-cta" id="mj-cta"><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M13.6 1.8 4.8 13.4h5.7L8.9 22.2l10.2-12.6h-5.9z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="pc-t">Minijuego: ¡defiende tu pueblo!<small>Gratis. Para las catástrofes de los episodios.</small></span></button>
       <p class="postal-pista" id="mj-pista" hidden>Escribe tu pueblo y elígelo en la lista: empieza el minijuego.</p>
-      <button type="button" class="postal-cta adv-cta" id="adv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 22.2s-7-7.1-7-12.3a7 7 0 0 1 14 0c0 5.2-7 12.3-7 12.3z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.9 8.4a2.2 2.2 0 1 1 3.1 2c-.7.3-1 .8-1 1.5" fill="none" stroke="#0b1736" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.1" fill="#0b1736"/></svg></span><span class="pc-t">El pueblo del día: ¿sabes cuál es?<small id="adv-cta-txt">Gratis. Un pueblo nuevo cada día: adivínalo en 6 intentos.</small></span></button>
       <p class="postal-pista" id="p3-pista" hidden>Escribe tu pueblo y elígelo en la lista: en su ficha, «Para tus pueblos», eliges los otros dos.</p>
-      <button type="button" class="postal-cta rv-cta" id="rv-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 22.5V2.2" fill="none" stroke="#0b1736" stroke-width="2.2" stroke-linecap="round"/><path d="M6.7 3.3h13.6l-3.5 4.5 3.5 4.5H6.7z" fill="#19c592" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="rv-cta-t">Tu pueblo ha caído: pásale el relevo</span><small>A un pueblo que siga en pie: flores para el tuyo y el banderín del relevo en la casita del otro.</small></span></button>
       <p class="postal-pista" id="nv-pista" hidden>Escribe tu pueblo y elígelo en la lista: su pack Nochevieja sale en la tienda de su casita.</p>
       <p class="postal-pista" id="fl-pista" hidden>Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «Déjale flores».</p>
       <p class="postal-pista" id="rv-pista" hidden>Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «El relevo».</p>
+      <button type="button" class="postal-cta ado-cta" id="ado-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 44 44"><path d="M22 39.500C9 29.800 3.500 23.200 3.500 15.900a9.600 9.600 0 0 1 18.500-3.800 9.600 9.600 0 0 1 18.500 3.800c0 7.300-5.500 13.900-18.500 23.600z" fill="#ff2e4d" stroke="#0b1736" stroke-width="2.600" stroke-linejoin="round"/><path d="M14.500 20.700 22 14l7.500 6.700v8.600h-15z" fill="#fff" stroke="#0b1736" stroke-width="2.200" stroke-linejoin="round"/><path d="M20 29.200v-5h4v5z" fill="#0b1736"/></svg></span><span class="pc-t"><span id="ado-cta-t">Adopta un pueblo</span><small id="ado-cta-txt">Gratis. ¿El tuyo ha caído o no tienes? Quédate con uno que siga en pie.</small></span><span class="etiqueta">Nuevo</span></button>
+      <button type="button" class="postal-cta vi-cta" id="vi-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 44 44"><path d="M11.5 31.5c-3.6-.8-5.4-4.6-3.6-7.6-3-2.6-1.4-7.6 2.6-8.2.4-4 5-6.2 8.4-4 2.6-3.4 8-3 10 .6 4.2-.6 7.4 3.2 6 7.2 2.8 2.2 2.6 6.4-.4 8.2.2 3.6-3.2 6-6.6 5-2.4 2.6-6.8 2.8-9.2.4-2.6 1.2-6 .6-7.2-1.6z" fill="#fff" stroke="#0b1736" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="21" cy="24" rx="8.6" ry="10" fill="#4a4366" stroke="#0b1736" stroke-width="2.2"/><circle cx="17.8" cy="21.4" r="2.1" fill="#fff"/><circle cx="24.2" cy="21.4" r="2.1" fill="#fff"/><circle cx="18.2" cy="21.6" r=".95" fill="#0b1736"/><circle cx="24.6" cy="21.6" r=".95" fill="#0b1736"/><ellipse cx="21" cy="28.6" rx="3.2" ry="3.6" fill="#ff7d93" stroke="#0b1736" stroke-width="1.5"/><path d="M12.8 16.6c.4-7 15.8-7 16.4 0z" fill="#2f7bff" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/><circle cx="21" cy="10.4" r="2.5" fill="#ffd43b" stroke="#0b1736" stroke-width="1.5"/><path d="M36.5 14V4.5l5.5-1.5v8.5" fill="none" stroke="#ffd43b" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="34.6" cy="14.4" rx="2.6" ry="2" fill="#ffd43b"/><ellipse cx="40.1" cy="11.9" rx="2.6" ry="2" fill="#ffd43b"/></svg></span><span class="pc-t"><span id="vi-cta-t">El villancico de tu pueblo</span><small>Gratis. Te lo cantan sus vecinos (fatal) y te llevas el vídeo para el WhatsApp.</small></span></button>
+      <button type="button" class="postal-cta pap-cta" id="pap-cta" data-eventos hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8.3 1.9h7.4v10.2H8.3z" fill="#fff" stroke="#0b1736" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.2 4.9h3.6M10.2 7.6h3.6" stroke="#0b1736" stroke-width="1.3" stroke-linecap="round"/><path d="M3.6 10.6h16.8v10.6H3.6z" fill="#19b3df" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10.6h9.2" stroke="#0b1736" stroke-width="2.7" stroke-linecap="round"/><path d="M8.6 15.9h6.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="pc-t"><span id="pap-cta-t">Papeletas gratis: comenta tu pueblo</span><small id="pap-cta-txt">Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.</small></span></button>
+      <p class="ctas-t">Más cosas gratis con tu pueblo</p>
+      <div class="ctas-mas">
+      <button type="button" class="postal-cta fam-cta" id="fam-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="30" height="26" viewBox="0 0 30 26"><path d="M1.6 15.2 6.4 10.4l4.8 4.8v8.4H1.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.8 15.2l4.8-4.8 4.8 4.8v8.4h-9.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.4 12.8 15 7.2l5.6 5.6v10.8H9.4z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.3 23.6v-4.6h3.4v4.6z" fill="#0b1736"/><path d="M15 5.2s-3.3-1.9-3.3-3.6c0-1.6 2.1-2.1 3.3-.8 1.2-1.3 3.3-.8 3.3.8 0 1.7-3.3 3.6-3.3 3.6z" fill="#ff2e4d" stroke="#0b1736" stroke-width="1.1" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="fam-cta-t">Los pueblos de tu familia</span><small id="fam-cta-txt">Gratis. El de tus padres, tus abuelos, tu pareja… ¿Cuál aguanta más? Mándalo al grupo.</small></span></button>
+      <button type="button" class="postal-cta uv-cta" id="uv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 6.2c.2-1.9 1.2-3.3 3-4" fill="none" stroke="#0b1736" stroke-width="1.6" stroke-linecap="round"/><path d="M12.6 4.4c1.6-1.6 4.2-1.7 5.6-.6-1.2 1.7-3.6 2.1-5.6.6z" fill="#3ddc84" stroke="#0b1736" stroke-width="1.2" stroke-linejoin="round"/><g fill="#bde25a" stroke="#0b1736" stroke-width="1.3"><circle cx="6.7" cy="9.3" r="2.9"/><circle cx="12" cy="9.3" r="2.9"/><circle cx="17.3" cy="9.3" r="2.9"/><circle cx="9.35" cy="14" r="2.9"/><circle cx="14.65" cy="14" r="2.9"/><circle cx="12" cy="18.7" r="2.9"/></g></svg></span><span class="pc-t">Minijuego: ¡las doce uvas!<small>Gratis. Una en cada campanada… y ojo con los cuartos.</small></span></button>
+      <button type="button" class="postal-cta cc-cta" id="cc-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M2.6 13.3 6.5 8.6l3.9 4.7v7.4H2.6z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.6 13.3l3.9-4.7 3.9 4.7v7.4h-7.8z" fill="#fff" stroke="#0b1736" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 1.8 10.4 8.6h3.2l-2.4 6.6" fill="none" stroke="#0b1736" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="cc-cta-t">Cara a cara: tu pueblo contra el de un colega</span><small id="cc-cta-txt">Gratis. ¿Cuál aguanta más? Compáralos y rétale por WhatsApp.</small></span></button>
+      <button type="button" class="postal-cta" id="postal-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3.5 5.2 12.6h3.3L4 19.5h16l-4.5-6.9h3.3z" fill="#19c592" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.6 19.5h2.8v3h-2.8z" fill="#c48a43" stroke="#0b1736" stroke-width="1.4"/><circle cx="12" cy="3.4" r="2.1" fill="#ffd43b" stroke="#0b1736" stroke-width="1.2"/></svg></span><span class="pc-t">Haz la postal de Navidad de tu pueblo<small>Gratis, con su casita tal y como está en el mapa.</small></span></button>
+      <button type="button" class="postal-cta mj-cta" id="mj-cta"><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M13.6 1.8 4.8 13.4h5.7L8.9 22.2l10.2-12.6h-5.9z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="pc-t">Minijuego: ¡defiende tu pueblo!<small>Gratis. Para las catástrofes de los episodios.</small></span></button>
+      <button type="button" class="postal-cta adv-cta" id="adv-cta"><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 22.2s-7-7.1-7-12.3a7 7 0 0 1 14 0c0 5.2-7 12.3-7 12.3z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.9 8.4a2.2 2.2 0 1 1 3.1 2c-.7.3-1 .8-1 1.5" fill="none" stroke="#0b1736" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="14.6" r="1.1" fill="#0b1736"/></svg></span><span class="pc-t">El pueblo del día: ¿sabes cuál es?<small id="adv-cta-txt">Gratis. Un pueblo nuevo cada día: adivínalo en 6 intentos.</small></span></button>
+      </div>
+      <button type="button" class="postal-cta rv-cta" id="rv-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 22.5V2.2" fill="none" stroke="#0b1736" stroke-width="2.2" stroke-linecap="round"/><path d="M6.7 3.3h13.6l-3.5 4.5 3.5 4.5H6.7z" fill="#19c592" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="rv-cta-t">Tu pueblo ha caído: pásale el relevo</span><small>A un pueblo que siga en pie: flores para el tuyo y el banderín del relevo en la casita del otro.</small></span></button>
     </form>
 
     <div class="escena" id="escena">
@@ -1483,6 +1510,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
         <li>Valen los comentarios de TikTok, Instagram y YouTube hechos antes del cierre.</li>
         <li>Cada día sale un episodio con los pueblos que caen.</li>
         <li>Gana el último pueblo que quede en pie.</li>
+        <li>¿El tuyo ha caído, o no tienes? <a href="#adopta">Adopta uno de los que siguen en pie</a> y llévalo hasta la final. Es gratis y no cambia el sorteo.</li>
       </ul>
       <div class="ev-reglas" id="eventos" data-eventos>
         <h3>Eventos sorpresa y piques</h3>
@@ -1609,6 +1637,15 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
   </div>
 </div>
 
+<div class="adv ado" id="ado" role="dialog" aria-modal="true" aria-labelledby="ado-t" hidden>
+  <div class="adv-caja">
+    <div class="adv-cab"><div><p id="ado-sub">Gratis · hasta la final</p><h2 id="ado-t">Adopta un pueblo</h2></div>
+      <button type="button" class="mj-x" id="ado-x" aria-label="Cerrar «Adopta un pueblo»"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="adv-in" id="ado-in" tabindex="-1"></div>
+    <p class="oculto" id="ado-vivo" aria-live="polite"></p>
+  </div>
+</div>
+
 <div class="adv" id="adv" role="dialog" aria-modal="true" aria-labelledby="adv-t" hidden>
   <div class="adv-caja">
     <div class="adv-cab"><div><p id="adv-num">Juego diario · gratis</p><h2 id="adv-t">El pueblo del día</h2></div>
@@ -1665,6 +1702,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     </nav>
     <p><b>Privacidad.</b> Esta página no usa cookies ni analítica, y lo que escribes en el buscador no sale de tu dispositivo. La postal de Navidad y la imagen del «Cara a cara» también se hacen en tu dispositivo y no se suben a ningún sitio, y el minijuego guarda tu récord solo en este navegador, igual que «El pueblo del día» guarda tus intentos y tu racha. Si pulsas «Guardar como mi pueblo», se guarda solo en este navegador, igual que los pueblos que eliges en «Para tus pueblos». El servidor que aloja la página registra datos técnicos de cada visita, como la dirección IP. Los apoyos se pagan en una página externa: aquí no se pide ni se guarda ningún dato de pago. A esa página solo viajan el pueblo o los pueblos que has elegido, lo que le pones si lo tuneas y, si lo escribes, el nombre para los agradecimientos.</p>
     <p><b>Apoyos.</b> <a href="#condiciones">Condiciones de los apoyos</a> · <a href="#muro">El muro de LQP</a>. Contacto por mensaje en <a href="https://www.instagram.com/loquepasahoy.es">Instagram</a>.</p>
+    <p><b>Adopta un pueblo.</b> Qué pueblos has adoptado se guarda solo en este navegador. El certificado se hace en tu dispositivo y no se sube a ningún sitio; el nombre que le pongas no se guarda ni va en el enlace, que solo lleva el pueblo.</p>
     <p><b>El villancico de tu pueblo.</b> La canción y el vídeo se hacen en tu dispositivo y no se suben a ningún sitio. A quién se lo dedicas no se guarda ni va en el enlace: solo sale en tu vídeo.</p>
     <p><b>Los pueblos de tu familia.</b> La lista y, si lo escribes, de quién es cada pueblo se guardan solo en este navegador. La imagen se hace en tu dispositivo y no se sube a ningún sitio, y el enlace que se manda lleva solo los pueblos, sin los nombres.</p>
     <p><b>Mapa.</b> Obra derivada de Equipamiento Geográfico de Referencia Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a> <a href="https://www.ign.es">ign.es</a>, a través del paquete es-atlas. Pueblos, aldeas y parroquias: Nomenclátor Geográfico de Municipios y Entidades de Población (2026), © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
@@ -2643,6 +2681,7 @@ function pinta(ahora) {
         puestos.push(r); rotulo(nombre, x, y, f, '#0b1736', 'rgba(255,255,255,.92)'); n++; }
     }
   }
+  adoMapa(s, ox, oy, hs, false);                                                  // tu pueblo adoptado: su corazón (debajo de la señal del elegido)
   for (const m of [GAN !== sel ? GAN : -1, sel]) {                               // el ganador y el pueblo elegido: anillo, casita grande y chincheta
     if (m < 0) continue; const t = PUEBLOS[m], x = t.x * s + ox, y = t.y * s + oy, h = Math.max(13, hs * 1.55);
     if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
@@ -2659,6 +2698,7 @@ function pinta(ahora) {
     if (R.neg) cartelNeg(R.neg.x, R.neg.y, R.neg.w, R.neg.txt, fNeg, R.neg.px, R.neg.y0, R.neg.y);
     if (R.pan) pancartaDib(R.pan.x, R.pan.y, R.pan.w, R.pan.txt, fNeg);
   }
+  adoMapa(s, ox, oy, hs, true);                                                   // si es el elegido, el corazón va en la chincheta
 }
 function pide() { if (!raf) raf = requestAnimationFrame(cuadro); }
 function cuadro(ahora) {
@@ -3398,7 +3438,8 @@ function rvSugiere(i) {                         // a quién: su municipio (si es
   for (const k of PROVR.get(t.p) || []) if (rvVale(PUEBLOS[k].c)) { pon(k, 'puntos'); break; }
   return S;
 }
-function rvFicha(t, e) {                       // el bloque de la ficha de un pueblo caído: cerrado, una miniatura y el botón; abierto, a quién, cómo quedarían y el enlace de pago
+function rvFicha(t, e) { return adoFicha(t, e) + rvBloque(t, e); }   // delante, desde el 19-12, «Adopta un pueblo»
+function rvBloque(t, e) {                      // el bloque de la ficha de un pueblo caído: cerrado, una miniatura y el botón; abierto, a quién, cómo quedarían y el enlace de pago
   const J = JUEGO; if (e !== 'eliminado' || !J.pago.relevo) return '';
   const T = parte(t.n), ya = J.relevoA.get(t.c), hecho = ya && ya.size ? `<p class="rv-hecho">${BANDERIN}Ya ha pasado el relevo a ${rvNombres(ya)}.</p>` : '';
   if (!relevo) return `<div class="p3 rv" id="f-rv-caja"><h3>El relevo <span class="etiqueta">Nuevo</span></h3>${hecho}<div class="p3-cab"><canvas class="p3-mini" id="f-rvmini" width="120" height="66" aria-hidden="true"></canvas><p>${T} ha caído, pero puede seguir en el juego: pásale el relevo a un pueblo que siga en pie. Flores para ${T} y, para el otro, un apoyo de oro y el banderín del relevo.</p></div>`
@@ -3428,7 +3469,8 @@ function rvCasita(c, i, ver) {                 // una casita del bloque: como es
   const rv = ver === 'oro' ? RELV[i] + ((JUEGO.relevos.get(PUEBLOS[i].c) || new Map()).has(caido) ? 0 : 1) : RELV[i];
   dibujaEn(c, 66, 50, () => { const { x, y, h } = encuadre(M, o, 66, 50, 26, nvDib(i, e), md, rv); if (M) adorno(x, y, h, e, M, false, NIV[i]); casa(x, y, h, e, o, tb, i); if (M) adorno(x, y, h, e, M, true, NIV[i]); if (rv) banderin(x, y, h, rv); if (md) medalla(x, y, h); });
 }
-function pintaRv() {                            // la miniatura (cerrado: su tumba con flores, una flecha y una casita en pie con el banderín) o las casitas del bloque abierto
+function pintaRv() { adoFMini(); pintaRvCasas(); }
+function pintaRvCasas() {                       // la miniatura (cerrado: su tumba con flores, una flecha y una casita en pie con el banderín) o las casitas del bloque abierto
   const m = $('f-rvmini');
   if (m && sel >= 0) { const i = sel, M = Object.assign({ cabeza: '' }, LOOK[i] || {}, { arbol: false, vaca: false, flotador: false, flores: ((LOOK[i] && LOOK[i].flores) || 0) + 1 });   // sin lo de los lados: no tapa la flecha
     dibujaEn(m, 120, 66, () => {
@@ -3443,7 +3485,7 @@ function abreRv() {                             // lleva la vista y el foco al b
 }
 function repintaRv(foco) {                      // al elegir solo cambia el bloque: el foco se queda donde estaba (o en lo que se diga)
   const v = $('f-rv-caja'); if (!v || sel < 0) return; const t = PUEBLOS[sel];
-  v.outerHTML = rvFicha(t, estado(t.c)); pintaRv(); const b = foco && document.querySelector(foco); if (b) b.focus({ preventScroll: true });
+  v.outerHTML = rvBloque(t, estado(t.c)); pintaRv(); const b = foco && document.querySelector(foco); if (b) b.focus({ preventScroll: true });
 }
 function rvPon(c) {                             // a quién se le pasa el relevo
   const t = PUEBLOS[sel]; if (!t || c === t.c || !rvVale(c)) return;
@@ -3622,7 +3664,7 @@ const COPA = '<svg class="cc-copa" width="17" height="17" viewBox="0 0 24 24" ar
 const CC_ICO = [[/calcetin/, '🧦'], [/retumbar|gigante/, '🦶'], [/albondiga/, '🧆'], [/lagrima/, '😢'], [/escano/, '🪑'], [/cerveza/, '🍺'], [/bogavante/, '🦞'], [/thunder|espada|rayo|tormenta/, '⚡'],
   [/paella/, '🥘'], [/chancla/, '🩴'], [/\bbolas?\b/, '🐉'], [/mago|bruja/, '🧙'], [/zombi/, '🧟'], [/hacia arriba|gravedad|espacio/, '🚀'], [/meteor|asteroide/, '☄️'], [/volcan|\blava\b/, '🌋'],
   [/tsunami|\bolas?\b|inunda|diluvio/, '🌊'], [/fuego|incendio|llamas/, '🔥'], [/nieve|hielo|helad|congela/, '❄️'], [/tornado|huracan|viento/, '🌪️'], [/lluvia|granizo/, '🌧️'], [/alien|ovni|marcian/, '🛸'],
-  [/dinosaurio/, '🦖'], [/robot/, '🤖'], [/terremoto|temblor/, '🫨'], [/croqueta|fabrica/, '🏭'], [/paloma/, '🕊️'], [/cocido|garbanzo/, '🍲'], [/pulpo/, '🐙'], [/fregad/, '🧹']];   // un dibujo por catástrofe, según el título del episodio (lo que no se reconozca, 💥)
+  [/dinosaurio/, '🦖'], [/robot/, '🤖'], [/terremoto|temblor/, '🫨'], [/croqueta|fabrica/, '🏭'], [/paloma/, '🕊️'], [/cocido|garbanzo/, '🍲'], [/pulpo/, '🐙'], [/fregad/, '🧹'], [/furgoneta|\bpan(es|aderia)?\b/, '🥖']];   // un dibujo por catástrofe, según el título del episodio (lo que no se reconozca, 💥)
 const ccIco = (d) => { const s = norm(d.titulo || ''); for (const [r, e] of CC_ICO) if (r.test(s)) return e; return '💥'; };
 const diasT = (n) => (n === 1 ? '1 día' : miles(n) + ' días');
 function ccDe(i) {                              // lo que se compara de un pueblo: el día que cayó (0: sigue en pie), sus puntos y su puesto en el ranking y sus papeletas de todos los días
@@ -3859,7 +3901,7 @@ document.addEventListener('click', (ev) => { const L = $('f-cc-ops'); if (L && !
 
 function pintaFicha(conGolpe) {
   const F = $('ficha'), S = $('sello');
-  pintaApoya(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta(); pintaFamCta(); pintaViCta();
+  pintaApoya(); pintaRvCta(); pintaCaido(); pintaPapCta(); pintaCcCta(); pintaFamCta(); pintaViCta(); pintaAdoCta();
   $('pista').innerHTML = sel < 0 ? (TOTAL ? '<b>' + miles(TOTAL) + '</b> pueblos, aldeas y parroquias, una casita cada uno. Toca el mapa o escribe el tuyo.' : 'Todos los pueblos de España, una casita cada uno. Toca el mapa o escribe el tuyo.') : 'Toca otra casita para ver cómo va ese pueblo.';
   encajaPista();
   if (sel < 0) { F.hidden = true; S.hidden = true; mono('abajo'); return; }
@@ -4101,7 +4143,7 @@ function elige(i, desde) {
   const medio = Math.max(t.a ? 7 : 12, Math.min(250, radioVecinos(i) * 1.75));      // con las aldeas hay sitios con casitas a 200 m: se acerca más
   vuela(t.x, t.y, Math.min(W, H * 1.15) / base / 2 / medio);
   pintaFicha(true);
-  if (!AD && !FAM && location.hash !== '#pueblo-' + t.c && !(quiere === 'minijuego' && mjHash(location.hash, t.c)) && !(quiere === 'uvas' && uvHash(location.hash, t.c)) && !(quiere === 'villancico' && viHash(location.hash, t.c))) location.hash = 'pueblo-' + t.c;   // con «El pueblo del día» abierto (#adivina), la dirección no cambia
+  if (!AD && !FAM && !ADO && location.hash !== '#pueblo-' + t.c && !(quiere === 'minijuego' && mjHash(location.hash, t.c)) && !(quiere === 'uvas' && uvHash(location.hash, t.c)) && !(quiere === 'villancico' && viHash(location.hash, t.c))) location.hash = 'pueblo-' + t.c;   // con «El pueblo del día» abierto (#adivina), la dirección no cambia
   $('uv-pista').hidden = true; $('vi-pista').hidden = true; const viE = viEnlace; viEnlace = false;
   if (quiere === 'villancico') { q.blur(); viAbre(i, viE); }                                 // «El villancico de tu pueblo» con este pueblo (viE: si viene de un enlace)
   else if (quiere === 'minijuego') { q.blur(); const r = mjPend; mjPend = 0; mjAbre(i, r); }      // el minijuego con este pueblo (r: el reto, si viene de un enlace de reto)
@@ -5597,6 +5639,131 @@ document.addEventListener('keydown', (ev) => {
 });
 new ResizeObserver(() => { if (AD) advMapa(); }).observe($('adv-mapa'));
 
+/* ---------- «Adopta un pueblo» (desde el 19-12): el que se ha quedado sin pueblo (o nunca tuvo: mucha gente que ve los vídeos no es de España) se queda con uno de los
+   que siguen en pie y lo lleva hasta la final; si cae, adopta otro. La ventana (las tarjetas, el certificado y lo que se puede hacer por él) está en adopta.js, que solo
+   se descarga al abrirla. Aquí, el botón de debajo del buscador, el de «¿Tu pueblo ya ha caído?», el bloque de la ficha, el corazón del mapa, los enlaces y lo que la
+   página le presta (adoApi). No es un producto: gratis, no da puntos, no cambia el sorteo ni lo salva. Los adoptados se guardan solo en este navegador (localStorage
+   «lqp-adopta»: [[código, último día que había salido al adoptarlo, hora], …]; el último es el de ahora). Enlaces: #adopta (elegir, o el tuyo) · #adopta-13082 (el que
+   ha adoptado quien te lo manda; se comparte como adopta/#13082, una página mínima con su propia tarjeta para WhatsApp). */
+let ADO = null, adoMod = null, adoBajando = null, adoVuelve = null, adoL = null, adoDemo = false, adoSitio = ['', ''];
+const ADO_MAX = 40, ADO_CORAZON = new Path2D('M0 11.2C-7.600 5.500-11.200 1.500-11.200-3.200A5.800 5.800 0 0 1 0-5.600 5.800 5.800 0 0 1 11.200-3.200C11.200 1.500 7.600 5.500 0 11.200z');
+const adoMem = {
+  lee() { try { const L = JSON.parse(localStorage.getItem('lqp-adopta') || '[]'), V = []; if (Array.isArray(L)) for (const x of L) if (Array.isArray(x) && /^(\d{5}|\d{11})$/.test(x[0]) && Number.isFinite(+x[1]) && !V.some((y) => y[0] === x[0])) V.push([x[0], Math.max(0, Math.floor(+x[1])), Math.floor(+x[2]) || 0]); return V.slice(-ADO_MAX); } catch (e) { return []; } },
+  pon(L) { try { localStorage.setItem('lqp-adopta', JSON.stringify(L.slice(-ADO_MAX))); return true; } catch (e) { return false; } } };
+const adoLista = () => { const d = !!(JUEGO && JUEGO.demo); if (!adoL || adoDemo !== d) { adoDemo = d; adoL = d ? [] : adoMem.lee(); } return adoL; };   // en las vistas de prueba, una lista aparte que no se guarda
+function adoDe(x) {                              // cómo le va a uno de los adoptados: el día que cayó (0: sigue en pie) y cuántas catástrofes ha aguantado contigo; i = -1 si su aldea aún no ha llegado
+  const i = IDX.get(x[0]); if (i == null) return { i: -1, c: x[0] };
+  const t = PUEBLOS[i], e = estado(t.c), d = JUEGO.caidos.get(t.c), cae = e === 'eliminado' ? (d ? d.dia : JUEGO.dia) : 0;
+  return { i, c: t.c, t, d: cae ? d : null, cae, gana: e === 'ganador', n: Math.max(0, (cae ? cae - 1 : JUEGO.dia) - x[1]) };
+}
+const adoMio = () => { const L = JUEGO ? adoLista() : []; return L.length ? adoDe(L[L.length - 1]) : null; };   // el de ahora (o null)
+const adoQuedan = () => { if (!sinCifra()) return enPie(); let n = 0; for (let i = 0; i < PUEBLOS.length; i++) if (!EST[i]) n++; return n; };   // sin las aldeas (no han llegado), los municipios que sigan en pie
+const adoHay = () => !!JUEGO && fase() === 'jugando' && (ALDEAS === 'cargando' || adoQuedan() > 1);
+function adoDonde() {                            // «Galicia», si todos los que quedan son de allí (o «A Coruña», si ya son todos de la misma provincia)
+  const k = JUEGO.dia + '|' + PUEBLOS.length + '|' + fase() + (JUEGO.demo ? 'd' : ''); if (adoSitio[0] === k) return adoSitio[1];
+  const V = new Set(); for (let i = 0; i < PUEBLOS.length; i++) if (!EST[i]) V.add(PUEBLOS[i].p);
+  const L = [...V].map((p) => PROV[p]), r = L.length ? L[0].r : ''; adoSitio = [k, ALDEAS !== 'ok' ? '' : L.length === 1 ? L[0].n : L.length && L.every((p) => p.r === r) ? COMUN[r] || '' : '']; return adoSitio[1];
+}
+function adoPon(i) {                             // adoptar: si el que tenías sigue en pie, lo cambias (no cuenta en tu historia); si cayó, se queda en ella
+  const L = adoLista(), M = adoMio(), c = PUEBLOS[i].c; if (M && M.i >= 0 && !M.cae && !M.gana) L.pop(); const k = L.findIndex((x) => x[0] === c); if (k >= 0) L.splice(k, 1);
+  L.push([c, JUEGO.dia, Math.round(Date.now() / 1000)]); const ok = JUEGO.demo || adoMem.pon(L); pintaFicha(false); pide(); return ok;
+}
+const adoUrl = (c) => { const b = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, ''); return b + 'adopta/#' + c; };
+function adoCor(g, x, y, r) { g.save(); g.translate(x, y); g.scale(r / 11.2, r / 11.2); g.lineJoin = 'round'; g.lineWidth = 6.4; g.strokeStyle = '#fff'; g.stroke(ADO_CORAZON); g.lineWidth = 3.4; g.strokeStyle = TINTA; g.stroke(ADO_CORAZON); g.fillStyle = '#ff2e4d'; g.fill(ADO_CORAZON); g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.ellipse(-5.6, -4.2, 2.2, 1.5, -0.6, 0, 6.3); g.fill(); g.restore(); }
+function adoMapa(s, ox, oy, hs, elegido) {        // el corazón en el mapa: encima de su casita y, si es el pueblo elegido, en la bola de la chincheta
+  if (entrando || !JUEGO) return; const M = adoMio(); if (!M || M.i < 0 || M.cae || (M.i === sel) !== elegido) return;
+  const x = M.t.x * s + ox, y = M.t.y * s + oy; if (x < -20 || x > W + 20 || y < -20 || y > H + 40) return;
+  if (elegido) { const h = Math.max(13, hs * 1.55); adoCor(cx, x, y - h * 0.52 - sobre(M.i, h) - 21, 9.5); return; }
+  const h = hs < 5.2 ? 4 : hs, cy = y - h * 0.55 - sobre(M.i, h) - 15; cx.strokeStyle = TINTA; cx.lineWidth = 2.4; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(x, cy + 7); cx.lineTo(x, y - h * 0.5); cx.stroke(); adoCor(cx, x, cy, 8.6);
+}
+function adoCasita(g, i, x, pies, w, alto, max) { // su casita (o su tumba, o sus ruinas) tal y como está en el mapa: centrada en x, con los pies en «pies»; w y alto, lo que puede ocupar; max, su tamaño si cabe
+  const antes = cx, e = EST[i], md = LIDER.has(i), L = LOOK[i], o = ORO[i], nv = NIV[i]; cx = g; g.save();
+  try { const E = encuadre(L, o, w, alto, max, nvDib(i, e), md, RELV[i]); g.translate(x - w / 2 + E.x, pies - E.h * 0.5); if (L) adorno(0, 0, E.h, e, L, false, nv); casa(0, 0, E.h, e, o, TUMBA[i], i); if (L) adorno(0, 0, E.h, e, L, true, nv); if (RELV[i]) banderin(0, 0, E.h, RELV[i]); if (md) medalla(0, 0, E.h); return E.h; }
+  finally { g.restore(); cx = antes; }
+}
+function adoMini(c, i, que, w, h) {               // cómo le quedaría cada cosa, en pequeño (en la ventana)
+  const e = EST[i], md = LIDER.has(i), L0 = LOOK[i], o = que === 'relevo' ? (ORO[i] || 0) + 1 : ORO[i], rv = RELV[i] + (que === 'relevo' ? 1 : 0), pan = que === 'pancarta';
+  const L = que === 'tuneo' ? Object.assign({ cabeza: '' }, L0 || {}, { gafas: true, cabeza: (L0 && L0.cabeza) || 'gorro' }) : que === 'navidad' ? navidadEn(i) : que === 'nochevieja' ? nocheviejaEn(i) : que === 'flores' ? Object.assign({ cabeza: '' }, L0 || {}, { flores: ((L0 && L0.flores) || 0) + 1 }) : L0;
+  dibujaEn(c, w, h, () => { const E = encuadre(L, o, pan ? w * 0.72 : w, pan ? h * 0.78 : h, h * 0.56, nvDib(i, e), md, rv), x = E.x + (pan ? w * 0.14 : 0), y = E.y, tb = TUMBA[i] || (que === 'flores' ? 1 : 0);
+    if (L) adorno(x, y, E.h, e, L, false, NIV[i]); casa(x, y, E.h, e, o, tb, i); if (L) adorno(x, y, E.h, e, L, true, NIV[i]); if (rv) banderin(x, y, E.h, rv); if (md) medalla(x, y, E.h);
+    if (pan) { const a = w * 0.72, b = h * 0.27, px = (w - a) / 2, py = h * 0.66; cx.strokeStyle = '#7a4a1e'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px + 4, py + b); cx.lineTo(px + 4, h); cx.moveTo(px + a - 4, py + b); cx.lineTo(px + a - 4, h); cx.stroke(); caja(px, py, a, b, 2.5); cx.fillStyle = '#ff2e4d'; cx.fill(); cx.lineWidth = 1.6; cx.strokeStyle = TINTA; cx.stroke(); rotulo('ES MÍO', w / 2, py + b / 2 + 0.6, '900 ' + Math.round(b * 0.68) + 'px Montserrat, sans-serif', '#fff'); } });
+}
+function adoPack(i) {                            // el pack de temporada que le pega y todavía no lleva: hasta el 25-12, la Navidad; desde el 26, la Nochevieja (3 € cualquiera de los dos, con sus enlaces de siempre)
+  const J = JUEGO, L = LOOK[i] || {}, c = PUEBLOS[i].c, u = (m, r) => J.pago[m].split('{ref}').join(r + c);
+  const nav = J.pago.packNavidad && !(L.luces && L.nieve && L.arbol) ? { que: 'navidad', href: u('packNavidad', 'PNV-'), precio: PRECIO.packNavidad, h: 'Ponle la Navidad', p: 'Luces, nieve, árbol y estrella en su casita.' } : null;
+  const noc = J.pago.packNochevieja && !(L.uvas && L.serpentinas && L.reloj) ? { que: 'nochevieja', href: u('packNochevieja', 'PNO-'), precio: PRECIO.packNochevieja, h: 'Ponle la Nochevieja', p: 'Las uvas, el cotillón, serpentinas y el reloj de las campanadas.' } : null;
+  return Date.now() < Date.parse('2026-12-26T00:00:00+01:00') ? nav || noc : noc || nav;
+}
+function adoPap(i) {                             // el comentario para el escudo (o la fiesta): qué se sortea ahora, dónde se pega y los enlaces a las redes
+  const t = PUEBLOS[i], e = estado(t.c); if (e !== 'enpie' || !papVale(t, e)) return null; const w = papCuando(), u = JUEGO.dias[JUEGO.dias.length - 1];
+  return { fiesta: w.k >= PAP_FIESTA, cuando: w.cerrado ? `Los del día ${w.N} ya se han contado: pégalo en el episodio del día ${w.N + 1} en cuanto salga.` : `Pégalo ahora en el del día ${w.N}${u && u.titulo ? ': «' + esc(u.titulo) + '»' : ''}.`, redes: papRedes() };
+}
+const adoApi = () => ({ $, esc, parte, miles, eur, norm, PRECIO, calma: CALMA, foto: PUEDE_FOTO, copia, busca, pT, pMide, caja, ajusta: mjAjusta, corazon: adoCor, casita: adoCasita, mini: adoMini, camino: ccCamino, km: rvKm, donde, sitio: papSitio, pueblos, url: adoUrl,
+  con: (g, f) => { const a = cx; cx = g; try { f(); } finally { cx = a; } }, J: () => JUEGO, pueblo: (i) => PUEBLOS[i], est: (i) => EST[i], dia: () => JUEGO.dia, total: () => TOTAL || PUEBLOS.length, enPie: adoQuedan,
+  enPieL: () => { const L = []; for (let i = 0; i < PUEBLOS.length; i++) if (!EST[i]) L.push(i); return L; }, hay: adoHay, lista: adoLista, de: adoDe, mio: adoMio, adopta: adoPon, papeletas: adoPap, pack: adoPack, dondeQuedan: adoDonde, region: (t) => COMUN[PROV[t.p].r] || '',
+  guardado: () => { const g = IDX.get(guardado.lee()); return g == null ? -1 : g; }, indice: (c) => { const i = IDX.get(c); return i == null ? null : i; }, cayo: (i) => { const d = JUEGO.caidos.get(PUEBLOS[i].c); return d ? d.dia : 0; }, cargando: () => ALDEAS === 'cargando',
+  navidad: () => Date.now() < Date.parse('2026-12-25T00:00:00+01:00'), ver: (i) => { adoCierra(false); elige(i, 'ranking'); } });
+const adoBaja = () => adoBajando || (adoBajando = new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'adopta.js'; s.onload = () => (window.LQP_ADOPTA ? ok() : mal(new Error('adopta.js'))); s.onerror = () => { s.remove(); mal(new Error('adopta.js')); }; document.head.appendChild(s); }).then(() => { adoMod = adoMod || window.LQP_ADOPTA(adoApi()); }, (e) => { adoBajando = null; throw e; }));
+const adoSello = () => ALDEAS + '|' + fase() + '|' + JUEGO.dia + '|' + (JUEGO.demo ? 'd' : '');
+function adoAbre(o) {                            // o: { para: código, de: 'enlace' | 'ficha', nuevo: acaba de adoptarlo en la ficha }
+  if (!JUEGO || !(adoHay() || (fase() === 'final' && adoLista().length))) return;
+  if (MJ) mjCierra(false); if (UV) uvCierra(false); if (AD) advCierra(false); if (FAM) famCierra(false); if (VI) viCierra(false);
+  if (!ADO) adoVuelve = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+  const yo = ADO = { para: o.para || '', empuja: ADO ? ADO.empuja : false, sello: adoSello() };
+  $('ado').hidden = false; document.documentElement.classList.add('ado-abierto'); for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = true;
+  if (!/^#adopta(-|$)/.test(location.hash)) { location.hash = 'adopta'; yo.empuja = true; }     // «atrás» la cierra
+  else if (o.de === 'enlace') try { history.replaceState(null, '', location.href.split('#')[0] + '#adopta'); } catch (e) { /* nada */ }   // el enlace ya se ha leído: al recargar, el tuyo
+  const C = $('ado-in'); C.innerHTML = '<p class="adv-sub">Un segundo: estoy buscando los pueblos que siguen en pie…</p>'; C.scrollTop = 0; C.focus({ preventScroll: true });
+  adoBaja().then(() => { if (ADO === yo) adoMod.abre(o); }, (e) => { if (ADO === yo) C.innerHTML = '<p class="adv-sub">No se ha podido cargar. Mira la conexión, ciérralo y prueba otra vez.</p>'; if (window.console) console.error(e); });
+}
+function adoCierra(conHash) {                    // conHash: quita el #adopta de la dirección (al cerrar con la ✕ o con Escape)
+  const M = ADO; if (!M) return; ADO = null; if (adoMod) adoMod.cierra();
+  $('ado').hidden = true; document.documentElement.classList.remove('ado-abierto'); for (const el of document.querySelectorAll('body > header, body > main, body > footer')) el.inert = false;
+  if (conHash && /^#adopta(-|$)/.test(location.hash)) { if (M.empuja) history.back(); else try { history.replaceState(null, '', location.href.split('#')[0] + (sel >= 0 ? '#pueblo-' + PUEBLOS[sel].c : '')); } catch (e) { /* nada */ } }
+  const f = adoVuelve && document.contains(adoVuelve) ? adoVuelve : $('ado-cta'); adoVuelve = null; if (f && !f.hidden) f.focus({ preventScroll: true });
+}
+function adoFicha(t, e) {                        // el bloque de la ficha: en la de un caído, «adopta otro»; en la de uno en pie que no sea el tuyo, «adóptalo»
+  if ((e !== 'eliminado' && e !== 'enpie') || !adoHay() || (e === 'enpie' && guardado.lee() === t.c)) return '';
+  const M = adoMio(), T = parte(t.n), vivo = M && M.i >= 0 && !M.cae ? M : null, es = M && M.i >= 0 && M.t.c === t.c, n = sinCifra() ? 0 : enPie(), quedan = n ? 'uno de los ' + miles(n) + ' que siguen en pie' : 'uno que siga en pie';
+  const [h, p, b, pr] = es && vivo ? [`${T} es tu pueblo adoptado`, M.n ? `Ha aguantado ${M.n === 1 ? 'una catástrofe' : miles(M.n) + ' catástrofes'} contigo. A ver si llega a la final.` : 'Lo acabas de adoptar. A ver si llega a la final.', 'Ver cómo cuidarlo', '']
+    : e === 'enpie' ? [`Adopta a ${T}`, vivo ? `Ahora cuidas de ${parte(M.t.n)}. ¿Lo cambias por este?` : `¿No es el tuyo? Da igual: quédate con él y llévalo hasta la final. Te llevas su certificado.`, vivo ? 'Cambiarlo por este' : '¡Me lo quedo!', 'Gratis']
+    : vivo ? [`Tu pueblo adoptado sigue en pie`, `${T} ha caído, pero ${parte(M.t.n)} (${parte(donde(M.t))}) aguanta${M.n ? ': lleva ' + (M.n === 1 ? 'una catástrofe' : miles(M.n) + ' catástrofes') + ' contigo' : ''}.`, 'Ver a ' + parte(M.t.n), '']
+    : [`Adopta un pueblo`, es ? `${T} era tu pueblo adoptado. Puedes quedarte con otro: ${quedan}.` : `${T} ha caído, pero tú sigues jugando: quédate con ${quedan}.`, 'Elige tu pueblo', 'Gratis'];
+  return `<div class="p3 adof" id="f-ado-caja"><h3>${h}${vivo ? '' : ' <span class="etiqueta">Nuevo</span>'}</h3><div class="p3-cab"><canvas class="p3-mini ado-fmini" id="f-adomini" data-i="${vivo && (es || e === 'eliminado') ? M.i : e === 'enpie' ? sel : -1}" width="120" height="66" aria-hidden="true"></canvas><p>${p}</p></div>`
+    + `<button type="button" class="boton p3-abre ado-abre" id="f-ado"><span>${b}</span>${pr ? `<span class="precio">${pr}</span>` : ''}</button></div>`;
+}
+function adoFMini() {                            // la miniatura del bloque: la casita (la suya, si es de alguien) con un corazón y, si es por elegir, dos más detrás
+  const m = $('f-adomini'); if (!m) return; const i = +m.dataset.i;
+  dibujaEn(m, 120, 66, () => { if (i < 0) { casa(26, 41, 17, 0, 0, 0); casa(95, 41, 17, 0, 0, 0); casa(60, 41, 25, 0, 0, 0); } else { const L = LOOK[i], E = encuadre(L, ORO[i], 100, 60, 27, nvDib(i, EST[i]), false); if (L) adorno(E.x + 4, E.y + 4, E.h, EST[i], L, false, NIV[i]); casa(E.x + 4, E.y + 4, E.h, EST[i], ORO[i], TUMBA[i], i); if (L) adorno(E.x + 4, E.y + 4, E.h, EST[i], L, true, NIV[i]); } adoCor(cx, i < 0 ? 79 : 92, 17, 7.5); });
+}
+function adoDesdeFicha() {                       // el botón de la ficha
+  const t = PUEBLOS[sel]; if (!t || !adoHay()) return; const e = estado(t.c), M = adoMio(), vivo = M && M.i >= 0 && !M.cae;
+  if (e !== 'enpie' || (M && M.c === t.c)) { adoAbre(vivo ? {} : { otro: true }); return; }          // ver el tuyo o elegir uno
+  if (vivo) { adoAbre({ para: t.c, de: 'ficha' }); return; }                                         // ya tienes otro en pie: se ve la tarjeta y se decide
+  const ok = adoPon(sel); adoAbre({ nuevo: true, sinMemoria: !ok });
+}
+function pintaAdoCta() {                         // el botón de debajo del buscador y el de «¿Tu pueblo ya ha caído?»; con la ventana abierta, la pone al día si ha cambiado algo
+  const f = fase(), M = f === 'jugando' || f === 'final' ? adoMio() : null, hay = adoHay(), b = $('ado-cta'), c = $('cai-ado'), n = f !== 'jugando' || ALDEAS === 'cargando' ? 0 : adoQuedan();
+  b.hidden = !(hay || (f === 'final' && M)); c.hidden = !hay;
+  if (!b.hidden) {
+    let t = 'Adopta un pueblo', s = 'Gratis. ¿El tuyo ha caído o no tienes? ' + (n ? 'Quedan ' + miles(n) + ' en pie' + (adoDonde() ? ', todos en ' + adoDonde() : '') + '.' : 'Quédate con uno que siga en pie.'), a = 'Adopta uno que siga en pie', p = 'Gratis'; const quedan = n ? ' Quedan ' + miles(n) + ' en pie.' : '';
+    if (M && M.i < 0) { if (ALDEAS === 'cargando') { t = 'Tu pueblo adoptado'; s = 'Un segundo: estoy mirando si sigue en pie.'; a = t; p = 'Ver'; } }
+    else if (M && M.gana) { t = '¡' + M.t.n + ' ha ganado!'; s = 'Tu pueblo adoptado es el último en pie de España.'; }
+    else if (M && M.cae) { t = M.t.n + ' ha caído'; s = 'Era tu pueblo adoptado.' + (hay ? quedan + ' Adopta otro: es gratis.' : ' Mira cuánto aguantó contigo.'); a = M.t.n + ' ha caído: adopta otro'; }
+    else if (M) { t = M.t.n + ', tu pueblo adoptado, sigue en pie'; s = (M.n ? 'Ha aguantado ' + (M.n === 1 ? 'una catástrofe' : miles(M.n) + ' catástrofes') + ' contigo.' : 'Lo acabas de adoptar.') + quedan; a = M.t.n + ' sigue en pie'; p = 'Ver'; }
+    b.querySelector('.etiqueta').hidden = !!M; $('ado-cta-t').textContent = t; $('ado-cta-txt').textContent = s; $('cai-ado-t').textContent = a; $('cai-ado-p').textContent = p;
+  }
+  if (ADO && adoMod && ADO.sello !== adoSello()) { ADO.sello = adoSello(); adoMod.repinta(); }
+}
+for (const id of ['ado-cta', 'cai-ado']) $(id).addEventListener('click', () => { if (JUEGO) adoAbre({}); });
+$('ficha').addEventListener('click', (ev) => { if (ev.target.closest('#f-ado') && sel >= 0) adoDesdeFicha(); });
+$('ado-x').addEventListener('click', () => adoCierra(true));
+document.addEventListener('keydown', (ev) => {
+  if (!ADO) return; if (ev.key === 'Escape') { ev.preventDefault(); if (adoMod && adoMod.chica()) return; const L = $('ado-ops'); if (L && !L.hidden) { L.hidden = true; return; } adoCierra(true); return; } if (ev.key !== 'Tab') return;   // el foco no sale de la ventana mientras está abierta
+  const R = $('ado').querySelector('.ado-grande') || $('ado'), F = [...R.querySelectorAll('button, a[href], input')].filter((el) => !el.closest('[hidden]') && !el.disabled); if (!F.length) return; const a = F[0], z = F[F.length - 1], f = document.activeElement;
+  if (!R.contains(f)) { ev.preventDefault(); a.focus(); } else if (ev.shiftKey && f === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && f === z) { ev.preventDefault(); a.focus(); }
+});
+
 /* ---------- «Los pueblos de tu familia» (desde el 17-12): el pueblo de cada uno (padres, abuelos, pareja…), hasta FAM_MAX, ordenados por quién aguanta más
    (lo decide el sorteo de cada día; a igualdad, más puntos y luego como se añadieron), con su casita tal y como está en el mapa y, si se escribe, de quién es.
    «Mándalo al grupo de la familia» comparte una imagen (1080 × 1350) con el enlace #familia-<c>-<c>…, que solo lleva los pueblos: quien lo abre los suma a su
@@ -5918,6 +6085,7 @@ function leeHash() {
   if (UV && !uvHash(location.hash, UV.c)) uvCierra(false);   // y con «Las doce uvas»
   if (FAM && !/^familia(-|$)/.test(h)) famCierra(false);    // y con «Los pueblos de tu familia»
   if (VI && !viHash(location.hash, VI.c)) viCierra(false);   // y con «El villancico de tu pueblo»
+  if (ADO && !/^adopta(-|$)/.test(h)) adoCierra(false);      // y con «Adopta un pueblo»
   if ((m = /^pueblo-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { if (i !== sel) elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1] }; }
   else if ((m = /^tunea-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tuneo'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tunea: true }; }     // enlace directo a la tienda de un pueblo
   else if ((m = /^honor-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'honor'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], honor: true }; }     // el pueblo de honor de un pueblo (en su tienda)
@@ -5950,6 +6118,7 @@ function leeHash() {
     if (i != null && (!o || IDX.has(o) || ALDEAS !== 'cargando')) { ccPara = o; ccAbreEn(i); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], cc: true, cco: o }; }
   else if (h === 'cara') { ccPara = ''; pideCc(false); }
   else if (h === 'adivina') { if (!AD) advAbre(); }                                    // «El pueblo del día»
+  else if ((m = /^adopta(?:-(\d{5}|\d{11}))?$/.exec(h))) { if (!ADO || (m[1] && ADO.para !== m[1])) adoAbre(m[1] ? { para: m[1], de: 'enlace' } : {}); }   // «Adopta un pueblo» (y el que ha adoptado quien te manda el enlace)
   else if (h === 'familia') { if (!FAM) famAbre(); }                                   // «Los pueblos de tu familia»
   else if ((m = /^familia((?:-(?:\d{5}|\d{11})){1,12})$/.exec(h))) famDeEnlace(m[1].slice(1).split('-'));   // la lista que te han pasado: se suma a la tuya
   else if ((m = /^tumba-(\d{5}|\d{11})$/.exec(h))) { const i = IDX.get(m[1]); if (i != null) { pendiente = 'tumba'; elige(i, 'hash'); } else if (ALDEAS === 'cargando') ESPERA = { c: m[1], tumba: true }; }   // la tumba de un pueblo (niveles de tumba, desde el 14-12)

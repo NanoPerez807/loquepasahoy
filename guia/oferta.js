@@ -12,6 +12,7 @@
      [data-solo-oferta]   solo se ve mientras quedan a 19 €
      [data-sin-oferta]    solo se ve cuando ya no quedan
    La barra de abajo (.barra-oferta) sale sola; en la página de la guía, solo cuando el botón grande no se ve.
+   En la portada no sale mientras se ve algo de lo que se vende del juego (23-12).
    11-12-2026: vendidas las 3, el usuario abre 5 más a 19 € con el PDF nuevo («ponerla a 19 de nuevo y poner que quedan 5… y luego a 40»):
    el MISMO enlace de 19 €, con el límite de Stripe subido de 3 a 8 compras. */
 (() => {
@@ -95,6 +96,16 @@ if ('IntersectionObserver' in window && tapar.length) {
     actualiza();
   }, { threshold: 0.2 });
   tapar.forEach(t => io.observe(t));
+  /* 23-12: en la portada la barra tampoco tapa lo que se vende: se esconde mientras se ve, aunque sea un trozo, la primera pantalla
+     (el muro, el relevo y «¡Ayuda a tu pueblo!»), la ficha de un pueblo, «Apoya», el muro o la tienda */
+  if (!enGuia) {
+    const io2 = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); });
+      actualiza();
+    }, { threshold: 0 });
+    document.querySelectorAll('.h-titulo,#ficha,#apoya,#muro,#tienda').forEach(t => io2.observe(t));
+    if (scrollY < 200 && document.querySelector('.h-titulo')) barra.classList.add('fuera');   // al entrar, sin parpadeo
+  }
   if (enGuia) addEventListener('scroll', actualiza, { passive: true });
   actualiza();
 }

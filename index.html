@@ -1044,6 +1044,28 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.cta-muro{animation:none}}
 /* «¿Tu pueblo ya ha caído?» (desde el 16-12): para los que ya no tienen pueblo en pie, el relevo y las flores a la vista */
 .cta-caido{margin-top:16px;max-width:520px;width:100%;padding:14px 16px 16px 18px;border-radius:18px;background:var(--carton);color:var(--tinta);border:4px solid var(--tinta);box-shadow:0 6px 0 var(--tinta)}
+.vende{display:flex;flex-direction:column;gap:16px;margin-top:16px;max-width:520px}
+.vende>*{margin-top:0!important}
+.vende.enpie .cta-apoya{order:-1}
+.vende:not(.enpie) .cta-apoya{animation:none;padding:12px 14px 12px 18px;box-shadow:0 6px 0 #0b1736}
+.vende:not(.enpie) .cta-apoya::after{display:none}
+.vende:not(.enpie) .cta-apoya .cta-t b{font-size:22px}
+.vende:not(.enpie) .cta-apoya .cta-t small{font-size:15px}
+.vende:not(.enpie) .cta-apoya .precio{width:76px;height:76px;font-size:13px}
+.vende:not(.enpie) .cta-apoya .precio b{font-size:27px}
+.vende .cta-muro{padding:14px 14px 14px 18px}
+.vende .cta-muro-t small{font-size:15px}
+.cta-muro-sin{display:block;margin-top:3px;font-weight:900}
+.vende .cta-caido{background:linear-gradient(135deg,#c9f5e6,#7fe3bf);border-radius:22px;box-shadow:0 7px 0 var(--tinta)}
+.vende .cai-b{background:#fff;flex:1 1 100%}
+.vende .cai-b.flor{background:transparent;border:0;box-shadow:none;min-height:36px;padding:2px 2px 0;font-size:15px;font-weight:800;justify-content:flex-start;gap:10px;text-decoration:underline;text-underline-offset:3px}
+.vende .cai-b.flor span{text-decoration:none;display:inline-block}
+.vende .cai-b.flor:active{transform:none}
+.vende .cai-b:not(.flor):not(.ado){background:var(--tinta);color:#fff;font-size:18px;min-height:54px;box-shadow:0 4px 0 rgba(11,23,54,.35)}
+.vende .cai-b:not(.flor):not(.ado) span{color:var(--tinta);font-size:15px}
+@media (max-width:480px){.vende{gap:14px;margin-top:12px}.vende .cta-muro .precio{width:80px;height:80px;font-size:13px}.vende .cta-muro .precio b{font-size:27px}.vende .cta-muro-t b{font-size:24px}
+  .hero .entrada{font-size:16px;margin-top:10px;line-height:1.35}.vende .cai-bot{margin-top:10px;gap:6px}.vende .cta-caido{padding:12px 14px 10px 16px}.cai-t small{font-size:14.5px}}
+.tira.vieja .tira-cab i{animation:none;background:var(--sol)}
 .cai-t b{display:block;font-size:22px;font-weight:900;line-height:1.1}
 .cai-t small{display:block;text-wrap:balance;margin-top:3px;font-size:15px;font-weight:700;line-height:1.3}
 .cai-bot{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -1183,14 +1205,18 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     <div class="h-titulo">
       <h1 class="titulo"><span class="t1">El último</span> <span class="t2">pueblo en pie</span></h1>
       <p class="entrada" id="entrada">Comenta tu pueblo y tu provincia. Cada día caen catástrofes sobre España y el último pueblo que quede en pie gana.</p>
-      <a class="cta-apoya" href="#apoya"><span class="cta-t"><b>¡Ayuda a tu pueblo!</b><small>Tunéalo, hazlo de oro o sal en el <span style="white-space:nowrap">episodio&nbsp;👉</span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
+      <!-- Ventas arriba (23-12): quien llega desde un vídeo casi nunca tiene ya su pueblo en pie. Primero, lo que puede comprar cualquiera (su nombre en el muro);
+           después, el relevo a uno de los que quedan, y «¡Ayuda a tu pueblo!» para quien aún lo tiene en pie (ese sube el primero: .vende.enpie, en pintaCaido). -->
+      <div class="vende" id="vende">
+      <a class="cta-muro" href="#muro"><span class="cta-muro-t"><b>Tu nombre en la web</b><small>Una casilla del muro con tu nombre, tu mensaje y tus pegatinas. <span class="cta-muro-sin">No hace falta tener pueblo.</span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
+      <div class="cta-caido" id="cta-caido" hidden><p class="cai-t"><b id="cai-t">¿Tu pueblo ya ha caído?</b><small id="cai-s">Pásale el relevo a uno de los que siguen en pie: flores para el tuyo y el banderín del relevo en la casita del otro.</small></p><div class="cai-bot"><button type="button" class="cai-b ado" id="cai-ado" hidden><i aria-hidden="true"><svg width="26" height="24" viewBox="0 0 26 24"><path d="M13 22.2C5 16.2 1.6 12.2 1.6 7.7a6 6 0 0 1 11.4-2.5 6 6 0 0 1 11.4 2.5c0 4.5-3.4 8.5-11.4 14.5z" fill="#ff2e4d" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/></svg></i><b id="cai-ado-t">Adopta uno que siga en pie</b><span id="cai-ado-p">Gratis</span></button><button type="button" class="cai-b" data-caido="relevo">Pasar el relevo<span id="cai-p-relevo">4&nbsp;€</span></button><button type="button" class="cai-b flor" data-caido="flores">O solo dejarle flores<span id="cai-p-flores">1&nbsp;€</span></button></div></div>
+      <a class="cta-apoya" href="#apoya"><span class="cta-t"><b id="cta-apoya-t">¿El tuyo sigue en pie?</b><small>Tunéalo, hazlo de oro o sal en el <span style="white-space:nowrap">episodio&nbsp;👉</span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
+      </div>
       <!-- Encargo 24 (17-12): lo fácil que es aparecer. Todo comprobado: los enlaces de pago son de Stripe, sin cuenta; el robot apunta cada pago en 0–4 min
            (medido con los commits del libro del 15 y el 16-12) y Pages publica en ~1 min; los nombres del muro y de los vecinos salen cuando se revisan. -->
       <ul class="promesa" aria-label="Así de fácil">
         <li><b>Pagas en 1&nbsp;minuto</b></li><li><b>Sin registrarte</b></li><li><b>En la web en unos 5&nbsp;min</b></li>
       </ul>
-      <div class="cta-caido" id="cta-caido" hidden><p class="cai-t"><b id="cai-t">¿Tu pueblo ya ha caído?</b><small>Pásale el relevo o déjale flores</small></p><div class="cai-bot"><button type="button" class="cai-b ado" id="cai-ado" hidden><i aria-hidden="true"><svg width="26" height="24" viewBox="0 0 26 24"><path d="M13 22.2C5 16.2 1.6 12.2 1.6 7.7a6 6 0 0 1 11.4-2.5 6 6 0 0 1 11.4 2.5c0 4.5-3.4 8.5-11.4 14.5z" fill="#ff2e4d" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/></svg></i><b id="cai-ado-t">Adopta uno que siga en pie</b><span id="cai-ado-p">Gratis</span></button><button type="button" class="cai-b" data-caido="relevo">Pásale el relevo<span id="cai-p-relevo">4&nbsp;€</span></button><button type="button" class="cai-b flor" data-caido="flores">Déjale flores<span id="cai-p-flores">1&nbsp;€</span></button></div></div>
-      <a class="cta-muro" href="#muro"><span class="cta-muro-new">NUEVO · EL MURO DE LQP</span><span class="cta-muro-t"><b>¿Quieres tu nombre en la web?</b><small>Apoya al canal y presume de casilla: con tu nombre, tu mensaje y tus pegatinas</small></span><span class="precio">¡desde<b>1&nbsp;€!</b></span></a>
       <div class="tira" data-tira hidden>
         <p class="tira-cab"><i aria-hidden="true"></i>Los últimos que han aparecido</p>
         <div class="tira-vent"><ul class="tira-l"></ul></div>
@@ -1945,6 +1971,7 @@ function pintaPanel() {
   else { const g = IDX.get(J.ganador); E.textContent = g != null ? 'Ha ganado ' + PUEBLOS[g].n : 'El juego ha terminado';
     T.textContent = 'Es el último pueblo en pie de los ' + miles(J.apuntados.size) + ' que jugaban.'; }
   $('entrada').textContent = f === 'inscripcion' ? 'Comenta tu pueblo y tu provincia. Cada día caen catástrofes sobre España y el último pueblo que quede en pie gana.'
+    : f === 'jugando' && !sinCifra() && enPie() > 1 ? 'Quedan ' + miles(enPie()) + ' pueblos en pie de ' + miles(J.apuntados.size) + '. Cada día caen más, al azar, y el último gana.'
     : 'Cada día caen catástrofes sobre España y los pueblos caen al azar. El último que quede en pie gana.';
   $('paso-plazo').textContent = f === 'inscripcion' ? 'Tienes hasta ' + J.cierre_texto + '.' : 'Las inscripciones de esta edición ya están cerradas.';
   const P = $('parte'), L = $('parte-lista');
@@ -3000,6 +3027,7 @@ function tiraTexto(e) {
   }
   return '';
 }
+const reciente = (s) => Date.now() / 1000 - s < 172800;   // 23-12: en la tira, la hora solo si es de hoy o de ayer («hace 3 horas», «ayer»); lo de antes sale sin fecha
 function pintaTira() {
   const T = document.querySelectorAll('[data-tira]'); if (!T.length || !JUEGO) return;
   const L = JUEGO.demo ? [] : JUEGO.feed.concat(JUEGO.metasF || []).filter((e) => IDX.has(e.c) && (e.t !== 'oro' || e.pack !== 'REL'))   // el relevo, una vez (desde el pueblo que lo pasa)
@@ -3008,8 +3036,9 @@ function pintaTira() {
   if (M) for (const id of M.ultimos || []) { const c = M.c[id]; if (!c || c.rg || !(c.s > 0)) continue;
     L.push({ s: c.s, h: c.n ? '<b>' + esc(c.n) + '</b> ya está en el muro' : c.rev ? 'Casilla nueva en el muro' : '<b>Un anónimo</b> ya está en el muro', m: id, ico: '♥' }); }
   L.sort((a, b) => b.s - a.s); const V = L.filter((x, k) => !k || x.h !== L[k - 1].h).slice(0, 10);   // dos pagos iguales seguidos, una vez
-  const li = (x, k) => `<li><${x.m ? `a href="#muro"` : `button type="button" data-i="${x.i}"`}${k ? ' tabindex="-1"' : ''}><span class="tira-ico" aria-hidden="true">${x.ico}</span><span>${x.h}</span><time datetime="${new Date(x.s * 1000).toISOString()}">${hace(x.s)}</time></${x.m ? 'a' : 'button'}></li>`;
+  const li = (x, k) => `<li><${x.m ? `a href="#muro"` : `button type="button" data-i="${x.i}"`}${k ? ' tabindex="-1"' : ''}><span class="tira-ico" aria-hidden="true">${x.ico}</span><span>${x.h}</span>${reciente(x.s) ? `<time datetime="${new Date(x.s * 1000).toISOString()}">${hace(x.s)}</time>` : ''}</${x.m ? 'a' : 'button'}></li>`;
   for (const t of T) { t.hidden = !V.length; if (!V.length) continue;
+    t.classList.toggle('vieja', !reciente(V[0].s));   // sin nada de hoy ni de ayer, tampoco el punto rojo que late
     const U = t.querySelector('.tira-l'), h = V.map((x) => li(x, 0)).join(''), mueve = !CALMA && V.length > 1;
     U.innerHTML = h + (mueve ? '<li class="tira-sep" aria-hidden="true"></li>' + V.map((x) => li(x, 1)).join('').replace(/<li>/g, '<li aria-hidden="true">') : '');   // la segunda copia, para que la cinta no se corte
     U.classList.toggle('mueve', mueve); U.style.setProperty('--dur', Math.max(18, V.length * 5.5) + 's'); }
@@ -3541,7 +3570,11 @@ function pideFl(enfoca) {                       // «Déjale flores» sin pueblo
 function pintaCaido() {                         // arriba (desde el 16-12): «¿Tu pueblo ya ha caído? Pásale el relevo o déjale flores» para los que ya no tienen pueblo en pie
   const B = $('cta-caido'), J = JUEGO, rv = !!(J && J.pago.relevo), fl = !!(J && J.pago.flores), g = J ? IDX.get(guardado.lee()) : null, e = g != null ? estado(PUEBLOS[g].c) : '';
   const on = !!J && fase() === 'jugando' && (rv || fl) && e !== 'enpie';   // con un pueblo guardado que sigue en pie, no (para ese está «¡Ayuda a tu pueblo!»)
+  $('vende').classList.toggle('enpie', e === 'enpie');   // 23-12: con tu pueblo guardado en pie, «¡Ayuda a tu pueblo!» va el primero; si no, el muro y el relevo
+  $('cta-apoya-t').textContent = e === 'enpie' ? '¡Ayuda a tu pueblo!' : fase() === 'jugando' ? '¿El tuyo sigue en pie?' : '¡Ayuda a tu pueblo!';
   B.hidden = !on; if (!on) return;
+  const nq = sinCifra() ? 0 : enPie();   // los que quedan, el número de verdad (el mismo que el del panel)
+  $('cai-s').textContent = (rv ? 'Pásale el relevo a uno de los ' + (nq > 1 ? miles(nq) + ' ' : '') + 'que siguen en pie: flores para el tuyo y el banderín del relevo en la casita del otro.' : 'Déjale flores en su tumba.');
   B.querySelector('[data-caido="relevo"]').hidden = !rv; B.querySelector('[data-caido="flores"]').hidden = !fl;
   $('cai-p-relevo').textContent = PRECIO.relevo + '\u00a0€'; $('cai-p-flores').textContent = PRECIO.flores + '\u00a0€';
   $('cai-t').textContent = e === 'eliminado' ? PUEBLOS[g].n + ' ha caído' : '¿Tu pueblo ya ha caído?';

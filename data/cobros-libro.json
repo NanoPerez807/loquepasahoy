@@ -2481,6 +2481,15 @@
    "t": "DIA",
    "c": "34098",
    "n": 1
+  },
+  {
+   "h": "e551f301e229b943929871eb",
+   "creado": 1798063293,
+   "t": "MEC",
+   "cas": "e551f301e2",
+   "nueva": true,
+   "cent": 300,
+   "revisar": true
   }
  ],
  "guia": {

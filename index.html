@@ -1166,6 +1166,9 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
 #parte-lista.corto li:nth-child(n+3){display:none}
 .parte-mas{margin-top:14px}
 /* encargo 26 (19-12): «Apoya a tu pueblo», el primero bajo el buscador; y al acabar cada juego gratis, un botón a lo de pago de ese pueblo */
+.repesca{background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:18px;padding:16px 18px 18px;margin:0 0 18px}
+.repesca h2{margin:0 0 6px;font-size:24px;line-height:1.15;color:var(--tinta)}
+.repesca p{margin:0 0 12px;font-size:16px;line-height:1.45}
 .apo-cta{background:linear-gradient(135deg,#ffd43b,#ff9f1c);min-height:62px}
 @media (hover:hover){.apo-cta:hover{background:#fff3c4}}
 .apo-cta .pc-ico{background:var(--tejado)}
@@ -1241,6 +1244,9 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
         <p class="pq-ayer" id="pq-ayer" hidden></p>
       </div>
     </div>
+
+    <!-- la repesca del día 32 (27-12): se enseña sola hasta las 14:00 del lunes 28 (pintaPapCta) -->
+    <div class="repesca" id="repesca" hidden><h2>Vuelven dos pueblos</h2><p>El lunes regresan al juego los dos pueblos caídos <b>con más comentarios</b> en el episodio del día 31. Comenta el tuyo antes de las 14:00 del lunes. Es gratis y los apoyos no cuentan.</p><button type="button" class="boton" id="repesca-b">Que vuelva mi pueblo</button></div>
 
     <form class="busca" id="buscar" role="search" autocomplete="off">
       <h2><label for="q">Busca tu pueblo</label></h2>
@@ -1381,7 +1387,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <li><b>Pancarta con tu frase.</b> 5 €, IVA incluido. Escribes una frase de hasta 25 letras en la página de pago y sale en una pancarta junto a la casita (o la tumba) de tu pueblo en este mapa; suma 5 puntos en el ranking desde que pagas. Las frases se revisan antes de salir: nada de insultos, enlaces, datos personales ni marcas o equipos ajenos; si una frase no se puede publicar, te la cambiamos contigo o te devolvemos el dinero. No cambia el sorteo.</li>
           <li><b>El muro de LQP.</b> Pones lo que quieras desde 1 €, IVA incluido, y te llevas una casilla en el muro de esta web, con tu nombre y tu mensaje si los escribes (los revisamos antes de publicarlos; sin nombre, sales como anónimo). Lo que se pone en una casilla suma para su nivel: bronce a partir de 5 € en total, plata a partir de 10 €, oro a partir de 25 € y leyenda a partir de 50 €. Cualquiera puede mejorar cualquier casilla. Pegatinas: 1 € cada una, IVA incluido (corona, árbol de Navidad, gafas de sol, fuego, estrella, corazón, cohete o trofeo); salen en la casilla y también suman. Pegatina con tu frase: 5 €, IVA incluido; escribes una frase de hasta 25 letras y sale en la casilla, con las mismas normas que las pancartas, y suma 5 puntos. Cada euro es un punto: el top del mes y el histórico ordenan las casillas por sus puntos. No es del juego: no da puntos ni cambia el sorteo.</li>
           <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
-          <li data-eventos><b>Eventos y piques.</b> Son gratis y no se compran. Las catástrofes caen igual para todos con el sorteo. Los eventos buenos (milagro, escudo y fiesta) se sortean con la misma semilla pública entre los pueblos con papeletas, que salen de los likes de los comentarios, y los piques los decide el comentario con más likes. Ningún apoyo da papeletas, eventos ni piques, y los eventos no dan puntos.</li>
+          <li data-eventos><b>Eventos y piques.</b> Son gratis y no se compran. Las catástrofes caen igual para todos con el sorteo. Los eventos buenos (milagro, escudo y fiesta) se sortean con la misma semilla pública entre los pueblos con papeletas, que salen de los likes de los comentarios, y los piques los decide el comentario con más likes. Ningún apoyo da papeletas, eventos ni piques, y los eventos no dan puntos. La repesca del día 32 la deciden solo los comentarios.</li>
           <li><b>Tuneos.</b> Cada tuneo es un voto. En la cabeza, la casita lleva lo más votado: gorro, corona, boina, cigüeña, paraguas, limón, estrella o gorro de cotillón (si empatan, el que va antes en la tienda). Gafas, bigote, luces, flotador, vaca, nieve, árbol, uvas, serpentinas y reloj los lleva en cuanto tienen un voto. Cualquiera puede tunear cualquier pueblo. Si el pueblo cae, en este mapa su casita se convierte en una tumba que conserva sus tuneos y su oro (tumba dorada): lo pagado no se pierde.</li>
           <li><b>Packs y primer plano.</b> Packs de tuneos: 3 por 2,50 €, 5 por 4 € y 10 por 7,50 €. Cada tuneo es un voto para la cosa que elijas; en un mismo pack puedes elegir cosas distintas o repetirlas, y si eliges menos de las que trae, se repiten en el orden en que las elegiste (cada pack da tantos puntos como tuneos). Combo pueblo completo: 9 €, es un apoyo de oro, el pack Navidad y 5 tuneos a elegir para el mismo pueblo (12 puntos; por separado, 10 €). Pack de 3 oros: 8 €, son 3 apoyos de oro (9 puntos). Pack Navidad: 3 €, son 4 tuneos, un voto para cada uno: luces, nieve en el tejado, árbol de Navidad y estrella (4 puntos). Pack Nochevieja: 3 €, IVA incluido, son 4 tuneos, un voto para cada uno: las doce uvas, gorro de cotillón, serpentinas y el reloj de las campanadas (4 puntos), para un pueblo que siga en pie; el gorro va en la cabeza si es lo más votado. Llegue o no a las uvas, el sorteo no cambia. Primer plano: 5 €, tu pueblo sale de cerca y con su nombre en un episodio (5 puntos); hay 10 huecos por episodio, lo pagado antes de las 14:00 va al de ese día y, si está lleno, al siguiente con hueco. Si tu pueblo cae antes, su primer plano es su caída. Nada de esto cambia el sorteo.</li>
           <li><b>Para tus pueblos.</b> Oro para 3 pueblos: 8 €, IVA incluido; son 3 apoyos de oro, uno para cada uno de los tres pueblos que elijas (3 puntos para cada pueblo; por separado, 9 €). Navidad para 3 pueblos: 8 €, IVA incluido; es el pack Navidad (luces, nieve en el tejado, árbol de Navidad y estrella: 4 tuneos y 4 puntos) para cada uno, solo para pueblos que sigan en pie (por separado, 9 €). Si eliges dos pueblos, al primero le tocan dos. En la página de pago puedes subir la cantidad: cada pack más se reparte igual que el primero. Los pueblos van apuntados en el enlace. No cambia el sorteo ni salva a ningún pueblo.</li>
@@ -1557,6 +1563,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <li><b>Comentar tiene premio.</b> El comentario con más likes elige la catástrofe del día siguiente, los más graciosos salen en el episodio y los piques se deciden en los comentarios.</li>
           <li><b>Las catástrofes caen igual para todos.</b> Las decide solo el sorteo con el número de la ONCE: da igual lo grande que sea tu pueblo, cuánta gente lo comente o cuánto lo apoyen.</li>
           <li><b>Los eventos buenos se ganan comentando.</b> Desde el día 2, en cada episodio pasa una de estas tres cosas: un <b>milagro</b> (vuelve a jugar un pueblo caído; el 15 % de los días), un <b>escudo</b> (un pueblo en pie lo lleva en el episodio siguiente y, si la catástrofe le toca, se salva; el 45 %) o una <b>fiesta</b> (un pueblo sale de verbena; el 40 %). Desde el día 30, siempre fiesta.</li>
+          <li><b>Repesca del día 32.</b> Solo una vez: el lunes 28 vuelven a jugar los dos pueblos caídos hasta el día 31 con más comentarios en el episodio 31, sumando TikTok, Instagram y YouTube, hasta las 14:00 del lunes. Cada persona cuenta una vez por pueblo en cada red; no cuentan las respuestas ni los comentarios en contra. Si hay empate, vuelve el que sume más likes y, si siguen igual, el que cayó más tarde. Los apoyos no cuentan. Los que vuelven entran en el sorteo del día 33 como los demás, y la final sigue siendo el día 35. (Regla añadida el 27 de diciembre.)</li>
           <li><b>Papeletas.</b> Antes de cada episodio miro los comentarios con más likes del anterior, unos 30 por red (TikTok, Instagram y YouTube). Cada pueblo nombrado suma los likes de sus comentarios: esas son sus papeletas. El escudo y la fiesta se sortean entre los pueblos en pie con papeletas, y el milagro, entre los caídos con papeletas (comenta para resucitar a tu pueblo), cada uno en proporción a sus papeletas. Si no hay ninguno, entre todos. Los 10 con más papeletas salen en el episodio como «los más comentados». <a href="#papeletas">Consigue papeletas para tu pueblo</a>: el comentario, listo para copiar.</li>
           <li><b>Piques.</b> En cada episodio, dos pueblos vecinos sorteados se pican. Gana el que defienda el comentario con más likes que nombre a uno de los dos. El ganador lleva la copa del pique en su casita; el perdedor, un pañal durante un episodio. Si nadie los nombra, empate y copa de cartón para los dos.</li>
           <li><b>Batallas.</b> A veces, los dos comentarios con más likes se pelean en el episodio. Arrasa la catástrofe del que tenga más likes, pero caen los mismos pueblos.</li>
@@ -1864,6 +1871,7 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
     if (ev && ev.codigo) { const c = String(ev.codigo);
       if (ev.tipo === 'milagro' && J.caidos.has(c)) { J.milagros.set(c, { dia: d.dia, antes: J.caidos.get(c).dia }); J.caidos.delete(c); }
       if (ev.tipo === 'fiesta') J.fiestas.set(c, d.dia); }
+    for (const r of d.repesca || []) { const c = String(r.codigo); if (J.caidos.has(c)) { J.milagros.set(c, { dia: d.dia, antes: J.caidos.get(c).dia, rep: true }); J.caidos.delete(c); } }   // la repesca del día 32
     if (q && q.a && q.b) { const x = { dia: d.dia, a: String(q.a), b: String(q.b), an: q.an || '', bn: q.bn || '', gana: q.gana || null };
       for (const c of [x.a, x.b]) { if (!J.piques.has(c)) J.piques.set(c, []); J.piques.get(c).push(x); } }
   }
@@ -2023,6 +2031,7 @@ function evParte(d) {                         // la línea pequeña de cada día
   const L = [], ev = d.evento, q = d.pique;
   if (ev && ev.codigo) { const n = esc(nomDe(ev.codigo, ev.nombre)), p = ev.papeletas ? ' (' + papT(ev.papeletas) + ')' : '';
     L.push(ev.tipo === 'milagro' ? 'Milagro: vuelve ' + n + p : ev.tipo === 'escudo' ? 'Escudo para ' + n + p + ' en el día ' + (d.dia + 1) : 'Fiesta en ' + n + p); }
+  if (d.repesca && d.repesca.length) L.push('Repesca: ' + (d.repesca.length > 1 ? 'vuelven ' : 'vuelve ') + d.repesca.map((r) => esc(nomDe(r.codigo, r.nombre)) + ' (' + miles(r.comentarios) + (r.comentarios === 1 ? ' comentario)' : ' comentarios)')).join(' y '));
   if (d.escudo_usado && d.escudo_usado.salvado) L.push('¡El escudo salvó a ' + esc(nomDe(d.escudo_usado.codigo, d.escudo_usado.nombre)) + '!');
   if (q && q.a && q.b) L.push('Pique: ' + esc(nomDe(q.a, q.an)) + ' contra ' + esc(nomDe(q.b, q.bn)) + (q.gana === 'a' ? ' (gana ' + esc(nomDe(q.a, q.an)) + ')' : q.gana === 'b' ? ' (gana ' + esc(nomDe(q.b, q.bn)) + ')' : q.gana === 'empate' ? ' (empate)' : ''));
   const P = d.papeletas ? Object.entries(d.papeletas).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)) : [];
@@ -2047,7 +2056,7 @@ function pintaPique() {
 function eventosFicha(t) {                    // lo que le ha pasado a este pueblo con los eventos y los piques
   const J = JUEGO; if (!J.eventos) return '';
   const L = [], m = J.milagros.get(t.c), f = J.fiestas.get(t.c);
-  if (m) L.push(['bueno', `Volvió a jugar por un milagro el día ${m.dia} (había caído el día ${m.antes}).`]);
+  if (m) L.push(['bueno', `Volvió a jugar por ${m.rep ? 'la repesca' : 'un milagro'} el día ${m.dia} (había caído el día ${m.antes}).`]);
   if (J.escudo === t.c) L.push(['bueno', `Tiene escudo en el próximo episodio: si la catástrofe le toca, se salva.`]);
   if (f) L.push(['bueno', `Salió de fiesta el día ${f}.`]);
   for (const q of J.piques.get(t.c) || []) {
@@ -3589,6 +3598,7 @@ function pintaRvCta() {                         // bajo el buscador: si tu puebl
    entre los caídos; desde el episodio 30, siempre fiesta (entonces los caídos no tienen bloque). No es un producto: gratis, sin nada de pago dentro, y los apoyos
    no dan papeletas. No guarda nada en el navegador. Enlaces: #papeletas (el pueblo que se mira o el guardado) y #papeletas-13082. */
 let papAbierto = false, papFrase = -1, papCerr = null;
+const REPESCA = 32;                             // el episodio de la repesca (usuario, 27-12): vuelven los dos caídos con más comentarios en el del 31 (repesca.py)
 const PAP_FIESTA = 30, PAP_FIN = Math.round((Date.parse(PRIMER.fin) - Date.parse(PRIMER.inicio)) / 864e5) + 1;   // desde el episodio 30, siempre fiesta · el último, el 35
 const PAP_FRASES = {                            // varias, para que no salgan todos los comentarios iguales («Otra frase»); {p} = el pueblo con su provincia
   enpie: ['¡Escudo para {p}! 🛡️', '{p} sigue en pie 💪', 'Que no caiga {p} 🙏', 'Todo mi apoyo a {p} 🏠', '{p}, hasta el final 🛡️'],
@@ -3613,7 +3623,7 @@ function papCuando() {                          // el último episodio de la web
 function papVale(t, e) {                        // ¿le sirven ahora las papeletas? en pie: escudo y fiesta · caído: milagro (hasta el episodio 29) · en la final, nada
   if (!JUEGO.eventos || fase() !== 'jugando') return false;
   const w = papCuando(); if (!w || w.k > PAP_FIN) return false;
-  return e === 'enpie' || (e === 'eliminado' && w.k < PAP_FIESTA);
+  return e === 'enpie' || (e === 'eliminado' && (w.k < PAP_FIESTA || w.k === REPESCA));
 }
 function papDia() {                             // las papeletas del último día, ordenadas como en eventos.py (más papeletas antes; a igualdad, por código)
   const d = JUEGO.dias.length ? JUEGO.dias[JUEGO.dias.length - 1] : null; if (!d || !d.papeletas) return null;
@@ -3621,6 +3631,7 @@ function papDia() {                             // las papeletas del último dí
   return P.length ? { d, P, tot: P.reduce((s, x) => s + x[1], 0), de: (c) => (P.find((x) => x[0] === c) || [c, 0])[1], pos: (n) => 1 + P.filter((x) => x[1] > n).length } : null;
 }
 function papFrases(t, e, w) {                   // las frases del comentario; si está en el pique del día, la primera es la del pique (sin nombrar al otro: también se llevaría las papeletas)
+  if (e === 'eliminado' && w.k === REPESCA) return repFrases(t);
   const L = PAP_FRASES[papTipo(e, w)].slice(), q = JUEGO.pique;
   if (e === 'enpie' && !w.cerrado && q && !q.gana && (q.a === t.c || q.b === t.c)) L.unshift('¡{p} gana el pique! 🏆');
   return L.map((f) => f.split('{p}').join(papSitio(t)));
@@ -3646,8 +3657,23 @@ function papTabla(t, S) {                       // las papeletas del último dí
   return `<div class="pap-dia"><p class="pap-dia-t">Las papeletas del día ${d.dia}</p><p class="pap-dia-s">${papT(tot)} entre ${pueblos(P.length)}, de los comentarios del episodio del día ${d.dia - 1}.${ev}</p>`
     + `<ol class="pap-barras">${P.slice(0, 10).map(fila).join('')}${k >= 10 ? '<li class="pb-salto" aria-hidden="true">…</li>' + fila(P[k]) : ''}</ol></div>`;
 }
+const repFrases = (t) => ['Que vuelva {p} ✨', '¡Repesca para {p}! 🙏', '¡Vuelve, {p}! ✨'].map((f) => f.split('{p}').join(papSitio(t)));
+function repFicha(t) {                          // la repesca: el bloque de un pueblo caído mientras se cuentan los comentarios del 31
+  const T = parte(t.n), s = papSitio(t);
+  if (!papAbierto) return `<div class="p3 pap" id="f-pap-caja"><h3>Repesca <span class="etiqueta">Hasta el lunes a las 14:00</span></h3><div class="p3-cab">${PAP_MINI}<p>Los dos pueblos caídos con más comentarios vuelven al juego el lunes. ${T} puede ser uno.</p></div>`
+    + '<button type="button" class="boton p3-abre pap-abre" id="f-pap"><span>Que vuelva mi pueblo</span><span class="precio">Gratis</span></button></div>';
+  const F = repFrases(t); if (papFrase < 0 || papFrase >= F.length) papFrase = Math.floor(Math.random() * F.length);
+  const wa = t.n + ' cayó en El último pueblo en pie, pero puede volver. Vuelven los dos pueblos con más comentarios, y es gratis: comenta «Que vuelva ' + s + '» en el último episodio, en TikTok, Instagram o YouTube, antes del lunes a las 14:00. Aquí tienes los enlaces: ' + location.href.split('#')[0] + '#papeletas-' + t.c;
+  return `<div class="p3 pap" id="f-pap-caja" tabindex="-1" role="group" aria-labelledby="f-pap-t"><h3 id="f-pap-t">Que vuelva ${T}</h3><ol class="pap-pasos">`
+    + `<li><b class="pap-num" aria-hidden="true">1</b><div><p class="pap-paso">Copia el comentario</p><div class="comenta"><output id="f-pap-texto" aria-live="polite">${esc(F[papFrase])}</output></div><div class="fila pap-bot"><button type="button" class="boton" id="f-pap-copiar">Copiar</button><button type="button" class="chip pap-otra" id="f-pap-otra">Otra frase</button></div></div></li>`
+    + `<li><b class="pap-num" aria-hidden="true">2</b><div><p class="pap-paso">Pégalo en el episodio del día ${REPESCA - 1}</p><p class="pap-cuando">Hasta el lunes a las 14:00.</p>${papRedes()}</div></li>`
+    + `<li><b class="pap-num" aria-hidden="true">3</b><div><p class="pap-paso">Que comente más gente</p><a class="boton wa" id="f-pap-wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text=' + encodeURIComponent(wa))}">Pídelo por WhatsApp</a></div></li></ol>`
+    + '<p class="oro-letra">Gratis: los apoyos no cuentan. Vuelven los dos pueblos caídos hasta el día 31 con más comentarios en ese episodio, sumando TikTok, Instagram y YouTube. Cada persona cuenta una vez por pueblo en cada red; no cuentan las respuestas ni los comentarios en contra. Si hay empate, el que sume más likes. Escribe el pueblo y su provincia, que no haya dudas.</p>'
+    + '<p class="aviso" id="f-pap-aviso" role="status"></p><button type="button" class="chip" id="f-pap-cerrar">Ahora no</button></div>';
+}
 function papFicha(t, e) {                       // el bloque de la ficha: cerrado, una línea y el botón; abierto, los tres pasos y las papeletas del último día
   if (!papVale(t, e)) return '';
+  if (e === 'eliminado' && papCuando().k === REPESCA) return repFicha(t);
   const w = papCuando(), S = papDia(), T = parte(t.n), mia = S ? S.de(t.c) : 0;
   if (!papAbierto) return `<div class="p3 pap" id="f-pap-caja"><h3>Papeletas gratis <span class="etiqueta">Nuevo</span></h3><div class="p3-cab">${PAP_MINI}<p>Comenta ${T} en el último episodio y pide likes: cada like es una papeleta ${papPara(e, w)}.</p></div>`
     + `<button type="button" class="boton p3-abre pap-abre" id="f-pap"><span>Consigue papeletas</span><span class="precio">Gratis</span></button></div>`;
@@ -3662,7 +3688,7 @@ function papFicha(t, e) {                       // el bloque de la ficha: cerrad
     + `<li><b class="pap-num" aria-hidden="true">2</b><div><p class="pap-paso">Pégalo en el último episodio</p><p class="pap-cuando">${cuando}</p>${papRedes()}</div></li>`
     + `<li><b class="pap-num" aria-hidden="true">3</b><div><p class="pap-paso">Pide likes: cada like es una papeleta</p><a class="boton wa" id="f-pap-wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text=' + encodeURIComponent(papWa(t, e, w)))}">Pide likes por WhatsApp</a></div></li></ol>`
     + (S ? papTabla(t, S) : '') + (ej ? `<p class="pap-ej">${ej}</p>` : '')
-    + `<p class="oro-letra">Gratis: las papeletas no se compran y los apoyos no dan papeletas. Antes de cada episodio se miran los comentarios con más likes del anterior, unos 30 por red, y cada pueblo suma los likes de los que lo nombran. Escribe el pueblo y su provincia, que no haya dudas (si nombras dos pueblos, cuenta para los dos). Cada episodio trae un evento, sorteado con el número de la ONCE entre los pueblos con papeletas, en proporción a sus papeletas: el escudo salva a un pueblo en pie si la catástrofe le toca, la fiesta lo saca de verbena en el episodio y el milagro devuelve al juego a uno caído. Desde el día ${PAP_FIESTA}, siempre fiesta. Tener papeletas no asegura nada: entras en el sorteo.</p>`
+    + `<p class="oro-letra">Gratis: las papeletas no se compran y los apoyos no dan papeletas. Antes de cada episodio se miran los comentarios con más likes del anterior, unos 30 por red, y cada pueblo suma los likes de los que lo nombran. Escribe el pueblo y su provincia, que no haya dudas (si nombras dos pueblos, cuenta para los dos). Cada episodio trae un evento, sorteado con el número de la ONCE entre los pueblos con papeletas, en proporción a sus papeletas: el escudo salva a un pueblo en pie si la catástrofe le toca, la fiesta lo saca de verbena en el episodio y el milagro devuelve al juego a uno caído. Desde el día ${PAP_FIESTA}, siempre fiesta (el día ${REPESCA} hay, además, repesca). Tener papeletas no asegura nada: entras en el sorteo.</p>`
     + '<p class="aviso" id="f-pap-aviso" role="status"></p>' + finPago(t, e) + '<button type="button" class="chip" id="f-pap-cerrar">Ahora no</button></div>';
 }
 function abrePap() {                            // lleva la vista y el foco al bloque recién abierto
@@ -3680,23 +3706,27 @@ function papAbreEn(g) {                         // abre el bloque en la ficha de
 }
 function pidePap(enfoca) {                      // «Papeletas gratis» sin pueblo: el que se mira o el guardado (si les sirven); si no, al buscador
   for (const g of [sel, IDX.get(guardado.lee())]) if (g != null && g >= 0 && papVale(PUEBLOS[g], estado(PUEBLOS[g].c))) { papAbreEn(g); return; }
-  pendiente = 'papeletas'; const P = $('pap-pista'); P.textContent = 'Escribe tu pueblo y elígelo en la lista: en su ficha, «Papeletas gratis».'; P.hidden = false;
+  pendiente = 'papeletas'; const P = $('pap-pista'); P.textContent = 'Escribe tu pueblo y elígelo en la lista: en su ficha, ' + ($('repesca').hidden ? '«Papeletas gratis».' : '«Repesca».'); P.hidden = false;
   scrollTo({ top: Math.max(0, $('buscar').getBoundingClientRect().top + scrollY - 10), behavior: CALMA ? 'auto' : 'smooth' }); if (enfoca) q.focus({ preventScroll: true });
 }
 function pintaPapCta() {                        // bajo el buscador: el botón (con el pueblo guardado, cómo le fue en el último recuento)
-  const b = $('pap-cta'), w = JUEGO && JUEGO.eventos && fase() === 'jugando' ? papCuando() : null, on = !!w && w.k <= PAP_FIN; b.hidden = !on; if (!on) return;
+  const b = $('pap-cta'), w = JUEGO && JUEGO.eventos && fase() === 'jugando' ? papCuando() : null, on = !!w && w.k <= PAP_FIN; b.hidden = !on; $('repesca').hidden = true; if (!on) return;
   const g = IDX.get(guardado.lee()), t = g != null ? PUEBLOS[g] : null, S = papDia();
   let tt = 'Papeletas gratis: comenta tu pueblo', sm = w.k >= PAP_FIESTA ? 'Cada like a tu comentario es una papeleta para la fiesta del episodio.' : 'Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.';
-  if (t && papVale(t, estado(t.c))) { const n = S ? S.de(t.c) : 0; tt = 'Papeletas gratis para ' + t.n; sm = (S ? 'En el día ' + S.d.dia + (n ? ' tuvo ' + papT(n) : ' no tuvo papeletas') + '. ' : '') + 'Comenta y pide likes: es gratis.'; }
+  const rep = w.k === REPESCA; $('repesca').hidden = !rep;
+  if (rep && !(t && estado(t.c) === 'enpie')) { tt = t ? '¿Vuelve ' + t.n + '? Repesca' : 'Repesca: ¿vuelve tu pueblo?'; sm = 'Los dos pueblos caídos con más comentarios vuelven el lunes. Gratis.'; }
+  else if (t && papVale(t, estado(t.c))) { const n = S ? S.de(t.c) : 0; tt = 'Papeletas gratis para ' + t.n; sm = (S ? 'En el día ' + S.d.dia + (n ? ' tuvo ' + papT(n) : ' no tuvo papeletas') + '. ' : '') + 'Comenta y pide likes: es gratis.'; }
   $('pap-cta-t').textContent = tt; $('pap-cta-txt').textContent = sm;
 }
 function papTic() {                             // cada segundo (tic): si el bloque está abierto y pasan las 14:00, cambia dónde hay que comentar
+  if (JUEGO && !$('repesca').hidden && (papCuando() || {}).k !== REPESCA) pintaPapCta();   // a las 14:00 se quita el aviso de la repesca
   if (!papAbierto || sel < 0 || !JUEGO || !JUEGO.eventos) { papCerr = null; return; }
   const w = papCuando(); if (!w) return;
   if (papCerr !== null && w.cerrado !== papCerr) repintaPap();
   papCerr = w.cerrado;
 }
 $('pap-cta').addEventListener('click', () => { if (JUEGO) pidePap(true); });
+$('repesca-b').addEventListener('click', () => { if (JUEGO) pidePap(true); });
 
 /* ---------- «Cara a cara» (desde el 11-12): tu pueblo contra el de un colega. Compara quién aguanta más (lo decide el sorteo de cada día), quién lo tiene más
    tuneado (sus puntos del ranking) y quién tiene más papeletas (los likes de sus comentarios, sumando todos los días), y lo manda por WhatsApp con una imagen

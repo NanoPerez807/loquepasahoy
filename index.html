@@ -190,6 +190,9 @@ html.eventos [data-sin-eventos]{display:none!important}
 .pq-x{font-weight:900;font-size:12.5px;text-transform:uppercase}
 .pq-txt{font-size:14px;font-weight:600;line-height:1.35}
 .pq-ayer{font-size:13.5px;font-weight:700;line-height:1.35;color:#2f3759}
+/* el último corte (31-12, 14:00): ep-si, solo mientras queden episodios; ep-no, solo después (sinEp) */
+html:not(.sin-ep) .ep-no{display:none!important}
+html.sin-ep .ep-si{display:none!important}
 .ev-lista{display:grid;gap:7px;margin-top:12px}
 .ev{font-size:15px;font-weight:600;line-height:1.38;padding:8px 11px;border-radius:12px;background:#f1efff;border-left:5px solid var(--suelo)}
 .ev.bueno{border-left-color:var(--cesped)}.ev.pq{border-left-color:var(--senal)}
@@ -1213,7 +1216,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <div class="vende" id="vende">
       <a class="cta-muro" href="#muro"><span class="cta-muro-t"><b>Tu nombre en la web</b><small>Una casilla del muro con tu nombre, tu mensaje y tus pegatinas. <span class="cta-muro-sin">No hace falta tener pueblo.</span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
       <div class="cta-caido" id="cta-caido" hidden><p class="cai-t"><b id="cai-t">¿Tu pueblo ya ha caído?</b><small id="cai-s">Pásale el relevo a uno de los que siguen en pie: flores para el tuyo y el banderín del relevo en la casita del otro.</small></p><div class="cai-bot"><button type="button" class="cai-b ado" id="cai-ado" hidden><i aria-hidden="true"><svg width="26" height="24" viewBox="0 0 26 24"><path d="M13 22.2C5 16.2 1.6 12.2 1.6 7.7a6 6 0 0 1 11.4-2.5 6 6 0 0 1 11.4 2.5c0 4.5-3.4 8.5-11.4 14.5z" fill="#ff2e4d" stroke="#0b1736" stroke-width="2" stroke-linejoin="round"/></svg></i><b id="cai-ado-t">Adopta uno que siga en pie</b><span id="cai-ado-p">Gratis</span></button><button type="button" class="cai-b" data-caido="relevo">Pasar el relevo<span id="cai-p-relevo">4&nbsp;€</span></button><button type="button" class="cai-b flor" data-caido="flores">O solo dejarle flores<span id="cai-p-flores">1&nbsp;€</span></button></div></div>
-      <a class="cta-apoya" href="#apoya"><span class="cta-t"><b id="cta-apoya-t">¿El tuyo sigue en pie?</b><small>Tunéalo, hazlo de oro o sal en el <span style="white-space:nowrap">episodio&nbsp;👉</span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
+      <a class="cta-apoya" href="#apoya"><span class="cta-t"><b id="cta-apoya-t">¿El tuyo sigue en pie?</b><small><span class="ep-si">Tunéalo, hazlo de oro o sal en el <span style="white-space:nowrap">episodio&nbsp;👉</span></span><span class="ep-no">Tunéalo o hazlo de <span style="white-space:nowrap">oro&nbsp;👉</span></span></small></span><span class="precio">desde<b>1&nbsp;€</b></span></a>
       </div>
       <!-- Encargo 24 (17-12): lo fácil que es aparecer. Todo comprobado: los enlaces de pago son de Stripe, sin cuenta; el robot apunta cada pago en 0–4 min
            (medido con los commits del libro del 15 y el 16-12) y Pages publica en ~1 min; los nombres del muro y de los vecinos salen cuando se revisan. -->
@@ -1269,7 +1272,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
       <p class="postal-pista" id="fl-pista" hidden>Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «Déjale flores».</p>
       <p class="postal-pista" id="rv-pista" hidden>Escribe el pueblo que ha caído y elígelo en la lista: en su ficha, «El relevo».</p>
       <!-- Encargo 26 (19-12): lo de pago, arriba. «Apoya a tu pueblo» lleva a lo de pago de tu pueblo (el elegido o el guardado) o, si no hay, a #apoya; el relevo, si tu pueblo ha caído; y los juegos gratis, debajo. «Adopta un pueblo» y «El villancico» ya no se ofrecen (ado-cta solo sale a quien ya adoptó uno). -->
-      <button type="button" class="postal-cta apo-cta" id="apo-cta"><span class="pc-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3.4 11.2 12 3.6l8.6 7.6v9.6H3.4z" fill="#fff" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.4l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="apo-cta-t">Apoya a tu pueblo</span><small id="apo-cta-txt">Diamante, oro, tuneos, vecino de honor, el relevo… o tu nombre en el muro.</small></span><span class="etiqueta apo-desde">desde 1&nbsp;€</span></button>
+      <button type="button" class="postal-cta apo-cta" id="apo-cta"><span class="pc-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3.4 11.2 12 3.6l8.6 7.6v9.6H3.4z" fill="#fff" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.4l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#ffd43b" stroke="#0b1736" stroke-width="1.3" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="apo-cta-t">Apoya a tu pueblo</span><small id="apo-cta-txt">Diamante, oro, tuneos, <span class="ep-si">vecino de honor, </span>el relevo… o tu nombre en el muro.</small></span><span class="etiqueta apo-desde">desde 1&nbsp;€</span></button>
       <button type="button" class="postal-cta rv-cta" id="rv-cta" hidden><span class="pc-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 22.5V2.2" fill="none" stroke="#0b1736" stroke-width="2.2" stroke-linecap="round"/><path d="M6.7 3.3h13.6l-3.5 4.5 3.5 4.5H6.7z" fill="#19c592" stroke="#0b1736" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="pc-t"><span id="rv-cta-t">Tu pueblo ha caído: pásale el relevo</span><small>A un pueblo que siga en pie: flores para el tuyo y el banderín del relevo en la casita del otro.</small></span></button>
       <p class="ctas-t">Más cosas gratis con tu pueblo</p>
       <button type="button" class="postal-cta pap-cta pap-baja" id="pap-cta" data-eventos hidden><span class="pc-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8.3 1.9h7.4v10.2H8.3z" fill="#fff" stroke="#0b1736" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.2 4.9h3.6M10.2 7.6h3.6" stroke="#0b1736" stroke-width="1.3" stroke-linecap="round"/><path d="M3.6 10.6h16.8v10.6H3.6z" fill="#19b3df" stroke="#0b1736" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 10.6h9.2" stroke="#0b1736" stroke-width="2.7" stroke-linecap="round"/><path d="M8.6 15.9h6.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="pc-t"><span id="pap-cta-t">Papeletas gratis: comenta tu pueblo</span><small id="pap-cta-txt">Cada like a tu comentario es una papeleta para el escudo, la fiesta o el milagro.</small></span></button>
@@ -1341,7 +1344,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <button type="button" class="chip ir-pago" data-m="oro" hidden>Haz de oro a tu pueblo</button><p class="pronto mini" data-m="oro">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco tres">8<small>€</small></span><div><h3>Para tus pueblos <span class="etiqueta">Nuevo</span></h3><p>¿El tuyo, el de tus abuelos y el de tu pareja? Oro o la Navidad para los tres en un solo pago: un apoyo de oro (3 puntos) o el pack Navidad (4 puntos) para cada uno, por 8 €. Por separado serían 9 €.</p>
           <button type="button" class="chip ir-pago" data-m="oroPueblos" hidden>Elige tus pueblos</button><p class="pronto mini" data-m="oroPueblos">Muy pronto</p></div></li>
-        <li class="nuevo"><span class="disco diamante">10<small>€</small></span><div><h3>Pueblo de diamante <span class="etiqueta">Nuevo</span></h3><p>Por encima del oro: la casita de tu pueblo se vuelve de diamante, azul y brillante, en el mapa y en el tablero de los episodios. 10 puntos en el ranking. Si cae, su tumba es de diamante.</p>
+        <li class="nuevo"><span class="disco diamante">10<small>€</small></span><div><h3>Pueblo de diamante <span class="etiqueta">Nuevo</span></h3><p>Por encima del oro: la casita de tu pueblo se vuelve de diamante, azul y brillante, en el mapa<span class="ep-si"> y en el tablero de los episodios</span>. 10 puntos en el ranking. Si cae, su tumba es de diamante.</p>
           <button type="button" class="chip ir-pago" data-m="diamante" hidden>Haz de diamante a tu pueblo</button><p class="pronto mini" data-m="diamante">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco pancarta">5<small>€</small></span><div><h3>Pancarta con tu frase <span class="etiqueta">Nuevo</span></h3><p>Escribe lo que quieras (hasta 25 letras) y sale en una pancarta junto a la casita de tu pueblo, en el mapa. Suma 5 puntos en el ranking.</p>
           <button type="button" class="chip ir-pago" data-m="pancarta" hidden>Pon una pancarta en tu pueblo</button><p class="pronto mini" data-m="pancarta">Muy pronto</p></div></li>
@@ -1367,23 +1370,24 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <button type="button" class="chip ir-pago" data-m="relevo" hidden>Pasa el relevo de tu pueblo</button><p class="pronto mini" data-m="relevo">Muy pronto</p></div></li>
         <li class="nuevo"><span class="disco flores">1<small>€</small></span><div><h3>Flores para los caídos <span class="etiqueta">Nuevo</span></h3><p>Si tu pueblo cae, no se acaba: déjale flores. Se ven junto a su tumba en el mapa y suman 1 punto para él y para su provincia.</p>
           <button type="button" class="chip ir-pago" data-m="flores" hidden>Busca tu pueblo</button><p class="pronto mini" data-m="flores">Muy pronto</p></div></li>
-        <li class="nuevo"><span class="disco metas" aria-hidden="true">★</span><div><h3>Metas por provincia <span class="etiqueta">Nuevas</span></h3><p>Todo lo que compras suma también para tu provincia. Con los puntos de todos sus pueblos llegan la bandera, el saludo, la portada, su nombre en letras gigantes, fuegos artificiales, un vuelo por la provincia, una estatua de oro y hasta un episodio especial.</p>
+        <li class="nuevo"><span class="disco metas" aria-hidden="true">★</span><div><h3>Metas por provincia <span class="etiqueta">Nuevas</span></h3><p><span class="ep-si">Todo lo que compras suma también para tu provincia. Con los puntos de todos sus pueblos llegan la bandera, el saludo, la portada, su nombre en letras gigantes, fuegos artificiales, un vuelo por la provincia, una estatua de oro y hasta un episodio especial.</span><span class="ep-no">Se cerraron con el último corte, el jueves 31 de diciembre a las 14:00: lo conseguido hasta entonces sale en la final. Los puntos siguen sumando en el ranking.</span></p>
           <img class="metas-img" src="media/metas.webp" alt="Así se ven las metas en el tablero de los episodios: el nombre de la provincia en letras gigantes, su bandera, la estatua de oro y fuegos artificiales" width="1080" height="600" loading="lazy"><p class="mini ap-metas" id="ap-metas" hidden></p><a class="chip" href="#rk-esc-t">Ver todas las metas</a></div></li>
         <li><span class="disco azul">50<small>€ cada uno</small></span><div><h3>Negocios y ayuntamientos</h3><p>«Episodio con el apoyo de…», un cartel con vuestro nombre sobre vuestro pueblo en el mapa y en el tablero de los episodios, y 50 puntos en el ranking por cada apoyo. El nombre lo revisamos antes de publicarlo.</p>
           <button type="button" class="chip ir-pago" data-m="negocio" hidden>Busca tu pueblo</button>
-          <a class="chip blanco" id="negocio-escribe" href="https://www.instagram.com/loquepasahoy.es">Escríbeme</a></div></li>
+          <a class="chip blanco ep-si" id="negocio-escribe" href="https://www.instagram.com/loquepasahoy.es">Escríbeme</a><p class="pronto mini" data-m="negocio">Muy pronto</p></div></li>
       </ul>
-      <p class="junto" id="ap-junto"><b>Todo en un solo pago.</b> En la página de pago puedes subir la cantidad (tres vecinos de honor, cuatro apoyos de negocio…) y añadir más cosas para el mismo pueblo: oro, primer plano, el pack Navidad… Pagas una vez, y al canal le llega más, porque cada pago por separado se lleva su comisión.</p>
+      <p class="junto" id="ap-junto"><b>Todo en un solo pago.</b> En la página de pago puedes subir la cantidad<span class="ep-si"> (tres vecinos de honor, cuatro apoyos de negocio…)</span> y añadir más cosas para el mismo pueblo: oro, <span class="ep-si">primer plano, </span>el pack Navidad… Pagas una vez, y al canal le llega más, porque cada pago por separado se lleva su comisión.</p>
       <p class="regla">Jugar es gratis: todos los pueblos de España ya juegan. Apoyar es opcional y no cambia el sorteo: los pueblos caen al azar, también el tuyo.</p>
       <p class="letra">Los apoyos aparecen en el mapa en menos de 24 horas. Solo para mayores de 18 años.</p>
       <details class="condiciones" id="condiciones">
         <summary>Condiciones de los apoyos</summary>
         <ul>
+          <li class="ep-no"><b>Desde el 31 de diciembre a las 14:00.</b> Ya no quedan episodios: no se venden el vecino de honor, el pueblo de honor, el primer plano ni los apoyos de negocios, y las metas por provincia ya no dan premios. Lo pagado antes sale en la final. Lo demás se sigue viendo en este mapa.</li>
           <li><b>Qué compras.</b> Todos los precios llevan el IVA incluido. Tuneo: 1 € cada uno, IVA incluido. Es un adorno para la casita de un pueblo en este mapa (gorro, gafas, luces, una vaca…). Pueblo de oro: 3 € por apoyo, IVA incluido. La casita de tu pueblo se ve dorada en este mapa. Vecino de honor: 10 €, IVA incluido. Tu nombre y tu pueblo salen en los agradecimientos de un episodio del juego, y tu pueblo suma un apoyo de oro.</li>
-          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; pack Nochevieja, 4; combo pueblo completo, 12; pueblo de honor, 22; oro para 3 pueblos, 3 para cada pueblo; Navidad para 3 pueblos, 4 para cada pueblo; el relevo, 1 para el pueblo caído y 3 para el que sigue en pie). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios: el n.º 1 sale con corona en los episodios. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
-          <li><b>Diamante y color del tejado.</b> Pueblo de diamante: 10 € cada uno, IVA incluido; la casita de tu pueblo se ve de diamante en este mapa y en el tablero de los episodios (10 puntos). Color del tejado: 1 € cada voto, IVA incluido; el tejado lleva el color más votado (si empatan, el que va antes: azul, verde, morado, rosa, negro) y cada voto es 1 punto. Si el pueblo cae, su tumba es de diamante y se queda con todo lo demás.</li>
-          <li><b>Niveles de casita.</b> Con los puntos del ranking, la casita de cada pueblo crece en este mapa y en el tablero de los episodios: casa con huerto a los 3 puntos, piscina a los 10, chalet a los 25, mansión a los 50, palacio a los 100, castillo a los 250, rascacielos a los 500, catedral a los 750 y cohete a los 1.000. Es solo decorativo y no cambia el sorteo: el cohete no despega.</li>
-          <li><b>Niveles de tumba.</b> Si un pueblo cae, en este mapa su casita se convierte en una tumba que conserva lo que le pusisteis, y la tumba también crece con los puntos del ranking: lápida desde 1 punto, con cipreses a los 3, panteón a los 10, mausoleo a los 25, pirámide a los 50, tres pirámides a los 100 y el Taj Mahal a los 250. No se compra aparte: sale de los puntos. Es solo decorativo y solo se ve en este mapa (en el tablero de los episodios, la tumba sigue siendo una lápida); no devuelve el pueblo al juego ni cambia el sorteo.</li>
+          <li><b>Ranking.</b> Cada euro es un punto para el pueblo que eliges: tuneo 1, pueblo de oro 3, pueblo de diamante 10, color del tejado 1, vecino de honor 10, flores 1 y negocio 50; los packs dan un poco más (pack de 3 tuneos, 3; de 5, 5; de 10, 10; pack de 3 oros, 9; pack Navidad, 4; pack Nochevieja, 4; combo pueblo completo, 12; pueblo de honor, 22; oro para 3 pueblos, 3 para cada pueblo; Navidad para 3 pueblos, 4 para cada pueblo; el relevo, 1 para el pueblo caído y 3 para el que sigue en pie). A igualdad de puntos, va delante el que llegó antes. El ranking no cambia el sorteo ni tiene premios<span class="ep-si">: el n.º 1 sale con corona en los episodios</span>. Cada provincia tiene también su ranking, con los mismos puntos: el pueblo con más puntos de la provincia lleva en este mapa la medalla del n.º 1 de su provincia (a igualdad de puntos, el que llegó antes) y la pierde si otro de su provincia le pasa. La medalla no se compra aparte, es solo decorativa y no cambia el sorteo.</li>
+          <li><b>Diamante y color del tejado.</b> Pueblo de diamante: 10 € cada uno, IVA incluido; la casita de tu pueblo se ve de diamante en este mapa<span class="ep-si"> y en el tablero de los episodios</span> (10 puntos). Color del tejado: 1 € cada voto, IVA incluido; el tejado lleva el color más votado (si empatan, el que va antes: azul, verde, morado, rosa, negro) y cada voto es 1 punto. Si el pueblo cae, su tumba es de diamante y se queda con todo lo demás.</li>
+          <li><b>Niveles de casita.</b> Con los puntos del ranking, la casita de cada pueblo crece en este mapa<span class="ep-si"> y en el tablero de los episodios</span>: casa con huerto a los 3 puntos, piscina a los 10, chalet a los 25, mansión a los 50, palacio a los 100, castillo a los 250, rascacielos a los 500, catedral a los 750 y cohete a los 1.000. Es solo decorativo y no cambia el sorteo: el cohete no despega.</li>
+          <li><b>Niveles de tumba.</b> Si un pueblo cae, en este mapa su casita se convierte en una tumba que conserva lo que le pusisteis, y la tumba también crece con los puntos del ranking: lápida desde 1 punto, con cipreses a los 3, panteón a los 10, mausoleo a los 25, pirámide a los 50, tres pirámides a los 100 y el Taj Mahal a los 250. No se compra aparte: sale de los puntos. Es solo decorativo y solo se ve en este mapa<span class="ep-si"> (en el tablero de los episodios, la tumba sigue siendo una lápida)</span>; no devuelve el pueblo al juego ni cambia el sorteo.</li>
           <li><b>Pancarta con tu frase.</b> 5 €, IVA incluido. Escribes una frase de hasta 25 letras en la página de pago y sale en una pancarta junto a la casita (o la tumba) de tu pueblo en este mapa; suma 5 puntos en el ranking desde que pagas. Las frases se revisan antes de salir: nada de insultos, enlaces, datos personales ni marcas o equipos ajenos; si una frase no se puede publicar, te la cambiamos contigo o te devolvemos el dinero. No cambia el sorteo.</li>
           <li><b>El muro de LQP.</b> Pones lo que quieras desde 1 €, IVA incluido, y te llevas una casilla en el muro de esta web, con tu nombre y tu mensaje si los escribes (los revisamos antes de publicarlos; sin nombre, sales como anónimo). Lo que se pone en una casilla suma para su nivel: bronce a partir de 5 € en total, plata a partir de 10 €, oro a partir de 25 € y leyenda a partir de 50 €. Cualquiera puede mejorar cualquier casilla. Pegatinas: 1 € cada una, IVA incluido (corona, árbol de Navidad, gafas de sol, fuego, estrella, corazón, cohete o trofeo); salen en la casilla y también suman. Pegatina con tu frase: 5 €, IVA incluido; escribes una frase de hasta 25 letras y sale en la casilla, con las mismas normas que las pancartas, y suma 5 puntos. Cada euro es un punto: el top del mes y el histórico ordenan las casillas por sus puntos. No es del juego: no da puntos ni cambia el sorteo.</li>
           <li><b>Lo que no compras.</b> Ninguna ventaja en el juego: el sorteo no cambia y no hay premios. El paraguas no para meteoritos y el flotador no salva de ningún tsunami.</li>
@@ -1392,10 +1396,10 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
           <li><b>Packs y primer plano.</b> Packs de tuneos: 3 por 2,50 €, 5 por 4 € y 10 por 7,50 €. Cada tuneo es un voto para la cosa que elijas; en un mismo pack puedes elegir cosas distintas o repetirlas, y si eliges menos de las que trae, se repiten en el orden en que las elegiste (cada pack da tantos puntos como tuneos). Combo pueblo completo: 9 €, es un apoyo de oro, el pack Navidad y 5 tuneos a elegir para el mismo pueblo (12 puntos; por separado, 10 €). Pack de 3 oros: 8 €, son 3 apoyos de oro (9 puntos). Pack Navidad: 3 €, son 4 tuneos, un voto para cada uno: luces, nieve en el tejado, árbol de Navidad y estrella (4 puntos). Pack Nochevieja: 3 €, IVA incluido, son 4 tuneos, un voto para cada uno: las doce uvas, gorro de cotillón, serpentinas y el reloj de las campanadas (4 puntos), para un pueblo que siga en pie; el gorro va en la cabeza si es lo más votado. Llegue o no a las uvas, el sorteo no cambia. Primer plano: 5 €, tu pueblo sale de cerca y con su nombre en un episodio (5 puntos); hay 10 huecos por episodio, lo pagado antes de las 14:00 va al de ese día y, si está lleno, al siguiente con hueco. Si tu pueblo cae antes, su primer plano es su caída. Nada de esto cambia el sorteo.</li>
           <li><b>Para tus pueblos.</b> Oro para 3 pueblos: 8 €, IVA incluido; son 3 apoyos de oro, uno para cada uno de los tres pueblos que elijas (3 puntos para cada pueblo; por separado, 9 €). Navidad para 3 pueblos: 8 €, IVA incluido; es el pack Navidad (luces, nieve en el tejado, árbol de Navidad y estrella: 4 tuneos y 4 puntos) para cada uno, solo para pueblos que sigan en pie (por separado, 9 €). Si eliges dos pueblos, al primero le tocan dos. En la página de pago puedes subir la cantidad: cada pack más se reparte igual que el primero. Los pueblos van apuntados en el enlace. No cambia el sorteo ni salva a ningún pueblo.</li>
           <li><b>Pueblo de honor.</b> 17 €, IVA incluido, para un pueblo que siga en pie. Es un vecino de honor (tu nombre en los agradecimientos de un episodio y un apoyo de oro para tu pueblo: 10 puntos) y el combo pueblo completo para el mismo pueblo (otro apoyo de oro, la Navidad completa —luces, nieve en el tejado, árbol de Navidad y estrella— y 5 tuneos que eliges: 12 puntos). En total, 22 puntos; por separado serían 19 €. El nombre lo escribes en la página de pago y sigue las mismas reglas que el de cualquier vecino de honor (mira «Nombres» y «Plazos»). Si eliges menos de 5 tuneos, se repiten en el orden en que los elegiste. Solo decorativo: no cambia el sorteo ni salva a tu pueblo.</li>
-          <li><b>El relevo.</b> 4 €, IVA incluido. Se pasa desde la ficha de un pueblo que ha caído a un pueblo que sigue en pie, el que elijas: el pueblo caído recibe flores junto a su tumba (1 punto) y el otro, un apoyo de oro (3 puntos) y el banderín del relevo en su casita de este mapa, con cuántos pueblos caídos se lo han pasado (en su ficha, cuáles). El oro y las flores también se ven en el tablero de los episodios; el banderín, en este mapa. Los dos pueblos van apuntados en el enlace; en la página de pago puedes subir la cantidad (cada relevo más suma lo mismo). Es un homenaje: no levanta al pueblo caído, no salva al otro ni cambia el sorteo. Si el que lo lleva cae, su tumba se queda con el banderín.</li>
+          <li><b>El relevo.</b> 4 €, IVA incluido. Se pasa desde la ficha de un pueblo que ha caído a un pueblo que sigue en pie, el que elijas: el pueblo caído recibe flores junto a su tumba (1 punto) y el otro, un apoyo de oro (3 puntos) y el banderín del relevo en su casita de este mapa, con cuántos pueblos caídos se lo han pasado (en su ficha, cuáles). <span class="ep-si">El oro y las flores también se ven en el tablero de los episodios; el banderín, en este mapa.</span> Los dos pueblos van apuntados en el enlace; en la página de pago puedes subir la cantidad (cada relevo más suma lo mismo). Es un homenaje: no levanta al pueblo caído, no salva al otro ni cambia el sorteo. Si el que lo lleva cae, su tumba se queda con el banderín.</li>
           <li><b>Varias cosas en un pago.</b> En la página de pago puedes cambiar la cantidad y añadir otras cosas de la tienda para el mismo pueblo. Cada una cuenta igual que si la compraras por separado: tres vecinos de honor son 30 puntos y el nombre sale «×3»; varios primeros planos, en episodios seguidos. Si añades un vecino de honor, pon el nombre en la casilla «nombre para los créditos».</li>
           <li><b>Negocios y ayuntamientos.</b> 50 € cada apoyo, IVA incluido: el cartel con vuestro nombre sobre vuestro pueblo en este mapa y en el tablero de los episodios, «con el apoyo de…» en el siguiente episodio con hueco (es un patrocinio y se dice así) y 50 puntos por cada apoyo, para el pueblo y su provincia. El nombre lo revisamos antes de publicarlo: el de vuestro negocio o ayuntamiento, sí; marcas de otros o nombres ofensivos, no (si no se puede publicar, os escribimos o os devolvemos el dinero). Para algo más grande, escribidnos.</li>
-          <li><b>Flores.</b> 1 € cada ramo, para los pueblos que ya han caído. Se ven junto a su tumba (o a sus ruinas) en este mapa y en el tablero de los episodios, y suman 1 punto para el pueblo y para su provincia. No lo devuelven al juego.</li>
+          <li><b>Flores.</b> 1 € cada ramo, para los pueblos que ya han caído. Se ven junto a su tumba (o a sus ruinas) en este mapa<span class="ep-si"> y en el tablero de los episodios</span>, y suman 1 punto para el pueblo y para su provincia. No lo devuelven al juego.</li>
           <li><b>Metas por provincia.</b> Los puntos de todos los pueblos de una provincia suman para ella. A los 25 puntos, su bandera ondea en el mapa de los episodios; a los 50, saludo a toda la provincia en la voz de un episodio; a los 100, sale en la portada de un episodio; a los 200, su nombre en letras gigantes, como el cartel de Hollywood, en el tablero de todos los episodios; a los 300, fuegos artificiales sobre la provincia en un episodio; a los 500, la cámara sobrevuela la provincia en un episodio, con los nombres de sus pueblos con más puntos; a los 750, una estatua de oro gigante en la provincia, en todos los episodios; a los 1.000, un episodio especial dedicado a la provincia, y desde ahí, cada 500 puntos más, otra ronda de fuegos artificiales y otro saludo en la voz. Se cumplen en el episodio siguiente a llegar (lo conseguido antes de las 14:00, hora de Madrid, en el de ese mismo día); el episodio especial, en los días siguientes. Las metas no protegen a nadie: si una catástrofe pasa por encima de las letras o de la estatua, caen como todo lo demás, y el sorteo no cambia.</li>
           <li><b>Plazos.</b> El oro y los tuneos aparecen en menos de 24 horas. El nombre sale en el siguiente episodio que tenga sitio en los agradecimientos.</li>
           <li><b>Nombres.</b> Hasta 30 caracteres. No se publican nombres ofensivos ni nombres o marcas de otras personas sin su permiso (el de tu propio negocio, sí). Si el tuyo no se puede publicar, te escribimos para cambiarlo o te devolvemos el dinero.</li>
@@ -1488,7 +1492,7 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
   <div class="sec-in rk-in">
     <div class="rk-cab">
       <h2 id="rk-t">El ranking de los pueblos</h2>
-      <p class="sub">Cada euro es un punto: un tuneo suma 1, un apoyo de oro 3 y un vecino de honor 10. El n.º 1 sale con corona en los episodios, y el n.º 1 de cada provincia lleva medalla en el mapa.</p>
+      <p class="sub">Cada euro es un punto: un tuneo suma 1, un apoyo de oro 3 y <span class="ep-si">un vecino de honor 10. El n.º 1 sale con corona en los episodios, y el</span><span class="ep-no">uno de diamante 10. El</span> n.º 1 de cada provincia lleva medalla en el mapa.</p>
     </div>
     <div class="rk-tabla">
       <div class="rk-tabs" role="tablist" aria-label="Ranking de">
@@ -1506,8 +1510,8 @@ html.adv-abierto,html.adv-abierto body{overflow:hidden}
     <div class="rk-lado">
       <article class="tu" id="tu" aria-live="polite"></article>
       <section class="rk-caja" aria-labelledby="rk-vec-t" id="rk-vec-caja" hidden><h3 id="rk-vec-t">Vecinos de honor</h3><p class="vecs-sub">Salen con su nombre en los agradecimientos del episodio. ¡Gracias!</p><ol class="vecs" id="rk-vec"></ol></section>
-      <section class="rk-caja" aria-labelledby="rk-metas-t"><h3 id="rk-metas-t">Metas por provincia</h3><p class="vecs-sub">Los puntos de todos sus pueblos suman para la provincia. Al llegar a una meta, se cumple en el episodio siguiente.</p><ol class="metas" id="rk-metas"></ol></section>
-      <section class="rk-caja" aria-labelledby="rk-esc-t"><h3 id="rk-esc-t">Todas las metas</h3><img class="metas-img" src="media/metas.webp" alt="Así se ven las metas en el tablero de los episodios: el nombre de la provincia en letras gigantes, su bandera, la estatua de oro y fuegos artificiales" width="1080" height="600" loading="lazy"><p class="vecs-sub">Lo que consigue una provincia con los puntos de todos sus pueblos. Lo conseguido antes de las 14:00 sale en el episodio de ese día.</p><ol class="niv esc" id="rk-esc"></ol></section>
+      <section class="rk-caja" aria-labelledby="rk-metas-t"><h3 id="rk-metas-t">Metas por provincia</h3><p class="vecs-sub">Los puntos de todos sus pueblos suman para la provincia. <span class="ep-si">Al llegar a una meta, se cumple en el episodio siguiente.</span><span class="ep-no">Las metas se cerraron con el último corte, el 31 de diciembre a las 14:00.</span></p><ol class="metas" id="rk-metas"></ol></section>
+      <section class="rk-caja" aria-labelledby="rk-esc-t"><h3 id="rk-esc-t">Todas las metas</h3><img class="metas-img" src="media/metas.webp" alt="Así se ven las metas en el tablero de los episodios: el nombre de la provincia en letras gigantes, su bandera, la estatua de oro y fuegos artificiales" width="1080" height="600" loading="lazy"><p class="vecs-sub">Lo que consigue una provincia con los puntos de todos sus pueblos. <span class="ep-si">Lo conseguido antes de las 14:00 sale en el episodio de ese día.</span><span class="ep-no">Ya cerradas: lo conseguido hasta el 31 de diciembre a las 14:00 sale en la final.</span></p><ol class="niv esc" id="rk-esc"></ol></section>
       <section class="rk-caja" aria-labelledby="rk-feed-t"><h3 id="rk-feed-t">Últimos apoyos</h3><ol class="feed" id="rk-feed"></ol></section>
       <section class="rk-caja" aria-labelledby="rk-niv-t"><h3 id="rk-niv-t">Niveles de casita</h3><ol class="niv" id="rk-niv"></ol></section>
       <section class="rk-caja" id="tumbas" aria-labelledby="rk-nivt-t"><h3 id="rk-nivt-t">Niveles de tumba</h3><p class="vecs-sub">Si un pueblo cae, su casita se convierte en una tumba que se queda con todo lo que le pusisteis, y la tumba también crece con los puntos.</p><p class="vecs-sub nivt-mejor" id="rk-nivt-mejor" hidden></p><ol class="niv nivt" id="rk-nivt"></ol></section>
@@ -1774,6 +1778,13 @@ const PACKS_T = [   // la cesta de tuneos (desde el 29-11): cuántos y a qué pr
   { p: '10', n: 10, m: 'packTuneos10', ref: 'PKX' }, { p: 'combo', n: 5, m: 'combo', ref: 'CMB' },
   { p: 'honor', n: 5, m: 'honor', ref: 'PDH' }];   // pueblo de honor (desde el 12-12, 17 €): vecino de honor + combo; el nombre se escribe en la página de pago
 const conCombo = (p) => p === 'combo' || p === 'honor';   // los dos traen oro, la Navidad completa y 5 tuneos a elegir
+// El último corte y la final. Las horas no van aquí: están en data/juego.json, en «ultimo» ({ corte, final }), y las pone web-src/juego/a_final.py --corte. Sin esa línea, la web sigue como siempre.
+//   corte (31-12, 14:00): lo pagado antes sale en el episodio 35, la final. Desde ahí no quedan episodios en los que salir: se dejan de vender el vecino de honor, el pueblo de honor y los negocios
+//     (EP_SOLO; el primer plano ya se para solo, PRIMER.fin), las metas dejan de prometer premios y se van los textos del tablero de los episodios (.ep-si y .ep-no, clase sin-ep).
+//   final (1-1, 00:05): la hora del vídeo. Desde ahí, la página abierta mira sola si ya está publicada la fase «final», sin recargar (campTic).
+const EP_SOLO = ['vecino', 'honor', 'negocio'];
+const sinEp = () => !!JUEGO && (Date.now() >= JUEGO.corte || fase() === 'final');
+let sinEpVisto = null;
 const PRIMER = { cupo: 10, cierre: 14, inicio: '2026-11-27', fin: '2026-12-31' };   // primer plano: 10 por episodio; lo pagado antes de las 14:00 va al de ese día
 // Metas por provincia: [puntos, nombre corto, lo que pasa]. Pasados los 1.000 puntos no se acaban: cada 500 más, otra ronda (metaN da la k-ésima).
 const METAS = [[25, 'Bandera', 'su bandera ondea en el mapa de los episodios'], [50, 'Saludo', 'saludo a toda la provincia en la voz de un episodio'], [100, 'Portada', 'la provincia sale en la portada de un episodio'],
@@ -1782,6 +1793,7 @@ const METAS = [[25, 'Bandera', 'su bandera ondea en el mapa de los episodios'], 
   [1000, 'Episodio especial', 'un episodio especial dedicado a la provincia']];
 const META_CADA = 500, META_OTRA = ['Otra ronda', 'otra ronda de fuegos artificiales y otro saludo en la voz'];
 const metaN = (k) => k < METAS.length ? METAS[k] : [METAS[METAS.length - 1][0] + META_CADA * (k - METAS.length + 1), META_OTRA[0], META_OTRA[1]];
+const ptsMeta = (o) => o.pts - ((JUEGO.tarde && JUEGO.tarde.get(o.k)) || 0);          // los puntos de una provincia que cuentan para sus metas (los de antes del último corte)
 const metasDe = (p) => { let k = 0; while (p >= metaN(k)[0]) k++; return k; };        // cuántas metas lleva una provincia con p puntos (la siguiente es metaN(k))
 // Ranking: 1 € = 1 punto. Niveles de casita según los puntos. Comunidades por su código del INE (el campo «r» de cada provincia en mapa.json).
 const PTS = { tuneo: 1, oro: 3, vecino: 10, negocio: 50, primer: 5, navidad: 4, flores: 1, diamante: 10, color: 1, pancarta: 5 };
@@ -1863,6 +1875,7 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
   const J = { fase: j.fase || 'inscripcion', cierre: j.cierre ? new Date(j.cierre).getTime() : 0, cierre_texto: j.cierre_texto || '', inicio_texto: j.inicio_texto || '',
     videos: j.videos || {}, dias: Array.isArray(j.dias) ? j.dias : [], ganador: j.ganador ? String(j.ganador) : null, demo: !!j.demo };
   J.todos = j.apuntados === 'todos';
+  { const U = j.ultimo || {}, hora = (x) => { const t = Date.parse(x); return t > 0 ? t : Infinity; }; J.corte = hora(U.corte); J.sale = hora(U.final); }   // el último corte y la hora de la final (sin «ultimo», nunca)
   J.apuntados = J.todos ? TODOS : Array.isArray(j.apuntados) ? new Set(j.apuntados.map(String)) : null;
   J.caidos = new Map(); J.milagros = new Map(); J.fiestas = new Map(); J.piques = new Map(); J.escudo = null; J.pique = null;
   for (const d of J.dias) {                // los caídos de cada día y, después, su evento (un MILAGRO devuelve al juego a un caído)
@@ -1884,6 +1897,7 @@ function prepara(j, k, l) {              // j = juego.json (estado y lo apuntado
   J.pago = J.demo ? { oro: 'demo{ref}', pancarta: 'demo{ref}', vecino: 'demo{ref}', tuneo: 'demo{ref}', negocio: '', primer: 'demo{ref}', packTuneos: 'demo{ref}', packOro: 'demo{ref}', packNavidad: 'demo{ref}', flores: 'demo{ref}', packTuneos3: 'demo{ref}', packTuneos10: 'demo{ref}', combo: 'demo{ref}', diamante: 'demo{ref}', color: 'demo{ref}', oroPueblos: 'demo{ref}', navidadPueblos: 'demo{ref}', relevo: 'demo{ref}', honor: 'demo{ref}', packNochevieja: 'demo{ref}' }
     : { oro: enlace(pg.oro), pancarta: enlace(pg.pancarta), vecino: enlace(pg.vecino), tuneo: enlace(pg.tuneo), negocio: enlace(pg.negocio), primer: enlace(pg.primer), packTuneos: enlace(pg.packTuneos), packOro: enlace(pg.packOro), packNavidad: enlace(pg.packNavidad), flores: enlace(pg.flores), packTuneos3: enlace(pg.packTuneos3), packTuneos10: enlace(pg.packTuneos10), combo: enlace(pg.combo), diamante: enlace(pg.diamante), color: enlace(pg.color), oroPueblos: enlace(pg.oroPueblos), navidadPueblos: enlace(pg.navidadPueblos), relevo: enlace(pg.relevo), honor: enlace(pg.honor), packNochevieja: enlace(pg.packNochevieja) };
   for (const m of ['primer', 'packTuneos', 'packOro', 'packNavidad', 'flores', 'packTuneos3', 'packTuneos10', 'combo', 'diamante', 'color', 'oroPueblos', 'navidadPueblos', 'relevo', 'honor', 'pancarta']) if (J.pago[m].indexOf('{ref}') < 0) J.pago[m] = '';   // sin {ref} no se sabría el pueblo
+  if (Date.now() >= J.corte || J.fase === 'final') for (const m of EP_SOLO) J.pago[m] = '';   // después del último corte no quedan episodios en los que salir
   J.primeros = new Map(); J.priDe = new Map();                          // primer plano: episodio (fecha) → pueblos · pueblo → episodios
   for (const d in (k && k.primeros) || {}) { const L = Array.isArray(k.primeros[d]) ? k.primeros[d].map(String) : []; J.primeros.set(d, L); for (const c of L) { if (!J.priDe.has(c)) J.priDe.set(c, []); J.priDe.get(c).push(d); } }
   if (J.pago.tuneo.indexOf('{ref}') < 0) J.pago.tuneo = '';          // sin {ref} no se sabría ni el pueblo ni la cosa: mejor «muy pronto»
@@ -1978,7 +1992,8 @@ function pintaPanel() {
     T.textContent = u ? (u.titulo || 'Catástrofe') + ': ' + caen((u.caidos || []).length) + '.' : 'Empezaron ' + miles(J.apuntados.size) + '.'; }
   else { const g = IDX.get(J.ganador); E.textContent = g != null ? 'Ha ganado ' + PUEBLOS[g].n : 'El juego ha terminado';
     T.textContent = 'Es el último pueblo en pie de los ' + miles(J.apuntados.size) + ' que jugaban.'; }
-  $('entrada').textContent = f === 'inscripcion' ? 'Comenta tu pueblo y tu provincia. Cada día caen catástrofes sobre España y el último pueblo que quede en pie gana.'
+  const gana = f === 'final' ? IDX.get(J.ganador) : null;   // en la final, el ganador va también arriba: en el móvil, el panel queda debajo de la tienda
+  $('entrada').textContent = gana != null ? 'Ha ganado ' + PUEBLOS[gana].n + '. De ' + miles(J.apuntados.size) + ' pueblos, es el último en pie.' : f === 'inscripcion' ? 'Comenta tu pueblo y tu provincia. Cada día caen catástrofes sobre España y el último pueblo que quede en pie gana.'
     : f === 'jugando' && !sinCifra() && enPie() > 1 ? 'Quedan ' + miles(enPie()) + ' pueblos en pie de ' + miles(J.apuntados.size) + '. Cada día caen más, al azar, y el último gana.'
     : 'Cada día caen catástrofes sobre España y los pueblos caen al azar. El último que quede en pie gana.';
   $('paso-plazo').textContent = f === 'inscripcion' ? 'Tienes hasta ' + J.cierre_texto + '.' : 'Las inscripciones de esta edición ya están cerradas.';
@@ -1990,20 +2005,34 @@ function pintaPanel() {
 }
 function plazoEpisodio() {                     // en la tienda: cuánto falta para las 14:00 (lo pagado antes sale en el episodio de ese día)
   const P = $('ap-plazo'); if (!P) return; const f = fase();
-  if (f !== 'listo' && f !== 'jugando') { P.hidden = true; return; }
+  if ((f !== 'listo' && f !== 'jugando') || sinEp()) { P.hidden = true; return; }
   const x = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()), g = (k) => +x.find((y) => y.type === k).value;
   const ahora = g('hour') * 60 + g('minute'), hoy = ahora < 14 * 60, m = hoy ? 14 * 60 - ahora : 38 * 60 - ahora, txt = m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min' : m + ' min';
   const h = `Para salir en el episodio de <b>${hoy ? 'hoy' : 'mañana'}</b>: quedan <b>${txt}</b> (lo que se pague antes de las 14:00).`;
   if (P.innerHTML !== h) P.innerHTML = h; P.hidden = false;
 }
 function tic() {
-  plazoEpisodio(); advTic(); papTic();
+  plazoEpisodio(); advTic(); papTic(); campTic();
   const f = fase();
+  if (sinEp() !== sinEpVisto) { if (sinEp()) apagaEp(); refresca(); return; }
   if (f !== faseVista) refresca();
   if (f !== 'inscripcion') return;
   const s = Math.max(0, Math.floor((JUEGO.cierre - Date.now()) / 1000)), p2 = (n) => String(n).padStart(2, '0');
   const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60], u = [['día', 'días'], ['hora', 'horas'], ['minuto', 'minutos'], ['segundo', 'segundos']];
   ['r-d', 'r-h', 'r-m', 'r-s'].forEach((id, i) => { const b = $(id); b.textContent = i ? p2(v[i]) : v[i]; b.nextElementSibling.textContent = u[i][v[i] === 1 ? 0 : 1]; });
+}
+function apagaEp() {                           // el último corte con la página abierta: fuera lo que promete salir en un episodio (en lo de verdad y en la vista de prueba)
+  for (const J of new Set([JUEGO, REAL])) if (J) for (const m of EP_SOLO) J.pago[m] = '';
+  if (tuneoPack === 'honor') tuneoPack = '1';
+}
+const campAzar = Math.random() * 15e3; let campProx = 0, campVa = false;   // a la hora de la final, y durante una hora, cada página abierta pregunta por ella cada 20 s (con un poco de azar, para no ir todas a la vez)
+function campTic() {
+  const a = Date.now(), S = REAL ? REAL.sale : Infinity;
+  if (a < S + campAzar || a < campProx || a > S + 60 * 60e3 || campVa || JUEGO !== REAL || REAL.fase === 'final' || document.visibilityState === 'hidden') return;
+  campVa = true; campProx = a + 20e3;
+  Promise.all([trae('data/juego.json', { cache: 'no-cache' }), trae('data/cobros.json', { cache: 'no-cache' }).catch(() => null), trae('data/cobros-libro.json', { cache: 'no-cache' }).catch(() => null)])
+    .then(([j, k, l]) => { if (!j || j.fase !== 'final' || !k || !l || JUEGO !== REAL) return; REAL = JUEGO = prepara(j, k, l); MURO = (k && k.muro) || MURO; refresca(); pintaMuro(); pintaTira(); })
+    .catch(() => {}).finally(() => { campVa = false; });
 }
 function ranking() {                    // puntos de cada casita, su puesto y lo sumado por provincias y comunidades
   PUN = new Uint32Array(PUEBLOS.length); const L = [], D = JUEGO.desde, ant = (i) => D.get(PUEBLOS[i].c) || Infinity;
@@ -2020,8 +2049,9 @@ function ranking() {                    // puntos de cada casita, su puesto y lo
   // Las metas conseguidas, con su hora, para «Últimos apoyos»: lo apuntado a mano (sin hora) es la base de cada provincia y los pagos del libro se suman en orden.
   const base = new Map(RPROV.map((o) => [o.k, o.pts])), H = (JUEGO.hist || []).filter((h) => IDX.has(h[0])).sort((a, b) => a[2] - b[2]);
   for (const [c, n] of H) { const p = PUEBLOS[IDX.get(c)].p; base.set(p, (base.get(p) || 0) - n); }
-  JUEGO.metasF = [];
-  for (const [c, n, s] of H) { const p = PUEBLOS[IDX.get(c)].p, a = Math.max(0, base.get(p) || 0), b = a + n; base.set(p, b);
+  JUEGO.metasF = []; JUEGO.tarde = new Map();                               // tarde: provincia → puntos pagados después del último corte
+  for (const [c, n, s] of H) if (s * 1000 >= JUEGO.corte) { const p = PUEBLOS[IDX.get(c)].p; JUEGO.tarde.set(p, (JUEGO.tarde.get(p) || 0) + n); }
+  for (const [c, n, s] of H) { if (s * 1000 >= JUEGO.corte) break; const p = PUEBLOS[IDX.get(c)].p, a = Math.max(0, base.get(p) || 0), b = a + n; base.set(p, b);
     for (let k = metasDe(a); k < metasDe(b); k++) JUEGO.metasF.push({ c, t: 'meta', p, k, s }); }
 }
 /* ---------- eventos sorpresa y piques (reglas en #eventos; datos de web-src/juego/eventos.py, pasados con a_web.py) */
@@ -2071,6 +2101,7 @@ function eventosFicha(t) {                    // lo que le ha pasado a este pueb
 }
 function refresca() {
   faseVista = fase();
+  sinEpVisto = sinEp(); document.documentElement.classList.toggle('sin-ep', sinEpVisto);   // el último corte
   const f = faseVista;                  // 0 casita normal · 1 no juega · 2 eliminada · 3 ganadora
   for (let i = 0; i < PUEBLOS.length; i++) { const e = f === 'inscripcion' || f === 'cerrado' ? '' : estado(PUEBLOS[i].c); EST[i] = e === 'nojuega' ? 1 : e === 'eliminado' ? 2 : e === 'ganador' ? 3 : 0; }
   GAN = f === 'final' && JUEGO.ganador && IDX.has(JUEGO.ganador) ? IDX.get(JUEGO.ganador) : -1;
@@ -2819,7 +2850,7 @@ function extrasFicha(t, e) {                 // pack de 3 oros y primer plano (e
   if (J.pago.negocio) h += `<a class="boton negocio" id="f-gpagar" target="_blank" rel="noopener" href="${esc(ref('negocio', 'NEG-' + t.c))}"><span>Apoyo de negocio</span><span class="precio">${PRECIO.negocio} €</span></a>`;
   if (!h) return '';
   let txt = J.pago.flores && e === 'eliminado' ? `<b>Flores:</b> ${PRECIO.flores} € cada ramo. Se ven junto a su tumba y suman 1 punto, también para su provincia. ` : '';
-  txt += J.pago.diamante ? `<b>Diamante:</b> 10 puntos por ${PRECIO.diamante} €. ${e === 'eliminado' ? 'Su tumba se vuelve de diamante' : 'Su casita se vuelve de diamante, por encima del oro,'} en el mapa y en el tablero de los episodios. ` : '';
+  txt += J.pago.diamante ? `<b>Diamante:</b> 10 puntos por ${PRECIO.diamante} €. ${e === 'eliminado' ? 'Su tumba se vuelve de diamante' : 'Su casita se vuelve de diamante, por encima del oro,'} en el mapa${sinEp() ? '' : ' y en el tablero de los episodios'}. ` : '';
   txt += J.pago.pancarta ? `<b>Pancarta:</b> escribe una frase de hasta 25 letras y sale en una pancarta junto a ${e === 'eliminado' ? 'su tumba' : 'su casita'} en el mapa. 5 puntos por ${PRECIO.pancarta} €. ` : '';
   txt += J.pago.packOro ? `<b>Pack de 3 oros:</b> 9 puntos por ${PRECIO.packOro} €. ` : '';
   if (ya) txt += `<b>${parte(t.n)} sale en primer plano</b> el ${ya.map(diaTexto).join(', el ')}. `;
@@ -2832,7 +2863,7 @@ function oroFicha(t, e) {                    // el bloque dorado de la ficha: cu
   let h = '';
   const pt = PUN[sel], pos = PPOS.get(sel), kn = nivelDe(pt);
   if (pt) { const a = pos > 0 ? PRANK[pos - 1] : -1;
-    h += `<p class="oro-estado"><b>${puntosT(pt)} en el ranking</b>${nivNom(sel) ? ' (' + nivNom(sel) + ')' : ''}. ${pos === 0 ? (PRANK.length > 1 ? 'Va el n.º 1 de España: si nadie le pasa, sale con corona en los episodios.' : 'Es el único con puntos: de momento, el n.º 1 de España.')
+    h += `<p class="oro-estado"><b>${puntosT(pt)} en el ranking</b>${nivNom(sel) ? ' (' + nivNom(sel) + ')' : ''}. ${pos === 0 ? (PRANK.length > 1 ? 'Va el n.º 1 de España' + (sinEp() ? '.' : ': si nadie le pasa, sale con corona en los episodios.') : 'Es el único con puntos: de momento, el n.º 1 de España.')
       : 'Va el ' + (pos + 1) + '.º de España' + (ofrece ? ': con ' + miles(PUN[a] - pt + 1) + ' € adelanta a ' + esc(PUEBLOS[a].n) : '') + '.'}${n ? ' Lleva ' + apoyosT(n) + ' de oro.' : ''}${DIAM[sel] ? ' Es de diamante' + (DIAM[sel] > 1 ? ' (×' + DIAM[sel] + ')' : '') + '.' : ''}${e === 'eliminado' && n ? ' Cayó, pero con estilo: sus ruinas son doradas.' : ''}</p>`; }
   else if (ofrece && (J.pago.oro || J.pago.tuneo || J.pago.vecino)) h += `<p class="oro-estado"><b>Sin puntos todavía.</b> Con 1 € entra en el ranking${PRANK.length ? ', en el puesto ' + miles(PRANK.length + 1) : ' y se pone el n.º 1 de España'}.</p>`;
   { const pr = (pt || ofrece) && (J.pago.oro || J.pago.tuneo || J.pago.vecino || pt) ? provTexto(sel, ofrece) : ''; if (pr) h += `<p class="oro-linea">${MEDALLA}${pr}${rkLink(t.p)}</p>`; }   // y en su provincia
@@ -2863,7 +2894,7 @@ function abrePago() {                        // lleva la vista y el foco al pane
 function pintaApoya() {                      // la sección «Haz de oro a tu pueblo»: botones de cada nivel y clasificación
   const J = JUEGO;
   for (const b of document.querySelectorAll('.ir-pago')) { const m = b.dataset.m; b.hidden = !J.pago[m]; b.textContent = m === 'oro' ? 'Haz de oro a tu pueblo' : m === 'diamante' ? 'Haz de diamante a tu pueblo' : m === 'pancarta' ? 'Pon una pancarta en tu pueblo' : m === 'color' ? 'Pinta el tejado de tu pueblo' : m === 'vecino' ? 'Hazte vecino de honor' : m === 'packNavidad' ? 'Ponle la Navidad a tu pueblo' : m === 'packNochevieja' ? 'Ponle la Nochevieja a tu pueblo' : m === 'combo' ? 'Combo para tu pueblo' : m === 'honor' ? 'Hazlo pueblo de honor' : m === 'oroPueblos' ? 'Elige tus pueblos' : m === 'relevo' ? 'Pasa el relevo de tu pueblo' : m === 'flores' || m === 'negocio' ? 'Busca tu pueblo' : 'Tunea tu pueblo'; }   // generales: no nombran el pueblo que se esté mirando
-  for (const s of document.querySelectorAll('#apoya .pronto')) s.hidden = !!J.pago[s.dataset.m];
+  for (const s of document.querySelectorAll('#apoya .pronto')) { s.hidden = !!J.pago[s.dataset.m]; if (s.dataset.m) s.textContent = EP_SOLO.includes(s.dataset.m) && sinEp() ? 'Cerrado: ya no quedan episodios' : 'Muy pronto'; }
   { const A = $('ap-prov'), g = IDX.get(guardado.lee()), i = g != null ? g : sel, p = i != null && i >= 0 && PROV[PUEBLOS[i].p] ? PUEBLOS[i].p : -1;   // «N.º 1 de tu provincia»: la del pueblo guardado o la del que se mira
     A.textContent = p >= 0 ? 'Ver el ranking de ' + PROV[p].n : 'Ver el ranking de tu provincia'; A.dataset.rkprov = p; A.href = p >= 0 ? '#ranking-' + PROV[p].id : '#ranking'; }
   const p1 = PRANK[0];
@@ -2878,7 +2909,7 @@ function pintaApoya() {                      // la sección «Haz de oro a tu pu
 function waTexto(i) {                         // lo que se manda por WhatsApp para pedir apoyo a un pueblo (y lo que le falta a su provincia para la siguiente meta)
   const t = PUEBLOS[i], pt = PUN[i], pos = PPOS.get(i), url = location.href.split('#')[0] + '#pueblo-' + t.c;
   const o = RPROV.find((x) => x.k === t.p), pp = o ? o.pts : 0, sg = metaN(metasDe(pp));
-  const meta = PROV[t.p] ? ' Y a la provincia de ' + PROV[t.p].n + ' le faltan ' + puntosT(sg[0] - pp) + ' para su siguiente meta: ' + sg[2] + '.' : '';
+  const meta = PROV[t.p] && !sinEp() ? ' Y a la provincia de ' + PROV[t.p].n + ' le faltan ' + puntosT(sg[0] - pp) + ' para su siguiente meta: ' + sg[2] + '.' : '';
   let frase, cierre = 'Súmale puntos aquí: ';
   const PN = deProv(t), L = PROVR.get(t.p) || [], kp = L.indexOf(i), u = L[0], falta = u != null ? PUN[u] - pt + 1 : 1;   // su provincia: el n.º 1 lleva la medalla
   const kt = EST[i] === 2 ? tumbaDe(i) : -2, sgT = kt > -2 ? NIVELES_T[kt + 1] : null;   // si ha caído: su tumba (desde el 14-12) y, si le falta poco, la siguiente
@@ -2886,7 +2917,7 @@ function waTexto(i) {                         // lo que se manda por WhatsApp pa
     : t.n + ' ha caído en El último pueblo en pie, pero descansa en ' + NIVELES_T[kt][2] + ' (' + puntosT(pt) + ').' + (sgT && sgT[0] - pt <= PROV_MAX ? ' Con ' + miles(sgT[0] - pt) + ' € más, ' + sgT[2] + '.' : '');
   else if (!pt) frase = PN && falta <= PROV_MAX ? '¿Ponemos a ' + t.n + ' el n.º 1 de ' + PN + ' en El último pueblo en pie? ' + (u == null ? 'Ningún pueblo de la provincia tiene puntos: con 1 € ya lo es.' : 'Con ' + miles(falta) + ' € se pone el primero de la provincia y se lleva la medalla del mapa.')
     : '¿Metemos a ' + t.n + ' en el ranking de El último pueblo en pie? Con 1 € ya entra' + (PRANK.length ? ' en el puesto ' + miles(PRANK.length + 1) : ' y se pone el n.º 1') + '.';
-  else if (pos === 0) { frase = '¡' + t.n + ' va el n.º 1 de España en El último pueblo en pie, con ' + puntosT(pt) + '! Si nadie le pasa, sale con corona en los episodios.'; cierre = 'Que no nos adelanten: '; }
+  else if (pos === 0) { frase = '¡' + t.n + ' va el n.º 1 de España en El último pueblo en pie, con ' + puntosT(pt) + '!' + (sinEp() ? '' : ' Si nadie le pasa, sale con corona en los episodios.'); cierre = 'Que no nos adelanten: '; }
   else if (PN && kp === 0) { frase = '¡' + t.n + ' va el n.º 1 de ' + PN + ' en El último pueblo en pie, con ' + puntosT(pt) + ', y lleva la medalla en el mapa!'; cierre = 'Que no nos la quiten: '; }
   else if (PN && kp > 0 && falta <= PROV_MAX) frase = '¡Vamos, ' + t.n + '! Va el ' + (kp + 1) + '.º de ' + PN + ' en El último pueblo en pie, con ' + puntosT(pt) + ', y con ' + miles(falta) + ' € se pone el n.º 1 de la provincia.';
   else { const a2 = PRANK[pos - 1]; frase = '¡Vamos, ' + t.n + '! Va el ' + (pos + 1) + '.º de España en El último pueblo en pie, con ' + puntosT(pt) + ', y con ' + miles(PUN[a2] - pt + 1) + ' € adelanta a ' + PUEBLOS[a2].n + '.'; }
@@ -2909,7 +2940,7 @@ function pintaRanking() {
   const nv = (i) => nivNom(i), cae = (i) => (EST[i] === 2 ? 'caído con estilo' : '');   // el nivel de su casita o, si ha caído, el de su tumba
   const filas = pue ? (pv >= 0 ? PROVR.get(pv) || [] : PRANK).map((i) => { const t = PUEBLOS[i], mu = t.a ? PUEBLOS[t.m].n : '';   // en una provincia no se repite su nombre: el municipio (si es aldea) y el nivel
       return pv >= 0 ? { i, n: t.n, sub: mu || nv(i), lin: [mu, nv(i), cae(i)].filter(Boolean).join(' · '), pts: PUN[i] } : { i, n: t.n, sub: donde(t), lin: [donde(t), nv(i), cae(i)].filter(Boolean).join(' · '), pts: PUN[i] }; })
-    : (V === 'provincias' ? RPROV : RCCAA).map((o) => { const m = V === 'provincias' ? metasDe(o.pts) : 0, sub = (o.pue === 1 ? PUEBLOS[o.mejor].n : pueblos(o.pue)) + (m ? ' · ' + (m === 1 ? '1 meta' : m + ' metas') : '');
+    : (V === 'provincias' ? RPROV : RCCAA).map((o) => { const m = V === 'provincias' ? metasDe(ptsMeta(o)) : 0, sub = (o.pue === 1 ? PUEBLOS[o.mejor].n : pueblos(o.pue)) + (m ? ' · ' + (m === 1 ? '1 meta' : m + ' metas') : '');
       return { i: o.mejor, p: V === 'provincias' ? o.k : -1, n: o.n, sub, lin: sub, pts: o.pts, mejor: PUEBLOS[o.mejor].n }; });
   const etiqueta = (f, k) => `${k + 1}${o_}${pv >= 0 ? ' de ' + esc(PN) : ''}: ${esc(f.n)}${pue && f.sub ? ' (' + esc(f.sub) + ')' : ''}, ${puntosT(f.pts)}. ${pue ? 'Ver en el mapa' : f.p >= 0 ? 'Ver el ranking de sus pueblos' : 'Ver su mejor pueblo, ' + esc(f.mejor)}`;
   const ir = (f) => (f.p >= 0 ? `data-prov="${f.p}"` : `data-i="${f.i}"`);      // provincias: su ranking de pueblos · pueblos y comunidades: al mapa
@@ -2934,22 +2965,23 @@ function pintaRanking() {
 }
 function pintaMetas() {                       // las provincias con más puntos: metas cumplidas y lo que les falta para la siguiente
   const L = RPROV.slice(0, 6), E = $('rk-metas'); if (!E) return;
-  E.innerHTML = L.length ? L.map((o) => { const k = metasDe(o.pts), sig = metaN(k), base = k ? metaN(k - 1)[0] : 0, extra = k - METAS.length;
-    const pc = Math.round(100 * (o.pts - base) / (sig[0] - base));
+  E.innerHTML = L.length ? L.map((o) => { const pm = ptsMeta(o), k = metasDe(pm), sig = metaN(k), base = k ? metaN(k - 1)[0] : 0, extra = k - METAS.length;
+    const pc = Math.round(100 * (pm - base) / (sig[0] - base));
     return `<li><div class="m-cab"><span>${parte(o.n)}</span><span>${puntosT(o.pts)}</span></div><div class="m-bar" aria-hidden="true"><i style="width:${pc}%"></i></div>`
       + `<p class="m-txt">${METAS.slice(0, k).map((m) => `<span class="m-ok">✓ ${m[1]}</span>`).join('')}${extra > 0 ? `<span class="m-ok">✓ ${META_OTRA[0]}${extra > 1 ? ' ×' + extra : ''}</span>` : ''}`
-      + `Le faltan <b>${puntosT(sig[0] - o.pts)}</b> para: ${sig[2]}.</p></li>`; }).join('')
+      + (sinEp() ? `Metas cerradas, con ${puntosT(pm)}.` : `Le faltan <b>${puntosT(sig[0] - o.pts)}</b> para: ${sig[2]}.`) + '</p></li>'; }).join('')
     : '<li class="vacio">Todavía ninguna provincia tiene puntos.</li>';
   const A = $('ap-metas'), o1 = RPROV[0];              // en la tienda: cómo va la primera provincia
-  if (A) { A.hidden = !o1; if (o1) { const sg = metaN(metasDe(o1.pts)); A.innerHTML = `<b>${esc(o1.n)}</b> va la primera, con ${puntosT(o1.pts)}: con ${puntosT(sg[0] - o1.pts)} más, ${sg[2]}.`; } }
+  if (A) { A.hidden = !o1; if (o1) { const sg = metaN(metasDe(o1.pts)); A.innerHTML = sinEp() ? `<b>${esc(o1.n)}</b> va la primera, con ${puntosT(o1.pts)}.` : `<b>${esc(o1.n)}</b> va la primera, con ${puntosT(o1.pts)}: con ${puntosT(sg[0] - o1.pts)} más, ${sg[2]}.`; } }
   const Q = $('rk-esc'); if (!Q) return;                // la escalera entera: cada meta, con las provincias que ya la tienen
-  const quien = (p) => { const P = RPROV.filter((o) => o.pts >= p); return P.length ? (P.length > 3 ? miles(P.length) + ' provincias' : enumera(P.map((o) => [o.n, parte(o.n)]))) : ''; };
+  const quien = (p) => { const P = RPROV.filter((o) => ptsMeta(o) >= p); return P.length ? (P.length > 3 ? miles(P.length) + ' provincias' : enumera(P.map((o) => [o.n, parte(o.n)]))) : ''; };
   Q.innerHTML = METAS.map(([p, n, d]) => { const w = quien(p);
     return `<li${w ? ' class="hecha"' : ''}><span class="disco${miles(p).length > 3 ? ' largo' : ''}" aria-hidden="true">${miles(p)}</span><span class="e-t"><b>${n}</b><span class="oculto">, a los ${puntosT(p)}</span><span class="e-d">${d.charAt(0).toUpperCase() + d.slice(1)}.</span>${w ? `<span class="e-w">✓ ${w}</span>` : ''}</span></li>`; }).join('')
     + `<li><span class="disco largo" aria-hidden="true">+${META_CADA}</span><span class="e-t"><b>${META_OTRA[0]}</b><span class="e-d">Desde los ${miles(METAS[METAS.length - 1][0])}, cada ${miles(META_CADA)} puntos más: ${META_OTRA[1]}.</span></span></li>`;
 }
 function metaTexto(p) {                        // una línea para la ficha y la tarjeta: cuánto lleva la provincia del pueblo y qué consigue con la siguiente meta
   const o = RPROV.find((x) => x.k === p), pts = o ? o.pts : 0, sig = metaN(metasDe(pts)), N = esc(PROV[p].n);
+  if (sinEp()) return pts ? `La provincia de ${N} suma ${puntosT(pts)}. Las metas ya están cerradas.` : 'Las metas por provincia ya están cerradas.';
   return pts ? `La provincia de ${N} suma ${puntosT(pts)}: con ${puntosT(sig[0] - pts)} más, ${sig[2]}.` : `Si los pueblos de ${N} suman ${puntosT(sig[0])}, ${sig[2]}.`;
 }
 const deProv = (t) => { const P = PROV[t.p]; return !P ? '' : t.n.split('/').map(norm).some((x) => P.k.includes(x)) ? 'la provincia de ' + P.n : P.n; };   // «Zamora» o, si el pueblo se llama como ella, «la provincia de Zamora»
@@ -2972,7 +3004,7 @@ function pintaTu() {                           // la tarjeta de tu pueblo (el gu
   const t = PUEBLOS[i], pt = PUN[i], pos = PPOS.get(i), n = PRANK.length, kn = nivelDe(pt), sig = NIVELES[kn + 1], ofrece = estado(t.c) !== 'nojuega';
   let h = `<h3>${g === i ? 'Tu pueblo: ' : ''}${parte(t.n)}<small>${parte(donde(t))}</small></h3>`;
   if (pt) { h += `<p>Va el <b>${pos + 1}.º de España</b> con <b>${puntosT(pt)}</b>.</p>`;
-    if (pos === 0) h += `<p>${n > 1 ? 'Le saca ' + puntosT(pt - PUN[PRANK[1]]) + ' a ' + esc(PUEBLOS[PRANK[1]].n) + '. ' : ''}Si nadie le pasa, sale con corona en los episodios.</p>`;
+    if (pos === 0) h += `<p>${n > 1 ? 'Le saca ' + puntosT(pt - PUN[PRANK[1]]) + ' a ' + esc(PUEBLOS[PRANK[1]].n) + '. ' : ''}${sinEp() ? '' : 'Si nadie le pasa, sale con corona en los episodios.'}</p>`;
     else { const a = PRANK[pos - 1]; h += `<p>Con <b>${miles(PUN[a] - pt + 1)} €</b> adelanta a ${esc(PUEBLOS[a].n)}${pos === 1 ? ' y se pone el n.º 1' : ''}.</p>`; } }
   else h += `<p>Sin puntos todavía. Con <b>1 €</b> entra en el ranking${n ? ', en el puesto ' + miles(n + 1) : ' y se pone el n.º 1 de España'}.</p>`;
   { const pr = provTexto(i, ofrece); if (pr) h += `<p class="tu-prov">${MEDALLA}${pr}${rkLink(t.p)}</p>`; }
@@ -3161,7 +3193,7 @@ function tuneoFicha(t, e) {                  // el bloque de los tuneos: la casi
       + `<a class="boton largo" id="f-tpagar" target="_blank" rel="noopener" href="${esc(hrefCesta(t))}"><span>Ir a pagar${P.p === 'combo' ? ' el combo' : hon ? ' el pueblo de honor' : P.n > 1 ? ' los ' + P.n + ' tuneos' : ''}</span><span class="precio">${eur(PRECIO[P.m])}</span></a>${sugiereSubir(P, OP, cae)}</div>`;
   }
   else h += '<p class="tuneo-pista">Toca una cosa para ver cómo le queda.</p>';
-  return h + `<p class="oro-letra">${hon ? 'En la página de pago escribes el nombre para los agradecimientos (hasta 30 caracteres; nada de insultos ni nombres de otras personas: esos no salen y se devuelve el dinero) y puedes subir la cantidad. El oro, la Navidad y los tuneos aparecen en el mapa en menos de 24 horas; el nombre, en el siguiente episodio con hueco en los agradecimientos.' : 'En la página de pago puedes subir la cantidad (cada pack más suma sus votos) y añadir oro, primer plano o el pack Navidad en el mismo pago. Aparece en el mapa en menos de 24 horas.'} Solo decorativo: no cambia el sorteo. Solo para mayores de 18 años.</p>
+  return h + `<p class="oro-letra">${hon ? 'En la página de pago escribes el nombre para los agradecimientos (hasta 30 caracteres; nada de insultos ni nombres de otras personas: esos no salen y se devuelve el dinero) y puedes subir la cantidad. El oro, la Navidad y los tuneos aparecen en el mapa en menos de 24 horas; el nombre, en el siguiente episodio con hueco en los agradecimientos.' : 'En la página de pago puedes subir la cantidad (cada pack más suma sus votos) y añadir oro' + (sinEp() ? '' : ', primer plano') + ' o el pack Navidad en el mismo pago. Aparece en el mapa en menos de 24 horas.'} Solo decorativo: no cambia el sorteo. Solo para mayores de 18 años.</p>
     <p class="aviso" id="f-tuneo-aviso" role="status"></p><button type="button" class="chip" id="f-tuneo-cerrar">Ahora no</button></div>`;
 }
 function encuadre(L, o, w, alto, max, nv, med, rv) { // tamaño y sitio de una casita para que quepa entera con lo que lleva y con su nivel (en px del lienzo); med: lleva la medalla de n.º 1 de su provincia; rv: el banderín del relevo

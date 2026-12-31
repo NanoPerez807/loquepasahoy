@@ -48,5 +48,6 @@
   "vecinos": { "30039": ["Gines Rosa"] },
   "negocios": [],
   "tuneos": {},
-  "eventos": true
+  "eventos": true,
+  "ultimo": { "corte": "2026-12-31T14:00:00+01:00", "final": "2027-01-01T00:05:00+01:00" }
 }
